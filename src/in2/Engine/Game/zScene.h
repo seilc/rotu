@@ -69,6 +69,7 @@ bool zSceneLoadPackFile(U32 id, S32 options, bool noLocalized, const char* filen
 bool zSceneUpdateAsset(xBase& sceneObject, void* asset, U32 assetSize); // UNUSED
 const char* zSceneGetName(xBase* b);
 const char* zSceneGetLevelName(U32 sceneID);
+const char* zSceneGetAreaName(U32 sceneID);
 U32 zSceneGetLevelIndex();
 U32 zSceneCalcProgress();
 void zSceneForAllBase(zSceneCallback func, S32 baseType, void* data = NULL);

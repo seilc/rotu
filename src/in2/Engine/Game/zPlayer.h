@@ -195,9 +195,34 @@ struct zPlayer : zEnt
         return floor_surface;
     }
 
+    zCombat* GetCombat() const
+    {
+        return zCombatGetFrom(this);
+    }
+
     zCombat* GetCombat()
     {
         return zCombatGetFrom(this);
+    }
+
+    S32 GetCurrentHitPoints() const
+    {
+        const zCombat* combat = GetCombat();
+        if (combat) {
+            return combat->currentHitPoints;
+        }
+
+        return 0;
+    }
+
+    S32 GetMaximumHitPoints() const
+    {
+        const zCombat* combat = GetCombat();
+        if (combat) {
+            return combat->maximumHitPoints;
+        }
+
+        return 0;
     }
 
     struct mblur_data

@@ -148,6 +148,14 @@ add_relocations:
   type: sda21
   target: "@1339!.sbss2:0x803F6B50"
   addend: -4
+- source: .text:0x800FCA24
+  type: sda21
+  target: "@1340!.sbss2:0x803F6B70"
+  addend: -4
+- source: .text:0x800FCA48
+  type: sda21
+  target: "@1341!.sbss2:0x803F6B90"
+  addend: -4
 - source: .text:0x800FF758
   type: sda21
   target: "cb_change_texture$1553!.sdata:0x803EA61C"
