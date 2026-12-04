@@ -46,6 +46,7 @@ void setup();
 void reset();
 void update(F32 dt);
 void render();
+void emit_sphere(const spawn_data& params, const xVec3& center, F32 radius);
 
 }
 
