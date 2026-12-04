@@ -33,11 +33,15 @@ public:
 
     zUI* GetUI() const { return ui; }
 
+    static void* operator new(size_t size);
+
 protected:
     zUI* ui;
 };
 
 zUICustom* zUICustomAllocate(U32 hashID, zUI* ui);
 void zSendUIEvent(const char* widgetName, U32 event);
+void zUIAutoScreenManagerFocusOnSelect();
+void zUIAutoScreenManagerFocusOffUnselect();
 
 #endif

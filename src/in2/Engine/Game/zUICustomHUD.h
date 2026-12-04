@@ -6,6 +6,8 @@
 class zUICustomHUDManager : public zUICustom
 {
 public:
+    zUICustomHUDManager(zUI* ui);
+
     bool GetMRIMasterCheat();
     bool GetFROMasterCheat();
     void SetMRIMasterCheat(bool);
@@ -27,6 +29,7 @@ public:
 private:
     U8 unk8[0x50];
     bool hudOn;
+    S32 defeatedCount;
 };
 
 extern zUICustomHUDManager* pUICustomHUDManager;
