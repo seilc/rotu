@@ -30,6 +30,7 @@ private:
 };
 
 void zPlayerMRICreatePartAtPort(S32 port);
+void zPlayerMRISetLastUsedPad(S32 port);
 S32 zPlayerMRIGetLastUsedPad();
 
 #endif

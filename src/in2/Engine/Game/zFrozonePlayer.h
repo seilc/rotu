@@ -22,6 +22,7 @@ public:
 };
 
 void zPlayerFROCreatePartAtPort(S32 port);
+void zPlayerFROSetLastUsedPad(S32 port);
 S32 zPlayerFROGetLastUsedPad();
 
 #endif

@@ -58,6 +58,8 @@ public:
     bool ReleasedDirect(U32 button);
     bool Enabled();
 
+    void SetPadPort(S32 value) { padPort = value; }
+
     S32 GetPadPort()
     {
         return padPort;
