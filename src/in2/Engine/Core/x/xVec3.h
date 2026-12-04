@@ -82,6 +82,7 @@ struct xVec3
     void Add(const xVec3& a, const xVec3& b);
     void Add(const xVec3& a, F32 dx, F32 dy, F32 dz);
     void AddSub(const xVec3& a, const xVec3& b, const xVec3& c);
+    void AddSub(const xVec3& a, const xVec3& b);
     void Lerp(const xVec3& start, const xVec3& end, F32 percent);
     void Scale(F32 scalar);
     void Scale(const xVec3& a, F32 scalar);
@@ -296,6 +297,13 @@ inline void xVec3::AddSub(const xVec3& a, const xVec3& b, const xVec3& c)
     x = a.x + b.x - c.x;
     y = a.y + b.y - c.y;
     z = a.z + b.z - c.z;
+}
+
+inline void xVec3::AddSub(const xVec3& a, const xVec3& b)
+{
+    x += a.x - b.x;
+    y += a.y - b.y;
+    z += a.z - b.z;
 }
 
 inline void xVec3::Scale(F32 scalar)

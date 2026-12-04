@@ -9,6 +9,7 @@
 
 #include <rwcore.h>
 
+struct xBound;
 struct xEnt;
 struct zLightning;
 
@@ -16,6 +17,10 @@ class zLightningWidget : private xBase
 {
 public:
     zLightning* l;
+
+    static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
+    void Init(zLightningAsset* a);
+    static void EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32);
 
 private:
     zLightningAsset* asset;
@@ -30,7 +35,15 @@ typedef enum _tagLightningType
 } LightningType;
 
 // zLightning::flags
+#define f_LIGHTNING_ACTIVE (1u<<0)
 #define f_LIGHTNING_NODECAY (1u<<4)
+#define f_LIGHTNING_VISIBLE (1u<<6)
+#define f_LIGHTNING_FADEOUT (1u<<7)
+#define f_LIGHTNING_PERSIST (1u<<8)
+#define f_LIGHTNING_TAPER_SET (1u<<9)
+#define f_LIGHTNING_TAPER_SHIFT 10
+#define f_LIGHTNING_TAPER_MASK 0x3
+#define f_LIGHTNING_BRANCH (1u<<13)
 
 struct zLightning
 {
@@ -111,8 +124,21 @@ typedef struct _tagLightningAdd
     bool isMain;
 } LightningAdd;
 
+zLightning* lightningStart(zLightningAsset* asset);
+void lightningAddTweaks(zLightning* l);
+void zLightningInit();
+void zLightningReset();
 zLightning* zLightningAdd(LightningAdd* add);
+zLightning* _zLightningAdd(LightningAdd* add);
+void zLightningUpdate(F32 dt);
+bool zLightningCull(zLightning* l, F32& distanceFade);
+void zLightningRender();
 void zLightningKill(zLightning* l);
+void _zLightningKill(zLightning* l);
 void zLightningModifyEndpoints(zLightning* l, const xVec3* start, const xVec3* end);
+void zLightningModifyEndpoints(zLightning* l, const xVec3* start, const xVec3* end, F32 scalePerLength);
+void zLightningCollision(zLightning* l, xVec3& start, xVec3& end); // UNUSED
+void zLightningCollide(const xBound& bound); // UNUSED
+bool zLightningCollisionCB(xEnt& ent); // UNUSED
 
 #endif

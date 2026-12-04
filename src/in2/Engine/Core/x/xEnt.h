@@ -207,6 +207,11 @@ inline xVec3* xEntGetRightDirection(const xEnt* ent)
     return &xModelGetFrame(ent->model)->right;
 }
 
+inline U32 xEntGetAnimFlags(const xEnt* ent)
+{
+    return ent->model->Anim->Single->State->UserFlags;
+}
+
 inline void xEntEnable(xEnt* ent)
 {
     xBaseEnable(ent);
