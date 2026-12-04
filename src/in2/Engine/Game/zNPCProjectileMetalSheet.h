@@ -18,14 +18,10 @@ class zNPCProjectileMetalSheet
 public:
     static void StaticSetup();
     virtual void Reset();
-    void PlayDestroySound();
     virtual void Update(F32 dt);
     virtual void Render();
     virtual void Destroy();
     virtual bool Setup(void* configData);
-    void FlyAway(const xVec3& dir);
-    void Collide(const xVec3& dpos, F32);
-    void Hit();
     virtual void Freeze() {}
     virtual bool IsActive() const { return active; }
 

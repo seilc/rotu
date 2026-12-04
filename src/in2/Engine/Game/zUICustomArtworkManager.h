@@ -11,7 +11,6 @@ class zUICustomArtworkManager : public zUICustom
 public:
     zUICustomArtworkManager(zUI* ui);
 
-    void UnlockAll();
     void LockAll();
 
     virtual void Init();
@@ -19,9 +18,6 @@ public:
     virtual void PreUpdate(F32 dt);
 
 private:
-    void UpdateImages();
-    void AddArtworkIndex(char* buffer, S32 index);
-
     S32 numItems;
     zUIImage** items;
     zUIImage* control;

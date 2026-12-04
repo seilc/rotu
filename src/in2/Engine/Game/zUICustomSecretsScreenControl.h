@@ -16,9 +16,6 @@ public:
     virtual void Reset();
 
 private:
-    void changeFocusX(S32 dir);
-    void changeFocusY(S32 dir);
-
     xBase* input;
     U16 currFocus;
     S8 currRow;

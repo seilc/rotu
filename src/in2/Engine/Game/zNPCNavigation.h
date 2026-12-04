@@ -27,19 +27,14 @@ class zNPCNavigate
 public:
     zNPCNavigate(zNPC::zNPCCommon* npc);
 
-    void reset();
     bool PickRandomPos(const xVec3& centerPos, F32 innerRadius, F32 outerRadius, xVec3& pointOnMesh) const;
     bool GetClosestPosition(const xVec3& anyPosition, xVec3& pointOnMesh);
-    bool findChangedNavMesh();
     void collide(F32 dt);
     bool IsStuck() const;
     bool HasNavmesh() const;
     void apply_dpos(F32 dt);
-    void remove();
-    bool add();
     void GetDirection(const xVec3& destination, F32, xVec3& direction);
     void update_stuck(F32 dt);
-    void InvalidateMeshPosition();
 
     bool have_arrived() const { return arrived; }
 

@@ -9,18 +9,12 @@ class zUIText;
 class zUICustomUpgrade : public zUICustom
 {
 public:
-    static void StaticSetup();
-
     zUICustomUpgrade(zUI* ui);
 
     virtual void Init();
     virtual void Reset();
     virtual void Setup();
     virtual void Exit();
-    void SwapSides(S16 active, S16 inactive);
-    void SelectActive();
-    void DeselectActive();
-    void RefreshAll();
     virtual void PreUpdate(F32 dt);
     virtual bool HandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
 

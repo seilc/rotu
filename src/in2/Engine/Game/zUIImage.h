@@ -21,7 +21,6 @@ public:
     virtual U32 GetSortKey() const { return GetAsset()->image; }
 
     zUIImageAsset* GetAsset() const { return (zUIImageAsset*)zUI::GetAsset(); }
-    xTextureHandle& GetTexture() const { return texture; }
     void SetTexture(U32 id, bool clearPrev = false);
     void PlayMovie(U32 id, bool loop, bool stopFrame, U32 startFrame, U32 endFrame);
 
