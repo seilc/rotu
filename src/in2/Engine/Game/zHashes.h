@@ -1,11 +1,14 @@
 #ifndef ZHASHES_H
 #define ZHASHES_H
 
+#define HASH__LOSE_CHANCE_LOWER_BOX             0x8DABA968 // xStrHash("_LOSE CHANCE LOWER BOX")
+#define HASH__LOSE_CHANCE_UPPER_BOX             0xF5CA992D // xStrHash("_LOSE CHANCE UPPER BOX")
 #define HASH_ACTIONLINES                        0x7830BF69 // xStrHash("ACTIONLINES")
 #define HASH_arm_collapse_rf                    0x37B476EF // xStrHash("arm_collapse_rf")
 #define HASH_ArtworkManager                     0xD9E2AA09 // xStrHash("ArtworkManager")
 #define HASH_bb01_bridge_destructable           0xF07B67B4 // xStrHash("bb01_bridge_destructable")
 #define HASH_bb01_frozone_bridge_temp           0x634D1A8C // xStrHash("bb01_frozone_bridge_temp")
+#define HASH_BLASTDOORS_CLOSE_SCRIPT            0x6C8A0E32 // xStrHash("BLASTDOORS CLOSE SCRIPT")
 #define HASH_boss_crust_dome                    0xEFABF071 // xStrHash("boss_crust_dome")
 #define HASH_Boss_DUG_dome                      0x02081446 // xStrHash("Boss_DUG_dome")
 #define HASH_boss_verm_dome                     0x43D61802 // xStrHash("boss_verm_dome")
@@ -83,6 +86,7 @@
 #define HASH_gc_wbump                           0xBE266DB6 // xStrHash("gc_wbump")
 #define HASH_generator_switch_rs                0x2FB3EB28 // xStrHash("generator_switch_rs")
 #define HASH_glare_hit_64                       0x68726BF6 // xStrHash("glare_hit_64")
+#define HASH_glass_tubing_mm                    0x5869D5BB // xStrHash("glass_tubing_mm")
 #define HASH_grate_circular_room_bb             0x216EE348 // xStrHash("grate_circular_room_bb")
 #define HASH_grate_rotating_tower_bb            0x64F7DEF5 // xStrHash("grate_rotating_tower_bb")
 #define HASH_Griver_green_mt                    0x9DA695E1 // xStrHash("Griver_green_mt")
@@ -171,6 +175,7 @@
 #define HASH_proj_grub_ice_seek_b               0xC9B4DA58 // xStrHash("proj_grub_ice_seek_b")
 #define HASH_proj_grub_reg_ice_shrapnel         0xB44D4AA9 // xStrHash("proj_grub_reg_ice_shrapnel")
 #define HASH_proj_grub_seek_ice_shrapnel        0xB040ED33 // xStrHash("proj_grub_seek_ice_shrapnel")
+#define HASH_Property_Scene                     0xFABDB3B3 // xStrHash("Property:Scene")
 #define HASH_PunchStars                         0xAB07D593 // xStrHash("PunchStars")
 #define HASH_Random                             0x0FE111BF // xStrHash("Random")
 #define HASH_RAT_L_IDLE01                       0xB52BAAD6 // xStrHash("RAT_L_IDLE01")

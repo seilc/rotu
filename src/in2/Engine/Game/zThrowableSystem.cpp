@@ -895,7 +895,7 @@ void zThrowableSystemUpdate(F32 dt)
             continue;
         }
 
-        if (thr.object->baseFlags & k_XBASE_UNK_0x40) {
+        if (thr.object->baseFlags & k_XBASE_IS_UPDATE_CULLED) {
             zEntEvent(thr.object, thr.object, eEventDestroy);
             DestroyThrow(thr);
             continue;

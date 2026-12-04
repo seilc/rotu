@@ -36,6 +36,10 @@ struct zSceneParameters : xDynAsset
     U32 maxDesignMem;
     U32 maxProgrammingMem;
     U32 pad[3];
+
+    static const char* type_name() { return "Property:Scene"; }
+
+    enum { VERSION = 1 };
 };
 
 struct zScene : xScene
@@ -56,26 +60,36 @@ typedef xBase*(*zSceneCallback)(xBase*, zScene*, void*);
 
 extern bool gInSceneResetOrInit;
 extern zEnv* gCurEnv;
+extern F32 gSceneUpdateTime;
 
 bool zSceneIsLoadingPackFile();
 void zSceneSet(xBase* b, S32 idx);
+void zScenePipeForAllNonSceneModels();
 void zSceneInit(U32 theSceneID, S32 reloadInProgress);
+void zScene_SetMinVSync();
 void zSceneExit(S32 beginReload);
 void zSceneSwitch(zPortal* p, S32 forceSameScene, bool sameScene, S32 playerNum);
 void zSceneSave(zScene* ent);
 void zSceneLoad(zScene* ent);
 void zSceneSetup();
+void zSceneSetObjectLightKit(xLightKit* objLightKit);
+void zSceneResetLightKits();
+S32 zSceneSetup_serialTraverseCB(U32 clientID, xSerial* xser);
 void zSceneUpdate(F32 elapsedSec);
+void zSceneRenderPreFX();
 void zSceneObjHashtableAdd(U32 id, xBase* base);
 xBase* zSceneFindObject(U32 gameID);
 bool zSceneLoadPackFile(U32 id, S32 options, bool noLocalized, const char* filename = NULL);
-bool zSceneUpdateAsset(xBase& sceneObject, void* asset, U32 assetSize); // UNUSED
-const char* zSceneGetName(xBase* b);
+char* zSceneGetName(U32 gameID);
+char* zSceneGetName(xBase* b);
+U32 zSceneLeavingLevel();
 const char* zSceneGetLevelName(U32 sceneID);
 const char* zSceneGetAreaName(U32 sceneID);
 U32 zSceneGetLevelIndex();
 U32 zSceneCalcProgress();
 void zSceneCardCheckStartup_set(S32 needed, S32 available, S32 files);
+void zSceneEnableVisited(zScene* s);
+void zSceneForAllBase(zSceneCallback func, void* data);
 void zSceneForAllBase(zSceneCallback func, S32 baseType, void* data = NULL);
 void zScene_UpdateFlyToInterface(F32 dt);
 void zScene_ScreenAdjustMode_SetMenuOffset();
@@ -84,12 +98,15 @@ void zSceneResetScreenAdj();
 U32 zScene_ScreenAdjustMode();
 void zSceneRender();
 void zSceneSetLastSceneID(U32 value);
+void zSceneRestorePlayersOnInit();
+bool zSceneSwitchedPlayersOnInit();
+void zSceneSwitchPlayersConfig(U32 sceneID);
+void zSceneBlastDoorReset();
 void zSceneReset();
 void zSceneStoreCheckPoint(U32 initialCameraID);
 void zSceneStoreCheckPoint(zPlayerCheckPoint* checkPoints, U32 initialCameraID);
 void zSceneEnableScreenAdj(U32 enable);
 void zSceneSetOldScreenAdj();
-void zScenePipeForAllNonSceneModels();
 void zSceneMemLvlChkCB();
 
 inline void zSceneEnableDrawing(zScene* s, bool enabled)

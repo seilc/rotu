@@ -3,8 +3,8 @@
 
 #include "types.h"
 
-void xDebugGraphSceneEnter();
-void xDebugGraphSceneExit();
+inline void xDebugGraphSceneEnter() {}
+inline void xDebugGraphSceneExit() {}
 void xDebugGraphUpdate(F32 dt); // UNUSED
 inline void xDebugGraphRender() {}
 void xDebugGraphSetScale(const char* name, F32 scale); // UNUSED

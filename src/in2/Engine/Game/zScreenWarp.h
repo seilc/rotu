@@ -19,6 +19,7 @@ public:
     static void SceneEnter();
     static void ResetAll();
     static void UpdateAll(F32 dt);
+    static void RenderAll() {}
     static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
 
 private:

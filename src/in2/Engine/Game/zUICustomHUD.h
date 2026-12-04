@@ -14,6 +14,7 @@ public:
     void PowerUpFROAdd(U32);
     bool IsMRIFullUpgraded();
     bool IsFROFullUpgraded();
+    void HideHUD();
     void SetPowerUps(S32);
     void SetPowerUps();
     void SetHealthBars();
