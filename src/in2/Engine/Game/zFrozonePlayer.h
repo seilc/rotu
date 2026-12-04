@@ -17,6 +17,8 @@ public:
     virtual void RenderEffects();
     virtual void InitActions();
     virtual void UpdateAttackFX(F32 dt);
+
+    F32 GetFreezeRayRange() const;
 };
 
 void zPlayerFROCreatePartAtPort(S32 port);

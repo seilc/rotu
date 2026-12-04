@@ -91,7 +91,6 @@ public:
     virtual void LoadUpgrades();
     virtual void UpdateAttackFX(F32 dt) = 0;
 
-protected:
     zPlayerActionManager actionManager;
 
 private:

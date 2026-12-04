@@ -18,6 +18,10 @@ enum DodgeDir
     DODGE_RIGHT
 };
 
+class zCommonPlayerAction : public zPlayerAction
+{
+};
+
 class zPlayerDodge : public zPlayerAction
 {
 protected:

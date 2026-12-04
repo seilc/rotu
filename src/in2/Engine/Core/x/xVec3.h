@@ -243,6 +243,7 @@ U32 xVec3Equals(const xVec3* a, const xVec3* b);
 F32 xVec3Dot(const xVec3* vec1, const xVec3* vec2);
 
 void xVec3Add(xVec3* o, const xVec3* a, const xVec3* b);
+void xVec3Add(xVec3& o, const xVec3& a);
 void xVec3AddTo(xVec3& a, const xVec3& b);
 void xVec3AddTo(xVec3* a, const xVec3* b);
 void xVec3Sub(xVec3* o, const xVec3* a, const xVec3* b);
