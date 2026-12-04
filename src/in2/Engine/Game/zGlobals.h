@@ -3,7 +3,8 @@
 
 #include "xGlobals.h"
 #include "xSndMgr.h"
-#include "zBrainTypes.h"
+#include "zConfiguration.h"
+#include "zNPCTypes.h"
 
 struct zGlobalSettings
 {
@@ -40,7 +41,7 @@ struct zGlobals : xGlobals
 {
     zGlobalSettings settings;
     zCheckPoint checkPoint;
-    U32 playerTag[2];
+    U32 playerTag[PLAYER_COUNT];
     bool playerLoaded;
     bool invertJoystick;
     F32 timeMultiplier;
@@ -60,7 +61,7 @@ struct zGlobals : xGlobals
     xVec3 cameraPlayersMidpoint;
     xVec3 cameraLookAt;
     S32 cameraAIFocus;
-    eBrainType firstPlayerBrainID;
+    en_npctyp firstPlayerBrainID;
     zEconomics* economics;
     bool fmvJustFinished;
 };

@@ -18,6 +18,12 @@ class zInteraction;
 struct xSweptSphere;
 struct SphereCollisionResults;
 
+namespace zHud {
+class HealthMeter;
+class SuperMoveVials;
+class ExperiencePointMeter;
+}
+
 struct PlayerStats
 {
     S32 enemiesDefeated;
@@ -129,9 +135,14 @@ struct zPlayer : zEnt
     static void ClearGalleryPickupPoints() { galleryPickupPoints = 0; }
     static void SwitchedNavmeshes();
 
+    void Set_cutsceneReady() { zPlayerFlags |= (1 << 14); }
+
+    bool Get_cutsceneReady() const { return (zPlayerFlags >> 14) & 0x1; }
     bool Get_defeated() const { return (zPlayerFlags >> 15) & 0x1; }
 
     bool Get_humanPlayer() const { return (zPlayerFlags >> 19) & 0x1; }
+
+    void Clear_cutsceneReady() { zPlayerFlags &= ~(1 << 14); }
 
     bool Get_floor_collision() const { return (zPlayerFlags >> 1) & 0x1; }
 
@@ -167,6 +178,9 @@ struct zPlayer : zEnt
     };
 
     xVec3 trigLastFramePos;
+    zHud::HealthMeter* pHealthMeter;
+    zHud::SuperMoveVials* pSuperMoveVials;
+    zHud::ExperiencePointMeter* pExperiencePointMeter;
     xScene* sc;
     xMat4x3 lastmat;
     PlayerStats playStats;

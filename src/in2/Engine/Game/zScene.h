@@ -64,6 +64,7 @@ void zSceneLoad(zScene* ent);
 void zSceneUpdate(F32 elapsedSec);
 void zSceneObjHashtableAdd(U32 id, xBase* base);
 xBase* zSceneFindObject(U32 gameID);
+bool zSceneLoadPackFile(U32 id, S32 options, bool noLocalized, const char* filename = NULL);
 bool zSceneUpdateAsset(xBase& sceneObject, void* asset, U32 assetSize); // UNUSED
 const char* zSceneGetName(xBase* b);
 const char* zSceneGetLevelName(U32 sceneID);
