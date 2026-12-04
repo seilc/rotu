@@ -279,6 +279,7 @@ public:
     F32 prevAlpha;
 };
 
+void init_system();
 xEnt* CheckForPlayerInRange2(xEnt* npc, F32 range2);
 xEnt* FindClosestPlayer(xEnt* npc, F32* d2);
 

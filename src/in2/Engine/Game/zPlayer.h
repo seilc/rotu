@@ -28,19 +28,6 @@ class SuperMoveVials;
 class ExperiencePointMeter;
 }
 
-struct PlayerStats
-{
-    S32 enemiesDefeated;
-    S32 meleeDamage;
-    S32 airMeleeDamage;
-    S32 rangeDamage;
-    S32 dodgeDamage;
-    S32 finishingMoves;
-    S32 damageTaken;
-    S32 biggestCombo;
-    S32 timesDefeated;
-};
-
 struct zPlayerCheckPoint
 {
     xVec3 position;
@@ -76,6 +63,8 @@ struct zPlayer : zEnt
     virtual void BeforeAnimMatrices(xAnimPlay*, xQuat*, xVec3*, S32);
     virtual bool Damage(const zCombatDamageInfo& damageInfo);
 
+    void SetLorezModelID(U32 id) { lorezModelID = id; }
+
     xEntDrive* GetDrive()
     {
         return &drv;
@@ -108,6 +97,12 @@ struct zPlayer : zEnt
     virtual const char** GetBoneNames() const;
     virtual bool IsVisible() const;
     virtual void RenderTransparent(F32 alpha);
+
+    void ResetStats()
+    {
+        playStats = PlayerStats();
+    }
+
     virtual bool NeedsIncrediPower() const;
     virtual void GiveIncrediPower(S16, bool);
     virtual void TakeIncrediPower(F32);
@@ -118,6 +113,8 @@ struct zPlayer : zEnt
 
     zPlayerInput& GetPlayerInput() { return playerInput; }
     zHelperAI& GetHelperAI() { return helperAI; }
+    const zMeshPosition& GetCurrentMeshPos() const { return currentMeshPos; }
+    void SetCurrentMeshPos(zMeshPosition* pos) { currentMeshPos = *pos; }
 
     bool CollisionOn() const { return Get_collisionOn(); }
 
@@ -134,6 +131,7 @@ struct zPlayer : zEnt
     void mblur_set_lifetime(F32 value, F32 time);
     void mblur_set_alpha(F32 value, F32 time);
     S32 NPCAttackerGetTotal(ezNPCAttackerType inType);
+    static bool AllControlOff();
 
     virtual bool IsInteractioning();
 
@@ -228,6 +226,19 @@ struct zPlayer : zEnt
 
         return 0;
     }
+
+    struct PlayerStats
+    {
+        S32 enemiesDefeated;
+        S32 meleeDamage;
+        S32 airMeleeDamage;
+        S32 rangeDamage;
+        S32 dodgeDamage;
+        S32 finishingMoves;
+        S32 damageTaken;
+        S32 biggestCombo;
+        S32 timesDefeated;
+    };
 
     struct mblur_data
     {

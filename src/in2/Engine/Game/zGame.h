@@ -3,10 +3,13 @@
 
 #include "types.h"
 
+struct RwCamera;
+
 extern F32 sTimeElapsed;
 extern F32 gRealTimeElapsed;
 extern S64 sTimeLast;
 extern S64 sTimeCurrent;
+extern U32 gLevelChanged;
 extern U32 gSoak;
 extern U32 gzAsyncSceneID;
 extern char** soaklevels;
@@ -29,8 +32,14 @@ void zGameLoop();
 S32 zGameIsPaused();
 pause_ability zGameOkToPause();
 void zGamePause();
+void zGameTakeSnapShot(RwCamera*);
+void zGameScreenTransitionBegin();
+void zGameScreenTransitionUpdate(F32 percentComplete, char* msg);
+void zGameScreenTransitionUpdate(F32 percentComplete, char* msg, U8* rgba);
+void zGameScreenTransitionEnd();
 void zGameInitPlayer();
 void zGameSetupPlayer();
+void zGamePreRender();
 void zGameDemoText(F32 fTime);
 
 #endif

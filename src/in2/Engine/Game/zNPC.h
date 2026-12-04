@@ -84,6 +84,8 @@ public:
     instance_flags get_flags() const { return flags; }
     U32 get_type() const { return type; }
 
+    const xVec3& get_last_pos() const { return last_pos; }
+
     bool ShouldIgnoreAllDamage() { return ignoreAllDamage; }
 
     xVec3* get_last_pos_ptr() { return &last_pos; }

@@ -6,7 +6,7 @@
 void xDebugGraphSceneEnter();
 void xDebugGraphSceneExit();
 void xDebugGraphUpdate(F32 dt); // UNUSED
-void xDebugGraphRender();
+inline void xDebugGraphRender() {}
 void xDebugGraphSetScale(const char* name, F32 scale); // UNUSED
 void xDebugGraphSetOriginValue(const char* name, F32 originValue); // UNUSED
 void xDebugGraphAdd(const char* name, F32 value); // UNUSED
