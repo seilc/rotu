@@ -129,6 +129,9 @@ struct zPlayer : zEnt
     virtual bool IsInteractioning();
 
     bool CanSayOneLiner();
+    void MakeAIPlayer();
+    void MakeHumanPlayer(zPad*, bool);
+    void MakeHumanPlayerPort(S32, bool);
     bool IsUsingLeftHUD();
     void Portaling(U32);
 
@@ -151,6 +154,13 @@ struct zPlayer : zEnt
     zPad* GetPad()
     {
         return pad;
+    }
+
+    zPad* TakePad()
+    {
+        zPad* p = pad;
+        pad = NULL;
+        return p;
     }
 
     virtual void SetEnemyIsNear(bool isit);

@@ -32,8 +32,11 @@ public:
         return hudOn;
     }
 
-private:
-    U8 unk8[0x50];
+    U8 unk8[0x34];
+    zUI* aiMRIStunned;
+    U8 unk40[0x10];
+    zUI* aiFROStunned;
+    U8 unk54[0x4];
     bool hudOn;
     S32 defeatedCount;
 };
