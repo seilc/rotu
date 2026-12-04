@@ -9,17 +9,17 @@
 const zNPCTypeInfo* zNPCTypesGetInfo()
 {
     static const zNPCTypeInfo info[] = {
-        { 1, NULL, NULL, NULL, NULL, NULL },
-        { 2, NULL, NULL, NULL, NULL, NULL },
-        { 3, NULL, NULL, NULL, NULL, NULL },
-        { 4, NULL, NULL, NULL, NULL, NULL },
-        { 5, NULL, NULL, NULL, NULL, NULL },
-        { 6, NULL, NULL, zNPC::zNPCBomber::StaticSceneSetup, NULL, zNPC::zNPCBomber::SceneExit },
-        { 7, NULL, NULL, NULL, NULL, NULL },
-        { 8, NULL, NULL, NULL, NULL, NULL },
-        { 9, NULL, NULL, NULL, NULL, NULL },
-        { 10, NULL, NULL, NULL, NULL, NULL },
-        { 11, NULL, NULL, NULL, NULL, NULL },
+        { eNPCType_Humanoid, NULL, NULL, NULL, NULL, NULL },
+        { eNPCType_Rat, NULL, NULL, NULL, NULL, NULL },
+        { eNPCType_Chicken, NULL, NULL, NULL, NULL, NULL },
+        { eNPCType_Driller, NULL, NULL, NULL, NULL, NULL },
+        { eNPCType_Shooter, NULL, NULL, NULL, NULL, NULL },
+        { eNPCType_Bomber, NULL, NULL, zNPC::zNPCBomber::StaticSceneSetup, NULL, zNPC::zNPCBomber::SceneExit },
+        { eNPCType_RobotTank, NULL, NULL, NULL, NULL, NULL },
+        { eNPCType_Enforcer, NULL, NULL, NULL, NULL, NULL },
+        { eNPCType_Scientist, NULL, NULL, NULL, NULL, NULL },
+        { eNPCType_BossUnderminerDrill, NULL, NULL, NULL, NULL, NULL },
+        { eNPCType_BossUnderminerUM, NULL, NULL, NULL, NULL, NULL },
         {}
     };
 
