@@ -4,6 +4,11 @@
 #include "xDynAsset.h"
 #include "xVec3.h"
 
+// zParticleAsset::volume_flags
+#define k_PARTICLE_VOLUME_EDGE ((U8)(1 << 0))
+#define k_PARTICLE_ROTATE_VOLUME ((U8)(1 << 1))
+#define k_PARTICLE_EXTRUDE_VOLUME ((U8)(1 << 2))
+
 struct zParticleAsset : xDynAsset
 {
     enum
@@ -19,6 +24,17 @@ struct zParticleAsset : xDynAsset
         SYSTEM_BURROW_KICKUP,
         SYSTEM_PUFFER,
         MAX_SYSTEM
+    };
+
+    enum volume_type_enum
+    {
+        VOLUME_POINT,
+        VOLUME_SPHERE,
+        VOLUME_CIRCLE,
+        VOLUME_LINE,
+        VOLUME_MODEL,
+        VOLUME_BOX,
+        MAX_VOLUME
     };
 
     struct attach_fixed_data
@@ -87,6 +103,9 @@ struct zParticleAsset : xDynAsset
 
     struct volume_line_data
     {
+        // flags
+        enum { FLAG_CYLINDRICAL = 0x1 };
+
         U8 flags;
         U8 pad1;
         U8 pad2;
@@ -97,6 +116,9 @@ struct zParticleAsset : xDynAsset
 
     struct volume_model_data
     {
+        // flags
+        enum { FLAG_SURFACE = 0x1 };
+
         U8 flags;
         U8 exclude;
         U8 pad1;
