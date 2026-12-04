@@ -107,6 +107,8 @@ struct xModelTag
     F32 wt[4];
 };
 
+#define xModelInstanceSetIDSafe(m, id) if (m) (m)->modelID = (id)
+
 xModelPipe xModelGetPipe(RpAtomic* model);
 void xModelInit();
 void xModelInitOnce();

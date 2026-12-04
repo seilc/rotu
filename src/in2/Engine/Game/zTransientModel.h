@@ -4,6 +4,9 @@
 #include "xColor.h"
 #include "xMath3.h"
 
+// zTransientModelEmitter::spawn::flags
+#define k_ZTRANSIENT_MODEL_SPAWN_GROUNDED 0x1
+
 class zTransientModelEmitter
 {
 public:
@@ -32,8 +35,18 @@ public:
     void activate(const config_type& cfg);
     void set_config(const config_type& cfg);
     void spawn(const xMat4x3& mat, F32 fade_in_time, U32 flags);
+    void update(F32 dt);
+    void render();
+
+    activity_data* alloc_activity();
 
     activity_data* act;
 };
+
+void zTransientModelSceneEnter();
+void zTransientModelSceneExit();
+void zTransientModelReset();
+void zTransientModelUpdate(F32 dt);
+void zTransientModelRender();
 
 #endif
