@@ -61,7 +61,7 @@ void zSceneObjHashtableAdd(U32 id, xBase* base);
 xBase* zSceneFindObject(U32 gameID);
 bool zSceneUpdateAsset(xBase& sceneObject, void* asset, U32 assetSize); // UNUSED
 const char* zSceneGetName(xBase* b);
-void zSceneForAllBase(zSceneCallback func, S32 baseType, void* data);
+void zSceneForAllBase(zSceneCallback func, S32 baseType, void* data = NULL);
 void zScene_ScreenAdjustMode_SetMenuOffset();
 bool zScene_ScreenAdjustMode_WasAdjusted();
 void zSceneResetScreenAdj();

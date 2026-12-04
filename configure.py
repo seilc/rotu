@@ -685,7 +685,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Game/zSlideCamera.cpp"),
             GameObject(Matching, "in2/Engine/Game/zSurface.cpp"),
             GameObject(Matching, "in2/Engine/Game/zSymbol.cpp"),
-            GameObject(NonMatching, "in2/Engine/Game/zTalkBox.cpp"),
+            GameObject(Matching, "in2/Engine/Game/zTalkBox.cpp"),
             GameObject(Matching, "in2/Engine/Game/zTaskBox.cpp"),
             GameObject(Matching, "in2/Engine/Game/zTextBox.cpp"),
             GameObject(Matching, "in2/Engine/Game/zTrainCar.cpp"),
