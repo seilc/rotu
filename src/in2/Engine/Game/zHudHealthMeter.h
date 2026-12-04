@@ -12,6 +12,7 @@ public:
 
     void SetCurValue(F32 value, bool defeated);
     void SetMaxValue(F32 value);
+    F32 GetRatio() const { return m_fCurValue / m_fMaxValue; }
 
     virtual void reset();
     virtual void setup();

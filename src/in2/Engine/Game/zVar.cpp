@@ -918,10 +918,10 @@ U32 zVarEntryCB_IsFrozoneAI(void*)
 U32 zVarEntryCB_IsHelperLooseFollow(void*)
 {
     if (!CURPLAYERS[0]->Get_humanPlayer()) {
-        return CURPLAYERS[0]->GetHelperAI().GetCurrentState() == zHelperAIState::eHelperAIState_LooseFollow;
+        return CURPLAYERS[0]->GetHelperAI().GetCurrentState() == zHelperAIState::eHelperAIState_Follow;
     }
 
-    return !CURPLAYERS[1]->Get_humanPlayer() ? CURPLAYERS[1]->GetHelperAI().GetCurrentState() == zHelperAIState::eHelperAIState_LooseFollow : 0;
+    return !CURPLAYERS[1]->Get_humanPlayer() ? CURPLAYERS[1]->GetHelperAI().GetCurrentState() == zHelperAIState::eHelperAIState_Follow : 0;
 }
 
 U32 zVarEntryCB_IsHelperCloseFollow(void*)

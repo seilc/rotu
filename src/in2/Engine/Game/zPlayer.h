@@ -34,6 +34,13 @@ class ExperiencePointMeter;
 
 } // namespace zHud
 
+struct zPlayerCheckPoint
+{
+    xVec3 position;
+    F32 rotation;
+};
+
+// zPlayer::controlOff
 enum zControlOwner
 {
     CONTROL_OWNER_GLOBAL = 0x1,
@@ -54,12 +61,6 @@ enum ReticleOrder
     ROR_None
 };
 
-struct zPlayerCheckPoint
-{
-    xVec3 position;
-    F32 rotation;
-};
-
 struct zJump
 {
     virtual void Begin() = 0;
@@ -77,6 +78,7 @@ struct zJump
     F32 blurFadeInTime;
     F32 blurFadeOutTime;
 
+    void InitBlur(); // UNUSED
     void StartBlur();
     void StopBlur();
     bool GetCameraTrack() const;
@@ -113,17 +115,29 @@ struct zPlayerJump : zJump
 
 struct zHelperAIJump : zJump
 {
+    F32 height;
+    F32 gravity;
+    F32 velocity;
+    F32 time;
+    F32 total_time;
+    F32 apex_time;
+    xVec3 end;
+    xVec3 start;
+    xVec3 position;
+    xVec3 direction;
+    bool active;
+    bool turning;
+    F32 angle;
+
     virtual void Begin();
     virtual void End();
     virtual void Update(F32 dt);
     virtual S32 State();
     virtual void Init(zPlayer* p, const char* n);
     virtual bool JumpCheck() const;
-    virtual void Configure(const xVec3& start, const xVec3& end, F32 height, F32 time);
+    virtual void Configure(const xVec3& from, const xVec3& to, F32 g, F32 h);
 
     void TurnToFace(F32 dt);
-
-    U8 unk20[0x50];
 };
 
 struct zPlayer : zEnt
@@ -233,6 +247,7 @@ struct zPlayer : zEnt
     void CollideTrigger(xScene* sc);
     static F32 GetStartFadeDistance();
     static F32 GetEndFadeDistance();
+    static U32 DepenQuery(xEnt* p, xEnt*, xScene*, F32, xCollis* coll); // UNUSED
     void QuickCullMergeExtraSpheres();
     void GetParameterList(const char* name, F32* value, S32 count, const F32* default_value);
     void CalcAnimSpeed(F32 mag, F32* animspeeds);
@@ -308,6 +323,7 @@ struct zPlayer : zEnt
     void VisuallyIdentifyUpdate(F32 dt);
     void VisuallyIdentifyRender();
     void VisuallyIdentify();
+    S32 IShouldMoveAwayFrom(zPlayer* other);
     zJump* GetJump() const;
     F32 GetHealthRatio() const;
 
@@ -514,6 +530,7 @@ protected:
     zPlayerInput playerInput;
     U8 unk2D4[0xC];
     zHelperAI helperAI;
+    F32 visuallyIdentifyTimer;
     xDecalSimple visuallyIdentifyDecal;
     xVec3 lastDeltaPos;
     F32 update_dt;

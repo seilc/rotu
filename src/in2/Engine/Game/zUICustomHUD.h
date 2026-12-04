@@ -31,17 +31,33 @@ public:
     void SetHealthRatioFRO(F32, bool, bool);
     void SetExpPointsTextPLY1(const char*);
     void SetExpPointsTextPLY2(const char*);
+    bool IsPlayerHUDInState(S32 state);
 
     bool IsHUDOn() const
     {
         return hudOn;
     }
 
-    U8 unk8[0x34];
+    zUI* healthPly1Text;
+    zUI* healthPly2Text;
+    zUI* expPointsPly1Text;
+    zUI* expPointsPly2Text;
+    zUI* upgradePly1Text;
+    zUI* upgradePly2Text;
+    zUI* logoMRI;
+    zUI* logoFRO;
+    zUI* barMRI;
+    zUI* barFRO;
+    zUI* aiMRICloseFollow;
+    zUI* aiMRIFollow;
+    zUI* aiMRIGuard;
     zUI* aiMRIStunned;
-    U8 unk40[0x10];
+    zUI* portraitMRI;
+    zUI* aiFROCloseFollow;
+    zUI* aiFROFollow;
+    zUI* aiFROGuard;
     zUI* aiFROStunned;
-    U8 unk54[0x4];
+    zUI* portraitFRO;
     bool hudOn;
     S32 defeatedCount;
 };
