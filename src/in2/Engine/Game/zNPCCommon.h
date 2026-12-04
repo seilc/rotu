@@ -53,6 +53,9 @@ public:
 
     bool GetParameter(const char* name, F32* value, F32 default_value);
     zCombat* get_combat();
+    void SetRandomAnimSpeed(F32 inMin, F32 inMax);
+    void SetRandomAnimSpeedAndTime(F32 inMin, F32 inMax);
+    void SetRandomAnimTime();
     ezNPCRumbleType GetGenericRumbleType();
     void StartRumble(ezNPCRumbleType type, xVec3* pos);
 

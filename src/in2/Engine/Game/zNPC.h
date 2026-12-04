@@ -63,6 +63,8 @@ public:
 
     zStoredSpawn storedSpawn;
 
+    bool InSpawnState() { return inSpawnState; }
+
     instance_flags get_flags() const { return flags; }
     U32 get_type() const { return type; }
 };

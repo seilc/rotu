@@ -27,6 +27,12 @@ protected:
     F32 speed;
 };
 
+class npc_nuke : public zBehaviorImplementation<zNPCCommon>
+{
+public:
+    F32 nukeTimer;
+};
+
 }
 
 #endif

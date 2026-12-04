@@ -23,6 +23,7 @@ public:
     void GetClosestPosition(zMeshPosition& result) const;
     void AdvanceThroughPortal(S32 side);
     void AdvanceThroughPortal(S32 side, const xVec3& newPos);
+    bool UpdatePositionAutoY(const xVec3& newPos, U16 entFilter = 0x400);
     bool FindAnyValidAutoY(const xVec3& position, U16 entFilter, bool findClosestValid);
     bool QuickCanMoveToPoint(const xVec3& position);
 
