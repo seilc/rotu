@@ -672,7 +672,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Game/zParCmd.cpp"),
             GameObject(Matching, "in2/Engine/Game/zParEmitter.cpp"),
             GameObject(Matching, "in2/Engine/Game/zPendulum.cpp"),
-            GameObject(NonMatching, "in2/Engine/Game/zPlatform.cpp"),
+            GameObject(Matching, "in2/Engine/Game/zPlatform.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zPlayer.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zPlayerBase.cpp"),
             GameObject(Matching, "in2/Engine/Game/zPortal.cpp"),

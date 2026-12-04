@@ -18,6 +18,7 @@
 #include "xMath3.h"
 #include "xMemMgr.h"
 #include "xModel.h"
+#include "xPlatformAsset.h"
 #include "xPTankPool.h"
 #include "xQuickCull.h"
 #include "xRand.h"

@@ -34,6 +34,7 @@ public:
     void GetBoneMat(xMat4x3* mat, S32 index, xMat4x3* boneMats);
     zCommonPlayer();
     F32 GetHealthPercentage();
+    bool IsSneaking() const;
     S32 GetAvailableUpgradePoints();
 
     virtual void Init(xEntAsset* asset);

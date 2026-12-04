@@ -77,6 +77,20 @@ public:
 
     void SceneSetup() {}
 
+    bool CreateProjectile(xEnt* ent, const xVec3* localOffset, F32 speed, xEnt* refObj)
+    {
+        if (endIndex == totalCount - 1)
+            return false;
+
+        endIndex++;
+        if (!projectiles[activeList[endIndex]].LaunchFromEnt(ent, localOffset, speed, refObj)) {
+            endIndex--;
+            return false;
+        }
+
+        return true;
+    }
+
     void KillProjectilesInRangeOfPos(const xVec3& pos, F32 range)
     {
         F32 range2 = range * range;

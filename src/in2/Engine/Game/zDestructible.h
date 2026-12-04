@@ -5,8 +5,10 @@
 #include "xDestructibleAsset.h"
 #include "xSnd.h"
 
+struct xBase;
 struct xEnt;
 struct xModelInstance;
+struct xScene;
 struct zParEmitter;
 
 namespace xRumble {
@@ -90,7 +92,26 @@ struct zDestructible
 };
 
 void zDestructibleAsset_Reset(zDestructible*& dest, xEnt* ent);
+void zDestructibleAsset_ReReset(zDestructible*& dest, xEnt*);
+void zDestructibleAsset_Init(U32 assetID, zDestructible*& dest, xEnt* ent, U32);
 void zDestructibleAsset_CopyLODDistances(xEnt* ent, zDestructible* destructible);
+void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to, U32 toEvent, const F32* toParam,
+                                xBase*, U32);
+void zDestructibleAsset_Update(xEnt* ent, zDestructible* dest, xScene* sc, F32 dt);
 zDestructible* zDestructibleGetFromEntity(xEnt* ent);
+
+template <class T>
+void zDestructibleFixBaseModelPointers(T& ent)
+{
+    if (ent.destructible) {
+        S32 i;
+        xModelInstance* model = ent.model;
+        for (i = 0; i < ent.destructible->baseChildrenCount; i++) {
+            model->Next = ent.destructible->baseChildrenList[i];
+            model = model->Next;
+        }
+        model->Next = NULL;
+    }
+}
 
 #endif

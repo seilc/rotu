@@ -19,5 +19,6 @@ void zEntAnimEvent(zEnt* ent, U32 animEvent, const F32* animParam);
 xModelInstance* zEntRecurseModelInfo(void* info, xEnt* ent);
 void zEntGetShadowParams(xEnt* ent, xVec3* center, xVec3* radius, F32* strength, xEntShadow::radius_enum rtype);
 void zEntGetShadowParams(xEnt* ent, xVec3* center, F32* radius, F32* strength, xEntShadow::radius_enum rtype);
+void zEntSetOrientation(const xMat4x3& mat, RwMatrix* modelmat, bool use_world_up);
 
 #endif
