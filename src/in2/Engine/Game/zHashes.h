@@ -67,6 +67,7 @@
 #define HASH_fx_iceglide_debris                 0xF8D7ADBB // xStrHash("fx_iceglide_debris")
 #define HASH_fx_nuke_crack                      0xF122A59D // xStrHash("fx_nuke_crack")
 #define HASH_fx_nuke_fro_flake                  0xF4194260 // xStrHash("fx_nuke_fro_flake")
+#define HASH_fx_streak1                         0x9F681A2A // xStrHash("fx_streak1")
 #define HASH_fx_streak2                         0x9F681A2B // xStrHash("fx_streak2")
 #define HASH_fx_tank_ice_block                  0x9CAFA2D1 // xStrHash("fx_tank_ice_block")
 #define HASH_fx_tower_ice                       0x52311104 // xStrHash("fx_tower_ice")
