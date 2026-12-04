@@ -79,6 +79,9 @@ struct zPlayer : zEnt
     virtual void LoadCheckPoint();
     virtual void LoadCheckPointB(xVec3 pos, F32 ang);
     virtual void StoreCheckPoint(const zPlayerCheckPoint& theCheckPoint);
+
+    zPlayerCheckPoint& GetCheckPoint() { return checkPoint; }
+
     virtual void SetCamera();
     virtual void RenderEffects();
     virtual void SetJump(zJump* new_jump);
@@ -169,6 +172,7 @@ struct zPlayer : zEnt
 
 protected:
     zPad* pad;
+    S32 teeter;
     F32 slipFadeTimer;
     S32 slide;
     F32 slideTimer;
@@ -214,7 +218,7 @@ protected:
     S32 enemyKilledCombo;
 
 private:
-    U8 unk908[0x2D0];
+    U8 unk90C[0x2CC];
     F32 depenetration_velocity;
     xEntShadow entShadow_embedded;
     xShadowSimpleCache simpShadow_embedded;
