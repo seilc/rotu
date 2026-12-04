@@ -220,6 +220,7 @@
 #define HASH_spark_single2_tail                 0x5FB8092B // xStrHash("spark_single2_tail")
 #define HASH_spark_single_muzzle                0x24308662 // xStrHash("spark_single_muzzle")
 #define HASH_Spawn_Fire_Blast                   0x9231F7EF // xStrHash("Spawn Fire Blast")
+#define HASH_START                              0xBC44C2B2 // xStrHash("START")
 #define HASH_Static                             0x573021CA // xStrHash("Static")
 #define HASH_StatsManager                       0x8A36AD7E // xStrHash("StatsManager")
 #define HASH_Step                               0x0B354BD4 // xStrHash("Step")
@@ -251,6 +252,7 @@
 #define HASH_Volume_Music_                      0x0F1A2602 // xStrHash("Volume(Music)")
 #define HASH_Volume_SFX_                        0xEE46E19A // xStrHash("Volume(SFX)")
 #define HASH_wall_decals_ft                     0xCBD10856 // xStrHash("wall_decals_ft")
+#define HASH_WARP_MARKER                        0xD03C41C6 // xStrHash("WARP MARKER")
 #define HASH_Wireframe                          0x148E911C // xStrHash("Wireframe")
 
 #endif

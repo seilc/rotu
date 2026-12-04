@@ -10,6 +10,7 @@ extern S64 sTimeCurrent;
 extern U32 gSoak;
 extern char** soaklevels;
 extern S32 enableAudioAnnihilator;
+extern bool gExitAfterPause;
 
 enum pause_ability
 {
