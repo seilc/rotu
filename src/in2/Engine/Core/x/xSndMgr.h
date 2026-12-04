@@ -94,7 +94,7 @@ xSndGroupHandle xSndMgrGetSoundGroup(U32 uSoundGroupNameHash);
 bool xSndMgrIsPlaying(xSndGroupHandle hSoundGroup);
 U8 xSndMgrGetPriority(xSndGroupHandle hSound, bool bStreaming, bool bLooping);
 xSndVoiceInfo* xSndGetFreeVoiceInfo(const xSndGroupHeader* pSnd, S32 iFlags);
-xSndHandle xSndMgrPlay(xSndGroupHandle hSoundToPlay, S32 uFlags, const xVec3* pPos_WS, const xVec3* pVel, xEnt* pParentEnt, const F32* pfOverrideVolume, const F32* pfOverridePitch);
+xSndHandle xSndMgrPlay(xSndGroupHandle hSoundToPlay, S32 uFlags, const xVec3* pPos_WS, const xVec3* pVel = NULL, xEnt* pParentEnt = NULL, const F32* pfOverrideVolume = NULL, const F32* pfOverridePitch = NULL);
 U32 xSndMgrGetSoundId(xSndHandle& hSound);
 bool xSndMgrIsPlaying(xSndHandle& hSound);
 bool xSndMgrIsLooping(xSndHandle& hSound);
