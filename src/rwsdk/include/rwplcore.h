@@ -778,6 +778,9 @@ struct RwObject
 #define RwIm2DRenderIndexedPrimitiveMacro(_primType, _vertices, _numVertices, _indices, _numIndices) \
     (RWSRCGLOBAL(dOpenDevice).fpIm2DRenderIndexedPrimitive(_primType, _vertices, _numVertices, _indices, _numIndices))
 
+#define RwIm2DRenderLineMacro(_vertices, _numVertices, _vert1, _vert2) \
+    (RWSRCGLOBAL(dOpenDevice).fpIm2DRenderLine(_vertices, _numVertices, _vert1, _vert2))
+
 #define RwIm2DRenderPrimitiveMacro(_primType, _vertices, _numVertices) \
     (RWSRCGLOBAL(dOpenDevice).fpIm2DRenderPrimitive(_primType, _vertices, _numVertices))
 
@@ -886,6 +889,7 @@ RwReal _rwInvSqrt(const RwReal num);
 RwReal RwIm2DGetFarScreenZ(void);
 RwReal RwIm2DGetNearScreenZ(void);
 RwBool RwIm2DRenderIndexedPrimitive(RwPrimitiveType primType, RwIm2DVertex* vertices, RwInt32 numVertices, RwImVertexIndex* indices, RwInt32 numIndices);
+RwBool RwIm2DRenderLine(RwIm2DVertex* vertices, RwInt32 numVertices, RwInt32 vert1, RwInt32 vert2);
 RwBool RwIm2DRenderPrimitive(RwPrimitiveType primType, RwIm2DVertex* vertices, RwInt32 numVertices);
 void RwMatrixCopy(RwMatrix* dst, const RwMatrix* src);
 RwV3d* RwMatrixGetAt(RwMatrix* matrix);
@@ -912,6 +916,9 @@ void RwV3dSub(RwV3d* out, const RwV3d* ina, const RwV3d* inb);
 
 #define RwIm2DRenderIndexedPrimitive(_primType, _vertices, _numVertices, _indices, _numIndices) \
     RwIm2DRenderIndexedPrimitiveMacro(_primType, _vertices, _numVertices, _indices, _numIndices)
+
+#define RwIm2DRenderLine(_vertices, _numVertices, _vert1, _vert2) \
+    RwIm2DRenderLineMacro(_vertices, _numVertices, _vert1, _vert2)
 
 #define RwIm2DRenderPrimitive(_primType, _vertices, _numVertices) \
     RwIm2DRenderPrimitiveMacro(_primType, _vertices, _numVertices)
