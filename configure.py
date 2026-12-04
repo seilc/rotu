@@ -639,7 +639,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Game/zEGenerator.cpp"),
             GameObject(Matching, "in2/Engine/Game/zEnt.cpp"),
             GameObject(Matching, "in2/Engine/Game/zEntButton.cpp"),
-            GameObject(NonMatching, "in2/Engine/Game/zEntSimpleObj.cpp"),
+            GameObject(Matching, "in2/Engine/Game/zEntSimpleObj.cpp"),
             GameObject(Matching, "in2/Engine/Game/zEntTrigger.cpp"),
             GameObject(Matching, "in2/Engine/Game/zEnv.cpp"),
             GameObject(Matching, "in2/Engine/Game/zExplosion.cpp"),
