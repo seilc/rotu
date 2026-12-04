@@ -46,7 +46,7 @@ typedef struct tag_iFile
 
 void iFileInit();
 void iFileExit();
-U32* iFileLoad(const char* name, U32* buffer, U32* size, S32 flags);
+U32* iFileLoad(const char* name, U32* buffer, U32* size, S32 flags = 0);
 U32 iFileOpen(const char* name, S32 flags, xFile* file);
 S32 iFileSeek(xFile* file, S32 offset, S32 whence);
 U32 iFileRead(xFile* file, void* buf, U32 size);
