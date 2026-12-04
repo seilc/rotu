@@ -17,10 +17,6 @@
 #include "xSpacePartitionTree.h"
 #include "zGrid.h"
 
-#define xMATCH_SIGN(x, s)                                                                         \
-    if ((s) < 0.0f) { if ((x) > 0.0f) (x) = -(x); }                                               \
-    else { if ((x) < 0.0f) (x) = -(x); }
-
 // UNUSED: needed to match (code from Rat GC, Incredibles GC)
 void xCamSupportPath::prune(S32 start, S32 size)
 {

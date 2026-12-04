@@ -111,6 +111,7 @@ struct zPlayer : zEnt
     virtual F32 StartScreenFadeAt();
 
     S32 GetCollisionSpheres(const xSphere** sphereArray);
+    S32 GetCameraFocus();
 
     virtual bool IsInteractioning();
 

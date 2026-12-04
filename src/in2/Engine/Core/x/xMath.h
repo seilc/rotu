@@ -7,6 +7,7 @@
 
 #define EPSILON 1e-5f
 #define PI 3.14159265358979323846f
+#define DEG2RAD(x) ((x) * (PI / 180.0f))
 #define HUGE 1e38f
 
 #define xabs(x) iabs(x)
@@ -19,6 +20,16 @@
 #define xsqr(x) ((x) * (x))
 #define xsignbit(x) ((x) < 0.0f ? 1 : 0)
 #define xsamesign(a,b) (xsignbit(a) == xsignbit(b))
+#define xMATCH_SIGN(x, s)                       \
+do {                                            \
+    if ((s) < 0.0f) {                           \
+        if ((x) > 0.0f) {                       \
+            (x) = -(x);                         \
+        }                                       \
+    } else if ((x) < 0.0f) {                    \
+        (x) = -(x);                             \
+    }                                           \
+} while (0)
 
 inline S32 log2ceil(S32 value)
 {
