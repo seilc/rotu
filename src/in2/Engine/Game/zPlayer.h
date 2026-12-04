@@ -153,6 +153,11 @@ struct zPlayer : zEnt
     virtual F32 InitialDepenetrationVelocity();
     virtual void ReactiveAnimationCollided();
 
+    xSurface* GetFloorSurface() const
+    {
+        return floor_surface;
+    }
+
     struct mblur_data
     {
         xModelBlur::config_data cfg;
