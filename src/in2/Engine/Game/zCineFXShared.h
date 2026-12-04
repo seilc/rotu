@@ -1,6 +1,7 @@
 #ifndef ZCINEFXSHARED_H
 #define ZCINEFXSHARED_H
 
+#include "xMath3.h"
 #include "xVec3.h"
 
 #include <rwcore.h>
@@ -103,7 +104,7 @@ struct NCINRibbon
 
 struct NCINBoneProbe
 {
-    U8 render;
+    bool render;
 };
 
 struct NCINData
@@ -134,7 +135,19 @@ struct NCINEntry
     S32 flg_stat;
 };
 
+inline void zCinFX_clamp_bone_index(S32*, RpAtomic*)
+{
+}
 void zCinFX_EntityBonePar_AR(const zCutsceneMgr*, NCINEntry* fxrec, RpAtomic* model, RwMatrix* animMat,
                              U32 animIndex, U32, U32&);
+
+inline void zCinFX_get_bone_matrix(xMat4x3& mat, const RwMatrix* anim_mat, S32 bone_index)
+{
+    const xMat4x3& bone_mat = *(const xMat4x3*)&anim_mat[bone_index];
+    mat = bone_mat;
+    if (bone_index != 0) {
+        mat.pos += *(const xVec3*)&anim_mat[0].pos;
+    }
+}
 
 #endif
