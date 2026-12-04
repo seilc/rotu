@@ -1,7 +1,13 @@
 #ifndef ZCAMERAFLY_H
 #define ZCAMERAFLY_H
 
-#include "types.h"
+#include "xBase.h"
+#include "zCameraFlyAsset.h"
+
+struct zCameraFly : xBase
+{
+    CameraFly_asset* casset;
+};
 
 struct zFlyKey
 {
@@ -10,5 +16,15 @@ struct zFlyKey
     F32 aperture[2];
     F32 focal;
 };
+
+struct xScene;
+
+void zCameraFly_Init(xBase& data, xDynAsset& asset, size_t asset_size);
+void zCameraFly_Init(zCameraFly* fly, CameraFly_asset* asset);
+void zCameraFly_Setup(zCameraFly* fly);
+void zCameraFly_Update(xBase* to, xScene* sc, F32);
+void zCameraFly_Save(zCameraFly* fly, xSerial* s);
+void zCameraFly_Load(zCameraFly* fly, xSerial* s);
+void zCameraFlyEventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32);
 
 #endif
