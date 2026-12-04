@@ -55,6 +55,7 @@
 #define HASH_FREEZABLE_OBJECT_RUMBLE_EMIT       0x71D60BB4 // xStrHash("FREEZABLE_OBJECT_RUMBLE_EMIT")
 #define HASH_FRO_PLYR                           0xB33EB409 // xStrHash("FRO_PLYR")
 #define HASH_frost_decal                        0xBEDA8642 // xStrHash("frost_decal")
+#define HASH_fx_bot_dust                        0xDCDD4B8B // xStrHash("fx_bot_dust")
 #define HASH_fx_drills_trail                    0xAEE0E358 // xStrHash("fx_drills_trail")
 #define HASH_fx_drills_trail_icy                0x530E8B90 // xStrHash("fx_drills_trail_icy")
 #define HASH_fx_drills_trail_metal              0x0083DEEC // xStrHash("fx_drills_trail_metal")
