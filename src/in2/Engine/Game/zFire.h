@@ -11,6 +11,13 @@ namespace xScreenWarp {
 struct warper;
 }
 
+struct zFlame;
+
+enum
+{
+    MAX_NEARBY = 6
+};
+
 namespace zFire {
 
 struct property_set
@@ -40,6 +47,8 @@ struct handle
     xSpacePartitionTree2D::entry_data* node;
 
     bool valid() const { return node != NULL; }
+    zFlame& operator*() const { return *(zFlame*)node->value; }
+    handle& invalidate() { node = NULL; return *this; }
 };
 
 extern bool _enabled;
@@ -49,10 +58,13 @@ void scene_exit();
 void setup();
 void reset();
 void update(F32 dt);
+void pre_render();
 void render();
 handle emit(const spawn_data& params, bool* success = NULL);
 void emit_sphere(const spawn_data& params, const xVec3& center, F32 radius);
 void destroy(handle h);
+U32 find_in_sphere(zFlame** found, U32 max_found, const xVec3& loc, F32 r);
+U32 find_in_circle(zFlame** found, U32 max_found, F32 x, F32 z, F32 r);
 
 inline bool enabled() { return _enabled; }
 
@@ -79,7 +91,7 @@ struct zFlame
     U8 pad1;
     U8 face_frame;
     U8 floor_frame;
-    zFlame* nearby[6];
+    zFlame* nearby[MAX_NEARBY];
     xSndHandle sound;
     S8 face_flip;
     S8 floor_flip;
@@ -102,6 +114,12 @@ struct zFlame
     void unlink_nearby();
     void relink_nearby(zFlame* old_addr);
     void refresh_nearby();
+    bool ready_to_die() const
+    {
+        return (flags & 0x2004) == 0x2000 && effects_heat <= 0.0f;
+    }
 };
+
+void IntRayWithBoxFindNorm(const xVec3& BoxScale, const xVec3& RayDest, xVec3& Norm);
 
 #endif
