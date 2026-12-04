@@ -1763,7 +1763,7 @@ in2/Engine/Game/zPickup.cpp:
 	.text       start:0x801323E8 end:0x801323E8
 	.rodata     start:0x802D32E0 end:0x802D3310
 	.bss        start:0x803AFE90 end:0x803AFF28
-	.sdata      start:0x803EA8F0 end:0x803EA920
+	.sdata      start:0x803EA8F0 end:0x803EA920 align:16
 	.sbss       start:0x803EE2C0 end:0x803EE348
 	.sdata2     start:0x803F2A38 end:0x803F2AB8
 	.sbss2      start:0x803F6CA8 end:0x803F6CB0

@@ -33,7 +33,7 @@ void xFXHighDynamicRangeUpdate(F32 dt);
 S32 xFXHighDynamicRangeGetBackgroundGlow();
 void xFXHighDynamicRangeSetConfiguration(const xFXHighDynamicRangeConfiguration& configuration);
 void xFXHighDynamicRangeGetConfiguration(xFXHighDynamicRangeConfiguration& configuration);
-void xFXHighDynamicRangeSetGlowClamp(S32, bool);
+void xFXHighDynamicRangeSetGlowClamp(S32, bool = false);
 void xFXHighDynamicRangeResetGlowClamp();
 void xFXHighDynamicRangeSetBackground(S32 glow, S32 darken, F32 time);
 void xFXHighDynamicRangeSetBackgroundDefault(S32 glow, S32 darken, bool apply);
