@@ -76,6 +76,7 @@ struct zCombat
 };
 
 void zCombatDamage(xEnt* ent, const zCombatDamageInfo& damageInfo);
+U32 zCombatGetHitTarget(xEnt* attacker, xEnt* target);
 
 inline zCombat* zCombatGetFrom(xEnt* ent)
 {

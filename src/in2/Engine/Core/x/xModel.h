@@ -144,7 +144,7 @@ S32 xModelCullSingle(xModelInstance* minst);
 void xModelSetLightKit(xModelInstance* minst, xLightKit* lightKit, F32 transitionTime);
 bool xModelIsPreinstanced(const xModelInstance* model);
 bool xModelGetPipe(U32 modelID, U32 atomicNumber, xModelPipe** pipe);
-RpAtomic* xModelFindAtomic(U32 id, U32* actual_id);
+RpAtomic* xModelFindAtomic(U32 id, U32* actual_id = NULL);
 S32 xModelGetNumAtomics(RpAtomic& model);
 
 inline xMat4x3* xModelGetFrame(xModelInstance* model)

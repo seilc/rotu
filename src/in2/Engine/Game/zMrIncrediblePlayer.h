@@ -20,9 +20,13 @@ public:
     virtual F32 InitialDepenetrationVelocity();
     virtual void DefaultBeginUpdate(F32 dt);
     virtual void InitActions();
+    virtual void UpdateAttackFX(F32 dt);
+    virtual void SetFrozenThrowDamage(U32 enable) { frozenThrowDamage = enable; }
 
 private:
-    U8 unk1330[0x80];
+    U8 unk1330[0x58];
+    U32 frozenThrowDamage;
+    U8 unk138C[0x24];
 };
 
 void zPlayerMRICreatePartAtPort(S32 port);

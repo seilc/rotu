@@ -232,8 +232,7 @@ public:
 
     void Reset()
     {
-        node_type* itr = list.begin();
-        node_type* end = list.end();
+        node_type* itr = list.begin(), * end = list.end();
         while (itr != end) {
             if (itr->value.IsActive()) {
                 itr->value.Reset();
@@ -246,18 +245,16 @@ public:
     void SceneSetup()
     {
         T::SceneSetup();
-        node_type* currentNode = list.get_buffer();
-        node_type* const endNode = currentNode + list.max_size();
-        while (currentNode != endNode) {
+
+        node_type* currentNode = list.get_buffer(), * const endNode = currentNode + list.max_size();
+        for (; currentNode != endNode; currentNode++) {
             currentNode->value.Setup();
-            currentNode++;
         }
     }
 
     void Update(F32 dt)
     {
-        node_type* itr = list.begin();
-        node_type* end = list.end();
+        node_type* itr = list.begin(), * end = list.end();
         while (itr != end) {
             if (itr->value.IsActive()) {
                 itr->value.Update(dt);
@@ -272,47 +269,36 @@ public:
 
     void Render()
     {
-        node_type* itr = list.begin();
-        node_type* end = list.end();
-        while (itr != end) {
+        for (node_type* itr = list.begin(), * end = list.end(); itr != end; itr = itr->next) {
             if (itr->value.IsActive()) {
                 itr->value.Render();
             }
-            itr = itr->next;
         }
     }
 
     void PostRender2d() const
     {
-        node_type* itr = list.begin();
-        node_type* end = list.end();
-        while (itr != end) {
+        for (node_type* itr = list.begin(), * end = list.end(); itr != end; itr = itr->next) {
             if (itr->value.IsActive()) {
                 itr->value.PostRender2d();
             }
-            itr = itr->next;
         }
     }
 
     void PostRender3d() const
     {
-        node_type* itr = list.begin();
-        node_type* end = list.end();
-        while (itr != end) {
+        for (node_type* itr = list.begin(), * end = list.end(); itr != end; itr = itr->next) {
             if (itr->value.IsActive()) {
                 itr->value.PostRender3d();
             }
-            itr = itr->next;
         }
     }
 
     void Exit()
     {
-        node_type* currentNode = list.get_buffer();
-        node_type* const endNode = currentNode + list.max_size();
-        while (currentNode != endNode) {
+        node_type* currentNode = list.get_buffer(), * const endNode = currentNode + list.max_size();
+        for (; currentNode != endNode; currentNode++) {
             currentNode->value.Exit();
-            currentNode++;
         }
     }
 

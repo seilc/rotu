@@ -16,6 +16,7 @@ public:
     virtual S32* GetHeadBones();
     virtual void RenderEffects();
     virtual void InitActions();
+    virtual void UpdateAttackFX(F32 dt);
 };
 
 void zPlayerFROCreatePartAtPort(S32 port);

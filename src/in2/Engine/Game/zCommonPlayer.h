@@ -5,6 +5,10 @@
 
 #define MAX_EXP_POINTS 27500
 
+struct xEnv;
+struct xHierarchyBoundInitData;
+struct zSurfAssetIN;
+
 enum zCommonPlayerUpgradeType
 {
     ezCommonPlayerUpgradeType_Melee,
@@ -65,9 +69,25 @@ public:
     virtual bool StayOnGround();
     virtual void DefaultMove(xScene* s, F32 dt, xEntFrame* frame);
     virtual void DefaultBeginUpdate(F32 dt);
+    virtual void DefaultUpdate(F32 dt, bool);
     virtual void DefaultEndUpdate(F32 dt);
+    virtual void PlayGetHitSound() {}
+    virtual S32 EnvCollision(xSweptSphere* sphere, xEnv*);
+    virtual void BreakGrab() {}
     virtual bool DefaultCollisionResponse(const xVec3& current_dir, const SphereCollisionResults& scene_collide, xVec3& response_dpos);
     virtual void InitActions() = 0;
+    virtual bool DoCriticalCollisionCheck() const;
+    virtual char* GetComboSection(S32 section) const;
+    virtual xHierarchyBoundInitData* GetHierarchyBoundInitData() const { return NULL; }
+    virtual F32 GetHierarchyMasterRadius() const { return 0.0f; }
+    virtual void AbsControl(F32 x, F32 z, F32 dt);
+    virtual void Rumble(U32 rumbleType);
+    virtual void SetupRumbles();
+    virtual void HandleFootstepCustom(zSurfAssetIN*) {}
+    virtual void SavedFriend();
+    virtual void SetUpgrade(zCommonPlayerUpgradeType forThisType, zCommonPlayerUpgradeLevel level);
+    virtual void LoadUpgrades();
+    virtual void UpdateAttackFX(F32 dt) = 0;
 
 protected:
     zPlayerActionManager actionManager;
