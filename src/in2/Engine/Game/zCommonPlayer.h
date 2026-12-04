@@ -5,6 +5,7 @@
 
 #define MAX_EXP_POINTS 27500
 
+struct pointer_asset;
 struct xEnv;
 struct xHierarchyBoundInitData;
 struct zSurfAssetIN;
@@ -79,6 +80,8 @@ public:
     virtual void RegisterCollision(const SphereCollisionResults& sceneCollide);
     virtual bool StayOnGround();
     virtual void DefaultMove(xScene* s, F32 dt, xEntFrame* frame);
+    bool GotoInteraction(zInteraction* action, pointer_asset* pointer);
+    void StopInteraction(zInteraction* action);
     virtual void DefaultBeginUpdate(F32 dt);
     virtual void DefaultUpdate(F32 dt, bool);
     virtual void DefaultEndUpdate(F32 dt);
