@@ -10,7 +10,7 @@ struct zPlayer;
 
 void bound_damage(xBound& bound, xEnt* fromEnt, S32 player_damage, S32 obj_damage, S32 npc_damage, F32 awayKnockback, F32 upKnockback, zHitSource hitSource, zHitTarget hitTarget);
 void bound_damage_against_player(xBound& bound, xEnt* fromEnt, zPlayer* playerEnt, S32 player_damage, F32 awayKnockback, F32 upKnockback, zHitSource hitSource, zHitTarget hitTarget);
-void sphere_damage(xEnt* fromEnt, const xVec3& epicenter, F32 blastRadius, S32 player_damage, S32 obj_damage, S32 npc_damage, F32 awayKnockback, F32 upKnockback, zHitSource hitSource, zHitTarget hitTarget);
+void sphere_damage(xEnt* fromEnt, const xVec3& epicenter, F32 blastRadius, S32 player_damage, S32 obj_damage, S32 npc_damage, F32 awayKnockback, F32 upKnockback, zHitSource hitSource, zHitTarget hitTarget = zHT_GENERAL);
 void sphere_damage_against_player(xEnt* fromEnt, zPlayer* playerEnt, const xVec3& epicenter, F32 blastRadius, S32 player_damage, F32 awayKnockback, F32 upKnockback, zHitSource hitSource, zHitTarget hitTarget);
 
 inline void sphere_damage(xEnt* fromEnt, const xVec3& epicenter, F32 blastRadius, S32 player_damage, S32 npc_damage, F32 awayKnockback, F32 upKnockback, zHitSource hitSource, zHitTarget hitTarget)

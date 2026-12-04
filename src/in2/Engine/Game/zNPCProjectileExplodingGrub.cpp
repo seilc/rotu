@@ -289,9 +289,9 @@ void zNPCProjectileExplodingGrub::Collide(const xVec3& dpos, F32)
 void zNPCProjectileExplodingGrub::Explode(bool, const xEnt* ent)
 {
     if (ent && ent->baseType == eBaseTypePlayer)
-        zNPCProjectileGrubArc::Emit(arc_emit_remaining, &zNPCProjectileGrubArcPlayerConfig, ent->model, NULL, -1.0f, -1);
+        zNPCProjectileGrubArc::Emit(arc_emit_remaining, &zNPCProjectileGrubArcPlayerConfig, ent->model);
     else if (ent && ent->baseType == eBaseTypeNPC && !xModelIsPreinstanced(ent->model))
-        zNPCProjectileGrubArc::Emit(arc_emit_remaining, &zNPCProjectileGrubArcNPCConfig, ent->model, NULL, -1.0f, -1);
+        zNPCProjectileGrubArc::Emit(arc_emit_remaining, &zNPCProjectileGrubArcNPCConfig, ent->model);
 
     xVec3 vel = { 0.0f, 0.0f, 0.0f };
     xMat4x3 lookFrame;
