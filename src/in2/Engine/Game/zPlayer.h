@@ -5,9 +5,13 @@
 #include "zPlayerAction.h"
 #include "xModelBlur.h"
 #include "zPlayerInput.h"
+#include "zHelperAI.h"
+#include "zMeshCircle.h"
+#include "zMeshPosition.h"
 #include "xJSP.h"
 #include "zNPCAttacker.h"
 #include "xEntDrive.h"
+#include "xDecal.h"
 #include "zCombat.h"
 
 struct zScene;
@@ -113,6 +117,7 @@ struct zPlayer : zEnt
     virtual bool IsFalling();
 
     zPlayerInput& GetPlayerInput() { return playerInput; }
+    zHelperAI& GetHelperAI() { return helperAI; }
 
     bool CollisionOn() const { return Get_collisionOn(); }
 
@@ -221,12 +226,19 @@ protected:
     U32 controlOnEvent;
     zPlayerCheckPoint checkPoint;
     bool cheatMode;
+    zMeshPosition validMeshPos;
+    zMeshPosition currentMeshPos;
+    zMeshCircle meshCircle;
     zPlayerInput playerInput;
+    U8 unk2D4[0xC];
+    zHelperAI helperAI;
+    xDecalSimple visuallyIdentifyDecal;
     xVec3 lastDeltaPos;
     F32 update_dt;
     F32 last_update_dt;
     xVec3 update_motion;
     xVec3 previous_position;
+    zJump* jump;
     xVec3 predictRotate;
     xVec3 predictTranslate;
     F32 predictAngV;
@@ -247,6 +259,7 @@ protected:
     U8 currentIsNearLedgeValid;
     F32 fallingTime;
     F32 idleAnimationTimer;
+    F32 noStandFloorTimer;
     U32 lorezModelID;
     xModelInstance* lorezModel;
     xModelInstance* hirezModel;
@@ -257,7 +270,6 @@ protected:
     S32 enemyKilledCombo;
 
 private:
-    U8 unk940[0x298];
     F32 depenetration_velocity;
     xEntShadow entShadow_embedded;
     xShadowSimpleCache simpShadow_embedded;

@@ -7,7 +7,6 @@
 
 struct xBase;
 struct xEnt;
-struct xModelInstance;
 struct xScene;
 struct zParEmitter;
 
@@ -91,6 +90,7 @@ struct zDestructible
     S32 baseChildrenCount;
 };
 
+void zDestructibleAsset_Reset_HACK();
 void zDestructibleAsset_Reset(zDestructible*& dest, xEnt* ent);
 void zDestructibleAsset_ReReset(zDestructible*& dest, xEnt*);
 void zDestructibleAsset_Init(U32 assetID, zDestructible*& dest, xEnt* ent, U32);

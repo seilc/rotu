@@ -634,7 +634,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Game/zConditional.cpp"),
             GameObject(Matching, "in2/Engine/Game/zConfiguration.cpp"),
             GameObject(Matching, "in2/Engine/Game/zCutsceneMgr.cpp"),
-            GameObject(NonMatching, "in2/Engine/Game/zDestructible.cpp"),
+            GameObject(Matching, "in2/Engine/Game/zDestructible.cpp"),
             GameObject(Matching, "in2/Engine/Game/zDispatcher.cpp"),
             GameObject(Matching, "in2/Engine/Game/zEGenerator.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zEnt.cpp"),
