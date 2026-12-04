@@ -735,7 +735,7 @@ bool xCamSupportLOSBar::collide_pivot()
             xVec3 tohit0, tohit1;
             xDrawSetColor(g_YELLOW);
             xDrawSetColor(g_RED);
-            xDrawSphere(&impact, 0.05f, 0xC0006);
+            xDrawSphere(&impact, 0.05f);
             tohit0.Lerp(from_cap.start, from_cap.end, from_t);
             tohit1.Add(tohit0, from_tohit);
             xDrawLine(&tohit0, &tohit1);
