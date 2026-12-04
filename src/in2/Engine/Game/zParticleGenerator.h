@@ -112,4 +112,12 @@ inline void zParticleSystem::update_generators(F32 dt)
     }
 }
 
+void zParticleSceneEnter();
+void zParticleSceneExit();
+void zParticleSetup();
+void zParticleReset();
+void zParticleUpdate(F32 dt);
+void zParticlePreRender();
+void zParticleRender();
+
 #endif
