@@ -31,4 +31,9 @@ void xMovePointSplineDestroy(xMovePoint* m);
 F32 xMovePointGetNext(const xMovePoint* m, const xMovePoint* prev, xMovePoint** next, xVec3* hdng);
 xVec3* xMovePointGetPos(const xMovePoint* m);
 
+inline U16 xMovePointGetNumPoints(const xMovePoint* m)
+{
+    return m->asset->numPoints;
+}
+
 #endif

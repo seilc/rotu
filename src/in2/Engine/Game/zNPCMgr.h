@@ -25,6 +25,8 @@ struct zSurroundedBy
 };
 
 zNPCMgr* zNPCMgrSelf();
+void zNPCMgr_ProjectileCollisionOnAll();
+void zNPCMgr_ProjectileCollisionOffAll();
 void zNPCMgr_switchedNavmeshes();
 
 extern zSurroundedBy gSurroundedBy[32];
