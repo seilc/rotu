@@ -632,7 +632,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Game/zCombatSystem.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zCommonPlayer.cpp"),
             GameObject(Matching, "in2/Engine/Game/zConditional.cpp"),
-            GameObject(NonMatching, "in2/Engine/Game/zConfiguration.cpp"),
+            GameObject(Matching, "in2/Engine/Game/zConfiguration.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zCutsceneMgr.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zDestructible.cpp"),
             GameObject(Matching, "in2/Engine/Game/zDispatcher.cpp"),
