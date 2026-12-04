@@ -18,6 +18,8 @@ extern void* realloc(void*, size_t);
 
 extern void exit(int);
 
+extern int abs(int);
+
 extern int rand(void);
 
 extern void* bsearch(const void*, const void*, size_t, size_t, int (*)(const void*, const void*));
@@ -34,6 +36,7 @@ using std::free;
 using std::malloc;
 using std::realloc;
 using std::exit;
+using std::abs;
 using std::rand;
 using std::bsearch;
 using std::qsort;

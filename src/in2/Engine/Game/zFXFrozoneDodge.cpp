@@ -86,22 +86,22 @@ void zFXFrozoneDodge::Update(F32 dt, xEntFrame* frame, zFrozonePlayerDodge* dodg
     mat.at.assign(0.0f, -1.0f, 0.0f);
 
     switch (dodge->dodgeDir) {
-    case DODGE_BACK:
+    case zPlayerDodge::DODGE_BACK:
         ((zCommonPlayer*)dodge->player)->GetBonePos(&ray.origin, 26, &xVec3::m_Null, (xMat4x3*)dodge->player->model->Mat);
         mat.up.Negate(frame->mat.at);
         mat.right.Negate(frame->mat.right);
         break;
-    case DODGE_FRONT:
+    case zPlayerDodge::DODGE_FRONT:
         ((zCommonPlayer*)dodge->player)->GetBonePos(&ray.origin, 26, &xVec3::m_Null, (xMat4x3*)dodge->player->model->Mat);
         mat.up = frame->mat.at;
         mat.right = frame->mat.right;
         break;
-    case DODGE_LEFT:
+    case zPlayerDodge::DODGE_LEFT:
         ((zCommonPlayer*)dodge->player)->GetBonePos(&ray.origin, 26, &xVec3::m_Null, (xMat4x3*)dodge->player->model->Mat);
         mat.up = frame->mat.right;
         mat.right.Negate(frame->mat.at);
         break;
-    case DODGE_RIGHT:
+    case zPlayerDodge::DODGE_RIGHT:
         ((zCommonPlayer*)dodge->player)->GetBonePos(&ray.origin, 38, &xVec3::m_Null, (xMat4x3*)dodge->player->model->Mat);
         mat.up.Negate(frame->mat.right);
         mat.right = frame->mat.at;

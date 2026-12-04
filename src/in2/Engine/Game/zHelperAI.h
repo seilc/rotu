@@ -27,6 +27,7 @@ public:
     bool IsInteractioning() const;
     void Update(F32);
     void InvalidateGuardPosition(xEnt&);
+    void EnableAttackState(bool enable);
 
     zHelperAIState::eHelperAIState GetCurrentState() const { return currentState; }
 

@@ -51,6 +51,17 @@ struct effect : emitterBase
     effect(effectAsset* pAsset);
 };
 
+struct compositeEffect : emitterBase
+{
+    effectAsset asset;
+
+    compositeEffect()
+    {
+        pEffectAsset = &asset;
+        memset(&asset, 0, sizeof(asset));
+    }
+};
+
 struct boxEmitterAsset : xDynAsset
 {
     U32 effectID;

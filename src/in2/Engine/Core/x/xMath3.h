@@ -146,6 +146,16 @@ public:
         return norm.dot(pt) - d;
     }
 
+    void Project(xVec3& proj, const xVec3& pt) const
+    {
+        Project(proj, pt, Dist(pt));
+    }
+
+    void Project(xVec3& proj, const xVec3& pt, F32 dist_above) const
+    {
+        proj.AddScale(pt, norm, -dist_above);
+    }
+
     bool RayHitsPlane(xRay3& ray, F32 distanceToCheck) const
     {
         xVec3 start, end;
@@ -169,8 +179,6 @@ public:
 
         return false;
     }
-
-    void Project(xVec3& proj, const xVec3& pt, F32 dist_above) const;
 };
 
 extern const xVec3 g_O3;

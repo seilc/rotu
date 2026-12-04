@@ -222,6 +222,13 @@ struct xCamGroup
     void notify_released(xCam& cam);
     void set_child_flags(S32 add, S32 remove);
 
+    F32 get_dist_in_front(const xVec3& pos)
+    {
+        xVec3 offset;
+        xVec3Sub(offset, pos, mat.pos);
+        return offset.dot(mat.at);
+    }
+
     xMat4x3 mat;
     xMat4x3 coll_mat;
     xVec3 coll_atXZ;

@@ -19,6 +19,7 @@ protected:
     S32 PrevDamageIndex(S32 currentDamageIndex) { return (currentDamageIndex + DAMAGE_RECORD_MAX - 1) % DAMAGE_RECORD_MAX; }
 
 public:
+    zPlayerOneLinerData(zPlayer* player) : player(player) {}
     void ResetKillCount() { killCount = 0; }
 
 protected:

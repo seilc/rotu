@@ -127,7 +127,7 @@ public:
     virtual void change_bounds(F32 scale, xVec3 offset, bool use_bounding_box);
     virtual U32 GetVariant();
     virtual xGroup* GetInterestPointerGroup();
-    virtual bool IsFrozen();
+    virtual bool IsFrozen() { return manager.IsFrozen(); }
     virtual bool IsGrabbable();
     virtual F32 WeaponGetMaxRange();
     virtual bool HasRangeWeapon();
