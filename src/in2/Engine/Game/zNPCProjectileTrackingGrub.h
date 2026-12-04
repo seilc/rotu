@@ -25,6 +25,7 @@ public:
     virtual void Render();
     virtual void Destroy();
     virtual bool Setup(void* configData);
+    void Collide(const xVec3& dpos, F32);
     virtual void Explode(bool doDamage, const xEnt* ent);
     virtual bool LaunchFromEnt(xEnt* ent, const xVec3* localOffset, F32 target, xEnt* refObj);
 
