@@ -53,6 +53,7 @@ struct zScene : xScene
 typedef xBase*(*zSceneCallback)(xBase*, zScene*, void*);
 
 extern bool gInSceneResetOrInit;
+extern zEnv* gCurEnv;
 
 bool zSceneIsLoadingPackFile();
 void zSceneSwitch(zPortal* p, S32 forceSameScene, bool sameScene, S32 playerNum);
