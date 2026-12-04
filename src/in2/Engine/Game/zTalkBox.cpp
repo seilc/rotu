@@ -21,7 +21,7 @@
 #include "zEvent.h"
 #include "zGame.h"
 #include "zMusic.h"
-#include "zNPCBaseIN2.h"
+#include "zNPC.h"
 #include "zOtherAsset.h"
 #include "zPlayer.h"
 #include "zScene.h"

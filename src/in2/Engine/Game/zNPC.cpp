@@ -6,7 +6,6 @@
 #include "xEntMotion.h"
 #include "xHud.h"
 #include "zMeshPosition.h"
-#include "zNPCBaseIN2.h"
 #include "zNPCCommon.h"
 #include "zNPCLevelSpecific.h"
 #include "zNPCNavigation.h"

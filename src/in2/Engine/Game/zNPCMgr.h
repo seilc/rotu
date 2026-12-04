@@ -17,6 +17,16 @@ class zNPCCommon;
 class zNPCInstance;
 }
 
+enum ezNPCRumbleType
+{
+    ezNPCRT_Tiny,
+    ezNPCRT_Small,
+    ezNPCRT_Medium,
+    ezNPCRT_Large,
+    ezNPCRT_Time,
+    ezNPCRT_Total
+};
+
 struct zNPCMgr : RyzMemData
 {
     xAnimTable* CreateAnimTable(en_npctyp);
@@ -42,6 +52,8 @@ void zNPCMgr_sceneExit();
 void zNPCMgr_sceneReset();
 void zNPCMgr_scenePostInit();
 void zNPCMgr_sceneTimestep(xScene* xscn, F32 dt);
+void zNPCMgr_startRumble(ezNPCRumbleType type, xVec3* pos);
+void zNPCMgr_startRumbleWithTime(xVec3* pos, F32 inTime);
 void zNPCMgr_ProjectileCollisionOnAll();
 void zNPCMgr_ProjectileCollisionOffAll();
 void zNPCMgr_switchedNavmeshes();
@@ -53,6 +65,8 @@ S32 zNPCMgr_preCreateNPCs();
 xBase* zNPCMgr_createDynNPCInst(const xEntAsset* assdat, const xDynAsset* dynass, S32 siz_dynass);
 void zNPCMgr_findFX();
 
+extern F32 zNPCFreezeTimeTable[NPC_TYPE_COUNT][2];
+extern F32 zNPCThawTimeTable[NPC_TYPE_COUNT][2];
 extern zSurroundedBy gSurroundedBy[32];
 extern S32 gSurroundedByTotal;
 

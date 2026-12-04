@@ -22,6 +22,7 @@ public:
     virtual void InitActions();
     virtual void UpdateAttackFX(F32 dt);
     virtual void SetFrozenThrowDamage(U32 enable) { frozenThrowDamage = enable; }
+    virtual U32 GetFrozenThrowDamage() { return frozenThrowDamage; }
 
 private:
     U8 unk1330[0x58];

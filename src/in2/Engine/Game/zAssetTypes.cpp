@@ -24,7 +24,7 @@
 #include "zCutsceneMgr.h"
 #include "zEnv.h"
 #include "zGlobals.h"
-#include "zNPCBaseIN2.h"
+#include "zNPC.h"
 #include "zNPCCommon.h"
 #include "zNPCMgr.h"
 #include "zNPCTypes.h"

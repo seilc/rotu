@@ -16,7 +16,7 @@
 #include "zCamPool.h"
 #include "zEvent.h"
 #include "zGlobals.h"
-#include "zNPCBaseIN2.h"
+#include "zNPC.h"
 #include "zOtherAsset.h"
 #include "zPlayerConstrainer.h"
 #include "zScene.h"

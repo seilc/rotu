@@ -1,7 +1,7 @@
 #ifndef ZNPCCOMMON_H
 #define ZNPCCOMMON_H
 
-#include "zNPCBaseIN2.h"
+#include "zNPC.h"
 #include "xEntDrive.h"
 #include "iTime.h"
 #include "zBehavior.h"
@@ -10,23 +10,23 @@
 #include "zNPCOneLiner.h"
 #include "zThrowable.h"
 #include "zHitParameters.h"
+#include "zNPCTypes.h"
+#include "zSparkEmitterAsset.h"
+#include "zNPCMgr.h"
 
 struct xGroup;
 class zNPCNavigate;
+class zMeshPosition;
 struct zNPCBlurInstance;
 class zSwitchLever;
 struct xModelAssetParam;
 struct zNPCCombatInitData;
 
-enum ezNPCRumbleType
-{
-    ezNPCRT_Tiny,
-    ezNPCRT_Small,
-    ezNPCRT_Medium,
-    ezNPCRT_Large,
-    ezNPCRT_Time,
-    ezNPCRT_Total
-};
+#define zNPC_ADD_BEHAVIOR(state, type)                                                            \
+    if (!(state)) {                                                                               \
+        (state) = new (eMemStaticType_0, eMemMgrTag_Enemy) type;                                  \
+        addBehavior((state), -1);                                                                 \
+    }
 
 namespace zNPC {
 
@@ -49,18 +49,8 @@ class zNPCCommon : public zNPCBase
 public:
     zNPCCommon();
 
+    static void SceneSetup();
     static void create_anim_table(xAnimTable* table);
-
-    bool GetParameter(const char* name, F32* value, F32 default_value);
-    zCombat* get_combat();
-    void AboutToBeHitBy(xEnt* thrown);
-    void SetRandomAnimSpeed(F32 inMin, F32 inMax);
-    void SetRandomAnimSpeedAndTime(F32 inMin, F32 inMax);
-    void SetRandomAnimTime();
-    bool ShieldHasEnergyToDeploy();
-    void TellTargetAboutUs();
-    ezNPCRumbleType GetGenericRumbleType();
-    void StartRumble(ezNPCRumbleType type, xVec3* pos);
 
     template <class T>
     void addBehavior(zBehaviorImplementation<T>* new_behavior, S8 priority)
@@ -68,12 +58,56 @@ public:
         manager.addBehavior(new_behavior, this, priority);
     }
 
+    bool GetParameter(const char* name, U32* value, U32 defaultValue);
+    bool GetParameter(const char* name, S32* value, S32 defaultValue);
+    bool GetParameter(const char* name, S16* value, S16 defaultValue);
+    bool GetParameter(const char* name, bool* value, bool defaultValue);
+    bool GetParameter(const char* name, F32* value, F32 defaultValue);
+    bool GetParameter(const char* name, xVec3* value, const xVec3& defaultValue);
+    bool GetParameter(const char* name, const char** value, const char* defaultValue);
+    zCombat* get_combat();
+    void SetRandomAnimSpeed(F32 inMin, F32 inMax);
+    void SetRandomAnimSpeedAndTime(F32 inMin, F32 inMax);
+    void SetRandomAnimTime(F32 inMin, F32 inMax);
+    void SetRandomAnimTime();
+    bool ShieldHasEnergyToDeploy();
+    void TellTargetAboutUs();
+    void apply_anim_physics();
+    void check_transient_damage();
+    bool alive();
+    void CheckForDrivable(F32);
+    void CheckForSlowCollisionVolume();
+    void AdjustDamage(zCombatDamageInfo& newInfo);
+    void PlayDamageSound();
+    void AboutToBeHitBy(xEnt* thrown);
+    static void BeforeAnimMatrices(xAnimPlay* play, xQuat* quat, xVec3* tran, S32 boneCount);
+    void SetDefaultLightKit();
+    void revive();
+    void imminent_death();
+    void initialize_bounds(F32 modelScale);
+    xVec3 get_bone_world_position(S32 bone);
+    xVec3 get_bone_world_position_offset(S32 bone, const xVec3& bone_local_offset);
+    static void ResetHitReactionTable(en_npctyp inType, ezHitReaction normalReaction, ezHitReaction frozenReaction);
+    void ForceAnimSystemUpdate();
+    void RegisterOurDeath(zPlayer* fromPlayer);
+    bool OutsideMoveRadius(xVec3* inPos);
+    bool OutsideInnerMoveRadius(xVec3* inPos);
+    void set_shadow_strength(F32 percent);
+    ezNPCRumbleType GetGenericRumbleType();
+    void StartRumbleWithTime(xVec3* pos, F32 inTime);
+    void StartRumble(ezNPCRumbleType type, xVec3* pos);
+    zMeshPosition* GetMeshPosition() const;
+    bool IsOnScreenAndAlongSideTarget();
+    F32 GetHealthPercentage();
+    void render_npc_nuke();
+    void render_npc_stun();
+    void render_npc_shield_generator();
+
     virtual ~zNPCCommon();
     virtual void init(zNPCInstance* init_inst);
     virtual void timestep(xScene* xscn, F32 dt);
     virtual void activate();
     virtual void deactivate();
-    virtual void preupdate(F32 dt);
     virtual void reset();
     virtual void update_bounds();
     virtual void scene_setup();
@@ -82,56 +116,71 @@ public:
     virtual void render_extra();
     virtual void post_render_cleanup();
     virtual bool systemEvent(xBase* from, xBase* to, U32 to_event, const F32* to_param, xBase* to_param_widget, U32 to_param_widget_id);
-    virtual F32 get_shadow_strength();
     virtual xSndHandle play_sound(zAnimFxSoundGroup* sound);
     virtual void kill();
-    virtual bool CanBeTargeted() { return manager.CanBeTargeted(); }
     virtual void ExitingSpawnState();
     virtual void PastUpdateDistCleanup();
     virtual void VisibilityCullCleanup();
-    virtual const char* get_type_name() const;
-    virtual bool HasBlockAbility();
+    virtual const char* get_type_name() const { return "other"; }
+    virtual bool HasBlockAbility() { return canBlock; }
     virtual bool HasDodgeAbility() { return canDodge; }
     virtual bool HasJumpAbility() { return canJump; }
-    virtual bool CanTakeDamage();
-    virtual bool CanBeInterruptedForIncidental();
-    virtual F32 GetAIHelperHintSafeDistance();
+    virtual bool CanTakeDamage() { return canTakeDamage; }
+    virtual bool CanBeTargeted() { return manager.CanBeTargeted(); }
+    virtual bool CanBeInterruptedForIncidental() { return manager.CanBeInterruptedForIncidental(); }
+    virtual F32 GetAIHelperHintSafeDistance() { return manager.GetAIHelperHintSafeDistance(); }
     virtual S32 GetNPCType() { return 0; }
-    virtual U32 GetShadowBoneIndex();
-    virtual S32 GetNukeBoneIndex();
-    virtual void GetNukeBoneOffset(xVec3* offset);
-    virtual void GetStunIconBoneOffset(xVec3* offset);
-    virtual S32 GetShieldGeneratorBoneIndex();
-    virtual void GetShieldGeneratorBoneOffset(xVec3* offset);
-    virtual F32 GetShieldGeneratorBoneRotation();
+    virtual U32 GetShadowBoneIndex() { return 0; }
+    virtual S32 GetNukeBoneIndex() { return 0; }
+    virtual void GetNukeBoneOffset(xVec3* offset) { offset->assign(0.0f, 1.0f, 0.0f); }
+    virtual void GetStunIconBoneOffset(xVec3* offset) { offset->assign(0.0f, 1.0f, 0.0f); }
+    virtual S32 GetShieldGeneratorBoneIndex() { return 0; }
+    virtual void GetShieldGeneratorBoneOffset(xVec3* offset) { offset->assign(0.0f, 0.0f, 0.0f); }
+    virtual F32 GetShieldGeneratorBoneRotation() { return 0.0f; }
     virtual bool CanHelperAITarget();
     virtual void GetPosFromBase(xBase* inBase, xVec3* outPos);
-    virtual F32 GetFreezeTime();
-    virtual F32 GetThawTime();
-    virtual void UpdateBlurs(F32);
-    virtual xSndGroupHandle GetOneLinerSoundHandle(ezNPCOneLinerType);
+    virtual F32 GetFreezeTime() { return zNPCFreezeTimeTable[GetNPCType()][GetVariant()]; }
+    virtual F32 GetThawTime() { return zNPCThawTimeTable[GetNPCType()][GetVariant()]; }
+    virtual void UpdateBlurs(F32) {}
+    virtual xSndGroupHandle GetOneLinerSoundHandle(ezNPCOneLinerType) { return ISND_INVALID_SND_GROUP_HANDLE; }
+    bool CanDetect() { return get_instance()->CanDetect(); }
+    bool CanChase() { return get_instance()->CanChase(); }
+    bool CanAttack() { return get_instance()->CanAttack(); }
+    bool HasNuke() { return get_instance()->HasNuke(); }
     xBound* GetOldBound() { return &oldBound; }
+    void ResetHitBy() { aboutToBeHitBy = lastHitBy; hitByThrowable = false; }
     virtual U32 GetInterestingIdleAnimID(U32) { return xStrHash("BU_L_Wait01"); }
     virtual U32 GetInterestingMovementAnimID(U32) { return xStrHash("SA_L_Walk01"); }
-    virtual F32 GetInterestingIdleAnimTime(U32);
+    virtual F32 GetInterestingIdleAnimTime(U32) { return 5.0f; }
     virtual S32 GetMaxHitPoints();
     virtual U32 GetNPCIceType();
-    virtual void InterestingIdleFX(U32);
-    virtual void ResetInterestingIdleFX();
-    virtual F32 GetShuffleAndTauntWaitTime();
-    virtual void UpdateTauntFX(F32);
+    virtual void InterestingIdleFX(U32) {}
+    virtual void ResetInterestingIdleFX() {}
+    void SetKiller(xEnt* killer) { killedBy = killer; }
+    virtual F32 GetShuffleAndTauntWaitTime() { return 0.0f; }
+    virtual void UpdateTauntFX(F32) {}
     virtual xEnt* GetAttackingPlayerEnt();
     virtual void SetAttackingPlayerEnt(xEnt* inAttackingPlayer, F32 inTime);
-    virtual zNPCCombatInitData* GetCombatData();
-    virtual void SetVariantFlags();
+    virtual zNPCCombatInitData* GetCombatData() { return NULL; }
+    static void InitCombatAttacks() {}
+    virtual void SetVariantFlags() {}
+    virtual F32 get_shadow_strength() { return shadow_strength; }
     virtual void change_bounds(F32 scale, xVec3 offset, bool use_bounding_box);
-    virtual U32 GetVariant();
-    virtual xGroup* GetInterestPointerGroup();
+    virtual U32 GetVariant() { return 0; }
+    virtual xGroup* GetInterestPointerGroup() { return interestPointerGroup; }
     virtual bool IsFrozen() { return manager.IsFrozen(); }
     virtual bool IsGrabbable();
     virtual F32 WeaponGetMaxRange();
     virtual bool HasRangeWeapon();
-    virtual void BehaviorUpdate(F32);
+
+    behavior* get_current_behavior()
+    {
+        return manager.getCurrentBehavior();
+    }
+
+    bool carried() { return commonFlags.carried; }
+
+    virtual void BehaviorUpdate(F32) {}
     virtual void UpdateFrozen(F32 dt);
     virtual void before_anim_matrices(xAnimPlay* play, xQuat* quat, xVec3* tran, S32 boneCount);
     virtual void add_states(xAnimTable* table);
@@ -140,26 +189,27 @@ public:
     virtual void SetDefaultAndEventStates();
     virtual void update_npc(F32 dt);
     virtual void GetNukeIconMatrix(xMat4x3* posMat);
-    virtual F32 GetShieldMidHeight();
-    virtual F32 GetShieldScale();
-    virtual void GetShieldOffset(xVec3& offset);
-    virtual F32 GetMaxShieldValue();
+    virtual void preupdate(F32 dt) { manager.preupdate(dt); }
+    virtual F32 GetShieldMidHeight() { return 1.0f; }
+    virtual F32 GetShieldScale() { return 1.0f; }
+    virtual void GetShieldOffset(xVec3& offset) { offset.assign(0.0f, 0.0f, 0.0f); }
+    virtual F32 GetMaxShieldValue() { return 100.0f; }
     virtual bool IsShielding()
     {
         return manager.getShieldBehavior() && manager.getCurrentBehavior() == manager.getShieldBehavior();
     }
-    virtual bool FunkyCheatEffective();
-    virtual F32 GetFunkyCheatScale();
+    virtual bool FunkyCheatEffective() { return false; }
+    virtual F32 GetFunkyCheatScale() { return 1.0f; }
     virtual void NPCFXUpdate(F32);
-    virtual void NPCFXRender();
+    virtual void NPCFXRender() {}
     virtual bool destroy_throwable(zThrowableSize) { return true; }
-    virtual bool static_object_carry();
-    virtual bool player_orient_carry();
+    virtual bool static_object_carry() { return false; }
+    virtual bool player_orient_carry() { return false; }
     virtual void damage(const zCombatDamageInfo& damageInfo);
     virtual void deliver_damage(const zCombatDamageInfo& damageInfo);
     virtual bool valid_damage(const zCombatDamageInfo& damageInfo);
     virtual ezHitReaction GetDamageHitReaction(const zCombatDamageInfo& damageInfo, ezHitReactionState inState);
-    virtual bool ShouldEscapeGrab();
+    virtual bool ShouldEscapeGrab() { return false; }
     virtual bool grabbable(GrabType grabType);
     virtual bool giveBonus() { return true; }
     virtual bool punchable();
@@ -167,16 +217,16 @@ public:
     virtual void culling_changed() {}
     virtual F32 GetMeshCircleRadius() { return 1.0f; }
     virtual U8 get_target_priority() const { return 10; }
-    virtual zCombatDamageInfo* GetCurrentCombatInfo() const;
+    virtual zCombatDamageInfo* GetCurrentCombatInfo() const { return (zCombatDamageInfo*)&currentCombatInfo; }
     virtual void SetCurrentCombatInfo(zCombatDamageInfo* info)
     {
         currentCombatInfo = *info;
     }
-    virtual ezBlockDir GetBlockDirection() const;
-    virtual void SetProjectileExtControl(bool);
-    virtual F32 GetScreenBlockTolerance();
+    virtual ezBlockDir GetBlockDirection() const { return blockDirection; }
+    virtual void SetProjectileExtControl(bool) {}
+    virtual F32 GetScreenBlockTolerance() { return 0.75f; }
     virtual void debug_render();
-    virtual void move();
+    virtual void move() {}
     virtual F32 DistanceToPriorityTarget();
     virtual F32 CalcTranslucency();
     virtual void activate_visible();
@@ -243,6 +293,8 @@ public:
     xVec3 shakeModelDisp;
 
 protected:
+    static ezHitReaction hitReactionTable[NPC_TYPE_COUNT][zHRS_Total][zHS_COUNT];
+
     bool off_during_cinematic;
     F32 NPCFXdt;
     F32 near_target_radius;
@@ -279,6 +331,7 @@ public:
     F32 prevAlpha;
 };
 
+xModelInstance* zNPCCommonFindFXModel(U32 modelID);
 void init_system();
 xEnt* CheckForPlayerInRange2(xEnt* npc, F32 range2);
 xEnt* FindClosestPlayer(xEnt* npc, F32* d2);

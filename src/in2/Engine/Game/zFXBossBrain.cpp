@@ -14,7 +14,6 @@
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zNPC.h"
-#include "zNPCBaseIN2.h"
 #include "zNPCMgr.h"
 #include "zRenderState.h"
 #include "zScene.h"

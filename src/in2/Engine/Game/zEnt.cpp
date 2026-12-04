@@ -16,7 +16,7 @@
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zHashes.h"
-#include "zNPCBaseIN2.h"
+#include "zNPC.h"
 #include "zPlayer.h"
 #include "zScene.h"
 

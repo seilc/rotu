@@ -304,6 +304,13 @@ inline F32 xMat3x3LookAt(xMat3x3* m, const xVec3* from, const xVec3* to)
 
 inline void xMat3x3RotC(xMat3x3* m, const xVec3* vec_axis, F32 t) { xMat3x3RotC(m, vec_axis->x, vec_axis->y, vec_axis->z, t); }
 
+inline void xMat3x3MulRotC(xMat3x3* o, xMat3x3* m, F32 x, F32 y, F32 z, F32 t)
+{
+    xMat3x3 temp;
+    xMat3x3RotC(&temp, x, y, z, t);
+    xMat3x3Mul(o, m, &temp);
+}
+
 inline void xMat3x3MulScaleC(xMat3x3* o, const xMat3x3* m, F32 x, F32 y, F32 z)
 {
     o->right.assign(m->right.x * x, m->right.y * x, m->right.z * x);
@@ -381,6 +388,12 @@ void xMat4x3RMul3x3(xMat4x3* o, const xMat3x3* m3x3, const xMat4x3* m);
 inline void xMat4x3Identity(xMat4x3* m)
 {
     xMat4x3Copy(m, &g_I3);
+}
+
+inline void xMat4x3RotC(xMat4x3* m, F32 x, F32 y, F32 z, F32 t)
+{
+    xMat3x3RotC(m, x, y, z, t);
+    xVec3Copy(&m->pos, &g_O3);
 }
 
 inline void xMat4x3RotY(xMat4x3* m, F32 t)
