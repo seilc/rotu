@@ -58,6 +58,7 @@ extern bool gInSceneResetOrInit;
 extern zEnv* gCurEnv;
 
 bool zSceneIsLoadingPackFile();
+void zSceneSet(xBase* b, S32 idx);
 void zSceneSwitch(zPortal* p, S32 forceSameScene, bool sameScene, S32 playerNum);
 void zSceneSave(zScene* ent);
 void zSceneLoad(zScene* ent);

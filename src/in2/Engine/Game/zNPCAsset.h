@@ -4,6 +4,8 @@
 #include "xDynAsset.h"
 #include "xEntAsset.h"
 
+struct zScene;
+
 struct zNPCAsset : xDynAsset
 {
     xEntAsset ent_asset;
@@ -14,5 +16,10 @@ struct zNPCAsset : xDynAsset
     U32 interestPointerGroupID;
     U32 lightKitID;
 };
+
+void zNPCAsset_Startup();
+S32 zNPCAsset_CountNPCs(S32* typeCount);
+void zNPCAsset_CreateNPCs();
+void zNPCAsset_RegisterNPCs(zScene*, S32* base_idx);
 
 #endif
