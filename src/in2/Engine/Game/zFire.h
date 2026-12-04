@@ -38,7 +38,11 @@ struct spawn_data
 struct handle
 {
     xSpacePartitionTree2D::entry_data* node;
+
+    bool valid() const { return node != NULL; }
 };
+
+extern bool _enabled;
 
 void scene_enter();
 void scene_exit();
@@ -46,7 +50,11 @@ void setup();
 void reset();
 void update(F32 dt);
 void render();
+handle emit(const spawn_data& params, bool* success = NULL);
 void emit_sphere(const spawn_data& params, const xVec3& center, F32 radius);
+void destroy(handle h);
+
+inline bool enabled() { return _enabled; }
 
 }
 

@@ -10,6 +10,12 @@ struct zFlameEmitter : public xBase
 {
     struct asset_type;
 
+    // flags
+    enum
+    {
+        FLAG_ON = 0x2
+    };
+
     const asset_type* asset;
     xMat4x3 mat;
 
@@ -39,8 +45,8 @@ struct zFlameEmitter : public xBase
     void start_flames_sound();
     void end_flames_sound();
     static void cb_dispatch(xBase*, xBase* to, U32 event, const F32* argf, xBase*, U32);
-    void debug_init();
-    void debug_render();
+    void debug_init() {}
+    void debug_render() {}
 
 private:
     S32 flags;
@@ -48,7 +54,7 @@ private:
     zFire::property_set props;
     S32 flames_size;
     S32 flames_allocated;
-    iSndGroupHandle sound_group;
+    xSndGroupHandle sound_group;
     xSndHandle sound_playing;
     F32 oscil;
     xVec3 driverOffset;
