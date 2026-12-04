@@ -22,6 +22,8 @@ enum pause_ability
 S32 zGameIsPaused();
 pause_ability zGameOkToPause();
 void zGamePause();
+void zGameInitPlayer();
+void zGameSetupPlayer();
 void zGameDemoText(F32 fTime);
 
 #endif

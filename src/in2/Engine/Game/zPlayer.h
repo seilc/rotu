@@ -150,12 +150,16 @@ struct zPlayer : zEnt
     static void ClearGalleryPickupPoints() { galleryPickupPoints = 0; }
     static void SwitchedNavmeshes();
 
+    void Set_gravityDisabled() { zPlayerFlags |= (1 << 4); }
+
     void Set_cutsceneReady() { zPlayerFlags |= (1 << 14); }
 
     bool Get_cutsceneReady() const { return (zPlayerFlags >> 14) & 0x1; }
     bool Get_defeated() const { return (zPlayerFlags >> 15) & 0x1; }
 
     bool Get_humanPlayer() const { return (zPlayerFlags >> 19) & 0x1; }
+
+    void Clear_gravityDisabled() { zPlayerFlags &= ~(1 << 4); }
 
     void Clear_cutsceneReady() { zPlayerFlags &= ~(1 << 14); }
 

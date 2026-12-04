@@ -59,9 +59,12 @@ extern zEnv* gCurEnv;
 
 bool zSceneIsLoadingPackFile();
 void zSceneSet(xBase* b, S32 idx);
+void zSceneInit(U32 theSceneID, S32 reloadInProgress);
+void zSceneExit(S32 beginReload);
 void zSceneSwitch(zPortal* p, S32 forceSameScene, bool sameScene, S32 playerNum);
 void zSceneSave(zScene* ent);
 void zSceneLoad(zScene* ent);
+void zSceneSetup();
 void zSceneUpdate(F32 elapsedSec);
 void zSceneObjHashtableAdd(U32 id, xBase* base);
 xBase* zSceneFindObject(U32 gameID);

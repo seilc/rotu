@@ -89,6 +89,7 @@ public:
     virtual void PlayGetHitSound() {}
     virtual S32 EnvCollision(xSweptSphere* sphere, xEnv*);
     virtual void BreakGrab() {}
+    void DisableGravity(bool gravityDisabled) { if (gravityDisabled) Set_gravityDisabled(); else Clear_gravityDisabled(); }
     virtual bool DefaultCollisionResponse(const xVec3& current_dir, const SphereCollisionResults& scene_collide, xVec3& response_dpos);
     virtual void InitActions() = 0;
     virtual bool DoCriticalCollisionCheck() const;
