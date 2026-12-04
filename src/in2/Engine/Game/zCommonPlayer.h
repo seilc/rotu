@@ -75,4 +75,6 @@ private:
     U8 unkE3C[0x4F4];
 };
 
+extern F32 CENTER_OF_MASS_HEIGHT;
+
 #endif
