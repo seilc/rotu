@@ -144,7 +144,7 @@ void zUICustomMissionCompleteManager::PreUpdate(F32 dt)
         zEntEvent(acceptText, eEventVisible);
         strHash = xStrHash("UI TXT MISSCOMP MESSAGE");
         pSysMessageManager->Signal(ui, eEventUISysMessageWaitConfirm);
-        ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->infoNoPressTriangle = 0;
+        ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->infoNoPressTriangle = false;
         ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
             zSystemMessageCB, eEventUISysMessageWaitConfirm, eEventSys_Nope, NULL, NULL, NULL, 0,
             xTextFindString(strHash, NULL));
