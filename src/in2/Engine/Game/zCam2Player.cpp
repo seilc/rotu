@@ -32,7 +32,6 @@ namespace tweak {
     xTWEAKABLE F32 cPlayerMarginAngleNormal = DEG2RAD(6);
     xTWEAKABLE F32 cPlayerMarginAngleLocking = DEG2RAD(4);
     xTWEAKABLE F32 cNearWallMaxPushDistance = 15.0f;
-    xTWEAKABLE bool lock_yaw_to_theta = false;
 } // namespace tweak
 
 void zCam2Player::get_rest_default(rest_config& cfg) const
@@ -432,8 +431,6 @@ void zCam2Player::update_phi(F32)
 
 void zCam2Player::update_theta(F32)
 {
-    if (tweak::lock_yaw_to_theta)
-        mBasis.yaw = theta_to_yaw_goal(mBasis.theta.Goal());
 }
 
 void zCam2Player::update_distance(F32)
