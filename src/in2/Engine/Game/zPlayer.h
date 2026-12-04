@@ -106,6 +106,8 @@ struct zPlayer : zEnt
     virtual bool IsIdle();
     virtual bool IsFalling();
 
+    zPlayerInput& GetPlayerInput() { return playerInput; }
+
     bool CollisionOn() const { return Get_collisionOn(); }
 
     virtual bool FindShortestCollision(xSweptSphere& sws, U32& collisionFlags, S32 penby, bool);
@@ -116,6 +118,7 @@ struct zPlayer : zEnt
 
     S32 GetCollisionSpheres(const xSphere** sphereArray);
     S32 GetCameraFocus();
+    S32 NPCAttackerGetTotal(ezNPCAttackerType inType);
 
     virtual bool IsInteractioning();
 

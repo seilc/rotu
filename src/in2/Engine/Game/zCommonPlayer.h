@@ -29,6 +29,7 @@ public:
     void GetBonePos(xVec3* result, S32 index, const xVec3* offset, xMat4x3* matArray);
     void GetBoneMat(xMat4x3* mat, S32 index, xMat4x3* boneMats);
     zCommonPlayer();
+    F32 GetHealthPercentage();
     S32 GetAvailableUpgradePoints();
 
     virtual void Init(xEntAsset* asset);
