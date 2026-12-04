@@ -2,6 +2,7 @@
 #define ZNPCPROJECTILEMETALSHEET_H
 
 #include "xBound.h"
+#include "xMath3.h"
 #include "xShadowSimple.h"
 #include "xSnd.h"
 #include "zNPCProjectile.h"
@@ -10,6 +11,13 @@ struct xModelInstance;
 struct zShrapnelAsset;
 struct RpAtomic;
 
+struct MetalSheetConfig
+{
+    xEnt* owner;
+    xMat4x3 startMat;
+    U32 attachBone;
+};
+
 #define METAL_SHEET_MAX_PROJECTILES 20
 
 class zNPCProjectileMetalSheet
@@ -17,11 +25,17 @@ class zNPCProjectileMetalSheet
 {
 public:
     static void StaticSetup();
+
     virtual void Reset();
+    void PlayDestroySound();
     virtual void Update(F32 dt);
     virtual void Render();
     virtual void Destroy();
     virtual bool Setup(void* configData);
+    void FlyAway(const xVec3& dir);
+    void GetCurrentDirection(xVec3& dir); // UNUSED
+    void Collide(const xVec3& dpos, F32);
+    void Hit();
     virtual void Freeze() {}
     virtual bool IsActive() const { return active; }
 

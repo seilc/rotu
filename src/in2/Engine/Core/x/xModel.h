@@ -16,6 +16,18 @@ template <class T> struct basic_rect;
 struct xModelInstance;
 struct xModelPool;
 
+enum eModelPoolStressor
+{
+    eModelPoolStressor_Master,
+    eModelPoolStressor_Destructible,
+    eModelPoolStressor_MainLoop,
+    eModelPoolStressor_SwitchScenes,
+    eModelPoolStressor_SceneReset,
+    eModelPoolStressor_Menu,
+    eModelPoolStressor_NPCProjectileInit,
+    eModelPoolStressor_NumStressors
+};
+
 // xModelInstance::Flags
 enum
 {
@@ -108,6 +120,10 @@ struct xModelTag
     F32 wt[4];
 };
 
+inline void xModelPoolStressTestEnable(eModelPoolStressor) {}
+inline void xModelPoolStressTestDisable(eModelPoolStressor) {}
+
+#define xModelInstanceSetID(m, id) (m)->modelID = (id)
 #define xModelInstanceSetIDSafe(m, id) if (m) (m)->modelID = (id)
 #define xModelInstanceSetIDSafeDesign(m, id) if (m) (m)->modelID = (id)
 

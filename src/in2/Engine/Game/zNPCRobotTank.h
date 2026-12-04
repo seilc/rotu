@@ -18,6 +18,7 @@ public:
     static void cinfxTankSlamAnimate(const zCutsceneMgr*, NCINEntry*, RpAtomic*, RwMatrix*, U32, U32, U32&);
     static void cinfxTankSlamRender(const zCutsceneMgr*, NCINEntry*);
     static void cinfxTankSlamAddTweaks(const char*, NCINEntry*);
+    bool IsBoss();
 };
 
 } // namespace zNPC
