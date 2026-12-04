@@ -26,9 +26,6 @@ public:
 
         U32 vertex(S32 i)
         {
-            if (i < 0 || i > 2) {
-                return 0;
-            }
             return ((U8*)&a)[i];
         }
     };
@@ -118,12 +115,6 @@ inline F32 xNavigationMeshAssetSubMesh::getHeight(S32 triangle, F32 x, F32 z) co
 
 inline S32 xNavigationMeshAssetSubMesh::GetNeighbor(S32 triangle, S32 neighborNumber) const
 {
-    if (triangle < 0 || triangle >= numTriangles) {
-        return NO_TRIANGLE;
-    }
-    if (neighborNumber < 0 || neighborNumber > 2) {
-        return NO_TRIANGLE;
-    }
     return portal[triangle * 3 + neighborNumber];
 }
 

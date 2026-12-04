@@ -3,6 +3,7 @@
 
 #include "zEnt.h"
 #include "xEntDrive.h"
+#include "xSpacePartitionTree.h"
 #include "xTriggerAsset.h"
 
 class xCamTransition;
@@ -27,6 +28,15 @@ struct zEntTrigger : zEnt
     bool PointIntersects(const xVec3& chkPos) const;
 
     xTriggerAsset& Asset() const;
+};
+
+class zSpecialTriggersTree
+{
+public:
+    static xSpacePartitionTree2D SpecialTriggersTree;
+
+    static zEntTrigger* IntersectingSphere(const xVec3& pos, F32 radius, U16 triggerFilter, U16 entFilter);
+    static void GetTolerance(zEntTrigger* trigger, F32& toleranceLow, F32& toleranceHigh);
 };
 
 #endif
