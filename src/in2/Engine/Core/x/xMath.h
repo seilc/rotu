@@ -58,6 +58,8 @@ inline S32 xBinom(S32 n, S32 r)
     return binom_triangle[n * (n + 1) / 2 + r];
 }
 
+struct tweak_callback;
+
 struct xFuncPiece
 {
     F32 coef[5];
@@ -81,6 +83,7 @@ struct xResponseCurve
     void reset(U32 values, const void* curve, U32 nodes);
     void eval_linear(F32 t, F32* value) const;
     void eval_smooth(F32 t, F32* value) const;
+    void add_tweaks(const char* tweak_prefix, const char** value_names, const tweak_callback* cb = NULL, void* cb_context = NULL) {}
 
     inode* get_node(size_t index) const
     {
@@ -95,6 +98,33 @@ struct xResponseCurve
     F32 end_t() const
     {
         return get_node(_nodes - 1)->t;
+    }
+
+    F32 clamp_t_min_max(F32 t) const
+    {
+        return range_limit(t, min_t(), max_t());
+    }
+
+    F32 min_t() const
+    {
+        F32 min = get_node(0)->t;
+        for (U32 i = 1; i < _nodes; i++) {
+            F32 next_t = get_node(i)->t;
+            if (min > next_t)
+                min = next_t;
+        }
+        return min;
+    }
+
+    F32 max_t() const
+    {
+        F32 max = get_node(0)->t;
+        for (U32 i = 1; i < _nodes; i++) {
+            F32 next_t = get_node(i)->t;
+            if (max < next_t)
+                max = next_t;
+        }
+        return max;
     }
 
 private:

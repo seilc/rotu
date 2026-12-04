@@ -34,12 +34,15 @@ struct trail_emitter
     void update(const xVec3& loc, F32 dt, F32 intensity);
 };
 
+void startup();
 void scene_enter();
 void scene_exit();
 void reset();
 void update(F32 dt);
+void pre_render();
 void render();
 S32 find_type(U32 id);
+void emit(S32 type, const xVec3& loc);
 
 }
 

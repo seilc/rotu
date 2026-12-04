@@ -28,7 +28,7 @@ void xFXHighDynamicRangeRender(RwCamera*);
 void xFXHighDynamicRangeRestoreSettings();
 U32 xFXHighDynamicRangeBrightenPtank(RpAtomic* ptank, bool bright, S32);
 void xFXHighDynamicRangeRestorePtank(RpAtomic* ptank, U32 oldtest);
-void xFXHighDynamicRangeTunePalette(RwRaster*, F32, bool);
+void xFXHighDynamicRangeTunePalette(RwRaster*, F32, bool = true);
 void xFXHighDynamicRangeUpdate(F32 dt);
 S32 xFXHighDynamicRangeGetBackgroundGlow();
 void xFXHighDynamicRangeSetConfiguration(const xFXHighDynamicRangeConfiguration& configuration);
