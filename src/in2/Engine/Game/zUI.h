@@ -68,6 +68,14 @@ public:
             custom->Init();
     }
 
+    void Setup()
+    {
+        DoSetup();
+        if (custom) {
+            custom->Setup();
+        }
+    }
+
     void Reset()
     {
         DoReset();

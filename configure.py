@@ -693,7 +693,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Game/zUI.cpp"),
             GameObject(Matching, "in2/Engine/Game/zUIBox.cpp"),
             GameObject(Matching, "in2/Engine/Game/zUIImage.cpp"),
-            GameObject(NonMatching, "in2/Engine/Game/zUIMgr.cpp"),
+            GameObject(Matching, "in2/Engine/Game/zUIMgr.cpp"),
             GameObject(Matching, "in2/Engine/Game/zUIModel.cpp"),
             GameObject(Matching, "in2/Engine/Game/zUIText.cpp"),
             GameObject(Matching, "in2/Engine/Game/zUIUserString.cpp"),

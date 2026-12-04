@@ -12,6 +12,8 @@ public:
     bool GetFROMasterCheat();
     void SetMRIMasterCheat(bool);
     void SetFROMasterCheat(bool);
+    void ClearExpPointsTextPly1();
+    void ClearExpPointsTextPly2();
     void PressToUpgradeMRI(bool);
     void PressToUpgradeFRO(bool);
     void SetExpPointsRatioMRI(F32);
