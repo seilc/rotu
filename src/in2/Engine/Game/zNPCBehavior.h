@@ -56,6 +56,7 @@ class npc_death : public zBehaviorImplementation<zNPCCommon>
 {
 public:
     void Kill();
+    virtual S32 GetDeathType() { return -1; }
 };
 
 class npc_nuke : public zBehaviorImplementation<zNPCCommon>

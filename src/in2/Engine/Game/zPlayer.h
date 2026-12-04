@@ -191,6 +191,11 @@ struct zPlayer : zEnt
         return floor_surface;
     }
 
+    zCombat* GetCombat()
+    {
+        return zCombatGetFrom(this);
+    }
+
     struct mblur_data
     {
         xModelBlur::config_data cfg;
