@@ -1,10 +1,19 @@
 #ifndef ZFXSHOCKWAVE_H
 #define ZFXSHOCKWAVE_H
 
-#include "types.h"
+#include "xVec3.h"
 
-struct xVec3;
-class zFXShockwaveConfig;
+struct RpAtomic;
+struct xSurface;
+
+class zFXShockwaveConfig
+{
+public:
+    F32 maxTime;
+    xVec3 maxScale;
+    RpAtomic* modelFile;
+    xSurface* surface;
+};
 
 void zFXShockwaveSceneEnter(S32 maxInScene);
 void zFXShockwaveSceneReset();
