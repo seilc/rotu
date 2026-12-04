@@ -53,6 +53,7 @@ public:
 
     bool GetParameter(const char* name, F32* value, F32 default_value);
     zCombat* get_combat();
+    void AboutToBeHitBy(xEnt* thrown);
     void SetRandomAnimSpeed(F32 inMin, F32 inMax);
     void SetRandomAnimSpeedAndTime(F32 inMin, F32 inMax);
     void SetRandomAnimTime();
@@ -109,6 +110,7 @@ public:
     virtual F32 GetThawTime();
     virtual void UpdateBlurs(F32);
     virtual xSndGroupHandle GetOneLinerSoundHandle(ezNPCOneLinerType);
+    xBound* GetOldBound() { return &oldBound; }
     virtual U32 GetInterestingIdleAnimID(U32) { return xStrHash("BU_L_Wait01"); }
     virtual U32 GetInterestingMovementAnimID(U32) { return xStrHash("SA_L_Walk01"); }
     virtual F32 GetInterestingIdleAnimTime(U32);
@@ -150,7 +152,7 @@ public:
     virtual F32 GetFunkyCheatScale();
     virtual void NPCFXUpdate(F32);
     virtual void NPCFXRender();
-    virtual bool destroy_throwable(zThrowableSize);
+    virtual bool destroy_throwable(zThrowableSize) { return true; }
     virtual bool static_object_carry();
     virtual bool player_orient_carry();
     virtual void damage(const zCombatDamageInfo& damageInfo);
@@ -164,7 +166,7 @@ public:
     virtual bool Freeze(F32 intensity);
     virtual void culling_changed();
     virtual F32 GetMeshCircleRadius() { return 1.0f; }
-    virtual U8 get_target_priority() const;
+    virtual U8 get_target_priority() const { return 10; }
     virtual zCombatDamageInfo* GetCurrentCombatInfo() const;
     virtual void SetCurrentCombatInfo(zCombatDamageInfo* info)
     {

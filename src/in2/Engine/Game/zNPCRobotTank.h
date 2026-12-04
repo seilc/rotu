@@ -1,7 +1,7 @@
 #ifndef ZNPCROBOTTANK_H
 #define ZNPCROBOTTANK_H
 
-#include "types.h"
+#include "zNPCCommon.h"
 
 #include <rwcore.h>
 
@@ -11,7 +11,7 @@ struct RpAtomic;
 
 namespace zNPC {
 
-class zNPCRobotTank
+class zNPCRobotTank : public zNPCCommon
 {
 public:
     static void cinfxTankSlamUpdate(const zCutsceneMgr*, NCINEntry*, S32);
@@ -19,6 +19,11 @@ public:
     static void cinfxTankSlamRender(const zCutsceneMgr*, NCINEntry*);
     static void cinfxTankSlamAddTweaks(const char*, NCINEntry*);
     bool IsBoss();
+
+    xVec3* GetReticlePos() { return &reticlePos; }
+
+    U8 unk450[0x234];
+    xVec3 reticlePos;
 };
 
 } // namespace zNPC
