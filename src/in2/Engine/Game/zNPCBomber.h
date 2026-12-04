@@ -14,6 +14,8 @@ namespace zNPC {
 class zNPCBomber
 {
 public:
+    static void StaticSceneSetup();
+    static void SceneExit();
     static void cinfxDrillTrailUpdate(const zCutsceneMgr*, NCINEntry*, S32);
     static void cinfxDrillTrailAnimate(const zCutsceneMgr*, NCINEntry*, RpAtomic*, RwMatrix*, U32, U32, U32&);
     static void cinfxDrillTrailRender(const zCutsceneMgr*, NCINEntry*);

@@ -24,4 +24,16 @@ enum eNPCType
     eNPCTypeForceInt = FORCEENUMSIZEINT
 };
 
+struct zNPCTypeInfo
+{
+    U32 id;
+    void(*scene_init)();
+    void(*scene_enter)();
+    void(*setup)();
+    void(*reset)();
+    void(*scene_exit)();
+};
+
+const zNPCTypeInfo* zNPCTypesGetInfo();
+
 #endif
