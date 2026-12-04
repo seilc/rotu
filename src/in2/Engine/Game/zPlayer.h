@@ -59,7 +59,7 @@ struct zPlayer : zEnt
     virtual void SceneExit(zScene*);
     virtual void BoundUpdate(xVec3* _pos) = 0;
     virtual bool AllowInteraction(zInteraction*);
-    virtual void AttackHit(bool);
+    virtual void AttackHit(bool) {}
     virtual void BeginUpdate(F32 dt);
     virtual void Update(F32 dt);
     virtual void EndUpdate(F32 dt);
@@ -129,6 +129,10 @@ struct zPlayer : zEnt
 
     S32 GetCollisionSpheres(const xSphere** sphereArray);
     S32 GetCameraFocus();
+    bool mblur_active() const;
+    bool mblur_activate(F32 lifetime, F32 alpha);
+    void mblur_set_lifetime(F32 value, F32 time);
+    void mblur_set_alpha(F32 value, F32 time);
     S32 NPCAttackerGetTotal(ezNPCAttackerType inType);
 
     virtual bool IsInteractioning();

@@ -36,6 +36,10 @@ public:
     zCommonPlayer();
     F32 GetHealthPercentage();
     bool IsSneaking() const;
+    zCommonPlayerUpgradeLevel GetUpgradeLevel(zCommonPlayerUpgradeType forThisType);
+
+    bool Get_usingPower() const { return (uCommonPlayerFlags >> 8) & 0x1; }
+
     U32 GetExperiencePoints() { return expPoints; }
     void GiveExperiencePoints(U32 points);
     S32 GetAvailableUpgradePoints();
@@ -99,7 +103,11 @@ public:
     zPlayerActionManager actionManager;
 
 private:
-    U8 unkE3C[0x310];
+    U8 unkE3C[0x308];
+
+public:
+    S32 finishingMove;
+    zNPC::zNPCCommon* lastHitNPC;
 
 protected:
     U32 powerUpTbl[5];
@@ -108,7 +116,14 @@ private:
     U32 expPoints;
     U32 expPointsToUpgrade;
     U32 nukes;
-    U8 unk116C[0x1C4];
+    U8 speed;
+
+public:
+    U32 upgradeLevel;
+    U32 uCommonPlayerFlags;
+
+private:
+    U8 unk1178[0x1B8];
 };
 
 extern F32 CENTER_OF_MASS_HEIGHT;

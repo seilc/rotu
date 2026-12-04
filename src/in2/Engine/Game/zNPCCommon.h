@@ -142,7 +142,10 @@ public:
     virtual F32 GetShieldScale();
     virtual void GetShieldOffset(xVec3& offset);
     virtual F32 GetMaxShieldValue();
-    virtual bool IsShielding();
+    virtual bool IsShielding()
+    {
+        return manager.getShieldBehavior() && manager.getCurrentBehavior() == manager.getShieldBehavior();
+    }
     virtual bool FunkyCheatEffective();
     virtual F32 GetFunkyCheatScale();
     virtual void NPCFXUpdate(F32);
@@ -156,7 +159,7 @@ public:
     virtual ezHitReaction GetDamageHitReaction(const zCombatDamageInfo& damageInfo, ezHitReactionState inState);
     virtual bool ShouldEscapeGrab();
     virtual bool grabbable(GrabType grabType);
-    virtual bool giveBonus();
+    virtual bool giveBonus() { return true; }
     virtual bool punchable();
     virtual bool Freeze(F32 intensity);
     virtual void culling_changed();

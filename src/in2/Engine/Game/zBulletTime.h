@@ -3,6 +3,7 @@
 
 #include "zQuaternion.h"
 
+F32 zBulletTime_GetOriginalTimer();
 void zBulletTime_SetTimer(F32 value);
 void zBulletTime_Activate(bool use_camera, bool);
 bool zBulletTime_IsActive();

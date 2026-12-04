@@ -31,4 +31,14 @@ void xHierarchyBoundInit(xHierarchyBound* bound, const xHierarchyBoundInitData* 
 void xHierarchyBoundDraw(const xHierarchyBound* bound, U8 mR, U8 mG, U8 mB, U8 mA, U8 sR, U8 sG, U8 sB, U8 sA, S8 hilight, U8 hR, U8 hG, U8 hB, U8 hA); // UNUSED
 bool xHierarchyBoundTest(const xHierarchyBound* bound, xSweptSphere* sphere, U16* boundUserData, S8* subsphere, bool skipMasterCheck);
 
+inline void xHierarchyBoundClear(xHierarchyBound* bound)
+{
+    memset(bound, 0, sizeof(xHierarchyBound));
+}
+
+inline bool xHierarchyBoundIsValid(const xHierarchyBound* bound)
+{
+    return bound->count != 0;
+}
+
 #endif
