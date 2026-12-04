@@ -625,7 +625,7 @@ config.libs = [
             GameObject(NonMatching, "in2/Engine/Game/zCameraTweak.cpp"),
             GameObject(Matching, "in2/Engine/Game/zCamMarker.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zCheat.cpp"),
-            GameObject(NonMatching, "in2/Engine/Game/zCollGeom.cpp"),
+            GameObject(Matching, "in2/Engine/Game/zCollGeom.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zCombat.cpp"),
             GameObject(Matching, "in2/Engine/Game/zCombatCombo.cpp"),
             GameObject(Matching, "in2/Engine/Game/zCombatEffects.cpp"),
