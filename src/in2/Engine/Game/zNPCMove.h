@@ -16,8 +16,10 @@ public:
     virtual void step_move(const xVec3& direction, F32 distance, F32 dt);
     virtual bool have_arrived() const;
 
+    bool has_mesh();
+    void check_movement(F32 dt); // UNUSED
     bool is_stuck() const;
-    bool PickRandomPos(const xVec3&, F32, F32, xVec3&) const;
+    bool PickRandomPos(const xVec3& centerPos, F32 minRadius, F32 maxRadius, xVec3& pointOnMesh) const;
 
     bool PickRandomPos(const xVec3& center, F32 radius, xVec3& pos) const
     {

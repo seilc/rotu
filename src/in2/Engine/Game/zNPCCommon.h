@@ -52,6 +52,7 @@ public:
     static void create_anim_table(xAnimTable* table);
 
     bool GetParameter(const char* name, F32* value, F32 default_value);
+    zCombat* get_combat();
     ezNPCRumbleType GetGenericRumbleType();
     void StartRumble(ezNPCRumbleType type, xVec3* pos);
 

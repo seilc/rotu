@@ -14,7 +14,10 @@ public:
     virtual void reset();
 
     F32 get_angle_difference(const xVec3*, const xVec3*) const;
+    F32 turn_to_face(const xVec3* direction, F32 dt, F32 turning_speed = -1.0f);
     F32 apply_angle_diff(F32 angle_difference, F32 dt, F32 turning_speed);
+    void accelerate(F32 dt, const xVec3& direction, bool change_anim_speed, F32 move_speed);
+    void stop();
 
 protected:
     F32 turn_speed;
