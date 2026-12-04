@@ -8,6 +8,9 @@ class zPad;
 class zPadAnalogControl
 {
 public:
+    static const S32 ANALOG_MIN = -110;
+    static const S32 ANALOG_MAX = 110;
+
     zPadAnalogControl(zPad* owner, S32 analogIndex) : owner(owner), analogIndex(analogIndex) {}
 
     void Get(F32& x, F32& y);
@@ -24,13 +27,36 @@ class zPad
     friend class zPadAnalogControl;
 
 public:
+    static const S32 MAX_PORTS = 4;
+    static const S32 MAX_PADS = 6;
+
     zPad();
 
+    void Init();
+    static bool IsPadAtPort(S32 port, S32& arrayIndex);
+    static zPad* GetFirstUnused();
+    static zPad* CreatePadAtPort(S32 port, bool isAI);
+    static zPad* GetUnusedPad(bool isAI);
+    static zPad* GetTriggeredPad(U32 key1, U32 key2, U32 key3);
+    static zPad* GetTriggeredPad(U32 key1, U32 key2);
     static zPad* GetDebugPad();
+    bool KeyCheck();
+    bool Toggle(S32& newPort);
+    static void RefreshActivePad(S32 port);
+    void DisablePad();
+    void EnablePad();
+    static void CheckPadTriggers();
+    bool Active();
+    void DeactivateTRC();
     void Clear();
+    void ReleasePad();
     bool Pressed(U32 button);
     bool On(U32 button);
     bool Released(U32 button);
+    bool PressedDirect(U32 button);
+    bool OnDirect(U32 button);
+    bool ReleasedDirect(U32 button);
+    bool Enabled();
 
     S32 GetPadPort()
     {
@@ -58,5 +84,8 @@ private:
     zPadAnalogControl analog1;
     zPadAnalogControl analog2;
 };
+
+void zPadsReleaseDebugAndDual();
+void zPadsInit();
 
 #endif

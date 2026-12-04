@@ -28,8 +28,22 @@ enum eGameMode
     eGameMode_Count
 };
 
+enum eGameState
+{
+    eGameState_FirstTime,
+    eGameState_Play,
+    eGameState_LoseChance,
+    eGameState_GameOver,
+    eGameState_GameStats,
+    eGameState_SceneSwitch,
+    eGameState_Dead,
+    eGameState_Exit,
+    eGameState_Count
+};
+
 extern eGameMode gGameMode;
 
+S32 zGameStateGet();
 S32 zGameModeGet();
 eGameOstrich zGameGetOstrich();
 void zGameSetOstrich(eGameOstrich o);
