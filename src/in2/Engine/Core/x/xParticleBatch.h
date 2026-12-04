@@ -28,6 +28,8 @@ public:
 
 #define xPARTICLEBATCHGROUP_CREATE_SYSTEM_NAMED(group, system) (group).create_system((system))
 
+#define xPARTICLEBATCHGROUP_CREATE_SYSTEM(group, system) (group).create_system((system))
+
 void xParticleBatchSceneEnter();
 void xParticleBatchSceneExit();
 void xParticleBatchReset();

@@ -231,9 +231,7 @@ struct ptank_pool__pos_color_size_uv2 : ptank_pool
     void next()
     {
         if (used >= BLOCK_SIZE) {
-            if (valid()) {
-                unlock_block();
-            }
+            if (valid()) unlock_block();
             grab_block(PGT_POS_COLOR_SIZE_UV2);
             if (!valid()) {
                 return;
@@ -245,7 +243,7 @@ struct ptank_pool__pos_color_size_uv2 : ptank_pool
             size = (xVec2*)((U8*)size + stride_size);
             uv = (xVec2*)((U8*)uv + stride_uv);
         }
-        
+
         used++;
     }
 
@@ -269,6 +267,8 @@ struct ptank_pool__pos_color_size_uv2 : ptank_pool
         stride_uv = ls_uv.stride;
     }
 };
+
+#define FPTANK_FIELDS_pos_color_size_uv2(F) F(xVec3, pos) F(xColor, color) F(xVec2, size) F(xVec2, uv)
 
 struct ptank_pool__pos_color_size_rot : ptank_pool
 {
