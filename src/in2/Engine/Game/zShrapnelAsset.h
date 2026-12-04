@@ -1,10 +1,8 @@
 #ifndef ZSHRAPNELASSET_H
 #define ZSHRAPNELASSET_H
 
-#include "types.h"
+#include "xModel.h"
 
-struct xModelInstance;
-struct xVec3;
 struct zFrag;
 struct zFragAsset;
 struct zShrapnelAsset;
@@ -17,6 +15,35 @@ struct zShrapnelAsset
     S32 fassetCount;
     U32 shrapnelID;
     zShrapnelInitCallback initCB;
+};
+
+enum zFragType
+{
+    eFragInactive,
+    eFragGroup,
+    eFragShrapnel,
+    eFragParticle,
+    eFragProjectile,
+    eFragLightning,
+    eFragSound,
+    eFragShockwave,
+    eFragExplosion,
+    eFragDistortion,
+    eFragFire,
+    eFragLight,
+    eFragSmoke,
+    eFragGoo,
+    eFragCount,
+    eFragForceSize = FORCEENUMSIZEINT
+};
+
+struct zFragAsset
+{
+    zFragType type;
+    U32 id;
+    U32 parentID[2];
+    F32 lifetime;
+    F32 delay;
 };
 
 #endif

@@ -22,7 +22,8 @@ enum
     ModelInstance_Render = 0x1,
     ModelInstance_ShareSkeleton = 0x8,
     ModelInstance_ChildTransform = 0x40,
-    ModelInstance_NoRender = 0x400
+    ModelInstance_NoRender = 0x400,
+    ModelInstance_ExternalColor = 0x4000
 };
 
 #define k_MAX_MODEL_LIGHTS 4
