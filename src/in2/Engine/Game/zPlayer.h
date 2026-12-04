@@ -39,6 +39,8 @@ struct zPlayerCheckPoint
 
 struct zPlayer : zEnt
 {
+    static const S32 MAX_EXTRA_SPHERES = 5;
+
     S32 index;
 
     virtual void Init(xEntAsset* asset);
@@ -158,7 +160,7 @@ struct zPlayer : zEnt
     S32 brain_id;
     xVec3 floor_pos;
     xVec3 floor_normal;
-    xSphere extraSpheres[5];
+    xSphere extraSpheres[MAX_EXTRA_SPHERES];
     S32 numExtraSpheres;
     S32 zPlayerFlags;
     F32 collision_underneath_height;

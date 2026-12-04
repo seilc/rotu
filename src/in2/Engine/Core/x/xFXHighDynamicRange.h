@@ -40,7 +40,7 @@ void xFXHighDynamicRangeSetBackgroundDefault(S32 glow, S32 darken, bool apply);
 
 inline bool xFXHighDynamicRangeIsBright() { return HDR_brightening; }
 
-inline void xFXHighDynamicRangeBrighten(bool bright, bool force_change)
+inline void xFXHighDynamicRangeBrighten(bool bright, bool force_change = false)
 {
     if (HDR_brightening != bright || force_change) {
         HDR_brightening = bright;
