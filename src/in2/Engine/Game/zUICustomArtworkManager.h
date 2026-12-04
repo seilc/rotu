@@ -5,12 +5,14 @@
 
 class zUIImage;
 class zUIText;
+struct xIniFile;
 
 class zUICustomArtworkManager : public zUICustom
 {
 public:
     zUICustomArtworkManager(zUI* ui);
 
+    void UnlockAll();
     void LockAll();
 
     virtual void Init();
@@ -18,6 +20,9 @@ public:
     virtual void PreUpdate(F32 dt);
 
 private:
+    void UpdateImages();
+    void AddArtworkIndex(char* buffer, S32 index);
+
     S32 numItems;
     zUIImage** items;
     zUIImage* control;
@@ -34,5 +39,11 @@ private:
 };
 
 extern zUICustomArtworkManager* pUICustomArtworkManager;
+
+void zUIArtworkSetBonusGroups(xIniFile* ini);
+void zUIIncrediblesSetUnlockedBonus(U32 i, bool value);
+bool zUIIncrediblesGetUnlockedBonus(U32 i);
+U32 zUIIncrediblesGet_TOTAL_BONUS();
+void zUIIncrediblesUnlockBonus(U32 groupIdx);
 
 #endif
