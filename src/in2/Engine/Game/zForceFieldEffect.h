@@ -4,8 +4,9 @@
 #include "xColor.h"
 #include "xMath3.h"
 
-struct xVec2;
+struct xIMLockContext;
 struct xModelInstance;
+struct xVec2;
 
 class zForceFieldEffect
 {
@@ -48,7 +49,30 @@ class zForceFieldEffect
     F32 arcEmitRemaining;
     xModelInstance* electricModel;
 
+    void nearest_point_on_shield(xVec3& dest, const xVec3& source);
+    void unit_sphere_calc_vertices(xVec3* verts, S32 rows, S32 cols);
+    void refresh_energy_uv();
+    void refresh_refract_color();
+    void refresh_cell_width_scale();
+    void create_sphere_mesh();
+    void load_energy_raster();
+    void animate_heightmap(F32 dt);
+    void copy_buffers(xIMLockContext& energy_lock, const xVec3* verts, const xColor* colors);
+    void nearest_surface_point(xVec2& loc2, const xVec3& dir);
+    void impact_surface(const xVec2& grid_center, const xVec3& dir, F32 radius, F32 mag, bool depress);
+    void shade_sphere(xVec3* verts, xColor* colors, const xMat4x3&, const xFColor* shieldColor);
+    void Setup();
+    void FadeOutShield();
+    void updateColor(F32 dt);
+    void updateDestroyEffects(F32 dt);
+    void RenderBack();
+    void RenderFront();
+    static S32 sortForceFields(const void* elem1, const void* elem2);
+
 public:
+    static S32 GetSparkSystemID();
+    static S32 GetGlintSystemID();
+    static void SceneSetup();
     void EmitRandomRipple(F32 force);
     static zForceFieldEffect* GetForceField(F32 midHeight, F32 scale, const xVec3& offset, bool initalRipples);
     void FreeForceField();
@@ -56,6 +80,8 @@ public:
     static F32 GetShieldFadeOutTime();
     void Update(F32 dt);
     void DestroyShield(F32 dt, xModelInstance* model);
+    static void RenderAll();
+    void ImpactSimple(const xVec3& loc, F32 force);
     void Impact(const xVec3& loc, F32 radius, F32 amount, bool depress);
 
     void SetShieldColor(const xFColor& color)
