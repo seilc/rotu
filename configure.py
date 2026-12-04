@@ -623,7 +623,7 @@ config.libs = [
             GameObject(NonMatching, "in2/Engine/Game/zCam.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zCameraFly.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zCameraTweak.cpp"),
-            GameObject(NonMatching, "in2/Engine/Game/zCamMarker.cpp"),
+            GameObject(Matching, "in2/Engine/Game/zCamMarker.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zCheat.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zCollGeom.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zCombat.cpp"),
