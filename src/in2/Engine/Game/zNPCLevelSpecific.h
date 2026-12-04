@@ -25,6 +25,13 @@ enum ezGameLevel
 
 extern ezGameLevel gNPCGameLevel;
 
+void zNPCLevelSpecificSetup();
+F32 zNPCLevelSpecificGetBlockChance();
+F32 zNPCLevelSpecificGetRoundRobinTimeOut();
+F32 zNPCLevelSpecificGetShuffleWaitTimer();
+F32 zNPCLevelSpecificGetRunawayWaitTimer();
+F32 zNPCLevelSpecificGetRangerFireTimer();
+F32 zNPCLevelSpecificGetRunawayChance();
 F32 zNPCLevelSpecificGetUpdateDistance();
 F32 zNPCLevelSpecificGetSurrenderDistance();
 bool zNPCLevelSpecificIsIceLevel();
