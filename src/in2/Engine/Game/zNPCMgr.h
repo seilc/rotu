@@ -3,6 +3,9 @@
 
 #include "xRMemData.h"
 #include "xVec3.h"
+#include "zNPCTypes.h"
+
+struct xAnimTable;
 
 namespace zNPC {
 class zNPCCommon;
@@ -11,6 +14,7 @@ class zNPCInstance;
 
 struct zNPCMgr : RyzMemData
 {
+    xAnimTable* CreateAnimTable(en_npctyp);
     zNPC::zNPCInstance* FindNPC(U32 aid);
 };
 

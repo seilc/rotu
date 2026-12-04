@@ -3,7 +3,6 @@
 
 #include "zEnt.h"
 #include "zPlayerAction.h"
-#include "zBrainTypes.h"
 #include "xModelBlur.h"
 #include "zPlayerInput.h"
 #include "xJSP.h"
@@ -136,6 +135,7 @@ struct zPlayer : zEnt
     virtual void SetEnemyIsNear(bool isit);
     virtual void EnemyKilled(zNPC::zNPCCommon* npc);
     virtual void ParseIni();
+    xAnimTable* CreateAnimTable();
     virtual void AddStates(xAnimTable* table);
     virtual void AddTransitions(xAnimTable*);
     virtual bool CollisionResponse(const xVec3& currentDir, const SphereCollisionResults& sceneCollide, xVec3& responseDpos);
@@ -155,7 +155,7 @@ struct zPlayer : zEnt
     xScene* sc;
     xMat4x3 lastmat;
     PlayerStats playStats;
-    eBrainType brain_id;
+    S32 brain_id;
     xVec3 floor_pos;
     xVec3 floor_normal;
     xSphere extraSpheres[5];

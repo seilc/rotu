@@ -32,6 +32,11 @@ enum
     AnimFile_PhysicsYaw = 0x80000
 };
 
+// xAnimEffectCallback cbenum
+#define AnimEffectCB_Start 1
+#define AnimEffectCB_Update 2
+#define AnimEffectCB_End 3
+
 // xAnimState::Flags
 enum exAnimStateFlags
 {
