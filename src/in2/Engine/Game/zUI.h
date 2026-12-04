@@ -60,14 +60,51 @@ public:
     virtual void DoExit();
     virtual void DoInitMotion();
     virtual void DoApplyMotionFrame(const zUIMotionFrame* frame);
-    void HandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID)
+    void HandleEvent(xBase* from, U32 toEvent, const F32* toParam = NULL, xBase* toParamWidget = NULL, U32 toParamWidgetID = 0)
     {
         if (!custom || custom->HandleEvent(from, toEvent, toParam, toParamWidget, toParamWidgetID)) {
             DoHandleEvent(from, toEvent, toParam, toParamWidget, toParamWidgetID);
         }
     }
+
+    void Render() const
+    {
+        if (custom) {
+            if (!custom->PreRender()) {
+                return;
+            }
+        }
+        DoRender();
+        if (custom) {
+            custom->PostRender();
+        }
+    }
+
+    void Update(F32 dt)
+    {
+        if (custom) {
+            custom->PreUpdate(dt);
+        }
+        DoUpdate(dt);
+        if (custom) {
+            custom->PostUpdate(dt);
+        }
+    }
+
+    void Exit()
+    {
+        if (custom) {
+            custom->Exit();
+        }
+        DoExit();
+    }
+
     void Signal(xBase* from, U32 event);
-    void Signal(U32 event) { Signal(this, event); }
+    void Signal(U32 event)
+    {
+        Signal(this, event);
+    }
+
     void AutoMenu(U32 zUIAsset::*item, U32 event);
     virtual void FocusOn();
     virtual void FocusOff();
@@ -86,5 +123,11 @@ private:
 S32 zUIGetPadPortInitiatedPause();
 void zUI_Init(zUI* text, zUIAsset* asset);
 void* zUIAllocStaticMemory(U32 size);
+
+typedef void* (*zUICustomStaticAllocator)(U32, void*);
+typedef void (*zUICustomSignalHandler)(zUI*, U32, U32, const F32*, xBase*, U32, void*);
+
+void zUISetCustomStaticAllocator(zUICustomStaticAllocator allocator, void* user);
+void zUISetCustomSignalHandler(zUICustomSignalHandler handler, void* user);
 
 #endif

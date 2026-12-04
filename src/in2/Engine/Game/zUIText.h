@@ -28,4 +28,6 @@ private:
     bool clearLayoutCache;
 };
 
+void zUIText_Init(xBase& data, xDynAsset& asset, size_t);
+
 #endif
