@@ -77,6 +77,7 @@ typedef enum _xCollsIdx
 #define k_HIT_CALC_TOHIT ((U32)(1 << 10))
 #define k_HIT_CALC_HDNG ((U32)(1 << 12))
 #define k_HIT_CALC_TRI ((U32)(1 << 13))
+#define k_HIT_CALC_ALL ((U32)0x1F00)
 
 xCollsIdx xCollideGetCollsIdx(const xCollis* coll, const xVec3* tohit, const xMat3x3* mat);
 U32 xSphereHitsSphere(const xSphere* a, const xSphere* b, xCollis* coll);
