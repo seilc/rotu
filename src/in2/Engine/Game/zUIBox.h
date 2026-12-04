@@ -2,11 +2,18 @@
 #define ZUIBOX_H
 
 #include "zUI.h"
+#include "zUIBoxAsset.h"
 #include "xTextureManager.h"
 
 class zUIBox : public zUI
 {
 public:
+    zUIBoxAsset* GetAsset() const { return (zUIBoxAsset*)zUI::GetAsset(); }
+
+    virtual U32 GetSortKey() const { return GetAsset()->id; }
+
+    void SetTexture(S32 part, U32 id, bool clearPrev = false) { textures[part].Reference(id, clearPrev); }
+
     virtual void DoInit();
     virtual void DoReset();
     virtual void DoResetMotion();
@@ -23,5 +30,6 @@ private:
 };
 
 void zUIBox_Init(xBase& data, xDynAsset& asset, size_t);
+void zUIBox_Init(zUIBox* uibox, zUIBoxAsset* asset);
 
 #endif

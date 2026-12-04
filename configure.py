@@ -691,7 +691,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Game/zTrainCar.cpp"),
             GameObject(Matching, "in2/Engine/Game/zTransient.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zUI.cpp"),
-            GameObject(NonMatching, "in2/Engine/Game/zUIBox.cpp"),
+            GameObject(Matching, "in2/Engine/Game/zUIBox.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zUIImage.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zUIMgr.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zUIModel.cpp"),
