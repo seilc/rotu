@@ -10,6 +10,8 @@ public:
 
     bool GetMRIMasterCheat();
     bool GetFROMasterCheat();
+    void PowerUpMRIAdd(U32);
+    void PowerUpFROAdd(U32);
     void SetPowerUps();
     void SetHealthBars();
     void SetMRIMasterCheat(bool);

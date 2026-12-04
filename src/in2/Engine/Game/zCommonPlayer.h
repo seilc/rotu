@@ -36,7 +36,12 @@ public:
     zCommonPlayer();
     F32 GetHealthPercentage();
     bool IsSneaking() const;
+    U32 GetExperiencePoints() { return expPoints; }
+    void GiveExperiencePoints(U32 points);
     S32 GetAvailableUpgradePoints();
+    U32 GetNukes() { return nukes; }
+    U32 GetNukeCapacity() { return powerUpTbl[ezCommonPlayerUpgradeType_NukeCnt] + 1; }
+    void GiveNuke(U32 num);
 
     virtual void Init(xEntAsset* asset);
     virtual void BoundUpdate(xVec3* _pos);
@@ -94,7 +99,16 @@ public:
     zPlayerActionManager actionManager;
 
 private:
-    U8 unkE3C[0x4F4];
+    U8 unkE3C[0x310];
+
+protected:
+    U32 powerUpTbl[5];
+
+private:
+    U32 expPoints;
+    U32 expPointsToUpgrade;
+    U32 nukes;
+    U8 unk116C[0x1C4];
 };
 
 extern F32 CENTER_OF_MASS_HEIGHT;

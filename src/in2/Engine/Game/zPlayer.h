@@ -133,8 +133,11 @@ struct zPlayer : zEnt
     void MakeHumanPlayer(zPad*, bool);
     void MakeHumanPlayerPort(S32, bool);
     bool IsUsingLeftHUD();
+    bool IsUsingRightHUD() { return !IsUsingLeftHUD(); }
     void Portaling(U32);
 
+    static void GiveGalleryPickupPoints(S32);
+    static S32 GetGalleryPickupPoints();
     static void ClearGalleryPickupPoints() { galleryPickupPoints = 0; }
     static void SwitchedNavmeshes();
 
