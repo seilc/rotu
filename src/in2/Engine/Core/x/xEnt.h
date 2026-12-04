@@ -265,6 +265,12 @@ void xEntReset(xEnt* ent);
 void xEntReset(xEnt* ent, const xVec3& pos, const xVec3& ang);
 void xEntLoadModelFromDisk(xEnt* ent, const char* filename, xMemPool*); // UNUSED
 xModelInstance* xEntLoadModel(xEnt* ent, RpAtomic* imodel, xModelInstance* reuseInstance);
+
+inline xModelInstance* xEntLoadModel(xEnt* ent, RpAtomic* imodel)
+{
+    return xEntLoadModel(ent, imodel, NULL);
+}
+
 void xEntSetupPipeline(xModelInstance* model);
 void xEntSetupPipeline(xSurface* surf, RpAtomic* model);
 void xEntRestorePipeline(xModelInstance* model);
