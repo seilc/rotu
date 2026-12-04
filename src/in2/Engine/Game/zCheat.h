@@ -1,6 +1,8 @@
 #ifndef ZCHEAT_H
 #define ZCHEAT_H
 
+#include "types.h"
+
 struct zCheats
 {
     bool halfDamage : 1;
@@ -30,6 +32,11 @@ enum zCheatStatus
 
 extern zCheats gCheats;
 
+void zCheatInit();
+void zCheatRemoveAll();
+void zCheatReset();
+void zCheatUpdate(F32 dt);
+F32 zCheatGetHeadScale();
 zCheatStatus zCheatProcess(const char* name);
 
 #endif

@@ -18,6 +18,8 @@ public:
     eUMBossStage currentStage;
 };
 
+void zNPCBossUnderminerDrill_KillMe();
+
 extern zNPCBossUnderminerDrill* boss;
 
 #endif
