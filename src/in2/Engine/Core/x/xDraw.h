@@ -10,7 +10,7 @@ inline void xDrawSetColor(U8 r, U8 g, U8 b, U8 a = 255) {}
 inline void xDrawLine(const xVec3* a, const xVec3* b) {}
 inline void xDrawArrow(const xVec3* from, const xVec3* dir, bool asRay, F32 length) {}
 inline void xDrawSphere(const xSphere* sph, U32 flags) {}
-inline void xDrawSphere(const xVec3* center, F32 r, U32 flags) {}
+inline void xDrawSphere(const xVec3* center, F32 r, U32 flags = 0xC0006) {}
 inline void xDrawCard(RwRaster* raster, const xFRect& src_rect, const xFRect& dst_rect, bool zwrite) {}
 
 S32 Im2DRenderQuad(F32 x1, F32 y1, F32 x2, F32 y2, F32 z, F32 recipCamZ, F32 uvOffset);
