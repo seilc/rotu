@@ -3,6 +3,8 @@
 
 #include "types.h"
 
+typedef struct _xCounter xCounter;
+
 enum ePauseType
 {
     PAUSE_NORMAL,
@@ -14,7 +16,15 @@ enum ePauseType
 
 bool zUIIncrediblesIsSceneCompleted(S32 idx);
 bool zUIIncrediblesAdvanceStage();
+void zUIIncrediblesResetGame();
+void zUIIncrediblesWarp(xCounter* counter);
+void zUIIncrediblesWarpDirect(U32 sceneIndex);
+void zUIIncrediblesWarp(U32 sceneCode);
+void zUIIncrediblesHitCheckPoint();
+void zUIIncrediblesPlayedMovie(S32 index);
+void zUIIncrediblesOpenBonus(S32 index);
 ePauseType zUIIncrediblesGetPauseType();
+void zUIIncrediblesSetPauseType(ePauseType type);
 U32 zUIIncrediblesGetGameProgress();
 U32 zUIIncrediblesGetAutoSaveStage();
 

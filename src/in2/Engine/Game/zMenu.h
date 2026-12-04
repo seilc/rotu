@@ -5,5 +5,6 @@
 
 S32 zMenuRunning();
 void zMenuPause(bool bPause);
+void zMenuAllowAtract(bool allowAttract);
 
 #endif

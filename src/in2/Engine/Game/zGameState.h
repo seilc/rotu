@@ -54,6 +54,7 @@ S32 zGameStateGet();
 S32 zGameModeGet();
 eGameOstrich zGameGetOstrich();
 void zGameSetOstrich(eGameOstrich o);
+void zGameStateSwitchEvent(S32 event);
 void zGameStateSwitch(S32 theNewState);
 void zGameModeSwitch(eGameMode modeNew);
 

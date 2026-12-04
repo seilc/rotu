@@ -83,6 +83,11 @@ extern zVarEntry zVarEntryTable[];
 extern S32 bad_card_needed;
 extern S32 bad_card_available;
 
+U32 zVarEntryCB_SndMode(void* = NULL);
+U32 zVarEntryCB_SndMusicVol(void* = NULL);
+U32 zVarEntryCB_SndFXVol(void* = NULL);
+U32 zVarEntryCB_VibrationOnP1(void*);
+U32 zVarEntryCB_VibrationOnP2(void*);
 U32 zVarEntryCB_SubtitlesOn(void*);
 
 #endif

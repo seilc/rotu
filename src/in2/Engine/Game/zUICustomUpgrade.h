@@ -43,5 +43,6 @@ private:
 extern zUICustomUpgrade* pUICustomUpgradeManager;
 
 bool zUICustomUpgradeScreenSwapEventsHack();
+void zUICustomUpgradeScreenSwapEventsSetHack(bool);
 
 #endif

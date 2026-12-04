@@ -10,8 +10,12 @@ public:
 
     bool GetMRIMasterCheat();
     bool GetFROMasterCheat();
+    void SetPowerUps();
+    void SetHealthBars();
     void SetMRIMasterCheat(bool);
     void SetFROMasterCheat(bool);
+    void CheckExpPointsPly1(S32);
+    void CheckExpPointsPly2(S32);
     void ClearExpPointsTextPly1();
     void ClearExpPointsTextPly2();
     void PressToUpgradeMRI(bool);

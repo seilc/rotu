@@ -8,6 +8,8 @@
 #include "zEnv.h"
 #include "xDynAsset.h"
 
+struct zPlayerCheckPoint;
+
 struct zSceneParameters : xDynAsset
 {
     U32 idle03ExtraCount;
@@ -74,5 +76,14 @@ void zSceneResetScreenAdj();
 U32 zScene_ScreenAdjustMode();
 void zSceneRender();
 void zSceneSetLastSceneID(U32 value);
+void zSceneReset();
+void zSceneStoreCheckPoint(zPlayerCheckPoint* checkPoints, U32 initialCameraID);
+void zSceneEnableScreenAdj(U32 enable);
+void zSceneSetOldScreenAdj();
+
+inline void zSceneEnableDrawing(zScene* s, bool enabled)
+{
+    s->enableDrawing = enabled;
+}
 
 #endif
