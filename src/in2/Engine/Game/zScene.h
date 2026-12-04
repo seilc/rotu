@@ -57,14 +57,22 @@ extern zEnv* gCurEnv;
 
 bool zSceneIsLoadingPackFile();
 void zSceneSwitch(zPortal* p, S32 forceSameScene, bool sameScene, S32 playerNum);
+void zSceneSave(zScene* ent);
+void zSceneLoad(zScene* ent);
+void zSceneUpdate(F32 elapsedSec);
 void zSceneObjHashtableAdd(U32 id, xBase* base);
 xBase* zSceneFindObject(U32 gameID);
 bool zSceneUpdateAsset(xBase& sceneObject, void* asset, U32 assetSize); // UNUSED
 const char* zSceneGetName(xBase* b);
+const char* zSceneGetLevelName(U32 sceneID);
+U32 zSceneGetLevelIndex();
+U32 zSceneCalcProgress();
 void zSceneForAllBase(zSceneCallback func, S32 baseType, void* data = NULL);
 void zScene_ScreenAdjustMode_SetMenuOffset();
 bool zScene_ScreenAdjustMode_WasAdjusted();
 void zSceneResetScreenAdj();
 U32 zScene_ScreenAdjustMode();
+void zSceneRender();
+void zSceneSetLastSceneID(U32 value);
 
 #endif

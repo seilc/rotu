@@ -41,11 +41,20 @@ enum eGameState
     eGameState_Count
 };
 
+enum eTitleState
+{
+    eTitleState_Start,
+    eTitleState_Attract,
+    eTitleState_Count
+};
+
 extern eGameMode gGameMode;
 
 S32 zGameStateGet();
 S32 zGameModeGet();
 eGameOstrich zGameGetOstrich();
 void zGameSetOstrich(eGameOstrich o);
+void zGameStateSwitch(S32 theNewState);
+void zGameModeSwitch(eGameMode modeNew);
 
 #endif

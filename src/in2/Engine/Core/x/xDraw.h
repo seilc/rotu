@@ -4,7 +4,10 @@
 #include "xColor.h"
 #include "xMath2.h"
 #include "xMath3.h"
+#include "iDraw.h"
 
+inline void xDrawBegin() { iDrawBegin(); }
+inline void xDrawEnd() { iDrawEnd(); }
 inline void xDrawSetColor(xColor color) {}
 inline void xDrawSetColor(U8 r, U8 g, U8 b, U8 a = 255) {}
 inline void xDrawLine(const xVec3* a, const xVec3* b) {}

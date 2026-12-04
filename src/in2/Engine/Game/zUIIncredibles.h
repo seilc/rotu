@@ -15,5 +15,6 @@ enum ePauseType
 bool zUIIncrediblesAdvanceStage();
 ePauseType zUIIncrediblesGetPauseType();
 U32 zUIIncrediblesGetGameProgress();
+U32 zUIIncrediblesGetAutoSaveStage();
 
 #endif

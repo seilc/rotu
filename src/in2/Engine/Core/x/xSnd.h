@@ -151,6 +151,16 @@ struct xSndGlobals
 
 extern xSndGlobals gSnd;
 
+inline void xSndSetListenerData(xSndListener listenerType, const xMat4x3* pMat, const xVec3& velocity)
+{
+    gSnd.listenerMat[listenerType] = *pMat;
+    if (velocity.length2() >= xsqr(xSndGlobals::speedOfSound)) {
+        gSnd.listenerVel[listenerType] = xVec3::m_Null;
+    } else {
+        gSnd.listenerVel[listenerType] = velocity;
+    }
+}
+
 inline void xSndSelectListenerMode(xSndListener listenerMode)
 {
     gSnd.listenerMode = listenerMode;
