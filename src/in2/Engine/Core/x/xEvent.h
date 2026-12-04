@@ -25,7 +25,7 @@ inline void zEntEvent(xBase* to, U32 toEvent)
 
 void zEntEvent(xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
 
-inline void zEntEvent(xBase* to, U32 toEvent, F32 toParam0, F32 toParam1, F32 toParam2, F32 toParam3)
+inline void zEntEvent(xBase* to, U32 toEvent, F32 toParam0, F32 toParam1 = 0.0f, F32 toParam2 = 0.0f, F32 toParam3 = 0.0f)
 {
     F32 toParam[4];
     toParam[0] = toParam0;
