@@ -217,7 +217,7 @@ extern U32 gxAnimUseGrowAlloc;
 
 void xAnimInit();
 void xAnimTempTransitionInit(U32 count);
-xAnimTransition* xAnimTempTransitionAlloc(const xAnimTransition* source);
+xAnimTransition* xAnimTempTransitionAlloc(const xAnimTransition* source = NULL);
 void xAnimTempTransitionFree(xAnimTransition* tran);
 void xAnimTempStateInit(U32 count);
 xAnimState* xAnimTempStateAlloc(const xAnimState* source);

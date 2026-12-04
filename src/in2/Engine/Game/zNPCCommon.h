@@ -56,6 +56,8 @@ public:
     void SetRandomAnimSpeed(F32 inMin, F32 inMax);
     void SetRandomAnimSpeedAndTime(F32 inMin, F32 inMax);
     void SetRandomAnimTime();
+    bool ShieldHasEnergyToDeploy();
+    void TellTargetAboutUs();
     ezNPCRumbleType GetGenericRumbleType();
     void StartRumble(ezNPCRumbleType type, xVec3* pos);
 
@@ -88,8 +90,8 @@ public:
     virtual void VisibilityCullCleanup();
     virtual const char* get_type_name() const;
     virtual bool HasBlockAbility();
-    virtual bool HasDodgeAbility();
-    virtual bool HasJumpAbility();
+    virtual bool HasDodgeAbility() { return canDodge; }
+    virtual bool HasJumpAbility() { return canJump; }
     virtual bool CanTakeDamage();
     virtual bool CanBeInterruptedForIncidental();
     virtual F32 GetAIHelperHintSafeDistance();
@@ -161,7 +163,10 @@ public:
     virtual F32 GetMeshCircleRadius();
     virtual U8 get_target_priority() const;
     virtual zCombatDamageInfo* GetCurrentCombatInfo() const;
-    virtual void SetCurrentCombatInfo(zCombatDamageInfo* info);
+    virtual void SetCurrentCombatInfo(zCombatDamageInfo* info)
+    {
+        currentCombatInfo = *info;
+    }
     virtual ezBlockDir GetBlockDirection() const;
     virtual void SetProjectileExtControl(bool);
     virtual F32 GetScreenBlockTolerance();

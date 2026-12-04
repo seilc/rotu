@@ -111,6 +111,7 @@
 #define HASH_MissionSelect                      0x1C45CD0C // xStrHash("MissionSelect")
 #define HASH_MRI_PLYR                           0x11ED2FA4 // xStrHash("MRI_PLYR")
 #define HASH_None                               0x0A887D30 // xStrHash("None")
+#define HASH_NPC                                0x001495F1 // xStrHash("NPC")
 #define HASH_NumberScroller                     0x07C88EA3 // xStrHash("NumberScroller")
 #define HASH_palm_clump_new_ft                  0xEC78B2F6 // xStrHash("palm_clump_new_ft")
 #define HASH_palmtree_a_new_ft                  0x2A2E82AE // xStrHash("palmtree_a_new_ft")
