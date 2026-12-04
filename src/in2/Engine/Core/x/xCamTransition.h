@@ -27,6 +27,7 @@ public:
     void GetParams(xCamTransitionParams& params);
     void Start();
     void Completed(bool sendCompletionEvents);
+    bool IsActive() { return mActive; }
     xCamBias* BlendBias() { return mCamBlendBias; }
 
 private:

@@ -88,7 +88,7 @@ struct zPlayer : zEnt
 
     zPlayerCheckPoint& GetCheckPoint() { return checkPoint; }
 
-    virtual void SetCamera();
+    virtual void SetCamera() {}
     virtual void RenderEffects();
     virtual void SetJump(zJump* new_jump);
     virtual U32 JumpCheck() const;
@@ -100,7 +100,7 @@ struct zPlayer : zEnt
 
     bool IsFloorColliding() const { return Get_floor_collision() && CollisionOn(); }
 
-    virtual const xVec3* GetFloorPosition() const;
+    virtual const xVec3* GetFloorPosition() const { return &floor_pos; }
     virtual const char** GetBoneNames() const;
     virtual bool IsVisible() const;
     virtual void RenderTransparent(F32 alpha);
@@ -150,6 +150,8 @@ struct zPlayer : zEnt
     bool Get_floor_collision() const { return (zPlayerFlags >> 1) & 0x1; }
 
     bool Get_collisionOn() const { return (zPlayerFlags >> 3) & 0x1; }
+
+    bool IsCheating() const { return cheatMode; }
 
     zPad* GetPad()
     {
@@ -215,7 +217,7 @@ protected:
     U32 controlOff;
     U32 controlOnEvent;
     zPlayerCheckPoint checkPoint;
-    U8 cheatMode;
+    bool cheatMode;
     zPlayerInput playerInput;
     xVec3 lastDeltaPos;
     F32 update_dt;
