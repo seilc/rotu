@@ -46,7 +46,7 @@ void zShowerParticle::Setup(const ConfigType* cfg, xLightKit* lightKit)
 {
     config = cfg;
 
-    RpAtomic* iModel = xModelFindAtomic(config->modelID, NULL);
+    RpAtomic* iModel = xModelFindAtomic(config->modelID);
     if (iModel) {
         model = xModelInstanceAlloc(iModel, NULL, 0, 0, NULL);
         model->modelID = config->modelID;

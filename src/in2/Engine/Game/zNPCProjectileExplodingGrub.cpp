@@ -177,7 +177,7 @@ bool zNPCProjectileExplodingGrub::Setup(void* configData)
     owner = config->owner;
 
     if (!bugModel) {
-        RpAtomic* data = xModelFindAtomic(EGRUB_BUG_MODEL_ID, NULL);
+        RpAtomic* data = xModelFindAtomic(EGRUB_BUG_MODEL_ID);
         if (!data) {
             return false;
         }
