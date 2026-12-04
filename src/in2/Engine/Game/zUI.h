@@ -43,7 +43,7 @@ public:
     bool restoreFocus;
 
     zUIAsset* GetAsset() const { return (zUIAsset*)asset; }
-    
+
     virtual U32 GetSortKey() const = 0;
     virtual bool Blends() const;
     virtual bool IsUIText() { return false; }
@@ -60,6 +60,28 @@ public:
     virtual void DoExit();
     virtual void DoInitMotion();
     virtual void DoApplyMotionFrame(const zUIMotionFrame* frame);
+
+    void Init()
+    {
+        DoInit();
+        if (custom)
+            custom->Init();
+    }
+
+    void Reset()
+    {
+        DoReset();
+        if (custom)
+            custom->Reset();
+    }
+
+    void ResetMotion()
+    {
+        DoResetMotion();
+        if (custom)
+            custom->ResetMotion();
+    }
+
     void HandleEvent(xBase* from, U32 toEvent, const F32* toParam = NULL, xBase* toParamWidget = NULL, U32 toParamWidgetID = 0)
     {
         if (!custom || custom->HandleEvent(from, toEvent, toParam, toParamWidget, toParamWidgetID)) {
@@ -105,6 +127,30 @@ public:
         Signal(this, event);
     }
 
+    void InitMotion()
+    {
+        if (custom)
+            custom->PreInitMotion();
+        DoInitMotion();
+        if (custom)
+            custom->PostInitMotion();
+    }
+
+    void ApplyMotionFrame(const zUIMotionFrame* frame)
+    {
+        if (custom) {
+            zUIMotionFrame newFrame = *frame;
+            custom->PreApplyMotionFrame(&newFrame);
+            DoApplyMotionFrame(&newFrame);
+            custom->PostApplyMotionFrame(&newFrame);
+        } else
+            DoApplyMotionFrame(frame);
+    }
+
+    void StopMotion();
+    void RunMotion(zUIMotionAsset* asset, bool loop, bool reset);
+    F32 CalcAcceleratedDistance(F32, F32 totalDistance, F32 startTime, F32 endTime, F32 accelTime, F32 decelTime);
+    void ApplyMotion();
     void AutoMenu(U32 zUIAsset::*item, U32 event);
     virtual void FocusOn();
     virtual void FocusOff();
@@ -113,6 +159,9 @@ public:
     virtual void Visible();
     virtual void Invisible();
 
+    static bool bAllowInput;
+    static bool bAllowSelectInput;
+
 private:
     zUIMotionAsset* motion;
     F32 motionTime;
@@ -120,6 +169,9 @@ private:
     bool motionLoop;
 };
 
+void zUISetActivePlayersAtInitiatedPause(S32 value);
+S32 zUIGetActivePlayersAtInitiatedPause();
+void zUISetPadPortInitiatedPause(S32 port);
 S32 zUIGetPadPortInitiatedPause();
 void zUI_Init(zUI* text, zUIAsset* asset);
 void* zUIAllocStaticMemory(U32 size);

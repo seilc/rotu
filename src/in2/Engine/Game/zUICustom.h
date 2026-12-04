@@ -37,6 +37,7 @@ protected:
     zUI* ui;
 };
 
+zUICustom* zUICustomAllocate(U32 hashID, zUI* ui);
 void zSendUIEvent(const char* widgetName, U32 event);
 
 #endif
