@@ -681,7 +681,7 @@ config.libs = [
             GameObject(NonMatching, "in2/Engine/Game/zSaveLoad.cpp"),
             GameObject(NonMatching, "in2/Engine/Game/zScene.cpp"),
             GameObject(Matching, "in2/Engine/Game/zScript.cpp"),
-            GameObject(NonMatching, "in2/Engine/Game/zShrapnel.cpp"),
+            GameObject(Matching, "in2/Engine/Game/zShrapnel.cpp"),
             GameObject(Matching, "in2/Engine/Game/zSlideCamera.cpp"),
             GameObject(Matching, "in2/Engine/Game/zSurface.cpp"),
             GameObject(Matching, "in2/Engine/Game/zSymbol.cpp"),
