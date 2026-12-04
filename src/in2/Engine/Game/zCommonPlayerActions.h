@@ -3,6 +3,7 @@
 
 #include "zCombatAttack.h"
 #include "zCommonPlayer.h"
+#include "zInteraction.h"
 
 enum ezCommonPlayerActions
 {
@@ -341,6 +342,12 @@ public:
     PLAYER_ACTION_STATE_CHECK(zPlayerDefeated, StandUpCheck)
     PLAYER_ACTION_STATE_CHECK(zPlayerDefeated, WalkOnCheck)
     PLAYER_ACTION_CHECK(zPlayerDefeated, EndCB)
+
+protected:
+    F32 recoverTimer;
+    F32 switchTimer;
+    bool canStandUp;
+    bool waitingForWalkOn;
 };
 
 class zPlayerCheat : public zPlayerAction
@@ -399,6 +406,40 @@ public:
     virtual void End();
 
     PLAYER_ACTION_DEST_CHECK(zPlayerNuke, NukeCheck)
+};
+
+class zPlayerInteraction : public zPlayerAction
+{
+public:
+    virtual void Begin();
+    virtual void End();
+
+    PLAYER_ACTION_STATE_CHECK(zPlayerInteraction, NotInteractingCheck)
+    U32 StartCheck(zInteractionType type);
+};
+
+class zPlayerSwitchLever : public zPlayerInteraction
+{
+public:
+    zPlayerSwitchLever(F32 switchTime) : switchTime(switchTime) {}
+
+    virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
+    virtual U32 GetID() { return ezCommonPlayerActions_SwitchLever; }
+    virtual void AddStates(xAnimTable* table);
+    virtual void AddInternalTransitions(xAnimTable* table);
+    virtual void AddActionTransitions(xAnimTable* table);
+    virtual void Update(F32 dt);
+    virtual void Begin();
+    virtual void End();
+
+    PLAYER_ACTION_CHECK(zPlayerSwitchLever, LandCB)
+    U32 TurnCheck(zSwitchLeverState state);
+    PLAYER_ACTION_DEST_CHECK(zPlayerSwitchLever, TurnOffCheck)
+    PLAYER_ACTION_DEST_CHECK(zPlayerSwitchLever, TurnOnCheck)
+
+protected:
+    F32 switchTime;
+    bool started;
 };
 
 extern F32 zPlayerDodge_delay;

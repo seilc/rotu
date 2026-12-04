@@ -11,6 +11,7 @@ struct xBase;
 struct xDynAsset;
 struct xEntAsset;
 struct xScene;
+struct zCommonPlayer;
 
 namespace zNPC {
 class zNPCCommon;
@@ -40,6 +41,7 @@ struct zSurroundedBy
 };
 
 zNPCMgr* zNPCMgrSelf();
+void zNPCMgr_PlayerDefeated(zCommonPlayer* player);
 void zNPCMgr_findRumbles();
 st_XORDEREDARRAY* zNPCMgr_GetNPCList();
 void zNPCMgr_Startup();

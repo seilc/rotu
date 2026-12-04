@@ -32,6 +32,8 @@ public:
     void SetHealthRatioFRO(F32, bool, bool);
     void SetExpPointsTextPLY1(const char*);
     void SetExpPointsTextPLY2(const char*);
+    void PlayerEnterDefeated();
+    void PlayerExitDefeated();
     bool IsPlayerHUDInState(S32 state);
 
     bool IsHUDOn() const
