@@ -82,7 +82,40 @@ struct ptank_pool__color_mat : ptank_pool
     xMat4x3* mat;
     RwInt32 stride_color;
     RwInt32 stride_mat;
+
+    void next()
+    {
+        if (used >= BLOCK_SIZE) {
+            if (valid()) unlock_block();
+            grab_block(PGT_COLOR_MAT);
+            if (!valid()) {
+                return;
+            }
+            lock_block();
+        } else {
+            color = (xColor*)((U8*)color + stride_color);
+            mat = (xMat4x3*)((U8*)mat + stride_mat);
+        }
+
+        used++;
+    }
+
+    void lock_block()
+    {
+        used = 0;
+
+        RpPTankLockStruct ls_color, ls_mat;
+        RpPTankAtomicLock(ptank, &ls_color, rpPTANKLFLAGCOLOR, rpPTANKLOCKWRITE);
+        RpPTankAtomicLock(ptank, &ls_mat, rpPTANKLFLAGMATRIX, rpPTANKLOCKWRITE);
+
+        color = (xColor*)ls_color.data;
+        mat = (xMat4x3*)ls_mat.data;
+        stride_color = ls_color.stride;
+        stride_mat = ls_mat.stride;
+    }
 };
+
+#define FPTANK_FIELDS_color_mat(F) F(xColor, color) F(xMat4x3, mat)
 
 struct ptank_pool__color_mat_uv2 : ptank_pool
 {
