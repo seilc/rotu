@@ -183,6 +183,8 @@
 #define HASH_snow_drift_mm                      0x86770A6E // xStrHash("snow_drift_mm")
 #define HASH_snowflakes                         0x97FB0169 // xStrHash("snowflakes")
 #define HASH_SoundMode                          0x4EA72AAA // xStrHash("SoundMode")
+#define HASH_spark_single2                      0xE2F60F70 // xStrHash("spark_single2")
+#define HASH_spark_single2_tail                 0x5FB8092B // xStrHash("spark_single2_tail")
 #define HASH_spark_single_muzzle                0x24308662 // xStrHash("spark_single_muzzle")
 #define HASH_Static                             0x573021CA // xStrHash("Static")
 #define HASH_StatsManager                       0x8A36AD7E // xStrHash("StatsManager")

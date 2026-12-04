@@ -24,6 +24,13 @@ struct lightInfo
 
 struct zSparkEmitterAsset : xDynAsset
 {
+    // flags
+    enum
+    {
+        FLAG_INITIALLY_ON = 0x1,
+        FLAG_USE_LIGHT = 0x2
+    };
+
     F32 update_distance;
     U32 texture;
     U32 flags;
