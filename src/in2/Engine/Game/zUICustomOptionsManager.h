@@ -34,4 +34,7 @@ protected:
 extern bool inOverlayScreen;
 extern F32 inOverlayScreenExitTimer;
 
+bool zUICustomOptionsScreenIsInSystemMessage();
+void zUICustomOptionsScreenAdjust(bool value);
+
 #endif

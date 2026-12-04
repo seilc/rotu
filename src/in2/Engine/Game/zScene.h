@@ -61,6 +61,9 @@ xBase* zSceneFindObject(U32 gameID);
 bool zSceneUpdateAsset(xBase& sceneObject, void* asset, U32 assetSize); // UNUSED
 const char* zSceneGetName(xBase* b);
 void zSceneForAllBase(zSceneCallback func, S32 baseType, void* data);
+void zScene_ScreenAdjustMode_SetMenuOffset();
+bool zScene_ScreenAdjustMode_WasAdjusted();
+void zSceneResetScreenAdj();
 U32 zScene_ScreenAdjustMode();
 
 #endif
