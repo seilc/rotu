@@ -140,7 +140,7 @@ void zNPCProjectileExplodingGrub::Update(F32 dt)
             xMat4x3 shadowMat;
             xMat4x3Copy(&shadowMat, (xMat4x3*)bugModel->Mat);
             shadowMat.pos.AddScale(((xMat4x3*)bugModel->Mat)->at, EGRUB_SHADOW_OFFSET);
-            xShadowSimple_Add(&simpShadow, &shadowMat, 0.5f, 1.0f);
+            xShadowSimple_Add(&simpShadow, &shadowMat, 0.5f);
         }
     }
 }
@@ -264,7 +264,7 @@ void zNPCProjectileExplodingGrub::Collide(const xVec3& dpos, F32)
         return;
     }
 
-    if (xSweptSphereToNPC(&sws, xglobals->sceneCur, owner, k_XENT_COLLTYPE_PC, 0)) {
+    if (xSweptSphereToNPC(&sws, xglobals->sceneCur, owner, k_XENT_COLLTYPE_PC)) {
         xSweptSphereGetResults(&sws);
         if (((zNPC::zNPCCommon*)sws.optr)->GetNPCType() == eNPCType_Scientist) {
             Explode(true, (xEnt*)sws.optr);

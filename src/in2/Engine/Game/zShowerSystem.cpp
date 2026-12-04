@@ -130,7 +130,7 @@ void zShowerParticle::Update(particle_list& list, xEnt* owner, zShowerCBInterfac
         }
 
         F32 shadowRadius = config->radius * MIN(1.0f, time * speed / Y_HEIGHT_SHIFT);
-        xShadowSimple_Add(&shadow, (xMat4x3*)model->Mat, shadowRadius, 1.0f);
+        xShadowSimple_Add(&shadow, (xMat4x3*)model->Mat, shadowRadius);
 
         xVec3Copy((xVec3*)&model->Mat->pos, &end);
 
