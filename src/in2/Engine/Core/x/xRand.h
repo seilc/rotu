@@ -59,6 +59,16 @@ inline F32 xrand_RandomFloatRange(F32 fMin, F32 fMax)
     return fRandUnitFloat * fMax + (1.0f - fRandUnitFloat) * fMin;
 }
 
+inline F32 xrand_RandomBipolarUnitFloatWithGap(F32 fPosGap)
+{
+    F32 fTemp = 2.0f * fPosGap;
+    F32 fRand = xrand_RandomFloatRange(fTemp - 1.0f, 1.0f);
+    if (fRand < fPosGap)
+        fRand -= fTemp;
+
+    return fRand;
+}
+
 inline U32 xrand_RandomChoice(U32 nChoice)
 {
     return (nChoice * xrand_RandomInt16()) / 0x10000;

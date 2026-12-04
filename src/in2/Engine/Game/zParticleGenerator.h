@@ -46,6 +46,9 @@ public:
     virtual relative_ordering* get_ordering(S32& size, S32) { size = 0; return NULL; }
     virtual S32 get_asset_size() const = 0;
 
+    template <class T>
+    inline void update_generators(F32 dt);
+
     zParticleSystem(S32 type, S32 need) : type(type), need(need) {}
 };
 
@@ -53,14 +56,21 @@ public:
 
 struct zParticleGenerator : xBase
 {
+    // flags
+    enum
+    {
+        FLAG_ON = 0x1,
+        FLAG_RUNNING = 0x2
+    };
+
     zParticleAsset* asset;
     S32 flags;
     F32 lifetime;
 
     void create(zParticleSystem&, zParticleAsset& asset);
     virtual void reset();
-    virtual void activate(xEnt*);
-    virtual void deactivate(xEnt*);
+    virtual void activate(xEnt* = NULL);
+    virtual void deactivate(xEnt* = NULL);
     virtual bool cullUpdate();
     virtual void pause();
     virtual void resume();
@@ -69,5 +79,37 @@ struct zParticleGenerator : xBase
     static xEnt* get_attach_entity(const zParticleAsset& asset);
     static void perturb_dir(xVec3& dir, F32 angle);
 };
+
+template <class T>
+inline void zParticleSystem::update_generators(F32 dt)
+{
+    T** it = (T**)generators, **end_it = it + generators_size;
+    for (; it != end_it; it++) {
+        T& gen = **it;
+        if (!(gen.flags & gen.FLAG_ON)) {
+            continue;
+        }
+
+        bool cullUpdate = gen.cullUpdate();
+        S32 isRunning = gen.flags & gen.FLAG_RUNNING;
+
+        if (gen.lifetime > 0.0f) {
+            gen.lifetime -= dt;
+            if (gen.lifetime <= 0.0f) {
+                gen.deactivate(NULL);
+                continue;
+            }
+        }
+
+        if (cullUpdate && isRunning)
+            gen.pause();
+        else if (!cullUpdate && !isRunning)
+            gen.resume();
+
+        if (gen.flags & gen.FLAG_RUNNING) {
+            gen.update(dt);
+        }
+    }
+}
 
 #endif
