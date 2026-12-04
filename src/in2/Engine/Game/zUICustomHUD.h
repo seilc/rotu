@@ -48,4 +48,6 @@ public:
 
 extern zUICustomHUDManager* pUICustomHUDManager;
 
+void zUICustomHUDParseINI(const char*);
+
 #endif

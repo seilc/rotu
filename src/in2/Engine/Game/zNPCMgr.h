@@ -30,6 +30,8 @@ struct zSurroundedBy
 
 zNPCMgr* zNPCMgrSelf();
 st_XORDEREDARRAY* zNPCMgr_GetNPCList();
+void zNPCMgr_Startup();
+void zNPCMgr_Shutdown();
 void zNPCMgr_ProjectileCollisionOnAll();
 void zNPCMgr_ProjectileCollisionOffAll();
 void zNPCMgr_switchedNavmeshes();
