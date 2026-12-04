@@ -218,7 +218,7 @@ protected:
     S32 enemyKilledCombo;
 
 private:
-    U8 unk90C[0x2CC];
+    U8 unk940[0x298];
     F32 depenetration_velocity;
     xEntShadow entShadow_embedded;
     xShadowSimpleCache simpShadow_embedded;
