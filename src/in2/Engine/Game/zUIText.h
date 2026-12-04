@@ -9,7 +9,9 @@ class xtextbox;
 class zUIText : public zUI
 {
 public:
-    virtual U32 GetSortKey() const;
+    zUITextAsset* GetAsset() const { return (zUITextAsset*)zUI::GetAsset(); }
+
+    virtual U32 GetSortKey() const { return GetAsset()->textID; }
     virtual bool IsUIText() { return true; }
     virtual void DoInit();
     virtual void DoReset();
@@ -19,15 +21,19 @@ public:
 
     void setup_textbox(xtextbox& tb, const zUITextAsset* asset) const;
     void SetText(const char* text) { this->text = text; }
+    void SetCached(bool value) { cached = value; }
+    void SetClearLayoutCache(bool value) { clearLayoutCache = value; }
     const char* GetText() const { return text; }
 
 private:
     xColor shadowColor;
-    const char* text;
-    U8 cached;
-    bool clearLayoutCache;
+    mutable const char* text;
+    mutable bool cached;
+    mutable bool clearLayoutCache;
 };
 
 void zUIText_Init(xBase& data, xDynAsset& asset, size_t);
+void zUIText_Init(zUIText* text, zUITextAsset* asset);
+void zUITextInitSystem();
 
 #endif
