@@ -3,6 +3,7 @@
 
 #include "zCamPlayer.h"
 
+void zCamSetCamera(U32 cameraID, bool forceRestart);
 xVec3& zCamLookPlayer();
 xVec3& zCamTransitionTarget();
 void zCamSetYTracking(bool enable);

@@ -28,6 +28,9 @@ struct tweak_callback
                               convert_mem_to_tweak, convert_tweak_to_mem };
         return cb;
     }
+
+    static tweak_callback create_edit(event_callback on_start_edit, event_callback on_stop_edit)
+    { tweak_callback cb = { NULL, NULL, NULL, on_start_edit, on_stop_edit, NULL, NULL, NULL, NULL, NULL }; return cb; }
 };
 
 struct tweak_info
@@ -83,6 +86,7 @@ struct tweak_info
 };
 
 inline void xDebugAddTweak(const char*, const S32*, S32, S32, const tweak_callback*, void*, U32) {}
+inline void xDebugAddTweak(const char*, const U32*, U32, U32, const tweak_callback*, void*, U32) {}
 inline void xDebugAddTweak(const char*, const U8*, U8, U8, const tweak_callback*, void*, U32) {}
 inline void xDebugAddTweak(const char*, const F32*, F32, F32, const tweak_callback*, void*, U32) {}
 
