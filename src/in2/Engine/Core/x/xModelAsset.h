@@ -24,4 +24,11 @@ struct xModelAssetInst
     F32 MatPos[3];
 };
 
+struct xModelAssetParam
+{
+    U32 HashID;
+    U8 WordLength;
+    U8 String[3];
+};
+
 #endif
