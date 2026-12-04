@@ -28,7 +28,7 @@ public:
     virtual void render_npc_freezing();
     virtual void render_extra();
     virtual void post_render_cleanup();
-    virtual bool systemEvent(xBase* from, xBase* to, U32 to_event, const F32* to_param, xBase* to_param_widget, U32 to_param_widget_id);
+    virtual bool systemEvent(xBase*, xBase*, U32, const F32*, xBase*, U32) { return true; }
     virtual U32 get_throw_anim_code();
     virtual F32 get_shadow_strength();
     virtual xSndHandle play_sound(zAnimFxSoundGroup*) { return XSNDMGR_INVALID_SND_HANDLE; }
@@ -44,7 +44,7 @@ public:
     virtual void ProjectileCollisionOn();
     virtual void ProjectileCollisionOff();
     virtual void PastUpdateDistCleanup();
-    virtual void VisibilityCullCleanup();
+    virtual void VisibilityCullCleanup() {}
 };
 
 }

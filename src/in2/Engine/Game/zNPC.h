@@ -3,9 +3,9 @@
 
 #include "xBase.h"
 #include "xVec3.h"
+#include "zNPCAsset.h"
 
 struct xModelAssetInfo;
-struct zNPCAsset;
 
 struct zStoredSpawn
 {
@@ -55,14 +55,30 @@ protected:
     instance_flags flags;
 
 public:
-    virtual void create_data(void* mem) = 0;
-
-    bool StoreSpawnInfo(xBase*, xBase*, U32, const F32*, xBase*, U32);
+    zNPCInstance(const xModelAssetInfo* model_asset, U32 type, zNPCAsset* npc_asset, S32 npc_asset_size);
+    void Reset();
+    void SetMovementRadius(F32 inRadius);
+    void SetManualMovementRadiusCenter(xVec3* inCenter);
+    void ExitingSpawnState();
+    F32 get_update_dist2() const;
+    F32 get_surrender_dist2() const;
+    bool StoreSpawnInfo(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
+    void RespawnFromStoredInfo();
     bool ShouldHaveData();
-    zNPCBase* get_data() { return npc_data; }
+
+    virtual void create_data(void* mem) = 0;
 
     zStoredSpawn storedSpawn;
 
+    void reset_last_frame()
+    {
+        xVec3Copy(&last_pos, &npc_asset->ent_asset.pos);
+        xVec3Copy(&last_orientation, &npc_asset->ent_asset.ang);
+    }
+
+    zNPCBase* get_data() { return npc_data; }
+
+    void SetSpawnState(bool inState) { inSpawnState = inState; }
     bool InSpawnState() { return inSpawnState; }
 
     instance_flags get_flags() const { return flags; }
