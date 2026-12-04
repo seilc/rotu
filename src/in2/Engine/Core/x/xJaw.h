@@ -5,7 +5,9 @@
 
 enum xJawSpeaker
 {
-    exJawSpeaker_Remy,
+    exJawSpeaker_MrIncredible,
+    exJawSpeaker_Frozone,
+    exJawSpeaker_Other,
     exJawSpeaker_Count
 };
 

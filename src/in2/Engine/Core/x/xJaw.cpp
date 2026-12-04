@@ -52,12 +52,12 @@ xJawSpeaker xJawData::Eval(F32 time, F32& jawValue)
 
     if (idx < 0) {
         jawValue = 0.0f;
-        return exJawSpeaker_Remy;
+        return exJawSpeaker_MrIncredible;
     }
 
     if (idx >= header.numSamples - 1) {
         jawValue = 0.0f;
-        return exJawSpeaker_Remy;
+        return exJawSpeaker_MrIncredible;
     }
 
     F32 thisFrameValue, nextFrameValue;

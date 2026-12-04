@@ -67,6 +67,8 @@ public:
 
     instance_flags get_flags() const { return flags; }
     U32 get_type() const { return type; }
+
+    xVec3* get_last_pos_ptr() { return &last_pos; }
 };
 
 }
