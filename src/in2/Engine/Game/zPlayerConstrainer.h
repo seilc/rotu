@@ -1,7 +1,10 @@
 #ifndef ZPLAYERCONSTRAINER_H
 #define ZPLAYERCONSTRAINER_H
 
-#include "types.h"
+#include "xMath.h"
+#include "xVec3.h"
+
+struct xCam;
 
 class zPlayerConstrainer
 {
@@ -9,10 +12,35 @@ class zPlayerConstrainer
     static F32 sFarWall;
 
 public:
+    // OOBExtent::flags
+    enum
+    {
+        flag_OOBNearWall = 0x1,
+        flag_OOBFarWall = 0x2,
+        flag_OOBLeftPlane = 0x4,
+        flag_OOBCameraFlags = 0x7,
+        flag_OOBRightPlane = 0x8
+    };
+
+    struct OOBExtent
+    {
+        OOBExtent() : flags(0), nearFarDist(0.0f), sideDist(0.0f), magDepen(0.0f), leftXMargin(HUGE), rightXMargin(HUGE) {}
+
+        U32 flags;
+        F32 nearFarDist;
+        F32 sideDist;
+        xVec3 position;
+        xVec3 depen;
+        F32 magDepen;
+        F32 leftXMargin;
+        F32 rightXMargin;
+    };
+
     static void SetConstraints(F32 nearWall, F32 farWall);
     static void GetDefaults(F32& nearWall, F32& farWall);
     static F32 GetFarWall() { return sFarWall; }
     static F32 GetNearWall() { return sNearWall; }
+    static U32 PlayersOOB(OOBExtent& extent, const xCam& cam, const xVec3& depenAxis, U32 calcFlags);
 };
 
 #endif
