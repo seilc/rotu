@@ -142,6 +142,7 @@
 #define HASH_PowerEffect                        0xB707871E // xStrHash("PowerEffect")
 #define HASH_procedural_flame                   0x99BCC461 // xStrHash("procedural_flame")
 #define HASH_proj_excav_bullet                  0x8E94187A // xStrHash("proj_excav_bullet")
+#define HASH_PunchStars                         0xAB07D593 // xStrHash("PunchStars")
 #define HASH_Random                             0x0FE111BF // xStrHash("Random")
 #define HASH_RAT_L_IDLE01                       0xB52BAAD6 // xStrHash("RAT_L_IDLE01")
 #define HASH_RAT_L_IDLE02                       0xB52BAAD7 // xStrHash("RAT_L_IDLE02")
