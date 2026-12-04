@@ -9,14 +9,25 @@ class zUIText;
 class zUICustomUpgrade : public zUICustom
 {
 public:
+    void StaticSetup();
+
     zUICustomUpgrade(zUI* ui);
 
     virtual void Init();
     virtual void Reset();
     virtual void Setup();
     virtual void Exit();
+    void SwapSides(S16 active, S16 inactive);
+    void SelectActive();
+    void DeselectActive();
+    void RefreshAll();
+    void SetLockAll(bool lock);
     virtual void PreUpdate(F32 dt);
+    void SetContinueTextVisibility(bool visible);
+    virtual bool IsSignalAllowed(U32 toEvent);
     virtual bool HandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
+    void SetUpgradeDescriptionText();
+    bool IsActive() { return activeItem > -1; }
 
     char temp[128];
 
@@ -42,7 +53,8 @@ private:
 
 extern zUICustomUpgrade* pUICustomUpgradeManager;
 
+void zSystemMessageUpgradeCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
 bool zUICustomUpgradeScreenSwapEventsHack();
-void zUICustomUpgradeScreenSwapEventsSetHack(bool);
+void zUICustomUpgradeScreenSwapEventsSetHack(bool value);
 
 #endif

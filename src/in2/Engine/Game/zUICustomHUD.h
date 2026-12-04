@@ -12,6 +12,8 @@ public:
     bool GetFROMasterCheat();
     void PowerUpMRIAdd(U32);
     void PowerUpFROAdd(U32);
+    bool IsMRIFullUpgraded();
+    bool IsFROFullUpgraded();
     void SetPowerUps(S32);
     void SetPowerUps();
     void SetHealthBars();
