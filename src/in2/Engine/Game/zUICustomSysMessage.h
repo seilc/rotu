@@ -3,9 +3,10 @@
 
 #include "zUICustom.h"
 #include "xBase.h"
+#include "zUIText.h"
+#include "zUIImage.h"
 
-class zUIText;
-class zUIImage;
+#define MAX_INVISIBLE_UI ((U32)4)
 
 class zUICustomSysMessageManager : public zUICustom
 {
@@ -22,6 +23,11 @@ public:
     S32 GetPortInititatedSystemMessage() const { return padPortInitiatedSystemMessage; }
     void SetPortInititatedSystemMessage(S32 value) { padPortInitiatedSystemMessage = value; }
     void SetInfoTimer(F32 value) { infoTimer = value; }
+    virtual bool IsSystem(zUI* ptr)
+    {
+        return ptr == itemOkExtra || ptr == itemYesExtra || ptr == itemNoExtra || ptr == itemOk || ptr == itemYes ||
+               ptr == itemNo || ptr == itemMsg;
+    }
 
     xBaseEventCallback cb_function;
     U32 toCBEvent;
@@ -30,7 +36,7 @@ public:
     xBase* toCBParamWidget;
     U32 toCBParamWidgetID;
     bool enablePrevScreenHandler;
-    U8 infoNoPressTriangle;
+    bool infoNoPressTriangle;
     zUI* fromUI;
     zUIText* itemOk;
     zUIText* itemYes;
@@ -43,7 +49,7 @@ public:
     zUIImage* panelLowRight;
     zUIImage* panelUpLeft;
     zUIImage* panelUpRight;
-    zUI* invisibleUI[4];
+    zUI* invisibleUI[MAX_INVISIBLE_UI];
     S32 invisibleUICount;
 
 private:
