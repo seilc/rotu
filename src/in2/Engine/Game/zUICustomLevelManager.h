@@ -5,6 +5,11 @@
 
 struct Scene
 {
+    enum
+    {
+        MAX_SCENES = 32
+    };
+
     const char* levelName;
     const char* levelDescription;
     U16 levelNameLength;
@@ -20,11 +25,33 @@ struct Scene
     char levelCode[5];
 };
 
+// Scene::flags
+static const U32 SCENEFLAGS_COMPLETED = 0x1;
+static const U32 SCENEFLAGS_UNLOCKED = 0x2;
+
+struct SceneUnlock
+{
+    U32 sceneID;
+    U32 sceneID_Unlock[4];
+};
+
+extern S32 numScenes;
+extern S32 numStoryScenes;
+extern S32 numArenaScenes;
+extern S32 latestScene;
+extern char* allsoaklevels[];
+
 U32 zUIIncrediblesGetNumScenes();
 void zUIIncrediblesSetSceneCurrent(U32 value);
 U32 zUIIncrediblesGetSceneCurrent();
+void zUIIncrediblesSetLatestSceneFromSave();
 U32 zUIIncrediblesGetCurrentSceneNumber();
+Scene* zUIGetSceneByID(U32 sceneID);
+S32 zUIIncrediblesGetNumStoryScenes();
+S32 zUIIncrediblesGetNumArenaScenes();
 Scene* zUIIncrediblesGetScene(U32 level);
+SceneUnlock* zUIGetSceneUnlock(U32 idx);
+Scene* zUIIncrediblesFindCurrentScene();
 bool zUIIncrediblesSceneIsCompleted(U32 level);
 bool zUIIncrediblesSceneIsUnlocked(U32 level);
 

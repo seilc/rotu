@@ -12,6 +12,7 @@ enum ePauseType
     PAUSE_MAINMENU
 };
 
+bool zUIIncrediblesIsSceneCompleted(S32 idx);
 bool zUIIncrediblesAdvanceStage();
 ePauseType zUIIncrediblesGetPauseType();
 U32 zUIIncrediblesGetGameProgress();
