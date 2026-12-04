@@ -8,12 +8,24 @@
 
 class xCamTransition;
 
+#define MAX_FACES 4
+
+enum
+{
+    eEntTriggerTypeBox,
+    eEntTriggerTypeSphere,
+    eEntTriggerTypeCylinder,
+    eEntTriggerTypeCircle,
+    eEntTriggerTypeQuad,
+    eEntTriggerTypeRect
+};
+
 struct zEntTrigger : zEnt
 {
     struct JumpTriggerExtra
     {
-        xPlane faces[4];
-        S32 jumpFaces[4];
+        xPlane faces[MAX_FACES];
+        S32 jumpFaces[MAX_FACES];
     };
 
     xBox triggerBox;
@@ -27,15 +39,35 @@ struct zEntTrigger : zEnt
 
     bool PointIntersects(const xVec3& chkPos) const;
 
-    xTriggerAsset& Asset() const;
+    xTriggerAsset& Asset() const { return *(xTriggerAsset*)(asset + 1); }
 };
+
+inline xTriggerAsset& zEntTriggerAsset(const zEntTrigger& trig) { return trig.Asset(); }
+
+void zEntTriggerSceneEnter();
+void zEntTriggerSceneExit();
+void zEntTriggerInit(void* ent, void* asset);
+void zEntTriggerInit(zEntTrigger* ent, xEntAsset* asset);
+void zEntTriggerUpdate(zEntTrigger* trig, xScene* sc, F32 dt);
+void zEntTriggerEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
+void zEntTriggerSave(zEntTrigger* ent, xSerial* s);
+void zEntTriggerLoad(zEntTrigger* ent, xSerial* s);
+void zEntTriggerReset(zEntTrigger* ent);
+bool zEntTriggerHitsSphere(const zEntTrigger& trig, const xSphere& o, const xVec3& dir);
+bool xRayHitsTrigger(const xVec3& start, const xVec3& end, const xBox& b, bool& end_inside);
+bool xRayHitsTrigger(const xVec3& start, const xVec3& end, const xVec3& dir, F32, const xSphere& s, bool& end_inside);
 
 class zSpecialTriggersTree
 {
 public:
     static xSpacePartitionTree2D SpecialTriggersTree;
 
+    static void UpdateMinMax(zEntTrigger* trigger, F32& min, F32& max);
+    static void SceneEnter();
+    static S32 IntersectingSphere(const xVec3& pos, F32 radius, U16 triggerFilter, U16 entFilter, S32 maxTriggers, zEntTrigger** triggerList);
     static zEntTrigger* IntersectingSphere(const xVec3& pos, F32 radius, U16 triggerFilter, U16 entFilter);
+    static bool xEntIntersectsJumpTrigger(const xEnt& ent, const zEntTrigger& trigger, xVec3& desiredMoveUnitDirection, xVec3& landingPos, const xEnt* humanPlayer, xVec3* jumpDirection);
+    static void CheckAgainstEnt(const zEntTrigger& trigger, const xEnt& humanPlayer, S32 closeFace, xVec3& landingPos, xVec3* jumpDirection);
     static void GetTolerance(zEntTrigger* trigger, F32& toleranceLow, F32& toleranceHigh);
 };
 
