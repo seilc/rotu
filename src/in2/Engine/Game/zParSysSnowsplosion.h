@@ -19,7 +19,7 @@ struct zParSysSnowsplosionConfig
     U8 minParticles;
     U8 maxParticles;
     U8 startAlpha;
-    U8 spawnDown;
+    bool spawnDown;
 };
 
 void zParSysSnowsplosionSceneSetup();
