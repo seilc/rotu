@@ -222,6 +222,34 @@ public:
     virtual void RunDamageBehavior(behavior* dmgBehavior, zCombatDamageInfo& damageInfo);
 
     void setNukeBehavior(behavior* inNuke) { behaviorNuke = inNuke; }
+    void setDeathBehavior(behavior* inDeath) { behaviorDeath = inDeath; }
+    void setNoEnterBehavior(behavior* inEscapeNoEnter, behavior* inWaitNoEnter)
+    {
+        behaviorEscapeNoEnter = inEscapeNoEnter;
+        behaviorWaitNoEnter = inWaitNoEnter;
+    }
+    void setJumpBehavior(behavior* inJump) { behaviorJump = inJump; }
+    void setDamageBehavior(behavior* inDamage) { behaviorDamage = inDamage; }
+    void setProjectileBehavior(behavior* inProjectile) { behaviorProjectile = inProjectile; }
+    void setCarryBehavior(behavior* inCarry, behavior* inThrow)
+    {
+        behaviorCarry = inCarry;
+        behaviorThrow = inThrow;
+    }
+    void setFrozenBehavior(behavior* inFrozen, behavior* inThaw)
+    {
+        behaviorFrozen = inFrozen;
+        behaviorThaw = inThaw;
+    }
+    void setFrozenCarryBehavior(behavior* inFrozenCarry, behavior* inFrozenThrow)
+    {
+        behaviorFrozenCarry = inFrozenCarry;
+        behaviorFrozenThrow = inFrozenThrow;
+    }
+    void setBlockBehavior(behavior* inBlock) { behaviorBlock = inBlock; }
+    void setBlockHitBehavior(behavior* inBlockHit) { behaviorBlockHit = inBlockHit; }
+    void setCoverBehavior(behavior* inCover) { behaviorCover = inCover; }
+    void setShieldBehavior(behavior* inShield) { behaviorShield = inShield; }
     behavior* getDamageBehavior() { return behaviorDamage; }
     behavior* getProjectileBehavior() { return behaviorProjectile; }
     behavior* getFrozenBehavior() { return behaviorFrozen; }

@@ -41,6 +41,7 @@ struct zSurroundedBy
 };
 
 zNPCMgr* zNPCMgrSelf();
+bool zNPCMgr_isThisScientistInDanger(zNPC::zNPCCommon* npc);
 void zNPCMgr_PlayerDefeated(zCommonPlayer* player);
 void zNPCMgr_findRumbles();
 st_XORDEREDARRAY* zNPCMgr_GetNPCList();
