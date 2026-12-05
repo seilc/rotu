@@ -24,6 +24,8 @@ public:
 private:
     S32 m_nExpPoints;
     S32 m_nExpPointsToUpgrade;
+
+public:
     U32 m_nCharacter;
 };
 

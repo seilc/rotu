@@ -25,6 +25,8 @@ public:
 private:
     F32 m_fCurValue;
     F32 m_fMaxValue;
+
+public:
     U32 m_nCharacter;
 };
 

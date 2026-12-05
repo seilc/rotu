@@ -21,7 +21,9 @@ public:
 private:
     S32 m_nCurVials;
     S32 m_nMaxVials;
-    S32 m_nState;
+
+public:
+    U32 m_nCharacter;
 };
 
 } // namespace zHud

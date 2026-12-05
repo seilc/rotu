@@ -456,6 +456,11 @@ struct zPlayer : zEnt
         return pad;
     }
 
+    void SetPad(zPad* newPad)
+    {
+        pad = newPad;
+    }
+
     U32* GetHitSoundsMap() const { return hitSoundsMap; }
 
     virtual void SetEnemyIsNear(bool isit);
