@@ -200,6 +200,7 @@ public:
     bool Switching() { return state == eSwitchLeverSwitchingOff || state == eSwitchLeverSwitchingOn; }
     zSwitchLeverAsset* GetAsset() { return (zSwitchLeverAsset*)asset; }
     zSwitchLeverState GetState() { return state; }
+    xVec3* GetLocation() { return &((zSwitchLeverAsset*)asset)->location; }
 
 protected:
     pointer_asset playerLocation;

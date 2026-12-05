@@ -17,6 +17,7 @@
 #include "xCam.h"
 #include "xPtankPool.h"
 #include "zPlayerContainer.h"
+#include "xGlobals.h"
 
 struct zScene;
 struct zSlideCam;
@@ -195,6 +196,7 @@ struct zPlayer : zEnt
 
     xModelInstance* GetLorezModel() const { return lorezModel; }
     xModelInstance* GetHirezModel() const { return hirezModel; }
+    zPlayer* GetOtherPlayer() const { return CURPLAYERS[index == 0]; }
 
     virtual void GiveHealth(S32, bool) {}
     virtual void ResetHealth() {}

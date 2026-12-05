@@ -8,6 +8,8 @@
 struct zCutsceneMgr;
 struct NCINEntry;
 struct RpAtomic;
+struct xEnt;
+class behavior;
 
 namespace zNPC {
 
@@ -45,6 +47,8 @@ public:
     static void cinfxCraterDecalRender(const zCutsceneMgr*, NCINEntry*);
     static void cinfxCraterDecalAddTweaks(const char*, NCINEntry*);
 };
+
+bool AlwaysTrue(xEnt*, behavior*, behavior*);
 
 } // namespace zNPC
 

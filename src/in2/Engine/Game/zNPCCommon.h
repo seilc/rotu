@@ -157,6 +157,12 @@ public:
     virtual void InterestingIdleFX(U32) {}
     virtual void ResetInterestingIdleFX() {}
     void SetKiller(xEnt* killer) { killedBy = killer; }
+    xEnt* GetKiller() { return killedBy; }
+    void DestroyShieldGenerator()
+    {
+        destroyShieldGeneratorTimer = 0.6f;
+        destroyShieldSparkTimer = 0.0f;
+    }
     virtual F32 GetShuffleAndTauntWaitTime() { return 0.0f; }
     virtual void UpdateTauntFX(F32) {}
     virtual xEnt* GetAttackingPlayerEnt();

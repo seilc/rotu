@@ -14,6 +14,7 @@
 #include "zMeshNavigation.h"
 #include "zMeshPosition.h"
 #include "zNPCCommon.h"
+#include "zNPCJump.h"
 
 namespace
 {

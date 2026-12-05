@@ -37,6 +37,13 @@ struct zNPCMgr : RyzMemData
     zNPC::zNPCInstance* GetInstance(en_npctyp type, S32 index);
 };
 
+struct zNPCMgrGroupTarget
+{
+    bool valid;
+    xVec3 center;
+    F32 distance2;
+};
+
 struct zSurroundedBy
 {
     zNPC::zNPCCommon* npc;
@@ -71,8 +78,10 @@ S32 zNPCMgr_preCreateNPCs();
 void zNPCMgrStartNukeMoveVisual(xEnt*, xVec3*, F32, F32, F32);
 void zNPCMgrFreezeInRadius(xVec3*, F32, F32);
 xBase* zNPCMgr_createDynNPCInst(const xEntAsset* assdat, const xDynAsset* dynass, S32 siz_dynass);
+void zNPCMgr_SurroundedAdd(zNPC::zNPCCommon* npc, xVec3* pos);
 void zNPCMgr_findFX();
 
+extern zNPCMgrGroupTarget gNPCMgrGroupTarget;
 extern F32 zNPCFreezeTimeTable[NPC_TYPE_COUNT][2];
 extern F32 zNPCThawTimeTable[NPC_TYPE_COUNT][2];
 extern zSurroundedBy gSurroundedBy[32];

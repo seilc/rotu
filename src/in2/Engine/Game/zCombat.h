@@ -90,6 +90,7 @@ struct zCombat
               U16 stateTableSize, S32 hitPoints, const char*, const char**, S32, F32 scale);
     void PreUpdate(xEnt*, F32);
     bool ShouldRunEffect();
+    void ForceReset() { forceReset = true; }
     zCombatAttack* FindAttackState(U32 id);
     void PostUpdate(xEnt* ent, F32 dt);
     void UpdateSphere(xSphere* sphere, S32 boneNumber, const xMat4x3* mats, const xVec3* boneOffset);

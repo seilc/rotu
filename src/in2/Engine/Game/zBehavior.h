@@ -196,6 +196,7 @@ public:
 
     xEnt* getOwner() { return behaviorDefault->getOwner(); }
     void ResetTimeInState() { inStateTimer = 0.0f; }
+    F32 GetTimeInState() { return inStateTimer; }
 
     virtual bool TestForJumpBehaviorChange(F32);
     virtual bool TestForShieldBehaviorChange(F32);
@@ -261,7 +262,9 @@ public:
     F32 GetAIHelperHintSafeDistance() { return getCurrentBehavior()->GetAIHelperHintSafeDistance(); }
     behavior* getBlockBehavior() { return behaviorBlock; }
     behavior* getBlockHitBehavior() { return behaviorBlockHit; }
+    behavior* getCoverBehavior() { return behaviorCover; }
     behavior* getEscapeNoEnterBehavior() { return behaviorEscapeNoEnter; }
+    behavior* getWaitNoEnterBehavior() { return behaviorWaitNoEnter; }
     behavior* getJumpBehavior() { return behaviorJump; }
     behavior* getShieldBehavior() { return behaviorShield; }
     behavior* getFrozenDamageBehavior() { return behaviorFrozenDamage; }
