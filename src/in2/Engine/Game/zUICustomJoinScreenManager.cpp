@@ -41,10 +41,10 @@ void zSystemEventCB(xBase*, xBase*, U32 toEvent, const F32*, xBase*, U32)
                             if (other->Get_defeated()) {
                                 if (other == CURPLAYERS.GetFrozone()) {
                                     zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerFROStunned);
-                                    zEntEvent(pUICustomHUDManager->aiFROStunned, eEventUIHUDPlayerFROStunned);
+                                    zEntEvent(pUICustomHUDManager->iconsFRO[eHUDIcon_Stunned], eEventUIHUDPlayerFROStunned);
                                 } else {
                                     zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerMRIStunned);
-                                    zEntEvent(pUICustomHUDManager->aiMRIStunned, eEventUIHUDPlayerMRIStunned);
+                                    zEntEvent(pUICustomHUDManager->iconsMRI[eHUDIcon_Stunned], eEventUIHUDPlayerMRIStunned);
                                 }
                             }
                         } else {
@@ -53,10 +53,10 @@ void zSystemEventCB(xBase*, xBase*, U32 toEvent, const F32*, xBase*, U32)
                             if (CURPLAYERS[i]->Get_defeated()) {
                                 if (CURPLAYERS[i] == CURPLAYERS.GetFrozone()) {
                                     zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerFROStunned);
-                                    zEntEvent(pUICustomHUDManager->aiFROStunned, eEventUIHUDPlayerFROStunned);
+                                    zEntEvent(pUICustomHUDManager->iconsFRO[eHUDIcon_Stunned], eEventUIHUDPlayerFROStunned);
                                 } else {
                                     zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerMRIStunned);
-                                    zEntEvent(pUICustomHUDManager->aiMRIStunned, eEventUIHUDPlayerMRIStunned);
+                                    zEntEvent(pUICustomHUDManager->iconsMRI[eHUDIcon_Stunned], eEventUIHUDPlayerMRIStunned);
                                 }
                             }
                         }
@@ -79,10 +79,10 @@ void zSystemEventCB(xBase*, xBase*, U32 toEvent, const F32*, xBase*, U32)
                     if (CURPLAYERS[i]->Get_defeated()) {
                         if (CURPLAYERS[i] == CURPLAYERS.GetFrozone()) {
                             zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerFROStunned);
-                            zEntEvent(pUICustomHUDManager->aiFROStunned, eEventUIHUDPlayerFROStunned);
+                            zEntEvent(pUICustomHUDManager->iconsFRO[eHUDIcon_Stunned], eEventUIHUDPlayerFROStunned);
                         } else {
                             zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerMRIStunned);
-                            zEntEvent(pUICustomHUDManager->aiMRIStunned, eEventUIHUDPlayerMRIStunned);
+                            zEntEvent(pUICustomHUDManager->iconsMRI[eHUDIcon_Stunned], eEventUIHUDPlayerMRIStunned);
                         }
                     }
                     xTRCPadSetStatePadPort(port, TRC_PadActive);

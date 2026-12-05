@@ -12,6 +12,8 @@ public:
 
     void SetExpPoints(S32 points);
     void SetExpPointsToUpgrade(S32 points);
+    S32 GetExpPoints() const { return m_nExpPoints; }
+    S32 GetExpPointsToUpgrade() const { return m_nExpPointsToUpgrade; }
 
     virtual void setup();
     virtual void update(F32);

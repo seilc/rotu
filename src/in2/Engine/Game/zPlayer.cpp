@@ -204,7 +204,7 @@ void zPlayer::SetupHumanPlayer(bool useUnusedPad)
         if (globals.enableHUD) {
             zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerMRIActive);
             if (zUIIncrediblesGetPauseType() == PAUSE_MAINMENU) {
-                zEntEvent(pUICustomHUDManager->portraitMRI, eEventInvisible);
+                zEntEvent(pUICustomHUDManager->iconsMRI[eHUDIcon_Portrait], eEventInvisible);
             }
         }
     } else {
@@ -218,7 +218,7 @@ void zPlayer::SetupHumanPlayer(bool useUnusedPad)
         if (globals.enableHUD) {
             zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerFROActive);
             if (zUIIncrediblesGetPauseType() == PAUSE_MAINMENU) {
-                zEntEvent(pUICustomHUDManager->portraitFRO, eEventInvisible);
+                zEntEvent(pUICustomHUDManager->iconsFRO[eHUDIcon_Portrait], eEventInvisible);
             }
         }
     }
@@ -1624,12 +1624,12 @@ void zPlayer::SetAIController()
             if (brain_id == 13) {
                 zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerMRIFollow);
                 if (zUIIncrediblesGetPauseType() == PAUSE_MAINMENU) {
-                    zEntEvent(pUICustomHUDManager->aiMRIFollow, eEventInvisible);
+                    zEntEvent(pUICustomHUDManager->iconsMRI[eHUDIcon_Follow], eEventInvisible);
                 }
             } else {
                 zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerFROFollow);
                 if (zUIIncrediblesGetPauseType() == PAUSE_MAINMENU) {
-                    zEntEvent(pUICustomHUDManager->aiFROFollow, eEventInvisible);
+                    zEntEvent(pUICustomHUDManager->iconsFRO[eHUDIcon_Follow], eEventInvisible);
                 }
             }
         }
@@ -1665,12 +1665,12 @@ void zPlayer::MakeHumanPlayer(zPad* newPad, bool checkOnScreen)
         if (brain_id == 13) {
             zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerMRIActive);
             if (zUIIncrediblesGetPauseType() == PAUSE_MAINMENU) {
-                zEntEvent(pUICustomHUDManager->portraitMRI, eEventInvisible);
+                zEntEvent(pUICustomHUDManager->iconsMRI[eHUDIcon_Portrait], eEventInvisible);
             }
         } else {
             zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerFROActive);
             if (zUIIncrediblesGetPauseType() == PAUSE_MAINMENU) {
-                zEntEvent(pUICustomHUDManager->portraitFRO, eEventInvisible);
+                zEntEvent(pUICustomHUDManager->iconsFRO[eHUDIcon_Portrait], eEventInvisible);
             }
         }
     }
@@ -1709,12 +1709,12 @@ void zPlayer::SetHumanController(zPad* newPad)
         if (brain_id == 13) {
             zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerMRIActive);
             if (zUIIncrediblesGetPauseType() == PAUSE_MAINMENU) {
-                zEntEvent(pUICustomHUDManager->portraitMRI, eEventInvisible);
+                zEntEvent(pUICustomHUDManager->iconsMRI[eHUDIcon_Portrait], eEventInvisible);
             }
         } else {
             zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerFROActive);
             if (zUIIncrediblesGetPauseType() == PAUSE_MAINMENU) {
-                zEntEvent(pUICustomHUDManager->portraitFRO, eEventInvisible);
+                zEntEvent(pUICustomHUDManager->iconsFRO[eHUDIcon_Portrait], eEventInvisible);
             }
         }
     }
