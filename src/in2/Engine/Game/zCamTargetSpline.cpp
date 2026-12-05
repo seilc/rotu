@@ -44,11 +44,11 @@ void zCamTargetSpline::post_update(xScene&)
 
 void zCamTargetSpline::ApplyBeadValues(bool lazy)
 {
-    const zCameraCurve::BeadInfo& beadInfo = mCurveFollower.InterpBeadInfo(false);
+    const zCameraCurve::BeadInfo& beadInfo = mCurveFollower.InterpBeadInfo();
 
     set_secondary_target(mCameraPathPosSprung, beadInfo.mTargetRadius, (PI / 180.0f) * beadInfo.mTargetMarginAngle);
 
-    mYOffset = mCurveFollower.InterpBeadInfo(false).mYOffset;
+    mYOffset = mCurveFollower.InterpBeadInfo().mYOffset;
 
     rest_config newRest;
     get_rest_default(newRest);
