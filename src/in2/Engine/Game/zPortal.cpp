@@ -43,8 +43,8 @@ void zPortalLoad(zPortal* ent, xSerial* s)
 void zPortalEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, U32)
 {
     switch (toEvent) {
-    case eEventDebugReset:
     case eEventReset:
+    case eEventDebugReset:
         zPortalReset((zPortal*)to);
         break;
     case eEventTeleportPlayer:

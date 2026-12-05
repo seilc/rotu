@@ -153,8 +153,8 @@ void zProgressScript_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*,
     zProgressScript* s = (zProgressScript*)to;
 
     switch (toEvent) {
-    case eEventDebugReset:
     case eEventReset:
+    case eEventDebugReset:
     case eEventScriptReset:
         zProgressScript_Reset(s);
         break;
