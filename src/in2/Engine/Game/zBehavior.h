@@ -252,6 +252,7 @@ public:
     void setCoverBehavior(behavior* inCover) { behaviorCover = inCover; }
     void setShieldBehavior(behavior* inShield) { behaviorShield = inShield; }
     void setRangeAttackBehavior(behavior* inRangeAttack) { behaviorRangeAttack = inRangeAttack; }
+    void setFrozenDamageBehavior(behavior* inFrozenDamage) { behaviorFrozenDamage = inFrozenDamage; }
     behavior* getDamageBehavior() { return behaviorDamage; }
     behavior* getProjectileBehavior() { return behaviorProjectile; }
     behavior* getFrozenBehavior() { return behaviorFrozen; }

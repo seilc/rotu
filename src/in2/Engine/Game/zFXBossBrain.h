@@ -63,6 +63,8 @@ public:
     static void randomizeCard(card& c, F32 time, bool full);
     void AttachBaseTo(xBase* base, S32 bone);
     void AttachTo(xEnt* ent, S32 bone);
+    void On() { mOn = true; }
+    void Off() { mOn = false; }
     static void UpdateAll(F32 dt);
     void Update(F32 dt);
     static void updateCards(card* cards, S32 count, F32 time, F32 dt);

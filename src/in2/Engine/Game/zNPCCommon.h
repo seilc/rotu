@@ -346,4 +346,6 @@ xEnt* FindClosestPlayer(xEnt* npc, F32* d2);
 
 typedef zBehaviorImplementation<zNPC::zNPCCommon> zNPCCommonBehavior;
 
+extern RwTexture* whiteTex;
+
 #endif
