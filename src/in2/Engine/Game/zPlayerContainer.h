@@ -5,6 +5,8 @@
 
 struct zPlayer;
 
+#define MAX_PLAYERS_PER_SCENE 2
+
 class zPlayerContainer
 {
 public:
@@ -33,7 +35,7 @@ public:
     bool IsPlayer(xEnt* ptr);
 
 private:
-    zPlayer* playerArray[2];
+    zPlayer* playerArray[MAX_PLAYERS_PER_SCENE];
 };
 
 #endif

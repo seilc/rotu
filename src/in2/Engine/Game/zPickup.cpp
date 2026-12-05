@@ -5,6 +5,7 @@
 #include "zGlobals.h"
 #include "zPlayer.h"
 #include "zCommonPlayer.h"
+#include "zConfiguration.h"
 #include "zUICustomLevelManager.h"
 #include "zUICustomArtworkManager.h"
 #include "zGame.h"
@@ -689,7 +690,7 @@ bool zPickup::SpawnExtra(U32 type, eType etype, const xVec3& loc, xEnt* killer, 
 {
     CheckIntegrity();
 
-    F32 playerPointsPercentage[2] = { 0.0f, 0.0f };
+    F32 playerPointsPercentage[PLAYER_COUNT] = { 0.0f, 0.0f };
     zCommonPlayer* player0 = (zCommonPlayer*)CURPLAYERS[0];
     zCommonPlayer* player1 = (zCommonPlayer*)CURPLAYERS[1];
 
@@ -782,7 +783,7 @@ bool zPickup::SpawnExtra(U32 type, eType etype, const xVec3& loc, xEnt* killer, 
             }
         }
 
-        U32 playerPoints[2];
+        U32 playerPoints[PLAYER_COUNT];
         playerPoints[0] = points * playerPointsPercentage[0];
         playerPoints[1] = points * playerPointsPercentage[1];
 
@@ -801,7 +802,7 @@ bool zPickup::SpawnExtra(U32 type, eType etype, const xVec3& loc, xEnt* killer, 
             }
         }
 
-        for (S32 p = 0; p < 2; p++) {
+        for (S32 p = 0; p < PLAYER_COUNT; p++) {
             GenerateExtra(type, etype, loc, playerPoints[p], flyToHUD == eFlyToHUD ? CURPLAYERS[p] : NULL);
         }
     }

@@ -4,6 +4,7 @@
 #include "xGlobals.h"
 #include "zCheat.h"
 #include "zCommonPlayer.h"
+#include "zConfiguration.h"
 #include "zGlobals.h"
 #include "zHashes.h"
 #include "zNPCBehavior.h"
@@ -229,7 +230,7 @@ void zEconomics::GivePlayersHealthFromNPC(S32 NPCtype, xEnt* owner)
                 zPickup::GenerateExtra(HASH_Health1, eHealth, owner->frame->mat.pos, health, player);
             }
         }
-    } players[2];
+    } players[PLAYER_COUNT];
 
     S32 health = NPCAwardXP[NPCtype][GetLevelNumber()].healthReward;
 
@@ -244,7 +245,7 @@ void zEconomics::GivePlayersHealthFromNPC(S32 NPCtype, xEnt* owner)
     remaining -= players[0].AccumulateHealth(health >> 2);
     remaining -= players[1].AccumulateHealth(health >> 2);
 
-    for (S32 i = 0; i < 2; i++) {
+    for (S32 i = 0; i < PLAYER_COUNT; i++) {
         S32 diff = players[1 - i].hitPoints - players[i].hitPoints;
         if (diff > 0) {
             remaining -= players[i].AccumulateHealth(MIN(diff, remaining));

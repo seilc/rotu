@@ -19,7 +19,7 @@ zPlayerContainer::zPlayerContainer()
 
 bool zPlayerContainer::IsPlayer(xEnt* ptr)
 {
-    for (S32 i = 0; i < 2; i++) {
+    for (S32 i = 0; i < MAX_PLAYERS_PER_SCENE; i++) {
         if (playerArray[i] == ptr)
             return true;
     }
