@@ -402,13 +402,13 @@ void zUICustomParrBestScreen::SetCompletedGoalsFlags()
         goal = *goals[i];
         passed = points >= goal;
         if (sceneFlags & SCENEFLAGS_WAS_COMPLETED) {
-            if (sceneFlags & (0x4 << i)) {
+            if (sceneFlags & (SCENEFLAGS_GOAL1 << i)) {
                 passed = true;
             }
         }
         if (passed) {
             sceneCur = zUIIncrediblesFindCurrentScene();
-            sceneCur->flags |= 0x4 << i;
+            sceneCur->flags |= SCENEFLAGS_GOAL1 << i;
         }
     }
 
@@ -416,13 +416,13 @@ void zUICustomParrBestScreen::SetCompletedGoalsFlags()
         points = ComputeScore(i / 2, 1);
         passed = points <= 0;
         if (sceneFlags & SCENEFLAGS_WAS_COMPLETED) {
-            if (sceneFlags & (0x4 << i)) {
+            if (sceneFlags & (SCENEFLAGS_GOAL1 << i)) {
                 passed = true;
             }
         }
         if (passed) {
             sceneCur = zUIIncrediblesFindCurrentScene();
-            sceneCur->flags |= 0x4 << i;
+            sceneCur->flags |= SCENEFLAGS_GOAL1 << i;
         }
     }
 }
@@ -456,7 +456,7 @@ void zUICustomParrBestScreen::SetupText()
             scoreNum[i]->SetText(numBuff1[i]);
             goalNum[i]->SetText(numBuff2[i]);
         } else {
-            if (sceneFlags & (0x4 << i)) {
+            if (sceneFlags & (SCENEFLAGS_GOAL1 << i)) {
                 goalNum[i]->SetText(xTextFindString(xStrHash("UI TXT PARRBEST N/A")));
                 passed = true;
             } else {
@@ -473,14 +473,14 @@ void zUICustomParrBestScreen::SetupText()
         points = ComputeScore(i / 2, 1);
         passed = points <= 0;
         if (wasCompleted) {
-            if (sceneFlags & (0x4 << i)) {
+            if (sceneFlags & (SCENEFLAGS_GOAL1 << i)) {
                 passed = true;
             }
         }
         zEntEvent(statusText[i], passed ? eEventSuccess : eEventFailure);
         zEntEvent(goalNum[i], passed ? eEventSuccess : eEventFailure);
         if (wasCompleted) {
-            if (sceneFlags & (0x4 << i)) {
+            if (sceneFlags & (SCENEFLAGS_GOAL1 << i)) {
                 zEntEvent(goalNum[i], eEventUIResetMotion);
                 goalNum[i]->SetText(xTextFindString(xStrHash("UI TXT PARRBEST N/A")));
             }
