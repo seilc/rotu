@@ -251,6 +251,7 @@ public:
     void setBlockHitBehavior(behavior* inBlockHit) { behaviorBlockHit = inBlockHit; }
     void setCoverBehavior(behavior* inCover) { behaviorCover = inCover; }
     void setShieldBehavior(behavior* inShield) { behaviorShield = inShield; }
+    void setRangeAttackBehavior(behavior* inRangeAttack) { behaviorRangeAttack = inRangeAttack; }
     behavior* getDamageBehavior() { return behaviorDamage; }
     behavior* getProjectileBehavior() { return behaviorProjectile; }
     behavior* getFrozenBehavior() { return behaviorFrozen; }

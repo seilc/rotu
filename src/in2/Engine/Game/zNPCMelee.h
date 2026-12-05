@@ -922,6 +922,14 @@ public:
     xResponseCurve decalResponseCurve;
 };
 
+bool zNPCMelee_StepInToMeleeAttackTest(xEnt* owner, behavior*, behavior*);
+bool zNPCMelee_ChooseAttackToMeleeAttackTest(xEnt* owner, behavior* current, behavior* next);
+bool zNPCMelee_ChooseAttackToStepInTest(xEnt* owner, behavior*, behavior*);
+bool zNPCMelee_ChooseAttackToChaseTest(xEnt* owner, behavior*, behavior*);
+bool zNPCMelee_DamageStandingToRunawayTest(xEnt* ent, behavior* current, behavior*);
+bool zNPCMeleeDamageStandingExitTest(xEnt*, behavior* current, behavior*);
+bool zNPCMelee_NoTargetTest(xEnt* owner, behavior*, behavior*);
+
 } // namespace zNPC
 
 #endif

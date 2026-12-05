@@ -66,15 +66,6 @@ namespace
     };
 }
 
-struct TGrubConfig
-{
-    xEnt* owner;
-    xEnt* target;
-    xVec3 startPos;
-    xVec3 startDir;
-    S32 damage;
-};
-
 xSndGroupHandle zNPCProjectileTrackingGrub::launchSoundGroup = ISND_INVALID_SND_GROUP_HANDLE;
 xSndGroupHandle zNPCProjectileTrackingGrub::flyingSoundGroup = ISND_INVALID_SND_GROUP_HANDLE;
 xSndGroupHandle zNPCProjectileTrackingGrub::splatSoundGroup = ISND_INVALID_SND_GROUP_HANDLE;

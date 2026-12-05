@@ -11,6 +11,15 @@ struct xEnt;
 struct xModelInstance;
 struct zShrapnelAsset;
 
+struct TGrubConfig
+{
+    xEnt* owner;
+    xEnt* target;
+    xVec3 startPos;
+    xVec3 startDir;
+    S32 damage;
+};
+
 #define TGRUB_MAX_PROJECTILES 40
 
 class zNPCProjectileTrackingGrub
