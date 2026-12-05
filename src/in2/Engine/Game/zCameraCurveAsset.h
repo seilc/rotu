@@ -53,7 +53,6 @@ public:
     const zCameraCurveBead* Beads() const { return (const zCameraCurveBead*)(this + 1); }
     const zCameraCurveBead* Bead(S32 index) const { return &Beads()[index]; }
     xLinkAsset* Links() const { return (xLinkAsset*)(Beads() + mNumBeads); }
-    U32 GetCurveID(eCamCurveCam curveType) { return mCurveID[curveType]; }
 };
 
 #endif
