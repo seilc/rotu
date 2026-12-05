@@ -59,7 +59,7 @@ zNPCDrillerMgr gzNPCDrillerMgr;
 
 void zNPCDrillerDrillUp::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "DR_L_Up", AnimState_EndStop, 0x4000018, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "DR_L_Up", AnimState_EndStop, 0x4000018, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCDrillerDrillUp::enterBehavior(const zNPCCommonBehavior*)
@@ -143,8 +143,8 @@ bool zNPCDriller_DrillUpToShuffleAndTauntTest(xEnt* owner, behavior* current, be
 
 void zNPCDrillerDrillDown::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "DR_L_DownCycle", AnimState_EndLoop, 0x4000000, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "DR_L_Down", AnimState_EndStop, 0x4000004, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "DR_L_DownCycle", AnimState_EndLoop, 0x4000000, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "DR_L_Down", AnimState_EndStop, 0x4000004, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 F32 zNPCDrillerDrillDown::GetAIHelperHintSafeDistance()
@@ -307,8 +307,8 @@ bool zNPCDriller_ShuffleAndTauntToDrillDownTest(xEnt* owner, behavior*, behavior
 
 void zNPCDrillerMeleeAttack::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "RA_T_Over", AnimState_EndStop, 0x4000000, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "RA_L_Swing", AnimState_EndStop, 0x4000000, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "RA_T_Over", AnimState_EndStop, 0x4000000, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "RA_L_Swing", AnimState_EndStop, 0x4000000, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCDrillerMeleeAttack::enterBehavior(const zNPCCommonBehavior*)

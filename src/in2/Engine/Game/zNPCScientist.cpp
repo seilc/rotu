@@ -29,10 +29,10 @@ static zNPCCombatInitData sScientistCombatInitData = { sNPCScientistCharacterBou
 
 void zNPCScientistIdle::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "ID_L_Wait01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "ID_L_Wait02", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "MO_L_Walk01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "MO_L_Run01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "ID_L_Wait01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "ID_L_Wait02", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "MO_L_Walk01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "MO_L_Run01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCScientistIdle::SetRandomTimer()
@@ -70,10 +70,10 @@ void zNPCScientistIdle::updateBehavior(F32 dt)
 
 void zNPCScientistInvestigate::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "IN_L_Investigate01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "IN_L_Investigate02", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "IN_L_Investigate03", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "IN_L_Poke01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "IN_L_Investigate01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "IN_L_Investigate02", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "IN_L_Investigate03", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "IN_L_Poke01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCScientistInvestigate::SetObject(xBase* inObject)
@@ -140,7 +140,7 @@ void zNPCScientistInvestigate::updateBehavior(F32 dt)
 
 void zNPCScientistScared::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "ID_L_Scared01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "ID_L_Scared01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCScientistScared::enterBehavior(const zNPCCommonBehavior*)
@@ -151,8 +151,8 @@ void zNPCScientistScared::enterBehavior(const zNPCCommonBehavior*)
 
 void zNPCScientistPoint::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "PO_T_Turn01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "PO_L_Point01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "PO_T_Turn01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "PO_L_Point01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
     xAnimTableNewTransition(table, "PO_T_Turn01", "PO_L_Point01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f);
 }
 
@@ -176,9 +176,9 @@ void zNPCScientistPoint::updateBehavior(F32 dt)
 
 void zNPCScientistComputer::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "ID_L_Comp01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "ID_L_Comp02", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "ID_L_Comp03", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "ID_L_Comp01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "ID_L_Comp02", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "ID_L_Comp03", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
     xAnimTableNewTransition(table, "ID_L_Comp03", "ID_L_Comp01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.0f);
 }
 
@@ -226,7 +226,7 @@ void zNPCScientistComputer::updateBehavior(F32 dt)
 
 void zNPCScientistCheer::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "ID_L_Cheer01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "ID_L_Cheer01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCScientistCheer::enterBehavior(const zNPCCommonBehavior*)
@@ -241,7 +241,7 @@ void zNPCScientistCheer::updateBehavior(F32)
 
 void zNPCScientistDeath::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "DE_S_Death01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "DE_S_Death01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCScientistDeath::setup()

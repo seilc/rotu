@@ -180,7 +180,7 @@ bool zNPCMeleeIdleToNoticeTest(xEnt* owner, behavior*, behavior*)
 
 void zNPCMeleeIdle::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "BU_L_Wait01", AnimState_EndLoop, 4, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "BU_L_Wait01", AnimState_EndLoop, 4, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCMeleeIdle::exitBehavior()
@@ -228,7 +228,7 @@ bool zNPCMeleeNoticeToChooseAttackTest(xEnt*, behavior* current, behavior*)
 
 void zNPCMeleeNotice::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "NT_S_Notice", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "NT_S_Notice", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCMeleeNotice::enterBehavior(const zNPCCommonBehavior*)
@@ -246,7 +246,7 @@ void zNPCMeleeNotice::updateBehavior(F32)
 
 void zNPCMeleeCombatIdle::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "BU_T_Alert01", AnimState_EndLoop, 4, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "BU_T_Alert01", AnimState_EndLoop, 4, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCMeleeCombatIdle::enterBehavior(const zNPCCommonBehavior*)
@@ -400,11 +400,11 @@ bool zNPCMeleeWaitNoEnterVolumeToChooseAttackTest(xEnt*, behavior* current, beha
 
 void zNPCMeleeJumpBase::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "JP_T_JumpStart01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "JP_L_JumpCycle01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "JP_L_JumpFall01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "JP_S_JumpLand01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewTransition(table, "JP_T_JumpStart01", "JP_L_JumpCycle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 6, 0, 0.0f, NULL);
+    xAnimTableNewState(table, "JP_T_JumpStart01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "JP_L_JumpCycle01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "JP_L_JumpFall01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "JP_S_JumpLand01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewTransition(table, "JP_T_JumpStart01", "JP_L_JumpCycle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 6, 0, 0.0f);
 }
 
 void zNPCMeleeJumpBase::setup()
@@ -548,7 +548,7 @@ bool zNPCMeleeJumpTransient::isTransientComplete()
 
 void zNPCMeleeStepIn::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "SA_L_Walk01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SA_L_Walk01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCMeleeStepIn::NoEnterCollision(zEntTrigger* trigger)
@@ -644,11 +644,11 @@ bool zNPCMelee_StepInToChaseTest(xEnt* owner, behavior*, behavior*)
 
 void zNPCMeleeShuffleAndTaunt::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "SA_L_ShuffleL", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "SA_L_ShuffleR", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "SA_L_ShuffleB", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "SA_L_Taunt1", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "SA_L_Taunt2", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SA_L_ShuffleL", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SA_L_ShuffleR", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SA_L_ShuffleB", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SA_L_Taunt1", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SA_L_Taunt2", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 F32 zNPCMelee::GetWaitTime()
@@ -953,9 +953,9 @@ void zNPCMeleeMeleeAttack::setup()
 
 void zNPCMeleeMeleeAttack::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "RA_T_AttackOver", AnimState_EndStop, 0x4000000, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "RA_T_AttackSwing", AnimState_EndStop, 0x4000000, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "RA_T_AttackMulti", AnimState_EndStop, 0x4000000, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "RA_T_AttackOver", AnimState_EndStop, 0x4000000, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "RA_T_AttackSwing", AnimState_EndStop, 0x4000000, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "RA_T_AttackMulti", AnimState_EndStop, 0x4000000, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCMeleeMeleeAttack::enterBehavior(const zNPCCommonBehavior*)
@@ -1094,8 +1094,8 @@ done:
 
 void zNPCMeleeSwitchLever::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "SW_T_LeverUp", 0, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "SW_T_LeverDown", 0, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SW_T_LeverUp", 0, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SW_T_LeverDown", 0, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCMeleeSwitchLever::GetLeverMoveToPos(xVec3* pos)
@@ -1210,7 +1210,7 @@ void zNPCMeleeSwitchLever::updateBehavior(F32 dt)
 
 void zNPCMeleeChase::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "CS_L_Run01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "CS_L_Run01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCMeleeChase::setup()
@@ -1637,17 +1637,17 @@ void zNPCMeleeProjectile::reset()
 
 void zNPCMeleeProjectile::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "PR_L_Flying01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "PR_T_LandBack01", AnimState_EndStop, 1, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "PR_T_LandLeft01", AnimState_EndStop, 1, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "PR_T_LandRight01", AnimState_EndStop, 1, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "PR_T_LandFront01", AnimState_EndStop, 1, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "PR_T_Getup01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "PR_T_Getup02", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "PR_T_Getup03", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewTransition(table, "PR_T_Getup01", "BU_T_Alert01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f, NULL);
-    xAnimTableNewTransition(table, "PR_T_Getup02", "BU_T_Alert01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f, NULL);
-    xAnimTableNewTransition(table, "PR_T_Getup03", "BU_T_Alert01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f, NULL);
+    xAnimTableNewState(table, "PR_L_Flying01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "PR_T_LandBack01", AnimState_EndStop, 1, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "PR_T_LandLeft01", AnimState_EndStop, 1, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "PR_T_LandRight01", AnimState_EndStop, 1, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "PR_T_LandFront01", AnimState_EndStop, 1, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "PR_T_Getup01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "PR_T_Getup02", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "PR_T_Getup03", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewTransition(table, "PR_T_Getup01", "BU_T_Alert01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f);
+    xAnimTableNewTransition(table, "PR_T_Getup02", "BU_T_Alert01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f);
+    xAnimTableNewTransition(table, "PR_T_Getup03", "BU_T_Alert01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f);
 }
 
 void zNPCMeleeProjectile::setHurtAndRewardFlags(zCombatDamageInfo& damageInfo)
@@ -2551,15 +2551,15 @@ void zNPCMeleeCarry::ThrowDone()
 
 void zNPCMeleeCarry::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "CA_T_CarryPickup01", AnimState_EndTransition, 0x20, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "CA_L_CarryIdle01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "CA_L_CarryWalk01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "CA_T_CarryThrow01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewTransition(table, "CA_T_CarryPickup01", "CA_L_CarryIdle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f, NULL);
-    xAnimTableNewTransition(table, "CA_L_CarryIdle01", "CA_L_CarryWalk01", anIsPlayerWalking, NULL, 0, 0, 0.0f, 0.0f, 1, 0, 0.1f, NULL);
-    xAnimTableNewTransition(table, "CA_L_CarryWalk01", "CA_L_CarryIdle01", anIsPlayerStopped, NULL, 0, 0, 0.0f, 0.0f, 1, 0, 0.1f, NULL);
-    xAnimTableNewTransition(table, "CA_L_CarryIdle01", "CA_T_CarryThrow01", anIsThrowBeginning, NULL, 0, 0, 0.0f, 0.0f, 1, 0, 0.1f, NULL);
-    xAnimTableNewTransition(table, "CA_L_CarryWalk01", "CA_T_CarryThrow01", anIsThrowBeginning, NULL, 0, 0, 0.0f, 0.0f, 1, 0, 0.1f, NULL);
+    xAnimTableNewState(table, "CA_T_CarryPickup01", AnimState_EndTransition, 0x20, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "CA_L_CarryIdle01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "CA_L_CarryWalk01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "CA_T_CarryThrow01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewTransition(table, "CA_T_CarryPickup01", "CA_L_CarryIdle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f);
+    xAnimTableNewTransition(table, "CA_L_CarryIdle01", "CA_L_CarryWalk01", anIsPlayerWalking, NULL, 0, 0, 0.0f, 0.0f, 1, 0, 0.1f);
+    xAnimTableNewTransition(table, "CA_L_CarryWalk01", "CA_L_CarryIdle01", anIsPlayerStopped, NULL, 0, 0, 0.0f, 0.0f, 1, 0, 0.1f);
+    xAnimTableNewTransition(table, "CA_L_CarryIdle01", "CA_T_CarryThrow01", anIsThrowBeginning, NULL, 0, 0, 0.0f, 0.0f, 1, 0, 0.1f);
+    xAnimTableNewTransition(table, "CA_L_CarryWalk01", "CA_T_CarryThrow01", anIsThrowBeginning, NULL, 0, 0, 0.0f, 0.0f, 1, 0, 0.1f);
 }
 
 bool zNPCMeleeCarry::runnable(F32)
@@ -2939,9 +2939,9 @@ U32 zNPCMeleeFrozen::ThrowableDestroy(void*, bool)
 
 void zNPCMeleeFrozen::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "FR_T_Cycle01", AnimState_EndLoop, 4, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "FR_T_Cycle02", AnimState_EndLoop, 4, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "FR_T_Cycle03", AnimState_EndLoop, 4, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "FR_T_Cycle01", AnimState_EndLoop, 4, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "FR_T_Cycle02", AnimState_EndLoop, 4, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "FR_T_Cycle03", AnimState_EndLoop, 4, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCMeleeFrozen::enterBehavior(const zNPCCommonBehavior*)
@@ -3014,7 +3014,7 @@ bool zNPCMelee_FrozenToThawTest(xEnt*, behavior* current, behavior*)
 
 void zNPCMeleeThaw::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "TH_T_Thaw", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TH_T_Thaw", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCMeleeThaw::enterBehavior(const zNPCCommonBehavior*)
@@ -3316,7 +3316,7 @@ bool zNPCMeleeBlockToCombatIdleTest(xEnt*, behavior* current, behavior*)
 
 void zNPCMeleeBlock::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "BL_L_BlockCycle01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "BL_L_BlockCycle01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCMeleeBlock::enterBehavior(const zNPCCommonBehavior*)
@@ -3401,9 +3401,9 @@ bool zNPCMeleeBlockHitToBlockTest(xEnt*, behavior* current, behavior*)
 
 void zNPCMeleeBlockHit::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "BL_L_BlockHit01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "BL_L_BlockHit02", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "BL_L_BlockHit03", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "BL_L_BlockHit01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "BL_L_BlockHit02", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "BL_L_BlockHit03", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCMeleeBlockHit::enterBehavior(const zNPCCommonBehavior*)
@@ -3542,7 +3542,7 @@ bool zNPCMeleeCoverToChooseAttackTest(xEnt* ent, behavior* current, behavior*)
 
 void zNPCMeleeCover::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "CV_L_Crouch", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "CV_L_Crouch", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCMeleeCover::setup()
@@ -3604,7 +3604,7 @@ bool zNPCMeleeShieldToChooseAttackTest(xEnt*, behavior* current, behavior*)
 
 void zNPCMeleeShield::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "SD_L_Shield01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SD_L_Shield01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCMeleeShield::enterBehavior(const zNPCCommonBehavior*)
@@ -3814,10 +3814,10 @@ bool zNPCMeleeDamageStandingExitTest(xEnt*, behavior* current, behavior*)
 
 void zNPCMeleeDamageStanding::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "TD_T_Hit01_F", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TD_T_Hit01_B", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TD_T_Hit01_L", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TD_T_Hit01_R", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TD_T_Hit01_F", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TD_T_Hit01_B", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TD_T_Hit01_L", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TD_T_Hit01_R", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCMeleeDamageStanding::enterBehavior(const zNPCCommonBehavior*)
@@ -3960,7 +3960,7 @@ bool zNPCMelee_IncidentalPerformActionToCombatIdleTest(xEnt* ent, behavior* curr
 
 void zNPCIncidentalPerformAction::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "IN_T_Action", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "IN_T_Action", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCIncidentalPerformAction::enterBehavior(const zNPCCommonBehavior*)

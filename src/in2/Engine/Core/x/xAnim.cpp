@@ -1618,7 +1618,7 @@ void xAnimPlaySetup(xAnimPlay* play, void* object, xAnimTable* table, xModelInst
             SetState(play->Single[i].Blend->State, NULL);
     }
 
-    xAnimPlaySetState(play->Single, table->StateList, 0.0f);
+    xAnimPlaySetState(play->Single, table->StateList);
 }
 
 void xAnimPlayChooseTransition(xAnimPlay* play)

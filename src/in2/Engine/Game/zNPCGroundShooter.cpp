@@ -178,9 +178,9 @@ bool zNPCGroundShooterShootToMeleeAttackTest(xEnt* owner, behavior* current, beh
 
 void zNPCGroundShooterShoot::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "SH_L_Aim01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "SH_T_Shoot01", 0, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "SH_L_Alert01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SH_L_Aim01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SH_T_Shoot01", 0, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SH_L_Alert01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCGroundShooterShoot::enterBehavior(const zNPCCommonBehavior* prev_behavior)

@@ -28,7 +28,7 @@ static zFXShockwaveConfig zNPCEnforcerShockWave;
 
 void zNPCEnforcerMeleeAttack::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "RA_T_AttackCharge", AnimState_EndStop, 0x4000000, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "RA_T_AttackCharge", AnimState_EndStop, 0x4000000, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCEnforcerMeleeAttack::setup()
@@ -158,7 +158,7 @@ bool zNPCEnforcer_FallingSpawnToShuffleAndTauntTest(xEnt*, behavior* current, be
 
 void zNPCEnforcerFallingSpawn::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "FA_T_Fall01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "FA_T_Fall01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCEnforcerFallingSpawn::setup()

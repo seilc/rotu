@@ -1241,7 +1241,7 @@ void zNPCCommon::deactivate()
     freezeColorValue = 0.0f;
 
     if (model->Anim) {
-        xAnimPlaySetState(model->Anim->Single, xAnimTableGetState(model->Anim->Table, "ERROR"), 0.0f);
+        xAnimPlaySetState(model->Anim->Single, xAnimTableGetState(model->Anim->Table, "ERROR"));
     }
 
     inst->set_activated(false);
@@ -1268,7 +1268,7 @@ void zNPCCommon::activate_visible()
 void zNPCCommon::deactivate_visible()
 {
     if (model->Anim) {
-        xAnimPlaySetState(model->Anim->Single, xAnimTableGetState(model->Anim->Table, "ERROR"), 0.0f);
+        xAnimPlaySetState(model->Anim->Single, xAnimTableGetState(model->Anim->Table, "ERROR"));
     }
 
     chkby = k_XENT_COLLTYPE_NONE;

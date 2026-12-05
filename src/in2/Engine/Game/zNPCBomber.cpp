@@ -224,7 +224,7 @@ xVec3 zNPCBomberRunAway::GetSmokePos()
 
 void zNPCBomberRunAway::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "AW_L_Away01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "AW_L_Away01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCBomberRunAway::enterBehavior(const zNPCCommonBehavior* prev_behavior)
@@ -352,9 +352,9 @@ void zNPCBomberChase::setup()
 void zNPCBomberChase::create_anim_table(xAnimTable* table)
 {
     zNPCMeleeChase::create_anim_table(table);
-    xAnimTableNewState(table, "CS_L_Idle01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "CS_T_Start01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewTransition(table, "CS_T_Start01", "CS_L_Run01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.0f, NULL);
+    xAnimTableNewState(table, "CS_L_Idle01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "CS_T_Start01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewTransition(table, "CS_T_Start01", "CS_L_Run01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.0f);
 }
 
 void zNPCBomberChase::enterBehavior(const zNPCCommonBehavior*)
@@ -509,14 +509,14 @@ U32 zNPCBomberMeleeAttack::IsTimerUp(xAnimTransition*, xAnimSingle*)
 
 void zNPCBomberMeleeAttack::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "BA_T_BeginAttack01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "BA_L_AttackPause01", AnimState_EndLoop, 2, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "BA_T_Shoot01", AnimState_EndTransition, 1, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "BA_S_ShootDone01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewTransition(table, "BA_T_BeginAttack01", "BA_T_Shoot01", anIsTimerUp, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 2, 0, 0.0f, NULL);
-    xAnimTableNewTransition(table, "BA_T_BeginAttack01", "BA_L_AttackPause01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.0f, NULL);
-    xAnimTableNewTransition(table, "BA_L_AttackPause01", "BA_T_Shoot01", anIsTimerUp, NULL, 0, 0, 0.0f, 0.0f, 2, 0, 0.0f, NULL);
-    xAnimTableNewTransition(table, "BA_T_Shoot01", "BA_S_ShootDone01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.0f, NULL);
+    xAnimTableNewState(table, "BA_T_BeginAttack01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "BA_L_AttackPause01", AnimState_EndLoop, 2, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "BA_T_Shoot01", AnimState_EndTransition, 1, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "BA_S_ShootDone01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewTransition(table, "BA_T_BeginAttack01", "BA_T_Shoot01", anIsTimerUp, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 2, 0, 0.0f);
+    xAnimTableNewTransition(table, "BA_T_BeginAttack01", "BA_L_AttackPause01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.0f);
+    xAnimTableNewTransition(table, "BA_L_AttackPause01", "BA_T_Shoot01", anIsTimerUp, NULL, 0, 0, 0.0f, 0.0f, 2, 0, 0.0f);
+    xAnimTableNewTransition(table, "BA_T_Shoot01", "BA_S_ShootDone01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.0f);
 }
 
 void zNPCBomberMeleeAttack::updateBehavior(F32 dt)
@@ -675,8 +675,8 @@ void zNPCBomber::create_anim_table(xAnimTable* table)
     zNPCMeleeDefaultJumpSpawn::create_anim_table(table);
     zNPCBomberRunAway::create_anim_table(table);
     zNPCMeleeShield::create_anim_table(table);
-    xAnimTableNewState(table, "SA_L_Taunt1", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "SA_L_Taunt2", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SA_L_Taunt1", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SA_L_Taunt2", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
     zNPCCommon::create_anim_table(table);
 }
 
