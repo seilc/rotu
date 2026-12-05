@@ -95,6 +95,20 @@ public:
         return true;
     }
 
+    T* CreateProjectile(void* configData)
+    {
+        if (endIndex == totalCount - 1)
+            return NULL;
+
+        endIndex++;
+        if (!projectiles[activeList[endIndex]].Setup(configData)) {
+            endIndex--;
+            return NULL;
+        }
+
+        return &projectiles[activeList[endIndex]];
+    }
+
     void KillProjectilesInRangeOfPos(const xVec3& pos, F32 range)
     {
         F32 range2 = range * range;

@@ -376,6 +376,11 @@ inline F32 xMat3x3LookAt4(xMat3x3& mat, const xVec3& from, const xVec3& to, cons
     return xMat3x3LookVec4(mat, to.x - from.x, to.y - from.y, to.z - from.z, hint_right);
 }
 
+inline F32 xMat3x3LookVec5(xMat3x3& mat, const xVec3& at, const xVec3& hint_up)
+{
+    return xMat3x3LookVec5(mat, at.x, at.y, at.z, hint_up);
+}
+
 inline void xMat4x3Copy(xMat4x3* o, const xMat4x3* m)
 {
     *o = *m;
