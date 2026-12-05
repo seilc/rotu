@@ -112,6 +112,7 @@ public:
     void EventCB(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
 
     zLiftAsset* GetAsset() { return (zLiftAsset*)asset; }
+    zLiftState GetState() const { return liftState; }
 
 protected:
     zLiftState liftState;

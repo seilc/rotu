@@ -434,7 +434,13 @@ public:
     bool TeleportAtOtherPlayer(const zCommonPlayer* other, zMeshPosition& meshPos, xVec3& pos) const;
     void GetBonePos(xVec3* result, S32 index, const xVec3* offset, xMat4x3* matArray);
     void GetBoneMat(xMat4x3* result, S32 index, xMat4x3* matArray);
-    void setThrowTarget(const xVec3& target) { useThrowTarget = true; throwTarget = target; }
+    void setThrowTarget(const xVec3* target)
+    {
+        useThrowTarget = target != NULL;
+        if (useThrowTarget) {
+            throwTarget = *target;
+        }
+    }
     virtual S32 IsPunching();
     virtual S32 IsIdle();
     virtual S32 IsFalling();

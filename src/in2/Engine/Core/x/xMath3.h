@@ -523,6 +523,12 @@ inline void xBoxFromRay(xBox& box, const xRay3& ray)
     xBoxFromLine(box, line);
 }
 
+inline void xQuatIdent(xQuat* q)
+{
+    q->v.x = q->v.y = q->v.z = 0.0f;
+    q->s = 1.0f;
+}
+
 inline void xQuatCopy(xQuat* o, const xQuat* q)
 {
     o->s = q->s;
