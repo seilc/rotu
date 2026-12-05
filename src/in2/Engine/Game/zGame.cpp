@@ -39,6 +39,7 @@
 #include "xTextAsset.h"
 #include "xTextureManager.h"
 #include "xTRC.h"
+#include "xTriggerAsset.h"
 #include "xUpdateCull.h"
 #include "xutil.h"
 #include "zAsync.h"
@@ -1520,7 +1521,7 @@ static void MoveThePlayerAround()
 
                 zMeshPosition meshPos;
                 meshPos = CURPLAYERS[0]->GetCurrentMeshPos();
-                if (meshPos.FindAnyValidAutoY(pos, 0x200, true)) {
+                if (meshPos.FindAnyValidAutoY(pos, ePlayerJumpVolume, true)) {
                     CURPLAYERS[0]->SetCurrentMeshPos(&meshPos);
                     CURPLAYERS[0]->frame->mat.pos = meshPos.GetPoint();
                     CURPLAYERS[0]->BoundUpdate(&CURPLAYERS[0]->frame->mat.pos);
@@ -1529,7 +1530,7 @@ static void MoveThePlayerAround()
                 }
 
                 meshPos = CURPLAYERS[1]->GetCurrentMeshPos();
-                if (meshPos.FindAnyValidAutoY(pos, 0x200, true)) {
+                if (meshPos.FindAnyValidAutoY(pos, ePlayerJumpVolume, true)) {
                     CURPLAYERS[1]->SetCurrentMeshPos(&meshPos);
                     CURPLAYERS[1]->frame->mat.pos = meshPos.GetPoint();
                     CURPLAYERS[1]->BoundUpdate(&CURPLAYERS[1]->frame->mat.pos);
@@ -1566,7 +1567,7 @@ static void MoveThePlayerAround()
                 pos.AddScale(edge[0], xurand());
                 pos.AddScale(edge[1], xurand());
 
-                if (meshPos.FindAnyValidAutoY(pos, 0x200, true)) {
+                if (meshPos.FindAnyValidAutoY(pos, ePlayerJumpVolume, true)) {
                     CURPLAYERS[0]->SetCurrentMeshPos(&meshPos);
                     CURPLAYERS[0]->frame->mat.pos = meshPos.GetPoint();
                     CURPLAYERS[0]->BoundUpdate(&CURPLAYERS[0]->frame->mat.pos);
@@ -1575,7 +1576,7 @@ static void MoveThePlayerAround()
                 }
 
                 meshPos = CURPLAYERS[1]->GetCurrentMeshPos();
-                if (meshPos.FindAnyValidAutoY(pos, 0x200, true)) {
+                if (meshPos.FindAnyValidAutoY(pos, ePlayerJumpVolume, true)) {
                     CURPLAYERS[1]->SetCurrentMeshPos(&meshPos);
                     CURPLAYERS[1]->frame->mat.pos = meshPos.GetPoint();
                     CURPLAYERS[1]->BoundUpdate(&CURPLAYERS[1]->frame->mat.pos);
@@ -1628,7 +1629,7 @@ static void MoveThePlayerAround()
             pos.z = (box.upper.z + box.lower.z) / 2.0f;
             iprintf("Soak-n-Move: Move to %s\n", xSceneID2Name(xglobals->sceneCur, ent->id));
 
-            if (meshPos.FindAnyValidAutoY(pos, 0x200, true)) {
+            if (meshPos.FindAnyValidAutoY(pos, ePlayerJumpVolume, true)) {
                 CURPLAYERS[0]->SetCurrentMeshPos(&meshPos);
                 CURPLAYERS[0]->frame->mat.pos = meshPos.GetPoint();
                 CURPLAYERS[0]->BoundUpdate(&CURPLAYERS[0]->frame->mat.pos);
@@ -1637,7 +1638,7 @@ static void MoveThePlayerAround()
             }
 
             meshPos = CURPLAYERS[1]->GetCurrentMeshPos();
-            if (meshPos.FindAnyValidAutoY(pos, 0x200, true)) {
+            if (meshPos.FindAnyValidAutoY(pos, ePlayerJumpVolume, true)) {
                 CURPLAYERS[1]->SetCurrentMeshPos(&meshPos);
                 CURPLAYERS[1]->frame->mat.pos = meshPos.GetPoint();
                 CURPLAYERS[1]->BoundUpdate(&CURPLAYERS[1]->frame->mat.pos);

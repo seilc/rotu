@@ -290,7 +290,7 @@ void zNPCMeleeEscapeNoEnterVolume::enterBehavior(const zNPCCommonBehavior*)
     escaped = false;
 
     zNPCCommon* npc = owner;
-    zEntTrigger* trigger = zSpecialTriggersTree::IntersectingSphere(*xEntGetPos(npc), npc->bound.sph.r, 4, 0x400);
+    zEntTrigger* trigger = zSpecialTriggersTree::IntersectingSphere(*xEntGetPos(npc), npc->bound.sph.r, eNoEnterVolume, eNPCJumpVolume);
     if (trigger) {
         static F32 escapeNoEnterSpeed = 0.75f;
 
@@ -1814,7 +1814,7 @@ void zNPCMeleeProjectile::set_state_landing(const xVec3& world_contact_pos)
     landed = true;
 
     zMeshPosition meshPos;
-    meshPos.FindAnyValidAutoY(world_contact_pos, 0x400, false);
+    meshPos.FindAnyValidAutoY(world_contact_pos, eNPCJumpVolume, false);
     if (meshPos.Valid()) {
         zMeshCircle* circle = owner->navigation_behavior->get_circle();
         zMeshCollisionDepenetrateEnemies(meshPos, circle->radius, meshPos.GetMesh()->GetNearbyCircles(meshPos.GetPoint(), circle->radius, 2.0f, owner, NULL, 0), 0);

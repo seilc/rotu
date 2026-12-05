@@ -238,7 +238,7 @@ S32 CheckCollisionWithFrustumPlanes(xVec3& result, const zMeshPosition& meshPos,
                         }
                     }
 
-                    if (inside && !zSpecialTriggersTree::IntersectingSphere(hit, radius, eJumpVolume | eNoEnterVolume, 0x200)) {
+                    if (inside && !zSpecialTriggersTree::IntersectingSphere(hit, radius, eJumpVolume | eNoEnterVolume, ePlayerJumpVolume)) {
                         bestT = t;
                         result = hit;
                         bestPlane = i;
@@ -327,7 +327,7 @@ bool FindGroundPoint(xVec3& result, const xVec3& pos, const xEnt* ent, F32 radiu
     F32 toleranceHigh = 6.0f + (pos.y + radius);
     F32 toleranceLow;
 
-    zEntTrigger* trigger = zSpecialTriggersTree::IntersectingSphere(start, radius, eHeightVolume, 0x200);
+    zEntTrigger* trigger = zSpecialTriggersTree::IntersectingSphere(start, radius, eHeightVolume, ePlayerJumpVolume);
     if (trigger) {
         zSpecialTriggersTree::GetTolerance(trigger, toleranceLow, toleranceHigh);
     }
@@ -553,7 +553,7 @@ bool zCommonPlayer::TeleportNextToOtherPlayer(const zCommonPlayer* other, zMeshP
         if (testPos.UpdatePosition(testPoint, &yLow, &yHigh)) {
             xVec3 spherePos = testPoint;
             spherePos.y += bound.sph.r;
-            if (!zSpecialTriggersTree::IntersectingSphere(spherePos, bound.sph.r, eJumpVolume | eNoEnterVolume, 0x200) &&
+            if (!zSpecialTriggersTree::IntersectingSphere(spherePos, bound.sph.r, eJumpVolume | eNoEnterVolume, ePlayerJumpVolume) &&
                 FindGroundPoint(pos, testPoint, this, bound.sph.r)) {
                 meshPos = testPos;
                 return true;
@@ -570,7 +570,7 @@ bool zCommonPlayer::TeleportAtOtherPlayer(const zCommonPlayer* other, zMeshPosit
         other->currentHitType != eHitType_OffMesh && !other->IsCheating()) {
         xVec3 offset = { 0.1f, 0.0f, 0.1f };
         pos.Add(other->frame->mat.pos, offset);
-        meshPos.UpdatePositionAutoY(pos, 0x200);
+        meshPos.UpdatePositionAutoY(pos, ePlayerJumpVolume);
         return true;
     }
 

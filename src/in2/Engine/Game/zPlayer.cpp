@@ -169,8 +169,8 @@ void zPlayer::SwitchedNavmeshes()
 
 void zPlayer::SwitchNavMesh()
 {
-    validMeshPos.SwitchNavMesh(bound.sph.r, 0x200, true);
-    if (!currentMeshPos.SwitchNavMesh(bound.sph.r, 0x200, false)) {
+    validMeshPos.SwitchNavMesh(bound.sph.r, ePlayerJumpVolume, true);
+    if (!currentMeshPos.SwitchNavMesh(bound.sph.r, ePlayerJumpVolume, false)) {
         Damage(zCombatDamageInfo(NULL, GetMaximumHitPoints(), zHS_DEATHPLANE, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 6));
     }
 }
@@ -977,7 +977,7 @@ void zPlayer::Reset()
     mblur_reset();
     visuallyIdentifyTimer = 0.0f;
 
-    currentMeshPos.FindAnyValidAutoY(frame->mat.pos, 0x200, false);
+    currentMeshPos.FindAnyValidAutoY(frame->mat.pos, ePlayerJumpVolume, false);
     if (!currentMeshPos.Valid()) {
         zMeshPosition::GetClosestPosition(frame->mat.pos, currentMeshPos);
         frame->mat.pos = currentMeshPos.GetPoint();
@@ -1953,7 +1953,7 @@ void zPlayer::HandleCollision(xScene* sc, F32 dt, F32 settleRate)
     xVec3 newPos;
     xVec3Add(&newPos, &frame->mat.pos, &frame->dpos);
 
-    currentMeshPos.UpdatePositionAutoY(newPos, 0x200);
+    currentMeshPos.UpdatePositionAutoY(newPos, ePlayerJumpVolume);
     if (currentMeshPos.Valid() == true) {
         Set_onMesh(true);
         validMeshPos = currentMeshPos;
@@ -2195,7 +2195,7 @@ void zPlayer::ComputeDepenetration(const xSphere** spheres, S32 num_spheres, con
 
         if (num_spheres > 0 && Get_navMeshCollision()) {
             zMeshPosition position(currentMeshPos);
-            currentMeshPos.UpdatePositionAutoY(spheres[0]->center, 0x200);
+            currentMeshPos.UpdatePositionAutoY(spheres[0]->center, ePlayerJumpVolume);
             zMeshCollisionFindEdgePenetrations(position, spheres[0]->r, collis);
         }
 
