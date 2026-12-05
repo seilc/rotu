@@ -106,6 +106,16 @@ public:
     virtual void Update(F32 dt);
     virtual void SetUpgradeLevel(zCombatAttack* attackStates, zCommonPlayerUpgradeLevel level);
 
+    void SetNoGlideTrigger(const zEntTrigger* t)
+    {
+        trigger = t;
+    }
+
+    void Stop()
+    {
+        stop = true;
+    }
+
 protected:
     F32 glideTime;
     F32 speed;
@@ -122,7 +132,7 @@ protected:
     bool hitFrozenNPC;
     bool blasted;
     U8 lastHitObjectCount;
-    zEntTrigger* trigger;
+    const zEntTrigger* trigger;
 };
 
 class zFrozonePlayerIdle : public zPlayerIdle

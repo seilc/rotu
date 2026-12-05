@@ -86,6 +86,7 @@
 #define HASH_FREEZABLE_OBJECT_RUMBLE_EMIT       0x71D60BB4 // xStrHash("FREEZABLE_OBJECT_RUMBLE_EMIT")
 #define HASH_FRO_PLYR                           0xB33EB409 // xStrHash("FRO_PLYR")
 #define HASH_frost_decal                        0xBEDA8642 // xStrHash("frost_decal")
+#define HASH_frozoneIdentifier                  0x3F9B5274 // xStrHash("frozoneIdentifier")
 #define HASH_fullscreen_frost_fx                0x4935BDA9 // xStrHash("fullscreen_frost_fx")
 #define HASH_fx_boomball_smoke_RW3              0x1D33B0BB // xStrHash("fx_boomball_smoke.RW3")
 #define HASH_fx_bot_dust                        0xDCDD4B8B // xStrHash("fx_bot_dust")
