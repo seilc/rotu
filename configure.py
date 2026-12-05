@@ -620,7 +620,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Game/zAnimCache.cpp"),
             GameObject(Matching, "in2/Engine/Game/zAnimList.cpp"),
             GameObject(Matching, "in2/Engine/Game/zAssetTypes.cpp"),
-            GameObject(NonMatching, "in2/Engine/Game/zBulletTime.cpp"),
+            GameObject(Matching, "in2/Engine/Game/zBulletTime.cpp"),
             GameObject(Matching, "in2/Engine/Game/zCam.cpp"),
             GameObject(Matching, "in2/Engine/Game/zCameraFly.cpp"),
             GameObject(Matching, "in2/Engine/Game/zCameraTweak.cpp"),
