@@ -243,7 +243,7 @@ void zUICustomUpgrade::PreUpdate(F32 dt)
     for (S32 i = 0; i < numItems; i++) {
         zCommonPlayerUpgradeLevel meleeUpgrade = ((zCommonPlayer*)pPlayer)->GetUpgradeLevel(Upgrades[i]);
         char buffer[128];
-        sprintf(buffer, "%s UPGRADE ICON %d", brainID == 14 ? "FRO" : "MRI", meleeUpgrade);
+        sprintf(buffer, "%s UPGRADE ICON %d", brainID == PLAYER_TYPE_FROZONE ? "FRO" : "MRI", meleeUpgrade);
         counts[i]->SetText(xTextFindString(xStrHash(buffer)));
     }
 

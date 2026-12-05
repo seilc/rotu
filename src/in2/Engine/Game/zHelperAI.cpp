@@ -925,7 +925,7 @@ void zHelperAI::GetProjectileDecision(F32 dt)
     U32 roll = 100.0f * rand() / 32767.0f;
     projectileDecisionMade = true;
 
-    if (player->brain_id == 14) {
+    if (player->brain_id == PLAYER_TYPE_FROZONE) {
         if (roll != 0 && roll <= noneChance) {
             projectileDecision = eProjectileDecision_None;
         }
@@ -958,12 +958,12 @@ void zHelperAI::MakeProjectileDecision(F32 dt)
     case eProjectileDecision_None:
         break;
     case eProjectileDecision_DodgeLarge:
-        if (player->brain_id != 14 || currentState != zHelperAIState::eHelperAIState_Guard) {
+        if (player->brain_id != PLAYER_TYPE_FROZONE || currentState != zHelperAIState::eHelperAIState_Guard) {
             DodgeProjectiles(dt);
         }
         break;
     case eProjectileDecision_Dodge:
-        if (player->brain_id == 14 && currentState == zHelperAIState::eHelperAIState_Guard) {
+        if (player->brain_id == PLAYER_TYPE_FROZONE && currentState == zHelperAIState::eHelperAIState_Guard) {
             FreezeProjectiles(dt);
         } else {
             DodgeProjectiles(dt);
@@ -1277,7 +1277,7 @@ void FollowHumanPlayerState::EnterState()
     if (globals.enableHUD && owner->player != NULL) {
         switch (stateID) {
         case eHelperAIState_CloseFollow:
-            if (owner->player->brain_id == 14) {
+            if (owner->player->brain_id == PLAYER_TYPE_FROZONE) {
                 if (owner->GetPrevState() <= eHelperAIState_Guard) {
                     zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerFROCloseFollow);
                 }
@@ -1288,7 +1288,7 @@ void FollowHumanPlayerState::EnterState()
             owner->attackRange = 3.0f;
             break;
         case eHelperAIState_Follow:
-            if (owner->player->brain_id == 14) {
+            if (owner->player->brain_id == PLAYER_TYPE_FROZONE) {
                 if (owner->GetPrevState() <= eHelperAIState_Guard && !CURPLAYERS.GetFrozone()->Get_defeated()) {
                     zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerFROFollow);
                 }
@@ -1320,7 +1320,7 @@ void FollowHumanPlayerState::UpdateState(F32 dt)
     }
 
     F32 radius;
-    if (owner->player->brain_id == 14 &&
+    if (owner->player->brain_id == PLAYER_TYPE_FROZONE &&
         commonPlayer->actionManager.GetCurrentActionID() == ezFrozonePlayerActions_IceGlide) {
         radius = 3.25f;
     } else {
@@ -1364,7 +1364,7 @@ void FollowHumanPlayerState::UpdateState(F32 dt)
             zMeshNavigationGetDirection(playerMeshPos, humanMeshPos, owner->player->bound.sph.r, direction);
 
             F32 noEnterRadius;
-            if (owner->player->brain_id == 14 &&
+            if (owner->player->brain_id == PLAYER_TYPE_FROZONE &&
                 commonPlayer->actionManager.GetCurrentActionID() == ezFrozonePlayerActions_IceGlide) {
                 noEnterRadius = 3.25f;
             } else {
@@ -1513,7 +1513,7 @@ void GuardPositionState::EnterState()
     }
 
     if (globals.enableHUD && owner->player != NULL) {
-        if (owner->player->brain_id == 14) {
+        if (owner->player->brain_id == PLAYER_TYPE_FROZONE) {
             zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerFROGuard);
         } else {
             zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerMRIGuard);
@@ -1792,7 +1792,7 @@ void AttackState::UpdateState(F32 dt)
             owner->WorldToAnalogDeflection(direction.x, direction.z, &owner->playerInput->stick1.x,
                                            &owner->playerInput->stick1.y);
 
-            if (owner->player->brain_id == 14 &&
+            if (owner->player->brain_id == PLAYER_TYPE_FROZONE &&
                 commonPlayer->actionManager.GetCurrentActionID() == ezFrozonePlayerActions_IceGlide &&
                 owner->IsNearNoEnterVolume(owner->player->frame->mat.at, 3.25f)) {
                 owner->SetCurrentState(eHelperAIState_GetOutOfNoEnterVolume);
@@ -1931,7 +1931,7 @@ bool AttackState::DoSpecialMove(F32 dt)
 
 bool AttackState::FinishedSpecialMove()
 {
-    if (owner->player->brain_id == 14) {
+    if (owner->player->brain_id == PLAYER_TYPE_FROZONE) {
         if (((zCommonPlayer*)owner->player)->actionManager.GetCurrentActionID() == ezFrozonePlayerActions_IceGlide) {
             return false;
         }
@@ -2124,7 +2124,7 @@ void GetOutOfNoEnterVolumeState::EnterState()
     moving = false;
     timeLeft = 6.0f;
     owner->attackStateEnabled = true;
-    if (owner->player->brain_id == 14) {
+    if (owner->player->brain_id == PLAYER_TYPE_FROZONE) {
         zEntEvent(owner->player, eEventStopIceGlide);
     }
 

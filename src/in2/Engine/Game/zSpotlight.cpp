@@ -657,10 +657,10 @@ void zSpotlight::update(F32 dt)
             for (S32 i = 0; i < CURPLAYERS.size(); i++) {
                 U32 playerMask;
                 switch (CURPLAYERS[i]->brain_id) {
-                case 13:
+                case PLAYER_TYPE_MR_INCREDIBLE_OLD_FIT:
                     playerMask = k_ZSPOTLIGHT_INSIDE_MRI;
                     break;
-                case 14:
+                case PLAYER_TYPE_FROZONE:
                     playerMask = k_ZSPOTLIGHT_INSIDE_FROZONE;
                     break;
                 default:

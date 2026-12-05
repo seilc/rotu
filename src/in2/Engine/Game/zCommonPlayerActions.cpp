@@ -30,13 +30,13 @@ void zPlayerDefeatedChangeUIHUDIcon(S32 brainID, eHudPlayerStateEvent event, boo
 {
     if (globals.enableHUD && pUICustomHUDManager->IsHUDOn()) {
         if (otherPlayer) {
-            if (brainID == 13) {
+            if (brainID == PLAYER_TYPE_MR_INCREDIBLE_OLD_FIT) {
                 zPlayerDefeatedChangeUIHUDIconFROEvent(event);
             } else {
                 zPlayerDefeatedChangeUIHUDIconMRIEvent(event);
             }
         } else {
-            if (brainID == 13) {
+            if (brainID == PLAYER_TYPE_MR_INCREDIBLE_OLD_FIT) {
                 zPlayerDefeatedChangeUIHUDIconMRIEvent(event);
             } else {
                 zPlayerDefeatedChangeUIHUDIconFROEvent(event);

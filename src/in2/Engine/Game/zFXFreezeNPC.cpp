@@ -69,7 +69,7 @@ void zFXFreezeNPC::_Init()
 {
     frozoneIndex = -1;
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
-        if (CURPLAYERS[i]->brain_id == 14) {
+        if (CURPLAYERS[i]->brain_id == PLAYER_TYPE_FROZONE) {
             frozoneIndex = i;
         }
     }

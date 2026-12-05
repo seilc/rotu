@@ -190,7 +190,7 @@ bool zInteraction::StartInteracting(zCommonPlayer* player)
 
 void zInteraction::DisplayHud(zCommonPlayer* player)
 {
-    if (player->brain_id == 14) {
+    if (player->brain_id == PLAYER_TYPE_FROZONE) {
         xprintf("Press/hold the action button to have Frozone interact\n");
     } else {
         xprintf("Press/hold the action button to have Mr.I interact\n");

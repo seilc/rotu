@@ -219,7 +219,7 @@ void zOneLinerSystemPlay(zPlayer* player, zOneLinerTypes type)
 
     S32 count = 0, choice = -1;
     if (type < 21) {
-        if (player->brain_id == 13) {
+        if (player->brain_id == PLAYER_TYPE_MR_INCREDIBLE_OLD_FIT) {
             type = (zOneLinerTypes)(type + 0);
         } else {
             type = (zOneLinerTypes)(type + 21);

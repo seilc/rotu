@@ -441,7 +441,7 @@ bool zNPCProjectileTrackingGrub::LaunchFromEnt(xEnt* ent, const xVec3* localOffs
     F32 closestDist2 = HUGE;
     S32 tgt = target;
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
-        if ((tgt == 0 && CURPLAYERS[i]->brain_id == 13) || (tgt == 1 && CURPLAYERS[i]->brain_id == 14)) {
+        if ((tgt == 0 && CURPLAYERS[i]->brain_id == PLAYER_TYPE_MR_INCREDIBLE_OLD_FIT) || (tgt == 1 && CURPLAYERS[i]->brain_id == PLAYER_TYPE_FROZONE)) {
             config.target = CURPLAYERS[i];
             break;
         }

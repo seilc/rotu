@@ -193,7 +193,7 @@ bool zPlayer::IsDefinitelyOffScreen() const
 
 void zPlayer::SetupHumanPlayer(bool useUnusedPad)
 {
-    if (brain_id == 13) {
+    if (brain_id == PLAYER_TYPE_MR_INCREDIBLE_OLD_FIT) {
         S32 port = zPlayerMRIGetLastUsedPad();
         if (port == -1 || useUnusedPad) {
             pad = zPad::GetUnusedPad(false);
@@ -247,7 +247,7 @@ void zPlayer::Init(xEntAsset* asset)
             pad = zPad::GetUnusedPad(true);
             helperAI.SetPlayer(this);
             if (globals.enableHUD) {
-                if (brain_id == 13) {
+                if (brain_id == PLAYER_TYPE_MR_INCREDIBLE_OLD_FIT) {
                     if (!pUICustomHUDManager->IsPlayerHUDInState(eEventUIHUDPlayerMRIFollow)) {
                         zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerMRIFollow);
                     }
@@ -578,10 +578,10 @@ void zPlayer::CollideTrigger(xScene* sc)
     U32 playerMask;
 
     switch (brain_id) {
-    case 13:
+    case PLAYER_TYPE_MR_INCREDIBLE_OLD_FIT:
         playerMask = 0x8;
         break;
-    case 14:
+    case PLAYER_TYPE_FROZONE:
         playerMask = 0x10;
         break;
     default:
@@ -1568,8 +1568,9 @@ void zPlayer::Update(F32 dt)
                 }
             }
 
-            xSndMgrPlay(brain_id == 13 ? xSndMgrGetSoundGroup("COMMAND_SWITCH2FROZ_SND_GRP") :
-                                         xSndMgrGetSoundGroup("COMMAND_SWITCH2MRI_SND_GRP"),
+            xSndMgrPlay(brain_id == PLAYER_TYPE_MR_INCREDIBLE_OLD_FIT ?
+                            xSndMgrGetSoundGroup("COMMAND_SWITCH2FROZ_SND_GRP") :
+                            xSndMgrGetSoundGroup("COMMAND_SWITCH2MRI_SND_GRP"),
                         0, NULL);
         }
     } else if (globals.enableHelperAI) {
@@ -1621,7 +1622,7 @@ void zPlayer::SetAIController()
         Set_cameraFocus(false);
         helperAI.SetPlayer(this);
         if (globals.enableHUD) {
-            if (brain_id == 13) {
+            if (brain_id == PLAYER_TYPE_MR_INCREDIBLE_OLD_FIT) {
                 zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerMRIFollow);
                 if (zUIIncrediblesGetPauseType() == PAUSE_MAINMENU) {
                     zEntEvent(pUICustomHUDManager->iconsMRI[eHUDIcon_Follow], eEventInvisible);
@@ -1662,7 +1663,7 @@ void zPlayer::MakeHumanPlayer(zPad* newPad, bool checkOnScreen)
     }
 
     if (globals.enableHUD) {
-        if (brain_id == 13) {
+        if (brain_id == PLAYER_TYPE_MR_INCREDIBLE_OLD_FIT) {
             zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerMRIActive);
             if (zUIIncrediblesGetPauseType() == PAUSE_MAINMENU) {
                 zEntEvent(pUICustomHUDManager->iconsMRI[eHUDIcon_Portrait], eEventInvisible);
@@ -1706,7 +1707,7 @@ void zPlayer::SetHumanController(zPad* newPad)
     }
 
     if (globals.enableHUD) {
-        if (brain_id == 13) {
+        if (brain_id == PLAYER_TYPE_MR_INCREDIBLE_OLD_FIT) {
             zEntEvent(pUICustomHUDManager->GetUI(), eEventUIHUDPlayerMRIActive);
             if (zUIIncrediblesGetPauseType() == PAUSE_MAINMENU) {
                 zEntEvent(pUICustomHUDManager->iconsMRI[eHUDIcon_Portrait], eEventInvisible);

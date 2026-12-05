@@ -2566,7 +2566,7 @@ bool zNPCMeleeCarry::runnable(F32)
 {
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         switch (CURPLAYERS[i]->brain_id) {
-        case 13:
+        case PLAYER_TYPE_MR_INCREDIBLE_OLD_FIT:
             if (CURPLAYERS[i]->GetCarriedEntity() == owner || entered) {
                 player = CURPLAYERS[i];
                 return true;
@@ -2726,7 +2726,7 @@ bool zNPCMeleeFrozenCarry::runnable(F32)
 {
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         switch (CURPLAYERS[i]->brain_id) {
-        case 13:
+        case PLAYER_TYPE_MR_INCREDIBLE_OLD_FIT:
             if (CURPLAYERS[i]->GetCarriedEntity() == owner || entered) {
                 player = CURPLAYERS[i];
                 return true;
