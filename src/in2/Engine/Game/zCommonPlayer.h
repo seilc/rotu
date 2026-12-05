@@ -95,7 +95,7 @@ struct zCommonPlayer : zPlayer
 
     class StepFX
     {
-        friend class zCommonPlayer;
+        friend struct zCommonPlayer;
 
         struct zFootstepDetect
         {

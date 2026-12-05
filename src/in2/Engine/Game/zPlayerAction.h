@@ -4,7 +4,7 @@
 #include "zEnt.h"
 
 class zPlayerActionManager;
-class zCommonPlayer;
+struct zCommonPlayer;
 struct SphereCollisionResults;
 
 class zPlayerAction

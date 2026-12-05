@@ -12,7 +12,7 @@ struct xAnimTransition;
 struct xEnt;
 struct xLight;
 class xNurbs;
-class zCommonPlayer;
+struct zCommonPlayer;
 struct zEntTrigger;
 struct zProgressScript;
 struct zScene;
