@@ -767,10 +767,10 @@ void xEntLoadModelFromDisk(xEnt* ent, const char* filename, xMemPool*)
     U32 modelID = xStrHash(fullfilename);
     imodel = (RpAtomic*)xSTFindAsset(modelID, NULL);
 
-    ent->model = xModelInstanceAlloc(imodel, ent, 0, 0, NULL);
+    ent->model = xModelInstanceAlloc(imodel, ent, 0);
 
     while (imodel = iModelFile_RWMultiAtomic(imodel)) {
-        xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, ModelInstance_ShareSkeleton, 0, NULL), ent->model);
+        xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, ModelInstance_ShareSkeleton), ent->model);
     }
 }
 
@@ -789,7 +789,7 @@ xModelInstance* xEntLoadModel(xEnt* ent, RpAtomic* imodel, xModelInstance* reuse
             nextModel = reuseInstance->Next;
             xModelInstanceAttach(xModelInstanceAllocReuse(imodel, ent, ModelInstance_ShareSkeleton, 0, NULL, reuseInstance), model);
         } else {
-            xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, ModelInstance_ShareSkeleton, 0, NULL), model);
+            xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, ModelInstance_ShareSkeleton), model);
         }
     }
 

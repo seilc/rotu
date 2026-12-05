@@ -53,7 +53,7 @@ void zFXBossBrain::Init(zFXBossBrainAsset* asset)
 
     if (asset->dome_id) {
         RpAtomic* atomic = (RpAtomic*)xSTFindAsset(asset->dome_id, NULL);
-        mDome = atomic ? xModelInstanceAlloc(atomic, NULL, 0, 0, NULL) : NULL;
+        mDome = atomic ? xModelInstanceAlloc(atomic, NULL, 0) : NULL;
         if (mDome) {
             mDome->modelID = asset->dome_id;
         }
@@ -319,7 +319,7 @@ void zFXBossBrain::cinfxUpdate(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit
 
         if (ctx->dome_id) {
             RpAtomic* atomic = (RpAtomic*)xSTFindAsset(ctx->dome_id, NULL);
-            sCinFXDomeModel = atomic ? xModelInstanceAlloc(atomic, NULL, 0, 0, NULL) : NULL;
+            sCinFXDomeModel = atomic ? xModelInstanceAlloc(atomic, NULL, 0) : NULL;
             if (sCinFXDomeModel) {
                 sCinFXDomeModel->modelID = ctx->dome_id;
             }

@@ -159,7 +159,7 @@ void zNPCBlurFXRender(zNPC::zNPCCommon* npc)
     for (zNPCBlurInstance* inst = npc->blurInstance; inst; inst = inst->next) {
         if (inst->spin != 0.0f) {
             if (!inst->model) {
-                inst->model = xModelInstanceAlloc(inst->data, NULL, 0, 0, NULL);
+                inst->model = xModelInstanceAlloc(inst->data, NULL, 0);
                 if (inst->model) {
                     inst->model->modelID = inst->modelID;
                 }

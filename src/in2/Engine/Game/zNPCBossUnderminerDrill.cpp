@@ -2591,7 +2591,7 @@ void zNPCBossUnderminerDrill::init(zNPC::zNPCInstance* init_inst)
     U32 id = xStrHash("UM_car_dmg_bind.dff");
     RpAtomic* atomic = (RpAtomic*)xSTFindAsset(id, NULL);
     if (atomic) {
-        sDamageModelInstances[1] = xModelInstanceAlloc(atomic, NULL, 0, 0, NULL);
+        sDamageModelInstances[1] = xModelInstanceAlloc(atomic, NULL, 0);
         sDamageModelInstances[1]->modelID = id;
         xModelSetLightKit(sDamageModelInstances[1], lightKit, 0.0f);
     }
@@ -2599,7 +2599,7 @@ void zNPCBossUnderminerDrill::init(zNPC::zNPCInstance* init_inst)
     id = xStrHash("UM_car_dmg2_bind.dff");
     atomic = (RpAtomic*)xSTFindAsset(id, NULL);
     if (atomic) {
-        sDamageModelInstances[2] = xModelInstanceAlloc(atomic, NULL, 0, 0, NULL);
+        sDamageModelInstances[2] = xModelInstanceAlloc(atomic, NULL, 0);
         sDamageModelInstances[2]->modelID = id;
         xModelSetLightKit(sDamageModelInstances[2], lightKit, 0.0f);
     }
@@ -3532,7 +3532,7 @@ void zUMBodyIcicle::Init(xEnt* ent)
 {
     RpAtomic* atomic = (RpAtomic*)xSTFindAsset(HASH_fx_UM_ice_clump, NULL);
     for (S32 i = 0; i < MAX_BODY_ICICLES; i++) {
-        icicles[i].model = xModelInstanceAlloc(atomic, NULL, 0, 0, NULL);
+        icicles[i].model = xModelInstanceAlloc(atomic, NULL, 0);
         icicles[i].model->modelID = HASH_fx_UM_ice_clump;
     }
 

@@ -182,7 +182,7 @@ bool zNPCProjectileExplodingGrub::Setup(void* configData)
             return false;
         }
 
-        bugModel = xModelInstanceAlloc(data, NULL, 0, 0, NULL);
+        bugModel = xModelInstanceAlloc(data, NULL, 0);
         if (bugModel) {
             bugModel->modelID = EGRUB_BUG_MODEL_ID;
         }

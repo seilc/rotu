@@ -474,7 +474,7 @@ xModelInstance* load_model(U32 id)
         return NULL;
 
     xModelInstance* loaded_model = NULL;
-    loaded_model = xModelInstanceAlloc(imodel, NULL, 0, 0, NULL);
+    loaded_model = xModelInstanceAlloc(imodel, NULL, 0);
     loaded_model->modelID = modelID;
     return loaded_model;
 }

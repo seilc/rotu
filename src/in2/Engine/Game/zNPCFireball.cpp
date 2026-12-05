@@ -195,7 +195,7 @@ void zNPCFireball::Start(xEnt* newOwner, const xVec3& pos, const xVec3& newDir, 
         if (model) {
             xModelInstanceFree(model, true);
         }
-        model = xModelInstanceAlloc(fireballParams[strong].model, NULL, 0, 0, NULL);
+        model = xModelInstanceAlloc(fireballParams[strong].model, NULL, 0);
         if (model == NULL) {
             time = 0.0f;
             return;

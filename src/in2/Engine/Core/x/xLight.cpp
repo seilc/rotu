@@ -120,7 +120,7 @@ void xLightInit(xBase* b, xLightAsset* tasset)
     if (light->tasset->lightCardID) {
         RpAtomic* imodel = (RpAtomic*)xSTFindAsset(light->tasset->lightCardID, NULL);
         if (imodel) {
-            light->lightCard = xModelInstanceAlloc(imodel, light, 0, 0, NULL);
+            light->lightCard = xModelInstanceAlloc(imodel, light, 0);
             light->lightCard->modelID = light->tasset->lightCardID;
         }
     }
@@ -149,7 +149,7 @@ void xLightInitTempLights()
 
         if (lightCardModel) {
             sTempLights[i].lightCardScale = 1.0f;
-            sTempLightCards[i] = xModelInstanceAlloc(lightCardModel, &sTempLights[i], 0, 0, NULL);
+            sTempLightCards[i] = xModelInstanceAlloc(lightCardModel, &sTempLights[i], 0);
             sTempLightCards[i]->modelID = HASH_light_card_b_tl;
         } else {
             sTempLightCards[i] = NULL;

@@ -128,7 +128,7 @@ void zFreezableObject::SceneEnter()
 void zFreezableObject::Setup()
 {
     RpAtomic* iceAtomic = (RpAtomic*)xSTFindAsset(HASH_fx_tower_ice, NULL);
-    mIceModel = iceAtomic ? xModelInstanceAlloc(iceAtomic, NULL, 0, 0, NULL) : NULL;
+    mIceModel = iceAtomic ? xModelInstanceAlloc(iceAtomic, NULL, 0) : NULL;
     // BUG: writes through mIceModel before the NULL check
     mIceModel->modelID = HASH_fx_tower_ice;
 

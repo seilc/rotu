@@ -105,7 +105,7 @@ void zFXFreezeNPC::_Init()
                 // BUG: clears only the first 4 bytes
                 memset(b, 0, sizeof(b));
                 b->ent = NULL;
-                b->model = xModelInstanceAlloc(models[i], this, 0, 0, NULL);
+                b->model = xModelInstanceAlloc(models[i], this, 0);
                 b->model->modelID = modelIDs[i];
             }
         }

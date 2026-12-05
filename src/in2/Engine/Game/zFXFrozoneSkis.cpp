@@ -42,7 +42,7 @@ void zFXFrozoneSkis::Init(zFrozonePlayer* player)
 {
     RpAtomic* atomic = (RpAtomic*)xSTFindAsset(HASH_fx_frozone_disc, NULL);
     if (atomic) {
-        skiModel = xModelInstanceAlloc(atomic, NULL, 0, 0, NULL);
+        skiModel = xModelInstanceAlloc(atomic, NULL, 0);
         skiModel->modelID = HASH_fx_frozone_disc;
         if (skiModel) {
             skiModel->LightKit = player->model->LightKit;

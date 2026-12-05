@@ -308,7 +308,7 @@ void zFrozonePlayer::Init(xEntAsset* asset)
     iceHitList[1] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_hit_big"), NULL);
     iceWhiff = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_whiff"), NULL);
 
-    FistModel = xModelInstanceAlloc((RpAtomic*)xSTFindAsset(HASH_iced_foe_iceblooms, NULL), NULL, 0, 0, NULL);
+    FistModel = xModelInstanceAlloc((RpAtomic*)xSTFindAsset(HASH_iced_foe_iceblooms, NULL), NULL, 0);
     FistModel->modelID = HASH_iced_foe_iceblooms;
 
     static const fist_curve_node fistCurve[] = {

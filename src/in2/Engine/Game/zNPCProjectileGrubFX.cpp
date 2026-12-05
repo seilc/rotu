@@ -941,7 +941,7 @@ void zNPCProjectileGrubHitExplosionSceneReset()
         }
 
         if (data) {
-            sHitExplosions[i].model = xModelInstanceAlloc(data, NULL, 0, 0, NULL);
+            sHitExplosions[i].model = xModelInstanceAlloc(data, NULL, 0);
             sHitExplosions[i].model->modelID = HIT_EXPLOSION_MODEL_ID;
             sHitExplosions[i].active = false;
         } else {
@@ -1059,7 +1059,7 @@ void zNPCProjectileGrubBigHitExplosionSceneReset()
         }
 
         if (data) {
-            sBigHitExplosions[i].model = xModelInstanceAlloc(data, NULL, 0, 0, NULL);
+            sBigHitExplosions[i].model = xModelInstanceAlloc(data, NULL, 0);
             sBigHitExplosions[i].model->modelID = BIG_HIT_EXPLOSION_MODEL_ID;
             sBigHitExplosions[i].active = false;
         } else {
