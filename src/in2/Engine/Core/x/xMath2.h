@@ -32,6 +32,17 @@ struct xVec2
         return *this *= 1.0f / xsqrt(len2);
     }
 
+    xVec2& rotate(F32 angle)
+    {
+        F32 s = isin(angle);
+        F32 c = icos(angle);
+        F32 newX = x * c - y * s;
+        F32 newY = x * s + y * c;
+        x = newX;
+        y = newY;
+        return *this;
+    }
+
     F32 SafeNormalize()
     {
         F32 length = x * x + y * y;

@@ -938,6 +938,7 @@ bool zNPCMelee_FrozenToThawTest(xEnt*, behavior* current, behavior*);
 bool zNPCMelee_ThawToChooseAttackTest(xEnt*, behavior* current, behavior*);
 bool zNPCMelee_NoTargetTest(xEnt* owner, behavior*, behavior*);
 bool zNPCMeleeExitDefaultJumpSpawnTest(xEnt*, behavior* current, behavior*);
+bool zNPCMeleeCoverToChooseAttackTest(xEnt* ent, behavior* current, behavior*);
 bool zNPCMeleeShieldToChooseAttackTest(xEnt*, behavior* current, behavior*);
 bool zNPCMelee_DamageStandingToRunawayTest(xEnt* ent, behavior* current, behavior*);
 bool zNPCMeleeDamageStandingExitTest(xEnt*, behavior* current, behavior*);
