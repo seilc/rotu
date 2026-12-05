@@ -12,6 +12,7 @@ public:
     bool GetFROMasterCheat();
     void PowerUpMRIAdd(U32);
     void PowerUpFROAdd(U32);
+    void PowerUpFRORemove(U32 level);
     bool IsMRIFullUpgraded();
     bool IsFROFullUpgraded();
     void HideHUD();

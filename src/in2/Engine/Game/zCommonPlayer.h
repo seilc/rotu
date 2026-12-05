@@ -359,7 +359,7 @@ public:
     virtual bool DefaultCollisionResponse(const xVec3& currentDir, const SphereCollisionResults& sceneCollide, xVec3& responseDpos);
     virtual void InitActions() = 0;
     S32 GetSpeed() const { return speed; }
-    void SetSpeed(U8 s) { speed = s; }
+    void SetSpeed(S32 s) { speed = s; }
     void DisableGravity(bool gravityDisabled) { if (gravityDisabled) Set_gravityDisabled(); else Clear_gravityDisabled(); }
     virtual void ParseIni();
     bool IsSneaking() const;
@@ -396,7 +396,7 @@ public:
     void EmitDust() { dust_time = dust_emit_time; }
     F32 GetSurfSlickRatio() { return surfSlickRatio; }
     xMat4x3* GetAbsMat() { return &playerAbsMat; }
-    F32 GetLastDT() { return last_dt; }
+    F32 GetLastDT() const { return last_dt; }
     virtual void AbsControl(F32 x, F32 z, F32 dt);
     void ResetHelperAISpeeds();
     void TweakHelperAISpeeds();

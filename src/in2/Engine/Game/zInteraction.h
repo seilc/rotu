@@ -148,6 +148,8 @@ public:
     void EventCB(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
 
     zIceBridgeAsset* GetAsset() { return (zIceBridgeAsset*)asset; }
+    zIceBridgeState GetState() { return bridgeState; }
+    xVec3 GetCurrentPos() { return endPos; }
 
 protected:
     zIceBridgeState bridgeState;

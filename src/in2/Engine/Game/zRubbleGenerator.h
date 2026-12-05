@@ -43,6 +43,9 @@ public:
 
     bool IsOn() const { return on; }
     bool IsFrozenObjectFountain() const { return frozenObjectFountain; }
+    U32 GetSpawnToCount() { return spawnToCount; }
+    xVec3 GetPosition(U32 index) const { return spawnFrom[index].pos; }
+    void SetHitByFreezeRay() { hitByFreezeRay = true; }
     U32 GetSpawnLimit() const { return asset->spawnLimit == 0 ? spawnToCount : asset->spawnLimit; }
     U32 GetFirstModel() const;
 
@@ -196,6 +199,8 @@ U32 DestroyCB(xEnt* object, void*, bool);
 void EventHandler(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
 void RubbleEventWrapper(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget,
                         U32 toParamWidgetID);
+extern S32 numActiveGenerators;
+
 void zRubbleGeneratorSceneSetup(zScene* scene);
 void zRubbleGeneratorUpdate(zScene* scene, F32 dt);
 void zRubbleGeneratorRender();

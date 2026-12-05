@@ -8,8 +8,10 @@ enum zOneLinerTypes
     zOLT_AIGuard = 12,
     zOLT_AIFollow = 13,
     zOLT_AINatural = 14,
-    zOLT_FreezeObject = 49,
+    zOLT_FreezeEnemy = 48,
+    zOLT_FreezeObject,
     zOLT_ShatterObject = 51,
+    zOLT_IceBridge = 53,
     zOLT_Total = 55
 };
 

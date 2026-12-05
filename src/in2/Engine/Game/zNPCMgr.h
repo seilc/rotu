@@ -9,6 +9,7 @@ struct st_XORDEREDARRAY;
 struct xAnimTable;
 struct xBase;
 struct xDynAsset;
+struct xEnt;
 struct xEntAsset;
 struct xScene;
 struct zCommonPlayer;
@@ -67,6 +68,8 @@ void zNPCMgr_sceneRenderFreezing();
 void zNPCMgr_scenePostRender();
 void zNPCMgr_scenePostRenderCleanup();
 S32 zNPCMgr_preCreateNPCs();
+void zNPCMgrStartNukeMoveVisual(xEnt*, xVec3*, F32, F32, F32);
+void zNPCMgrFreezeInRadius(xVec3*, F32, F32);
 xBase* zNPCMgr_createDynNPCInst(const xEntAsset* assdat, const xDynAsset* dynass, S32 siz_dynass);
 void zNPCMgr_findFX();
 
