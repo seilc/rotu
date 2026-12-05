@@ -18,6 +18,7 @@
 #include "zNPCCombat.h"
 #include "zNPCDrillMovementDust.h"
 #include "zNPCMgr.h"
+#include "zNPCMgrpv.h"
 #include "zNPCNavigation.h"
 #include "zNPCProjectileExplodingGrub.h"
 #include "zNPCProjectileGrub.h"

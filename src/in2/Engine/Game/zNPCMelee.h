@@ -820,6 +820,23 @@ public:
     virtual bool systemEvent(xBase* from, xBase* to, U32 to_event, const F32* to_param, xBase* to_param_widget,
                              U32 to_param_widget_id);
     virtual const char* get_type_name() const { return "human|zNPCMelee"; }
+
+    class inst_type : public zNPC::zNPCInstance
+    {
+    public:
+        inst_type(const xModelAssetInfo* model_asset, U32 type, zNPCAsset* npc_asset, S32 npc_asset_size)
+            : zNPCInstance(model_asset, type, npc_asset, npc_asset_size)
+        {
+        }
+
+        virtual void create_data(void* mem)
+        {
+            npc_data = new (mem) zNPCMelee;
+            npc_data->init(this);
+            npc_data->reset();
+        }
+    };
+
     virtual U32 GetShadowBoneIndex() { return 3; }
     virtual S32 GetNukeBoneIndex() { return 3; }
     virtual void GetNukeBoneOffset(xVec3* offset) { offset->assign(0.0f, 1.85f, 0.0f); }
@@ -863,6 +880,8 @@ public:
     void emit_damage_smoke(S32 index, xVec3& pos, S32 amount);
     void EmitShockwaveDecal(xVec3& pos);
     void IgnoreLever();
+    void SetIncidentalPartner(zNPCCommon* inPartner) { incidentalPartner = (zNPCMelee*)inPartner; }
+    void SetIncidentalActionTimer(F32 inTime) { incidentalPerformActionState->actionTimer = inTime; }
 
     zNPCMeleeDeath* deathState;
     zNPCMeleeIdle* idleState;

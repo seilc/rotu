@@ -57,6 +57,7 @@ protected:
     instance_flags flags;
 
 public:
+    void set_data(zNPCBase* data);
     zNPCInstance(const xModelAssetInfo* model_asset, U32 type, zNPCAsset* npc_asset, S32 npc_asset_size);
     void Reset();
     void SetMovementRadius(F32 inRadius);
@@ -94,6 +95,7 @@ public:
     void set_living(bool living) { flags.living = living; }
     void set_activated(bool activated) { flags.activated = activated; }
     void squelch_spawning(bool toSquelch) { noMoreSpawning = toSquelch; }
+    void set_visibility_cull(bool vbcull) { flags.visibilityCull = vbcull; }
     U32 get_type() const { return type; }
 
     zNPCAsset* get_npc_asset() const
@@ -123,6 +125,11 @@ public:
     F32 GetMoveInnerRadius2() { return moveInnerRadius2; }
 
     bool ShouldIgnoreAllDamage() { return ignoreAllDamage; }
+    void SetAttack(bool value) { canAttack = value; }
+    void SetDetect(bool value) { canDetect = value; }
+    void SetChase(bool value) { canChase = value; }
+    void SetNuke(bool value) { hasNuke = value; }
+    void SetIngoreAllDamage(bool value) { ignoreAllDamage = value; }
 
     xVec3* get_last_pos_ptr() { return &last_pos; }
 };
@@ -200,6 +207,12 @@ public:
     virtual void PastUpdateDistCleanup() {}
     virtual void VisibilityCullCleanup() {}
 };
+
+inline void zNPCInstance::set_data(zNPCBase* data)
+{
+    data->change_instance(this);
+    npc_data = data;
+}
 
 }
 

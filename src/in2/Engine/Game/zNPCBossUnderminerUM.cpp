@@ -10,6 +10,7 @@
 #include "zNPCBossUnderminerDrill.h"
 #include "zNPCCombat.h"
 #include "zNPCMgr.h"
+#include "zNPCMgrpv.h"
 #include "zNPCNavigation.h"
 
 static xHierarchyBoundInitData sNPCUnderminerUMCharacterBounds[2] = {

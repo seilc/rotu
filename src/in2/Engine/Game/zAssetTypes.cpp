@@ -27,6 +27,7 @@
 #include "zNPC.h"
 #include "zNPCCommon.h"
 #include "zNPCMgr.h"
+#include "zNPCMgrpv.h"
 #include "zNPCTypes.h"
 #include "zPlatform.h"
 #include "zPlayer.h"

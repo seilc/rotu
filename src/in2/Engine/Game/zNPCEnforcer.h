@@ -70,6 +70,23 @@ public:
 
     virtual S32 GetNPCType() { return eNPCType_Enforcer; }
     virtual const char* get_type_name() const { return "human|zNPCEnforcer"; }
+
+    class inst_type : public zNPC::zNPCInstance
+    {
+    public:
+        inst_type(const xModelAssetInfo* model_asset, U32 type, zNPCAsset* npc_asset, S32 npc_asset_size)
+            : zNPCInstance(model_asset, type, npc_asset, npc_asset_size)
+        {
+        }
+
+        virtual void create_data(void* mem)
+        {
+            npc_data = new (mem) zNPCEnforcer;
+            npc_data->init(this);
+            npc_data->reset();
+        }
+    };
+
     virtual U32 GetShadowBoneIndex() { return 2; }
     virtual bool destroy_throwable(zThrowableSize) { return true; }
     virtual F32 GetScreenBlockTolerance() { return 0.6f; }

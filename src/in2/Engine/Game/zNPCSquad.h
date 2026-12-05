@@ -3,7 +3,9 @@
 
 #include "types.h"
 
+namespace zNPC {
 class zNPCCommon;
+}
 
 class zNPCSquad
 {
@@ -14,7 +16,7 @@ public:
 
 protected:
     S32 totalMembers;
-    zNPCCommon* member[16];
+    zNPC::zNPCCommon* member[16];
 };
 
 class zNPCSquadMeleeAttack : private zNPCSquad

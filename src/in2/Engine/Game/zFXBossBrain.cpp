@@ -15,6 +15,7 @@
 #include "zGlobals.h"
 #include "zNPC.h"
 #include "zNPCMgr.h"
+#include "zNPCMgrpv.h"
 #include "zRenderState.h"
 #include "zScene.h"
 

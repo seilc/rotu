@@ -377,6 +377,23 @@ public:
     static void InitCombatAttacks();
 
     virtual const char* get_type_name() const { return "zNPCBossUnderminerDrill"; }
+
+    class inst_type : public zNPC::zNPCInstance
+    {
+    public:
+        inst_type(const xModelAssetInfo* model_asset, U32 type, zNPCAsset* npc_asset, S32 npc_asset_size)
+            : zNPCInstance(model_asset, type, npc_asset, npc_asset_size)
+        {
+        }
+
+        virtual void create_data(void* mem)
+        {
+            npc_data = new (mem) zNPCBossUnderminerDrill;
+            npc_data->init(this);
+            npc_data->reset();
+        }
+    };
+
     virtual S32 GetNPCType() { return eNPCType_BossUnderminerDrill; }
     virtual void init(zNPC::zNPCInstance* init_inst);
     virtual void reset();

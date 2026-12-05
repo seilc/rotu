@@ -33,6 +33,23 @@ public:
     static void create_anim_table(xAnimTable* table);
 
     virtual const char* get_type_name() const { return "zNPCBossUnderminerUM"; }
+
+    class inst_type : public zNPC::zNPCInstance
+    {
+    public:
+        inst_type(const xModelAssetInfo* model_asset, U32 type, zNPCAsset* npc_asset, S32 npc_asset_size)
+            : zNPCInstance(model_asset, type, npc_asset, npc_asset_size)
+        {
+        }
+
+        virtual void create_data(void* mem)
+        {
+            npc_data = new (mem) zNPCBossUnderminerUM;
+            npc_data->init(this);
+            npc_data->reset();
+        }
+    };
+
     virtual S32 GetNPCType() { return eNPCType_BossUnderminerUM; }
     virtual bool CanHelperAITarget();
     virtual zNPCCombatInitData* GetCombatData();

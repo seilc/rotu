@@ -217,6 +217,7 @@ cflags_base = [
     #"-i src/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common_Embedded/Math/Include",
     "-i src/PowerPC_EABI_Support/MSL/MSL_C/PPC_EABI/Include",
     "-i src/PowerPC_EABI_Support/MSL/MSL_C++/MSL_Common/Include",
+    "-i src/PowerPC_EABI_Support/Runtime/Inc",
 ]
 
 cflags_base.append("-DNDEBUG=1")
@@ -667,7 +668,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Game/zMrIncrediblePlayer.cpp"),
             GameObject(Matching, "in2/Engine/Game/zMusic.cpp"),
             GameObject(Matching, "in2/Engine/Game/zNPCCombat.cpp"),
-            GameObject(NonMatching, "in2/Engine/Game/zNPCMgr.cpp"),
+            GameObject(Matching, "in2/Engine/Game/zNPCMgr.cpp"),
             GameObject(Matching, "in2/Engine/Game/zNPCNavigation.cpp"),
             GameObject(Matching, "in2/Engine/Game/zNPCTypes.cpp"),
             GameObject(Matching, "in2/Engine/Game/zParCmd.cpp"),

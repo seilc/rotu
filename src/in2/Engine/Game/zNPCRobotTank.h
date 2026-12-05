@@ -382,6 +382,23 @@ public:
     virtual bool systemEvent(xBase* from, xBase* to, U32 to_event, const F32* to_param, xBase* to_param_widget, U32 to_param_widget_id);
     virtual bool CanBeTargeted();
     virtual const char* get_type_name() const { return "human|zNPCRobotTank"; }
+
+    class inst_type : public zNPC::zNPCInstance
+    {
+    public:
+        inst_type(const xModelAssetInfo* model_asset, U32 type, zNPCAsset* npc_asset, S32 npc_asset_size)
+            : zNPCInstance(model_asset, type, npc_asset, npc_asset_size)
+        {
+        }
+
+        virtual void create_data(void* mem)
+        {
+            npc_data = new (mem) zNPCRobotTank;
+            npc_data->init(this);
+            npc_data->reset();
+        }
+    };
+
     virtual S32 GetNPCType() { return eNPCType_RobotTank; }
     virtual U32 GetShadowBoneIndex() { return 2; }
     virtual S32 GetNukeBoneIndex() { return 3; }

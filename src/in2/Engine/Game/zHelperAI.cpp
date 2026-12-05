@@ -15,6 +15,7 @@
 #include "zMeshNavigation.h"
 #include "zMrIncrediblePlayerActions.h"
 #include "zNPCCommon.h"
+#include "zNPCMgrpv.h"
 #include "zNPCProjectileExplodingGrub.h"
 #include "zNPCProjectileGrub.h"
 #include "zNPCProjectileMetalSheet.h"
