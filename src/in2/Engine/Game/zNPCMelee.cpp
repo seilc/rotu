@@ -5029,12 +5029,12 @@ static bool sShockwaveUT13;
 
 void zNPCMelee::cinfxUpdateUT13(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit)
 {
-    if (fxrec->flg_stat & 0x4) {
+    if (fxrec->flg_stat & NCIN_FXF_START) {
         sShockwaveUT13 = false;
     }
 
     if (killit) {
-        fxrec->flg_stat |= 0x2;
+        fxrec->flg_stat |= NCIN_FXF_DONE;
     }
 }
 

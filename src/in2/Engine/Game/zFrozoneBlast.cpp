@@ -668,12 +668,12 @@ void zFrozoneBlast::_CollisionSplash(const xVec3* pos, const xVec3* normal, F32 
 
 void zFrozoneBlast::cinfxUpdate(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit)
 {
-    if (fxrec->flg_stat & 0x4) {
+    if (fxrec->flg_stat & NCIN_FXF_START) {
         fxrec->fxdata.streakdata.streakID = blastEffect._ActivateStream(NULL);
     }
 
     if (killit) {
-        fxrec->flg_stat |= 0x2;
+        fxrec->flg_stat |= NCIN_FXF_DONE;
         blastEffect._StopStream(fxrec->fxdata.streakdata.streakID);
     }
 }

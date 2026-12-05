@@ -10,10 +10,10 @@
     static void zCinFX_Par_##name##_Upd(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit)        \
     {                                                                                             \
         if (killit) {                                                                             \
-            fxrec->flg_stat |= 0x2;                                                               \
+            fxrec->flg_stat |= NCIN_FXF_DONE;                                                     \
             return;                                                                               \
         }                                                                                         \
-        if (fxrec->flg_stat & 0x4) {                                                              \
+        if (fxrec->flg_stat & NCIN_FXF_START) {                                                   \
             zParEmitter*& emitter = fxrec->fxdata.pardata.emitter;                                \
             emitter = zParEmitterFind(emitname);                                                  \
             xParEmitterAsset* a = emitter->tasset;                                                \
@@ -21,7 +21,7 @@
                 emitter = NULL;                                                                   \
             }                                                                                     \
             if (!emitter) {                                                                       \
-                fxrec->flg_stat |= 0x2;                                                           \
+                fxrec->flg_stat |= NCIN_FXF_DONE;                                                 \
             } else {                                                                              \
                 if (fxrec->basic.pos_A[1].y < 0.0f) {                                             \
                     fxrec->basic.pos_A[1].y = 0.1f + a->e_entbone.bone;                           \
@@ -38,7 +38,7 @@ DEFINE_CINFX_PAR_UPD(CINFX_TEST_PAR_SMOKE, "PAREMIT_SMOKE")
 static void NCIN_upd_test(const zCutsceneMgr* csnmgr, NCINEntry* fxrec, S32 killit)
 {
     if (killit) {
-        fxrec->flg_stat |= 0x2;
+        fxrec->flg_stat |= NCIN_FXF_DONE;
     }
 }
 

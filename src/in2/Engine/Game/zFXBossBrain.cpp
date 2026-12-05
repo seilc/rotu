@@ -313,7 +313,7 @@ void zFXBossBrain::cinfxUpdate(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit
     sCinFXScale = ctx->scale;
     sCinFXNumCards = ctx->num_cards;
 
-    if (fxrec->flg_stat & 0x4) {
+    if (fxrec->flg_stat & NCIN_FXF_START) {
         RwTexture* tex = (RwTexture*)xSTFindAsset(ctx->raster_id, NULL);
         sCinFXBrainRaster = tex ? RwTextureGetRaster(tex) : NULL;
 
@@ -331,7 +331,7 @@ void zFXBossBrain::cinfxUpdate(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit
     }
 
     if (killit) {
-        fxrec->flg_stat |= 0x2;
+        fxrec->flg_stat |= NCIN_FXF_DONE;
         if (sCinFXDomeModel) {
             xModelInstanceFree(sCinFXDomeModel, true);
             sCinFXDomeModel = NULL;

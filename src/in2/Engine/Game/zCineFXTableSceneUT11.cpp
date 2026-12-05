@@ -54,13 +54,13 @@ static void zCinFX_Incrediball_Update(const zCutsceneMgr*, NCINEntry* fxrec, S32
     incrediball_params* params = (incrediball_params*)fxrec->input.fxparm;
 
     if (killit) {
-        fxrec->flg_stat |= 0x2;
+        fxrec->flg_stat |= NCIN_FXF_DONE;
         ffe->FreeForceField();
         ffe = NULL;
         return;
     }
 
-    if (fxrec->flg_stat & 0x4) {
+    if (fxrec->flg_stat & NCIN_FXF_START) {
         ffe = zForceFieldEffect::GetForceField(0.0f, 1.0f, xVec3::m_Null, false);
         xFColor color = { 136.0f / 255.0f, 15.0f / 255.0f, 1.0f, 1.0f };
         ffe->SetShieldColor(color);
