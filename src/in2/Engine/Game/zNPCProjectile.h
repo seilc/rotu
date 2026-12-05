@@ -77,6 +77,10 @@ public:
 
     void SceneSetup() {}
 
+    T* Get(S32 index) { return &projectiles[activeList[index]]; }
+
+    S32 GetActiveCount() { return endIndex + 1; }
+
     bool CreateProjectile(xEnt* ent, const xVec3* localOffset, F32 speed, xEnt* refObj)
     {
         if (endIndex == totalCount - 1)
@@ -124,6 +128,7 @@ public:
 
     virtual void Freeze() = 0;
     const xVec3& GetPosition() const { return position; }
+    zNPCProjectileType GetType() const { return type; }
     virtual F32 GetRadius() { return 0.0f; }
     virtual bool IsActive() const { return active; }
 

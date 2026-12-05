@@ -475,7 +475,7 @@ inline void xVec3::Average(const xVec3& a, const xVec3& b)
 inline F32 xVec3::NormalizeSafe()
 {
     F32 len_squ = length2();
-    if (len_squ < 1e-10f) {
+    if (len_squ < xsqr(EPSILON)) {
         return 0.0f;
     }
 

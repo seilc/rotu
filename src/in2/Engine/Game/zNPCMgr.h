@@ -32,6 +32,8 @@ struct zNPCMgr : RyzMemData
 {
     xAnimTable* CreateAnimTable(en_npctyp);
     zNPC::zNPCInstance* FindNPC(U32 aid);
+    S32 GetInstanceCount(S32 type);
+    zNPC::zNPCInstance* GetInstance(en_npctyp type, S32 index);
 };
 
 struct zSurroundedBy

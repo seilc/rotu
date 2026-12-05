@@ -337,6 +337,11 @@ struct zPlayer : zEnt
         return validMeshPos;
     }
 
+    const zMeshCircle& GetMeshCircle() const
+    {
+        return meshCircle;
+    }
+
     zCombat* GetCombat()
     {
         return zCombatGetFrom(this);
@@ -599,5 +604,7 @@ public:
 };
 
 bool zPlayerIsOnScreen(xVec3 pos);
+
+extern F32 FOLLOW_SND_PITCH;
 
 #endif
