@@ -238,7 +238,7 @@ void xParEmitterEmitEntity(xPar* p, xParEmitterAsset* a, F32, xEnt* ent)
 {
     U32 size = 0;
     for (xModelInstance* model = ent->model; model; model = model->Next) {
-        if (model->Flags & 0x8000) continue;
+        if (model->Flags & ModelInstance_Unk0x8000) continue;
         RpGeometry* geom = RpAtomicGetGeometry(model->Data);
         size += RpGeometryGetNumVertices(geom);
     }
@@ -246,7 +246,7 @@ void xParEmitterEmitEntity(xPar* p, xParEmitterAsset* a, F32, xEnt* ent)
     xVec3 loc;
     U32 which = (xrand_RandomInt32() >> 13) % size;
     for (xModelInstance* model = ent->model; model; model = model->Next) {
-        if (model->Flags & 0x8000) continue;
+        if (model->Flags & ModelInstance_Unk0x8000) continue;
         RpGeometry* geom = RpAtomicGetGeometry(model->Data);
         U32 size = RpGeometryGetNumVertices(geom);
         if (which < size) {
