@@ -93,6 +93,7 @@
 #define HASH_fx_drills_trail                    0xAEE0E358 // xStrHash("fx_drills_trail")
 #define HASH_fx_drills_trail_icy                0x530E8B90 // xStrHash("fx_drills_trail_icy")
 #define HASH_fx_drills_trail_metal              0x0083DEEC // xStrHash("fx_drills_trail_metal")
+#define HASH_fx_excav_muzzle                    0x3191659C // xStrHash("fx_excav_muzzle")
 #define HASH_fx_excav_pock                      0x4F6AB362 // xStrHash("fx_excav_pock")
 #define HASH_fx_frozone_disc                    0x54E8E502 // xStrHash("fx_frozone_disc")
 #define HASH_fx_head_crust                      0x0A5FABE1 // xStrHash("fx_head_crust")

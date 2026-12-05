@@ -922,13 +922,25 @@ public:
     xResponseCurve decalResponseCurve;
 };
 
+bool zNPCMeleeIdleToNoticeTest(xEnt* owner, behavior*, behavior*);
+bool zNPCMeleeNoticeToChooseAttackTest(xEnt*, behavior* current, behavior*);
+bool zNPCMelee_CombatIdleToChooseAttackTest(xEnt* owner, behavior* current, behavior*);
+bool zNPCMelee_EscapeNoEnterVolumeToChooseAttackTest(xEnt*, behavior* current, behavior*);
+bool zNPCMeleeWaitNoEnterVolumeToChooseAttackTest(xEnt*, behavior* current, behavior*);
 bool zNPCMelee_StepInToMeleeAttackTest(xEnt* owner, behavior*, behavior*);
 bool zNPCMelee_ChooseAttackToMeleeAttackTest(xEnt* owner, behavior* current, behavior* next);
 bool zNPCMelee_ChooseAttackToStepInTest(xEnt* owner, behavior*, behavior*);
 bool zNPCMelee_ChooseAttackToChaseTest(xEnt* owner, behavior*, behavior*);
+bool zNPCMelee_ChaseToMeleeAttackTest(xEnt* owner, behavior*, behavior*);
+bool zNPCMelee_RunawayToRunawayWaitTest(xEnt* owner, behavior* current, behavior*);
+bool zNPCMelee_ProjectileToCombatIdleTest(xEnt* owner, behavior*, behavior*);
+bool zNPCMelee_FrozenToThawTest(xEnt*, behavior* current, behavior*);
+bool zNPCMelee_ThawToChooseAttackTest(xEnt*, behavior* current, behavior*);
+bool zNPCMelee_NoTargetTest(xEnt* owner, behavior*, behavior*);
+bool zNPCMeleeExitDefaultJumpSpawnTest(xEnt*, behavior* current, behavior*);
+bool zNPCMeleeShieldToChooseAttackTest(xEnt*, behavior* current, behavior*);
 bool zNPCMelee_DamageStandingToRunawayTest(xEnt* ent, behavior* current, behavior*);
 bool zNPCMeleeDamageStandingExitTest(xEnt*, behavior* current, behavior*);
-bool zNPCMelee_NoTargetTest(xEnt* owner, behavior*, behavior*);
 
 } // namespace zNPC
 
