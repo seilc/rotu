@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [GIQE78]
+        version: [GIQE78, GIQX78]
 
     steps:
       - name: Checkout
