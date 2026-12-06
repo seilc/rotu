@@ -617,7 +617,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Core/gc/iSnd.cpp"),
             GameObject(Matching, "in2/Engine/Core/gc/iSystem.cpp"),
             GameObject(Matching, "in2/Engine/Core/gc/iTime.cpp"),
-            GameObject(MatchingFor("GIQE78"), "in2/Engine/Core/gc/iTRC.cpp"),
+            GameObject(Matching, "in2/Engine/Core/gc/iTRC.cpp"),
             GameObject(Matching, "in2/Engine/Core/gc/iAnim.cpp"),
             GameObject(Matching, "in2/Engine/Game/zZipLine.cpp"),
             GameObject(Matching, "in2/Engine/Game/zAnimCache.cpp"),

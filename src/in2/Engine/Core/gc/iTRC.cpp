@@ -60,10 +60,18 @@ char* diskNotIdentifiedMessage[eRegionCount] = {
     "",
     "Bitte warten... Die Unglaublichen: Der Angriff des Tunnelgr\344bers-Disc wird gepr\374ft.",
     "",
+#if PAL
+    "Por favor, espere... Comprobando el disco de juego de Los Incre\355bles: La amenaza del Socavador.",
+#else
     "",
+#endif
     "",
     "Merci de patienter... Recherche du disque Les Indestructibles : La terrible attaque du D\351molisseur en cours.",
+#if PAL
+    "Attendere... Verifica del disco di gioco Gli Incredibili: L'ascesa del Minatore.",
+#else
     "Attendere... Verifica del disco di gioco Gli Incredibili: L'ascesa del Minatore",
+#endif
     "\202\250\221\322\202\277\202\255\202\276\202\263\202\242\201B Mr.\203C\203\223\203N\203\214\203f\203B\203u\203\213\202\314\203Q\201[\203\200\203f\203B\203X\203N\202\360 \203`\203F\203b\203N\202\265\202\304\202\242\202\334\202\267\201B",
     "",
     "Even wachten... controleren van de spel-disc met 'The Incredibles: Rise of the Underminer'.",
@@ -108,10 +116,18 @@ char* diskNoDiskMessage[eRegionCount] = {
     "",
     "Bitte legen Sie die Die Unglaublichen: Der Angriff des Tunnelgr\344bers-Disc ein.",
     "",
+#if PAL
+    "Coloca el disco de Los Incre\355bles: La amenaza del Socavador.",
+#else
     "Coloca el disco de Los Incre\355bles.",
+#endif
     "",
     "Veuillez ins\351rer le disque Les Indestructibles : La terrible attaque du D\351molisseur.",
+#if PAL
+    "Inserisci il disco di gioco Gli Incredibili: L'ascesa del Minatore.",
+#else
     "nserisci il disco di gioco Gli Incredibili.",
+#endif
     "Mr. \203C\203\223\203N\203\214\203f\203B\203u\203\213\202\314\203f\203B\203X\203N\202\360 \203Z\203b\203g\202\265\202\304\202\255\202\276\202\263\202\242\201B",
     "",
     "Plaats de spel-disc met 'The Incredibles: Rise of the Underminer'.",
@@ -132,10 +148,18 @@ char* diskWrongDiskMessage[eRegionCount] = {
     "",
     "Bitte legen Sie die Die Unglaublichen: Der Angriff des Tunnelgr\344bers-Disc ein.",
     "",
+#if PAL
+    "Coloca el disco de Los Incre\355bles: La amenaza del Socavador.",
+#else
     "Coloca el disco de Los Incre\355bles.",
+#endif
     "",
     "Veuillez ins\351rer le disque Les Indestructibles : La terrible attaque du D\351molisseur.",
+#if PAL
+    "Inserisci il disco di gioco Gli Incredibili: L'ascesa del Minatore.",
+#else
     "Inserisci il disco di gioco Gli Incredibili.",
+#endif
     "Mr. \203C\203\223\203N\203\214\203f\203B\203u\203\213\202\314\203f\203B\203X\203N\202\360 \203Z\203b\203g\202\265\202\304\202\255\202\276\202\263\202\242\201B",
     "",
     "Plaats de 'The Incredibles: Rise of the Underminer' spel-disc.",
