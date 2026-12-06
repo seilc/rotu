@@ -652,7 +652,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Game/zFMV.cpp"),
             GameObject(Matching, "in2/Engine/Game/zFX.cpp"),
             GameObject(Matching, "in2/Engine/Game/zFXRibbonPool.cpp"),
-            GameObject(MatchingFor("GIQE78"), "in2/Engine/Game/zGame.cpp"),
+            GameObject(Matching, "in2/Engine/Game/zGame.cpp"),
             GameObject(Matching, "in2/Engine/Game/zGameExtras.cpp"),
             GameObject(Matching, "in2/Engine/Game/zGameState.cpp"),
             GameObject(Matching, "in2/Engine/Game/zGrapple.cpp"),

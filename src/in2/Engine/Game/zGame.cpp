@@ -647,9 +647,20 @@ void zGameLoop()
         xSndMgrUpdate(sTimeElapsed);
 
         for (S32 i = 0; i < 4; i++) {
+#if PAL
+            if (xTRCPadIsPort(i, TRC_PadActive)) {
+                S32 charIndex = 0;
+                if (!CURPLAYERS[0]->Get_humanPlayer() && CURPLAYERS[1]->Get_humanPlayer() && !CURPLAYERS[1]->IsDead())
+                    charIndex = 1;
+
+                xRumble::Manager::Get().Update(&mPad[i], CURPLAYERS[charIndex]->frame->mat.pos, sTimeElapsed,
+                                               gGameMode == eGameMode_Pause || gGameMode == eGameMode_Save);
+            }
+#else
             if (xTRCPadIsPort(i, TRC_PadActive))
                 xRumble::Manager::Get().Update(&mPad[i], CURPLAYERS[0]->frame->mat.pos, sTimeElapsed,
                                                gGameMode == eGameMode_Pause || gGameMode == eGameMode_Save);
+#endif
         }
         xModelBlur::update_all(sTimeElapsed);
 
