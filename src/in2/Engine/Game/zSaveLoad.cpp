@@ -1220,6 +1220,48 @@ static void BuildIt(char* build_txt, S32 i)
 
     memset(displaySizeUnit, 0, sizeof(displaySizeUnit));
 
+#if PAL
+    xRegion region = xSTGetLocalizationEnum();
+    if (zSaveLoadGameTable[i].size == 1) {
+        switch (region) {
+        case eRegionDE:
+            strcpy(displaySizeUnit, "BL\201\326CKE");
+            break;
+        case eRegionFR:
+            strcpy(displaySizeUnit, "bloc");
+            break;
+        case eRegionNL:
+            strcpy(displaySizeUnit, "blok");
+            break;
+        default:
+            strcpy(displaySizeUnit, "block");
+            break;
+        }
+    } else {
+        switch (region) {
+        case eRegionDE:
+            strcpy(displaySizeUnit, "BL\201\326CKE");
+            break;
+        case eRegionFR:
+            strcpy(displaySizeUnit, "blocs");
+            break;
+        case eRegionNL:
+            strcpy(displaySizeUnit, "blokken");
+            break;
+        case eRegionJP:
+        {
+            const char* diskfree = xTextFindString(xStrHash("UI TXT LOAD DISKFREE"));
+            if (diskfree) {
+                strncpy(displaySizeUnit, diskfree + strlen(diskfree) - 10, 10);
+                break;
+            }
+        }
+        default:
+            strcpy(displaySizeUnit, "blocks");
+            break;
+        }
+    }
+#else
     if (zMainIsPAL()) {
         if (zSaveLoadGameTable[i].size == 1)
             strcpy(displaySizeUnit, "bloc");
@@ -1231,6 +1273,7 @@ static void BuildIt(char* build_txt, S32 i)
         else
             strcpy(displaySizeUnit, "blocks");
     }
+#endif
 
     sprintf(biggerbuf, "%d%%  %s    (%d %s)\n%s", zSaveLoadGameTable[i].progress, date2, zSaveLoadGameTable[i].size,
             displaySizeUnit, zSaveLoadGameTable[i].label);
@@ -1266,11 +1309,11 @@ void zSaveLoad_BuildName(char* name_txt, size_t max_len, S32 idx)
     }
 }
 
-S32 zSaveLoad_GameSelect(S32 mode, bool waitInput)
-{
-    S32 done = 0;
-    badCard = TRUE;
+#if PAL
+namespace {
 
+void zSaveLoad_ClearCache()
+{
     zUIText* uiTxtSavedGame1 = (zUIText*)zSceneFindObject(xStrHash("UI SAVE SLOT0 TEXT"));
     zUIText* uiTxtSavedGame2 = (zUIText*)zSceneFindObject(xStrHash("UI SAVE SLOT1 TEXT"));
     zUIText* uiTxtSavedGame3 = (zUIText*)zSceneFindObject(xStrHash("UI SAVE SLOT2 TEXT"));
@@ -1278,6 +1321,27 @@ S32 zSaveLoad_GameSelect(S32 mode, bool waitInput)
     uiTxtSavedGame1->SetClearLayoutCache(true);
     uiTxtSavedGame2->SetClearLayoutCache(true);
     uiTxtSavedGame3->SetClearLayoutCache(true);
+}
+
+} // namespace
+#endif
+
+S32 zSaveLoad_GameSelect(S32 mode, bool waitInput)
+{
+    S32 done = 0;
+    badCard = TRUE;
+
+#if PAL
+    zSaveLoad_ClearCache();
+#else
+    zUIText* uiTxtSavedGame1 = (zUIText*)zSceneFindObject(xStrHash("UI SAVE SLOT0 TEXT"));
+    zUIText* uiTxtSavedGame2 = (zUIText*)zSceneFindObject(xStrHash("UI SAVE SLOT1 TEXT"));
+    zUIText* uiTxtSavedGame3 = (zUIText*)zSceneFindObject(xStrHash("UI SAVE SLOT2 TEXT"));
+
+    uiTxtSavedGame1->SetClearLayoutCache(true);
+    uiTxtSavedGame2->SetClearLayoutCache(true);
+    uiTxtSavedGame3->SetClearLayoutCache(true);
+#endif
 
     while (badCard) {
         currentGame = -1;
@@ -1444,6 +1508,9 @@ S32 zSaveLoad_GameSelect(S32 mode, bool waitInput)
                     }
                 } else {
                     currentGame = -1; done = 0;
+#if PAL
+                    zSaveLoad_ClearCache();
+#endif
                 }
             }
         }
@@ -1483,6 +1550,7 @@ void zSaveLoadAutoSaveUpdate()
 {
     xBase* sendTo = NULL;
     if (globals.autoSaveFeature) {
+#if !PAL
         if (preAutoSaving && xSTGetLocalizationEnum() == eRegionKR) {
             char* list[3] = { "AUTO_SAVE", "AUTO_SAVE_CHANGED", NULL };
             for (S32 i = 0; list[i]; i++) {
@@ -1495,6 +1563,7 @@ void zSaveLoadAutoSaveUpdate()
                 }
             }
         }
+#endif
 
         if (preAutoSaving) {
             XSGAutoData* autodata = xSGAutoSave_GetCache();
@@ -1668,7 +1737,11 @@ S32 zSaveLoad_SaveGame()
 
     U32 progress = zSceneCalcProgress();
     char label[256];
+#if PAL
+    const char* area = zSceneGetLevelName(startSceneID == IDTAG('M','N','U','S') ? IDTAG('U','T','0','1') : startSceneID);
+#else
     const char* area = zSceneGetLevelName(startSceneID);
+#endif
     strncpy(label, area, sizeof(label));
 
     rc = xSGSetup(svinst, use_game, label, progress, 0, zSceneGetLevelIndex());

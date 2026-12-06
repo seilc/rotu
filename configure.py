@@ -682,7 +682,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Game/zPortal.cpp"),
             GameObject(Matching, "in2/Engine/Game/zReference.cpp"),
             GameObject(Matching, "in2/Engine/Game/zRenderState.cpp"),
-            GameObject(MatchingFor("GIQE78"), "in2/Engine/Game/zSaveLoad.cpp"),
+            GameObject(Matching, "in2/Engine/Game/zSaveLoad.cpp"),
             GameObject(Matching, "in2/Engine/Game/zScene.cpp"),
             GameObject(Matching, "in2/Engine/Game/zScript.cpp"),
             GameObject(Matching, "in2/Engine/Game/zShrapnel.cpp"),
