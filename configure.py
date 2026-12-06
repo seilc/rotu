@@ -927,7 +927,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Game/zCineFXTableSceneMT13.cpp", sym="on"),
             GameObject(Matching, "in2/Engine/Game/zCineFXTableSceneRF13.cpp", sym="on"),
             GameObject(Matching, "in2/Engine/Game/zCineFXTableSceneB111.cpp", sym="on"),
-            GameObject(MatchingFor("GIQE78"), "in2/Engine/Game/zNPCProjectileExplodingGrub.cpp", sym="on"),
+            GameObject(Matching, "in2/Engine/Game/zNPCProjectileExplodingGrub.cpp", sym="on"),
             GameObject(Matching, "in2/Engine/Game/zUICustomCheatsManager.cpp", sym="on"),
         ],
     },

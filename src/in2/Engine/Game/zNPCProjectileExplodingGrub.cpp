@@ -43,7 +43,11 @@ const xDecal::curve_node decalCurve[] = {
 
 const U32 FLY_SOUND_ID = xStrHash("GRUBFLY");
 const U32 LAUNCH_SOUND_ID = xStrHash("GRUBLAUNCH");
+#if PAL
+const U32 SPLAT_SOUND_ID = xStrHash("EXGRUBHIT");
+#else
 const U32 SPLAT_SOUND_ID = xStrHash("GRUBHIT");
+#endif
 const U32 EGRUB_BUG_MODEL_ID = xStrHash("proj_grub_UM");
 const U32 EGRUB_BUG_SURFACE_ID = xStrHash("FX_GRUB");
 
