@@ -2726,6 +2726,9 @@ void zSceneUpdate(F32 elapsedSec)
     if (enableScreenAdj) {
         for (S32 i = 0; i < k_XPAD_MAX; i++) {
             if (xTRCPadIsPort(i, TRC_PadActive)) {
+#if PAL
+                xRegion region = xSTGetLocalizationEnum();
+#endif
                 if (mPad[i].pressed & k_XPAD_C) {
                     offsetx = oldOffsetx;
                     offsety = oldOffsety;
