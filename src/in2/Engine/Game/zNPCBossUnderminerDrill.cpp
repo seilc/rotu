@@ -4,6 +4,7 @@
 #include "xAnim.h"
 #include "xSpacePartitionTree.h"
 #include "xString.h"
+#include "zCommonPlayer.h"
 #include "zConversation.h"
 #include "zEvent.h"
 #include "zFXFreezeNPC.h"
@@ -384,6 +385,12 @@ bool zNPCBossUnderminerDrillJumpToArena::AttackHit(bool* hitPlayer0, bool* hitPl
         if (CURPLAYERS[i]->IsDead()) {
             continue;
         }
+
+#if PAL
+        if (!CURPLAYERS[i]->CanTakeDamage() || ((zCommonPlayer*)CURPLAYERS[i])->Get_Invincibility()) {
+            continue;
+        }
+#endif
 
         for (S32 j = 0; j < 5; j++) {
             xHierarchyBoundInitData& bound = sNPCUnderminerDrillCharacterBoundsInternal[j];
@@ -1236,6 +1243,12 @@ bool zNPCBossUnderminerDrillSlash::AttackHit(bool* hitPlayer0, bool* hitPlayer1)
             continue;
         }
 
+#if PAL
+        if (!CURPLAYERS[i]->CanTakeDamage() || ((zCommonPlayer*)CURPLAYERS[i])->Get_Invincibility()) {
+            continue;
+        }
+#endif
+
         for (S32 j = 0; j < 5; j++) {
             xHierarchyBoundInitData& bound = sNPCUnderminerDrillCharacterBoundsInternal[j];
             F32 radius = bound.radius;
@@ -1476,6 +1489,12 @@ bool zNPCBossUnderminerDrillSwing::AttackHit(bool* hitPlayer0, bool* hitPlayer1)
         if (CURPLAYERS[i]->IsDead()) {
             continue;
         }
+
+#if PAL
+        if (!CURPLAYERS[i]->CanTakeDamage() || ((zCommonPlayer*)CURPLAYERS[i])->Get_Invincibility()) {
+            continue;
+        }
+#endif
 
         xHierarchyBoundInitData& bound = sNPCUnderminerDrillCharacterBoundsInternal[6];
         F32 radius = bound.radius;
@@ -1942,6 +1961,12 @@ bool zNPCBossUnderminerDrillRun::AttackHit(bool* hitPlayer0, bool* hitPlayer1)
             continue;
         }
 
+#if PAL
+        if (!CURPLAYERS[i]->CanTakeDamage() || ((zCommonPlayer*)CURPLAYERS[i])->Get_Invincibility()) {
+            continue;
+        }
+#endif
+
         for (S32 j = 0; j < 5; j++) {
             xHierarchyBoundInitData& bound = sNPCUnderminerDrillCharacterBoundsInternal[j];
             F32 radius = bound.radius;
@@ -2028,6 +2053,12 @@ bool zNPCBossUnderminerDrillSpin::AttackHit(bool* hitPlayer0, bool* hitPlayer1)
         if (CURPLAYERS[i]->IsDead()) {
             continue;
         }
+
+#if PAL
+        if (!CURPLAYERS[i]->CanTakeDamage() || ((zCommonPlayer*)CURPLAYERS[i])->Get_Invincibility()) {
+            continue;
+        }
+#endif
 
         for (S32 j = 0; j < 5; j++) {
             xHierarchyBoundInitData& bound = sNPCUnderminerDrillCharacterBoundsInternal[j];
@@ -3011,7 +3042,11 @@ void zNPCBossUnderminerDrill::SoundInitAssetTable()
     sounds[eSoundRamLoop] = xSndMgrGetSoundGroup(xStrHash("UM_ramloop"));
     sounds[eSoundRamStop] = xSndMgrGetSoundGroup(xStrHash("UM_ramstop"));
     sounds[eSoundJumpLoop] = xSndMgrGetSoundGroup(xStrHash("UM_jumploop"));
+#if PAL
+    sounds[eSoundJumpStop] = xSndMgrGetSoundGroup(xStrHash("UM_jumpland"));
+#else
     sounds[eSoundJumpStop] = xSndMgrGetSoundGroup(xStrHash("UM_jumpstop"));
+#endif
     sounds[eSoundMissileReady] = xSndMgrGetSoundGroup(xStrHash("UM_MissileReady"));
     sounds[eSoundMissileStop] = xSndMgrGetSoundGroup(xStrHash("UM_MissileStop"));
     sounds[eSoundMissileLaunch] = xSndMgrGetSoundGroup(xStrHash("UM_MissileLaunch"));
@@ -3130,6 +3165,10 @@ void zNPCBossUnderminerDrill::damage(const zCombatDamageInfo& damageInfo)
         damageLevel = level;
         dustActive = true;
     }
+
+#if PAL
+    boss->SoundPlayEffect(eSoundHit);
+#endif
 }
 
 void zNPCBossUnderminerDrill::FaceCenter()
