@@ -699,7 +699,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Game/zUIImage.cpp"),
             GameObject(Matching, "in2/Engine/Game/zUIMgr.cpp"),
             GameObject(Matching, "in2/Engine/Game/zUIModel.cpp"),
-            GameObject(MatchingFor("GIQE78"), "in2/Engine/Game/zUIText.cpp"),
+            GameObject(Matching, "in2/Engine/Game/zUIText.cpp"),
             GameObject(Matching, "in2/Engine/Game/zUIUserString.cpp"),
             GameObject(Matching, "in2/Engine/Game/zVar.cpp"),
             GameObject(Matching, "in2/Engine/Game/zVolume.cpp"),

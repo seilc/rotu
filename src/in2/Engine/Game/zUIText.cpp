@@ -219,9 +219,13 @@ void zUITextInitSystem()
         break;
 
     case eRegionKR:
+#if PAL
+        isCJK = false;
+#else
         isCJK = true;
         HSCALE = 1.2f;
         VSCALE = 1.2f;
+#endif
         break;
 
     default:
