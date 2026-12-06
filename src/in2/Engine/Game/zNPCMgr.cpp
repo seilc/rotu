@@ -678,13 +678,16 @@ void zNPCMgr::StartRumble(ezNPCRumbleType type, xVec3* pos)
 
 void zNPCMgr::StartRumbleWithTime(xVec3* pos, F32 inTime)
 {
-    zNPCRumble* rumble = GetFreeRumble(ezNPCRT_Time);
+    zNPCRumble* rumble = NULL;
+    S32 port = 0;
+
+    rumble = GetFreeRumble(ezNPCRT_Time);
     if (rumble && rumble->emitter) {
         rumble->emitter->pAsset->position = *pos;
         rumble->emitter->pAsset->radius = 20.0f;
         rumble->emitter->pEffectAsset->time = inTime;
         rumble->emitter->radiusSqrd = xsqr(rumble->emitter->pAsset->radius);
-        zEntEvent(rumble->emitter, eEventStartRumbleEffect, 0.0f);
+        zEntEvent(rumble->emitter, eEventStartRumbleEffect, port);
     }
 }
 
@@ -1012,7 +1015,9 @@ void zNPCMgr::SceneRenderFreezing()
 
 zNPCInstance* zNPCMgr::FindNPC(U32 aid)
 {
-    S32 idx = XOrdLookup(&npclist, (void*)aid, zNPCMgr_OrdTest_npcid);
+    S32 idx = -1;
+
+    idx = XOrdLookup(&npclist, (void*)aid, zNPCMgr_OrdTest_npcid);
     if (idx < 0) {
         return NULL;
     }
@@ -1503,7 +1508,7 @@ void zNPCIncidentalUpdate(F32 dt)
 
 S32 zNPCMgr_OrdTest_npcid(const void* vkey, void* vitem)
 {
-    S32 rc;
+    S32 rc = 0;
     U32 key = (U32)vkey;
     zNPCInstance* item = (zNPCInstance*)vitem;
 
