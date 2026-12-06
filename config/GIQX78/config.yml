@@ -106,19 +106,19 @@ add_relocations:
   addend: -4
 - source: .text:0x800863B8
   type: sda21
-  target: "@1862!.sbss2:0x803F6CC0"
+  target: "@1871!.sbss2:0x803F6CC0"
   addend: -4
 - source: .text:0x80086678
   type: sda21
-  target: "@1931!.sbss2:0x803F6CE8"
+  target: "@1940!.sbss2:0x803F6CE8"
   addend: -4
 - source: .text:0x800866F0
   type: sda21
-  target: "@1940!.sdata2:0x803F1360"
+  target: "@1949!.sdata2:0x803F1360"
   addend: -4
 - source: .text:0x80086714
   type: sda21
-  target: "@1941!.sdata2:0x803F1380"
+  target: "@1950!.sdata2:0x803F1380"
   addend: -4
 - source: .text:0x8009C6C0
   type: sda21
@@ -150,7 +150,7 @@ add_relocations:
   addend: -4
 - source: .text:0x800E5A14
   type: sda21
-  target: "@2678!.sbss2:0x803F6F70"
+  target: "@2681!.sbss2:0x803F6F70"
   addend: -4
 - source: .text:0x800FCBE4
   type: sda21
