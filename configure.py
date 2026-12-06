@@ -524,7 +524,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Core/x/xFactory.cpp"),
             GameObject(Matching, "in2/Engine/Core/x/xFFX.cpp"),
             GameObject(Matching, "in2/Engine/Core/x/xFilter.cpp"),
-            GameObject(MatchingFor("GIQE78"), "in2/Engine/Core/x/xFMV.cpp"),
+            GameObject(Matching, "in2/Engine/Core/x/xFMV.cpp"),
             GameObject(Matching, "in2/Engine/Core/x/xFog.cpp"),
             GameObject(MatchingFor("GIQE78"), "in2/Engine/Core/x/xFont.cpp"),
             GameObject(Matching, "in2/Engine/Core/x/xFX.cpp"),
