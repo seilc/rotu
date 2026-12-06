@@ -597,7 +597,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Core/x/xVec3.cpp"),
             GameObject(Matching, "in2/Engine/Core/x/xVolume.cpp"),
             GameObject(Matching, "in2/Engine/Core/gc/iAnimSKB.cpp"),
-            GameObject(MatchingFor("GIQE78"), "in2/Engine/Core/gc/iAsync.cpp"),
+            GameObject(Matching, "in2/Engine/Core/gc/iAsync.cpp"),
             GameObject(Matching, "in2/Engine/Core/gc/iCutscene.cpp"),
             GameObject(Matching, "in2/Engine/Core/gc/iDraw.cpp"),
             GameObject(Matching, "in2/Engine/Core/gc/iEnv.cpp"),
