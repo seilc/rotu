@@ -665,7 +665,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Game/zLightWeight.cpp"),
             GameObject(Matching, "in2/Engine/Game/zLOD.cpp"),
             GameObject(Matching, "in2/Engine/Game/zMain.cpp"),
-            GameObject(MatchingFor("GIQE78"), "in2/Engine/Game/zMenu.cpp"),
+            GameObject(Matching, "in2/Engine/Game/zMenu.cpp"),
             GameObject(Matching, "in2/Engine/Game/zMovePoint.cpp"),
             GameObject(Matching, "in2/Engine/Game/zMrIncrediblePlayer.cpp"),
             GameObject(Matching, "in2/Engine/Game/zMusic.cpp"),
