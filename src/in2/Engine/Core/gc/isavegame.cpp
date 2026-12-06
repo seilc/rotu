@@ -1236,7 +1236,25 @@ static S32 iSG_curKosher(CARDStat* stat, CARDFileInfo* finf)
             } else
                 strcpy((char*)game_name, "The Incredibles: RotU");
 
+#if PAL
+            U32 langConfig = xSTGetDiscLanguageConfig();
+            if (langConfig == 0x110 || langConfig == 0x100100) {
+                strcpy((char*)game_name, "Les Indestructibles : LTADD");
+                ak = memcmp(blkmap->Title, game_name, strlen((char*)game_name) - 1);
+                if (ak) {
+                    if (langConfig == 0x110)
+                        strcpy((char*)game_name, "Die Unglaublichen: DADT");
+                    else
+                        strcpy((char*)game_name, "The Incredibles: RotU");
+
+                    ak = memcmp(blkmap->Title, game_name, strlen((char*)game_name) - 1);
+                }
+            } else {
+                ak = memcmp(blkmap->Title, game_name, strlen((char*)game_name) - 1);
+            }
+#else
             ak = memcmp(blkmap->Title, game_name, strlen((char*)game_name) - 1);
+#endif
 
             if (ak) {
                 isok = 0;

@@ -612,7 +612,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Core/gc/iMorph.cpp"),
             GameObject(Matching, "in2/Engine/Core/gc/iPad.cpp"),
             GameObject(Matching, "in2/Engine/Core/gc/iParMgr.cpp"),
-            GameObject(MatchingFor("GIQE78"), "in2/Engine/Core/gc/isavegame.cpp"),
+            GameObject(Matching, "in2/Engine/Core/gc/isavegame.cpp"),
             GameObject(Matching, "in2/Engine/Core/gc/iScrFX.cpp"),
             GameObject(Matching, "in2/Engine/Core/gc/iSnd.cpp"),
             GameObject(Matching, "in2/Engine/Core/gc/iSystem.cpp"),
