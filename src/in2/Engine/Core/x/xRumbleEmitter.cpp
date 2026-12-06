@@ -125,9 +125,19 @@ bool boxEmitter::GetIntensity(const xVec3& playerPos, F32& intensity) const
 {
     intensity = 0.0f;
 
+#if PAL
+    S32 charIndex = 0;
+    if (CURPLAYERS[1]->Get_humanPlayer() && !CURPLAYERS[1]->IsDead())
+        charIndex = 1;
+
+    if (pAsset->onlyOnFloor && !(CURPLAYERS[charIndex]->collis->colls[0].flags & k_HIT_IT)) {
+        return false;
+    }
+#else
     if (pAsset->onlyOnFloor && !(CURPLAYERS[0]->collis->colls[0].flags & k_HIT_IT)) {
         return false;
     }
+#endif
 
     if (inBox(playerPos, pAsset->minCorner, pAsset->maxCorner)) {
         intensity = pEffectAsset->intensity;
@@ -174,9 +184,19 @@ bool sphericalEmitter::GetIntensity(const xVec3& playerPos, F32& intensity) cons
         return false;
     }
 
+#if PAL
+    S32 charIndex = 0;
+    if (CURPLAYERS[1]->Get_humanPlayer() && !CURPLAYERS[1]->IsDead())
+        charIndex = 1;
+
+    if (pAsset->onlyOnFloor && !CURPLAYERS[charIndex]->IsFloorColliding()) {
+        return false;
+    }
+#else
     if (pAsset->onlyOnFloor && !CURPLAYERS[0]->IsFloorColliding()) {
         return false;
     }
+#endif
 
     if (pAsset->fallOff) {
         intensity = pEffectAsset->intensity * (1.0f - xsqrt(distSqrd) / pAsset->radius);

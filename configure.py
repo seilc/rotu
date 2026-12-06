@@ -568,7 +568,7 @@ config.libs = [
             GameObject(Matching, "in2/Engine/Core/x/xRegionSupport.cpp"),
             GameObject(Matching, "in2/Engine/Core/x/xRenderState.cpp"),
             GameObject(Matching, "in2/Engine/Core/x/xRMemData.cpp"),
-            GameObject(MatchingFor("GIQE78"), "in2/Engine/Core/x/xRumbleEmitter.cpp"),
+            GameObject(Matching, "in2/Engine/Core/x/xRumbleEmitter.cpp"),
             GameObject(Matching, "in2/Engine/Core/x/xRumbleManager.cpp"),
             GameObject(Matching, "in2/Engine/Core/x/xsavegame.cpp"),
             GameObject(Matching, "in2/Engine/Core/x/xScene.cpp"),
