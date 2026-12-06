@@ -195,7 +195,11 @@ void zGameStateSwitch(S32 theNewState)
     stateOld = gGameState;
     gGameState = theNewState;
 
+#if PAL
+    if (theNewState == eGameState_Play && stateOld == eGameState_FirstTime && zGameModeGet() != eGameMode_Title) {
+#else
     if (theNewState == eGameState_Play && stateOld == eGameState_FirstTime) {
+#endif
         xTextureManager::Get().FreeMemory();
     }
 
