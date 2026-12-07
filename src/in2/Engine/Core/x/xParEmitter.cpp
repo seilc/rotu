@@ -172,10 +172,10 @@ void xParEmitterEventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32)
         xParEmitterReset(t);
         break;
     case eEventOn:
-        t->emit_flags |= 0x1;
+        t->emit_flags |= k_XPAREMITTER_ACTIVE;
         break;
     case eEventOff:
-        FLAG_REMOVE(t->emit_flags, 0x1);
+        FLAG_REMOVE(t->emit_flags, k_XPAREMITTER_ACTIVE);
         break;
     case eEventEmit:
         xParEmitterCustomSettings fake_settings;
@@ -702,7 +702,7 @@ void xParEmitterUpdate(xBase* to, xScene*, F32 dt)
     xParEmitter* pe = (xParEmitter*)to;
 
     if (pe->parSys) {
-        if (pe->emit_flags & 0x1)
+        if (pe->emit_flags & k_XPAREMITTER_ACTIVE)
             xParEmitterEmit(pe, dt);
     }
 }
