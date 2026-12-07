@@ -429,10 +429,10 @@ void zMrIPlayerCarry::Move(xScene* s, F32 dt, xEntFrame* frame)
         } else {
             frame->mode &= ~k_XENT_SET_DPOS;
             F32 diffAngle = carry.targetRot - frame->rot.angle;
-            if (diffAngle > PI)
-                diffAngle -= 2.0f * PI;
-            else if (diffAngle < -PI)
-                diffAngle = 2.0f * PI + diffAngle;
+            if (diffAngle > M_PI)
+                diffAngle -= 2.0f * M_PI;
+            else if (diffAngle < -M_PI)
+                diffAngle = 2.0f * M_PI + diffAngle;
 
             frame->drot.angle = 4.0f * diffAngle * dt;
             frame->mode |= k_XENT_SET_DROT;
@@ -606,12 +606,12 @@ void zMrIPlayerCarry::Begin()
 
             xVec3Copy(&carry.spin.pos, (xVec3*)&grabFound->model->Mat->pos);
 
-            carry.startRot = PI + xatan2(npc->model->Mat->at.x, npc->model->Mat->at.z);
+            carry.startRot = M_PI + xatan2(npc->model->Mat->at.x, npc->model->Mat->at.z);
             carry.startRot = xDangleClamp(carry.startRot);
-            if (carry.startRot > carry.targetRot + PI) {
-                carry.startRot -= 2.0f * PI;
-            } else if (carry.startRot < carry.targetRot - PI) {
-                carry.startRot += 2.0f * PI;
+            if (carry.startRot > carry.targetRot + M_PI) {
+                carry.startRot -= 2.0f * M_PI;
+            } else if (carry.startRot < carry.targetRot - M_PI) {
+                carry.startRot += 2.0f * M_PI;
             }
 
             carry.orientToPlayer = npc->player_orient_carry();
@@ -661,7 +661,7 @@ void zMrIPlayerCarry::Begin()
     if (throwFlags & 0x1) {
         xMat4x3& model_mat = *(xMat4x3*)grabFound->model->Mat;
         if (model_mat.up.y < 0.0f) {
-            xQuatFromAxisAngle(&carry.endQuat, &xVec3::m_UnitAxisX, PI);
+            xQuatFromAxisAngle(&carry.endQuat, &xVec3::m_UnitAxisX, M_PI);
             carry.spin.pos.y = grabFound->bound.box.box.upper.y;
         } else {
             xQuatIdent(&carry.endQuat);
@@ -682,7 +682,7 @@ void zMrIPlayerCarry::Begin()
             carry.orientToPlayer = true;
             xMat3x3GetScale(&model_mat, &carry.objScale);
             len = xsqrt(len);
-            F32 turnAng = xrmod(PI + xatan2(len, prefer_up.y)) - PI;
+            F32 turnAng = xrmod(M_PI + xatan2(len, prefer_up.y)) - M_PI;
             cross /= len;
 
             xMat3x3 rot_mat;
@@ -922,7 +922,7 @@ U32 zMrIPlayerCarry::GrabThrowCB(xAnimTransition*, xAnimSingle*)
         angle = zThrowableSystemGetLaunchDirAngle();
     }
 
-    player->model->Anim->Single->BilinearLerp[0] = CLAMP(angle / (PI / 4), 0.0f, 1.0f);
+    player->model->Anim->Single->BilinearLerp[0] = CLAMP(angle / (M_PI / 4), 0.0f, 1.0f);
     return 0;
 }
 
@@ -985,7 +985,7 @@ void zMrIPlayerCarry::UpdateGrabObject(F32 dt)
 
         if ((rightState || !carry.lerpedIn) && currLerp < 1.0f) {
             F32 currRot = currLerp * (carry.targetRot - carry.startRot) + carry.startRot;
-            xMat3x3Rot((xMat3x3*)npc->model->Mat, &g_Y3, PI + currRot);
+            xMat3x3Rot((xMat3x3*)npc->model->Mat, &g_Y3, M_PI + currRot);
             xVec3SMul((xVec3*)&npc->model->Mat->pos, &carry.spin.pos, 1.0f - currLerp);
             ((xVec3*)&npc->model->Mat->pos)->AddScale(*(xVec3*)&player->model->Mat->pos, currLerp);
         } else {
@@ -1482,7 +1482,7 @@ zTransientModelEmitter::config_type debrisConfig = {
 const U32 shrapnelModels[] = { HASH_fx_nuke_MRi_rock_a, HASH_fx_nuke_MRi_rock_b, HASH_fx_nuke_MRi_rock_c };
 
 xTWEAKABLE zShrapnelEmitterSphere::config_type shrapnelConfig = {
-    5, 10, 0.1f, 0.5f, DEG2RAD(50.0f), DEG2RAD(80.0f), 10.0f, 14.0f, 0.4f, 0.6f, 0.0f, 2.0f * PI, 0.8f, 1.0f,
+    5, 10, 0.1f, 0.5f, DEG2RAD(50.0f), DEG2RAD(80.0f), 10.0f, 14.0f, 0.4f, 0.6f, 0.0f, 2.0f * M_PI, 0.8f, 1.0f,
     { 1.0f, 1.0f, 1.0f, 1.0f }, 3.0f, 20.0f, 0.5f, 0.5f, 1000, 1, 0, shrapnelModels, ARRAY_LENGTH(shrapnelModels)
 };
 
@@ -1502,7 +1502,7 @@ void GetPlacement(xVec3* loc, xVec3* vel, S32 count, const xVec3& center, F32 ra
     F32 up_range = (1.0f / 4294967296.0f) * (up_max - up_min);
     for (S32 i = 0; i < count; i++) {
         F32 dist = radius * xurand();
-        F32 angle = (2.0f * PI / 4294967296.0f) * xrand_RandomInt32() - PI;
+        F32 angle = (2.0f * M_PI / 4294967296.0f) * xrand_RandomInt32() - M_PI;
         F32 s = isin(angle);
         F32 c = icos(angle);
         loc[i].assign(cx + dist * s, cy, cz + dist * c);
@@ -1541,7 +1541,7 @@ void EmitPebbles(const zMeshPosition& meshPos, const xVec3& center, const Pebble
 
         for (S32 i = 0; i < amount; i++) {
             F32 dist = cfg.radius * xurand();
-            F32 angle = (2.0f * PI / 4294967296.0f) * xrand_RandomInt32() - PI;
+            F32 angle = (2.0f * M_PI / 4294967296.0f) * xrand_RandomInt32() - M_PI;
             F32 s = isin(angle);
             F32 c = icos(angle);
             xVec3 loc = { cx + dist * s, cy, cz + dist * c };
@@ -1581,7 +1581,7 @@ void EmitDebris(zTransientModelEmitter& emitter, const xVec3& pos, const xVec3& 
 {
     xMat4x3 mat;
     U32 r = xrand_RandomInt32();
-    F32 angle = (2.0f * PI / 4294967296.0f) * r - PI;
+    F32 angle = (2.0f * M_PI / 4294967296.0f) * r - M_PI;
     mat.up = normal;
     mat.at.assign(isin(angle), 0.0f, icos(angle));
     mat.right.cross(mat.up, mat.at);
@@ -1619,7 +1619,7 @@ void EmitDecal(const xVec3& pos, const xVec3& normal)
     ec.texture = decalTexture;
     ec.life = 10.0f;
 
-    F32 angle = 2.0f * (PI * xurand());
+    F32 angle = 2.0f * (M_PI * xurand());
     xMat4x3 mat;
     mat.at.Negate(normal);
     mat.right.assign(icos(angle), 0.0f, isin(angle));

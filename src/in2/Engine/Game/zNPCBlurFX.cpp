@@ -173,7 +173,7 @@ void zNPCBlurFXRender(zNPC::zNPCCommon* npc)
                 xMat4x3MoveLocalUp(&mat, inst->offset.y);
                 xMat4x3MoveLocalAt(&mat, inst->offset.z);
                 xMat4x3Identity(&rot);
-                xMat4x3RotY(&rot, (PI / 180.0f) * inst->spin);
+                xMat4x3RotY(&rot, (M_PI / 180.0f) * inst->spin);
                 xMat4x3Mul(&result, &rot, &mat);
                 xMat4x3Mul((xMat4x3*)inst->model->Mat, &result, (xMat4x3*)npc->model->Mat);
                 xModelBucket_Add(inst->model, true);
@@ -266,6 +266,6 @@ void zNPCSpinBoneBeforeAnimMatrices(zSpinBone* spinBone, S32 boneIndex, xQuat* q
     xQuat* quat = &quats[boneIndex];
     xQuat q;
 
-    xQuatFromAxisAngle(&q, axis, (PI / 180.0f) * spinBone->angle);
+    xQuatFromAxisAngle(&q, axis, (M_PI / 180.0f) * spinBone->angle);
     xQuatMul(quat, quat, &q);
 }

@@ -496,7 +496,7 @@ void zNPCBomberMeleeAttack::setup()
 void zNPCBomberMeleeAttack::enterBehavior(const zNPCCommonBehavior*)
 {
     pauseTimer = bomberParams[owner->GetVariant()].attackPauseTime;
-    angle = 2.0f * PI * xrand_RandomFloat();
+    angle = 2.0f * M_PI * xrand_RandomFloat();
     setAnimState("BA_T_BeginAttack01", 0.0f, NULL);
     owner->SetRandomAnimSpeed(0.8f, 0.81f);
     decalEmitted = FALSE;
@@ -1089,7 +1089,7 @@ void zNPCBomber::cinfxLaserBlastsUpdate(const zCutsceneMgr*, NCINEntry* fxrec, S
 void zNPCBomber::cinfxLaserBlastsAnimate(const zCutsceneMgr*, NCINEntry* fxrec, RpAtomic*, RwMatrix* animMat, U32, U32, U32&)
 {
     static F32 cinfxFireTimer = 0.0f;
-    static F32 cinfxTheta = 2.0f * PI * xrand_RandomFloat();
+    static F32 cinfxTheta = 2.0f * M_PI * xrand_RandomFloat();
 
     cinfxFireTimer -= 1.0f / 30.0f;
     while (cinfxFireTimer <= 0.0f) {

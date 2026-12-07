@@ -882,18 +882,18 @@ void zPlayerDodge::Timestep(F32 dt)
             F32 rel = xClampAngle0_2PI(angle - player->GetFacingAngle());
 
             dodgeState = DODGE_START;
-            if (rel <= PI / 4 || rel > 7 * PI / 4) {
+            if (rel <= M_PI / 4 || rel > 7 * M_PI / 4) {
                 dodgeDir = DODGE_FRONT;
                 dodgeDRot = rel;
-            } else if (rel <= 3 * PI / 4) {
+            } else if (rel <= 3 * M_PI / 4) {
                 dodgeDir = DODGE_LEFT;
-                dodgeDRot = rel - PI / 2;
-            } else if (rel <= 5 * PI / 4) {
+                dodgeDRot = rel - M_PI / 2;
+            } else if (rel <= 5 * M_PI / 4) {
                 dodgeDir = DODGE_BACK;
-                dodgeDRot = rel - PI;
+                dodgeDRot = rel - M_PI;
             } else {
                 dodgeDir = DODGE_RIGHT;
-                dodgeDRot = rel - 3 * PI / 2;
+                dodgeDRot = rel - 3 * M_PI / 2;
             }
         }
     }

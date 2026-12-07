@@ -6,11 +6,11 @@
 #include <cmath>
 
 #define EPSILON 1e-5f
-#define PI 3.14159265358979323846f
+#define M_PI 3.14159265358979323846f
 #define M_PI_2 1.57079632679489661923f
 #define M_SQRT1_2 0.70710678118654752440f
-#define DEG2RAD(x) ((x) * (PI / 180.0f))
-#define RAD2DEG(x) ((x) * (180.0f / PI))
+#define DEG2RAD(x) ((x) * (M_PI / 180.0f))
+#define RAD2DEG(x) ((x) * (180.0f / M_PI))
 #define HUGE 1e38f
 
 #define xabs(x) iabs(x)
@@ -214,9 +214,9 @@ inline F32 xSCurve(F32 t)
 
 inline F32 xrmod(F32 ang)
 {
-    F32 frac = (1.0f / (2.0f * PI)) * ang;
-    if (frac < 0.0f) return 2.0f * PI * (1.0f + (frac - std::ceilf(frac)));
-    else if (frac >= 1.0f) return 2.0f * PI * (frac - std::floorf(frac));
+    F32 frac = (1.0f / (2.0f * M_PI)) * ang;
+    if (frac < 0.0f) return 2.0f * M_PI * (1.0f + (frac - std::ceilf(frac)));
+    else if (frac >= 1.0f) return 2.0f * M_PI * (frac - std::floorf(frac));
     return ang;
 }
 

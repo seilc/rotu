@@ -169,7 +169,7 @@ void zTankBodyIcicle::Grow(F32 dt)
                 icicles[lastIcicle].alpha = 0.0f;
                 icicles[lastIcicle].fadeInTime = 0.75f;
                 icicles[lastIcicle].model->Alpha = 0.0f;
-                icicles[lastIcicle].rotation = xrand_RandomFloatRange(-PI, PI);
+                icicles[lastIcicle].rotation = xrand_RandomFloatRange(-M_PI, M_PI);
             }
             count--;
         }

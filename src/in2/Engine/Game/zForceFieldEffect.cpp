@@ -191,8 +191,8 @@ void zForceFieldEffect::unit_sphere_calc_vertices(xVec3* verts, S32 rows, S32 co
 
     F32 heightStep = midHeight / midRows;
     F32 yoffset = 0.5f * midHeight;
-    F32 drow = PI / (sphereRows * 2);
-    F32 dcol = 2 * PI / cols;
+    F32 drow = M_PI / (sphereRows * 2);
+    F32 dcol = 2 * M_PI / cols;
     xMat3x3 drow_mat, dcol_mat;
     xMat3x3RotX(&drow_mat, drow);
     xMat3x3RotY(&dcol_mat, -dcol);
@@ -266,16 +266,16 @@ void zForceFieldEffect::refresh_refract_color()
 
 void zForceFieldEffect::refresh_cell_width_scale()
 {
-    F32 dang = PI / (sphereRows * 2), ang = dang;
+    F32 dang = M_PI / (sphereRows * 2), ang = dang;
     F32* scale = mesh.cell_width_scale;
     for (S32 i = 0; i < mesh_rows - 1; i++) {
         F32 circum;
         if (i < sphereRows || i >= mesh_rows - sphereRows) {
             F32 radius = isin(ang);
-            circum = 2 * PI * radius;
+            circum = 2 * M_PI * radius;
             ang += dang;
         } else {
-            circum = 2 * PI;
+            circum = 2 * M_PI;
         }
         F32 cell_width = circum * (1.0f / mesh_columns);
         *scale++ = 1.0f / cell_width;
@@ -410,7 +410,7 @@ void zForceFieldEffect::nearest_surface_point(xVec2& loc2, const xVec3& dir)
     F32 Nx = dir.x, Ny = dir.y, Nz = dir.z;
 
     F32 yaw = xatan2(-Nx, Nz);
-    loc2.x = mesh_columns / (2 * PI) * yaw;
+    loc2.x = mesh_columns / (2 * M_PI) * yaw;
     if (loc2.x < 0.0f) {
         loc2.x += mesh_columns;
     }
@@ -420,10 +420,10 @@ void zForceFieldEffect::nearest_surface_point(xVec2& loc2, const xVec3& dir)
         loc2.y = 0.5f * (mesh_rows + -Ny * midRows / halfHeight);
     } else if (Ny > 0.0f) {
         F32 pitch = -xasin(Ny - halfHeight);
-        loc2.y = (PI / 2 + pitch) * (2.0f * sphereRows / PI) - 1.0f;
+        loc2.y = (M_PI / 2 + pitch) * (2.0f * sphereRows / M_PI) - 1.0f;
     } else {
         F32 pitch = -xasin(Ny + halfHeight);
-        loc2.y = midRows + ((PI / 2 + pitch) * (2.0f * sphereRows / PI) - 1.0f);
+        loc2.y = midRows + ((M_PI / 2 + pitch) * (2.0f * sphereRows / M_PI) - 1.0f);
     }
 }
 

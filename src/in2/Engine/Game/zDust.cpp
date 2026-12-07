@@ -144,10 +144,10 @@ namespace
             p->loc.y += p->vel.y * dt + hsize;
             p->loc.z += p->vel.z * dt;
             p->rot += p->rot_vel * (1.0f - p->age) * dt;
-            if (p->rot > PI)
-                p->rot -= 2.0f * PI;
-            else if (p->rot < -PI)
-                p->rot += 2.0f * PI;
+            if (p->rot > M_PI)
+                p->rot -= 2.0f * M_PI;
+            else if (p->rot < -M_PI)
+                p->rot += 2.0f * M_PI;
 
             xIF_SPHERE_VISIBLE(p->loc.m_RwV3d, p->size) {
                 pool.next();
@@ -205,10 +205,10 @@ namespace
             p->loc.y += p->vel.y * dt + hsize;
             p->loc.z += p->vel.z * dt;
             p->rot += p->rot_vel * (1.0f - p->age) * dt;
-            if (p->rot > PI)
-                p->rot -= 2.0f * PI;
-            else if (p->rot < -PI)
-                p->rot += 2.0f * PI;
+            if (p->rot > M_PI)
+                p->rot -= 2.0f * M_PI;
+            else if (p->rot < -M_PI)
+                p->rot += 2.0f * M_PI;
 
             xIF_SPHERE_VISIBLE(p->loc.m_RwV3d, p->size) {
                 pool.next();
@@ -244,7 +244,7 @@ namespace
     void reset_ring_chains()
     {
         for (S32 i = 0; i < RING_CHAINS; i++)
-            ring_chain_ang[i] = (2.0f * PI / 4294967296.0f) * xrand_RandomInt32();
+            ring_chain_ang[i] = (2.0f * M_PI / 4294967296.0f) * xrand_RandomInt32();
 
         refreshed_ring_chains = false;
     }

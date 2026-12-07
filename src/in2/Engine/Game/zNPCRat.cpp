@@ -104,7 +104,7 @@ void zNPCRatRun::updateBehavior(F32 dt)
             timeElapsed = 0.0f;
             toDest.Sub(targetPos, owner->frame->mat.pos);
         }
-        apply_angle_diff(get_angle_difference(&owner->frame->mat.at, &toDest), dt, 2.0f * PI);
+        apply_angle_diff(get_angle_difference(&owner->frame->mat.at, &toDest), dt, 2.0f * M_PI);
     }
 }
 

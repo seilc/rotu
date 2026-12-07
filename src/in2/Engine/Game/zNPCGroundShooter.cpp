@@ -299,7 +299,7 @@ void zNPCGroundShooterShoot::FireProjectile()
 
 void zNPCGroundShooterShoot::Aim(F32 dt)
 {
-    F32 maxAngle = PI / 4 * dt;
+    F32 maxAngle = M_PI / 4 * dt;
     xVec3 aimDir, toTarget;
     xVec3Copy(&aimDir, &aimMat.right);
 
@@ -355,7 +355,7 @@ void zNPCGroundShooterShoot::Aim(F32 dt)
         sign = 1.0f;
     }
     delta = -(targetAngle +
-              sign * (PI - muzzleAngle - xasin(muzzle.length() * isin(muzzleAngle) / boneToTarget.length())));
+              sign * (M_PI - muzzleAngle - xasin(muzzle.length() * isin(muzzleAngle) / boneToTarget.length())));
     if (delta < -maxAngle) {
         delta = -maxAngle;
     } else if (delta > maxAngle) {
@@ -370,7 +370,7 @@ void zNPCGroundShooterShoot::Aim(F32 dt)
     side.Add(boneMat.pos);
     xMat4x3ToLocal(((zNPCGroundShooter*)owner)->GetRotationAxis(), &boneMat, &side);
     ((zNPCGroundShooter*)owner)->SetVerticalAimAngle(
-        CLAMP(((zNPCGroundShooter*)owner)->GetVerticalAimAngle(), -PI / 4, PI / 4));
+        CLAMP(((zNPCGroundShooter*)owner)->GetVerticalAimAngle(), -M_PI / 4, M_PI / 4));
 }
 
 bool zNPCGroundShooterShoot::TestAim(F32)
@@ -416,14 +416,14 @@ void zNPCGroundShooterShoot::FiringPatternPrepare(F32)
         direction = -1.0f;
     case 2:
         shotsRemaining = 4;
-        sweepStep = PI / 2 / shotsRemaining * direction;
+        sweepStep = M_PI / 2 / shotsRemaining * direction;
         sweepAngle = 0.0f;
-        turnAngle = 1.25f * (-PI / 4 * direction);
+        turnAngle = 1.25f * (-M_PI / 4 * direction);
         break;
     case 4:
         shotsRemaining = 4;
-        ((zNPCGroundShooter*)owner)->SetVerticalAimAngle(-PI / 8);
-        sweepStep = PI / 4 / shotsRemaining;
+        ((zNPCGroundShooter*)owner)->SetVerticalAimAngle(-M_PI / 8);
+        sweepStep = M_PI / 4 / shotsRemaining;
         break;
     }
 }
@@ -620,7 +620,7 @@ zNPCGroundShooter::zNPCGroundShooter()
 void zNPCGroundShooter::init(zNPCInstance* init_inst)
 {
     zNPCMelee::init(init_inst);
-    turnSpeed = 4 * PI / 3;
+    turnSpeed = 4 * M_PI / 3;
     blendToVerticalNormal = TRUE;
     ResetShootTimer();
 }
@@ -884,7 +884,7 @@ void zNPCGroundShooter::before_anim_matrices(xAnimPlay* play, xQuat* quat, xVec3
         xQuatMul(&quat[3], &rot, &quat[3]);
     }
     if (blendToVerticalNormal) {
-        verticalAimAngle -= CLAMP(verticalAimAngle, -PI / 4 * globals.update_dt, PI / 4 * globals.update_dt);
+        verticalAimAngle -= CLAMP(verticalAimAngle, -M_PI / 4 * globals.update_dt, M_PI / 4 * globals.update_dt);
     }
     zNPCCommon::before_anim_matrices(play, quat, tran, boneCount);
 }

@@ -103,7 +103,7 @@ void zFX::light_dust::emit(const xVec3& position, const xVec3& normal, F32& emit
             p->vel *= xurand() * (cfg->velocity_max - cfg->velocity_min) + cfg->velocity_min;
             p->vel *= velocity_scale;
             p->vel += cfg->start_velocity;
-            p->rot = PI * (xurand() - 0.5f);
+            p->rot = M_PI * (xurand() - 0.5f);
             p->rot_delta = xurand() * (cfg->max_rot - cfg->min_rot) + cfg->min_rot;
 
             F32 dir_dot = p->vel.dot(normal);
@@ -170,7 +170,7 @@ void zFX::light_dust::emit_line(const xVec3& startPos, const xVec3& endPos, cons
 
             p->vel *= xurand() * (cfg->velocity_max - cfg->velocity_min) + cfg->velocity_min;
             p->vel += cfg->start_velocity;
-            p->rot = PI * (xurand() - 0.5f);
+            p->rot = M_PI * (xurand() - 0.5f);
             p->rot_delta = xurand() * (cfg->max_rot - cfg->min_rot) + cfg->min_rot;
 
             F32 dir_dot = p->vel.dot(normal);

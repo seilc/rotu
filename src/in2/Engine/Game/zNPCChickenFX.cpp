@@ -65,8 +65,8 @@ void zNPCChickenFXFeather::Emit(const xVec3& pos, S32 emit, F32, config* cfg)
             p->fadeTime = p->life * (1.0f - cfg->fadeStart);
             p->size = cfg->size;
             p->vel.assign(xurand() - 0.8f, xurand() - 0.8f);
-            p->rot = PI * (0.3f * xurand() - 0.15f);
-            p->rotChange = !p->flip ? PI : -PI;
+            p->rot = M_PI * (0.3f * xurand() - 0.15f);
+            p->rotChange = !p->flip ? M_PI : -M_PI;
             p->cfg = cfg;
             sFlip = !sFlip;
             p++;
@@ -95,11 +95,11 @@ S32 zNPCChickenFXFeather::Update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, 
 
         bool reverse = false;
         if (!p->flip) {
-            if (p->rot < 0.0f || p->rot > PI) {
+            if (p->rot < 0.0f || p->rot > M_PI) {
                 reverse = true;
             }
         } else {
-            if (p->rot > 0.0f || p->rot < -PI) {
+            if (p->rot > 0.0f || p->rot < -M_PI) {
                 reverse = true;
             }
         }

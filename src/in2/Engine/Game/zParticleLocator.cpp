@@ -230,7 +230,7 @@ namespace {
 
     void get_offset_sphere(xVec3& offset, volume_data& data)
     {
-        F32 ang = (2.0f * PI / 4294967296.0f) * xrand_RandomInt32();
+        F32 ang = (2.0f * M_PI / 4294967296.0f) * xrand_RandomInt32();
         F32 uz = (2.0f / 4294967296.0f) * xrand_RandomInt32() - 1.0f;
         F32 r = xsqrt(1.0f - uz * uz);
         F32 rr = (1.0f / 4294967296.0f) * xrand_RandomInt32();
@@ -242,7 +242,7 @@ namespace {
 
     void get_offset_sphere_edge(xVec3& offset, volume_data& data)
     {
-        F32 ang = (2.0f * PI / 4294967296.0f) * xrand_RandomInt32();
+        F32 ang = (2.0f * M_PI / 4294967296.0f) * xrand_RandomInt32();
         F32 uz = (2.0f / 4294967296.0f) * xrand_RandomInt32() - 1.0f;
         F32 r = data.radius * xsqrt(1.0f - uz * uz);
         offset.assign(r * icos(ang), r * isin(ang), uz * data.radius);
@@ -301,8 +301,8 @@ namespace {
         bool edge_only = (asset.volume_flags & k_PARTICLE_VOLUME_EDGE) ? true : false;
 
         edge_emit_circle(activity, edge_only);
-        if (asset.volume.circle.arc_length >= 2.0f * PI - 0.001f)
-            activity.volume.circle.ang_delta = 2.0f * PI / 4294967296.0f;
+        if (asset.volume.circle.arc_length >= 2.0f * M_PI - 0.001f)
+            activity.volume.circle.ang_delta = 2.0f * M_PI / 4294967296.0f;
         else
             activity.volume.circle.ang_delta = (1.0f / 4294967296.0f) * asset.volume.circle.arc_length;
         return true;
@@ -316,7 +316,7 @@ namespace {
 
     void get_offset_capsule(xVec3& offset, volume_data& data)
     {
-        F32 ang = (2.0f * PI / 4294967296.0f) * xrand_RandomInt32();
+        F32 ang = (2.0f * M_PI / 4294967296.0f) * xrand_RandomInt32();
         if (xrand_RandomInt32() <= data.line.cap_weight) {
             F32 uz = (2.0f / 4294967296.0f) * xrand_RandomInt32() - 1.0f;
             F32 r = xsqrt(1.0f - uz * uz);
@@ -337,7 +337,7 @@ namespace {
 
     void get_offset_capsule_edge(xVec3& offset, volume_data& data)
     {
-        F32 ang = (2.0f * PI / 4294967296.0f) * xrand_RandomInt32();
+        F32 ang = (2.0f * M_PI / 4294967296.0f) * xrand_RandomInt32();
         if (xrand_RandomInt32() <= data.line.cap_weight) {
             F32 uz = (2.0f / 4294967296.0f) * xrand_RandomInt32() - 1.0f;
             F32 r = xsqrt(1.0f - uz * uz);
@@ -355,7 +355,7 @@ namespace {
 
     void get_offset_cylinder(xVec3& offset, volume_data& data)
     {
-        F32 ang = (2.0f * PI / 4294967296.0f) * xrand_RandomInt32();
+        F32 ang = (2.0f * M_PI / 4294967296.0f) * xrand_RandomInt32();
         F32 d = (1.0f / 4294967296.0f) * data.line.length * xrand_RandomInt32();
         F32 rr = data.radius * xsqrt((1.0f / 4294967296.0f) * xrand_RandomInt32());
         F32 dx = rr * isin(ang), dy = rr * icos(ang);
@@ -364,7 +364,7 @@ namespace {
 
     void get_offset_cylinder_edge(xVec3& offset, volume_data& data)
     {
-        F32 ang = (2.0f * PI / 4294967296.0f) * xrand_RandomInt32();
+        F32 ang = (2.0f * M_PI / 4294967296.0f) * xrand_RandomInt32();
         F32 d = (1.0f / 4294967296.0f) * data.line.length * xrand_RandomInt32();
 
         F32 rr = data.radius, dx = rr * isin(ang), dy = rr * icos(ang);
@@ -770,9 +770,9 @@ F32 zParticleLocator::get_area() const
     {
         F32 area = activity->volume.circle.ang_delta * activity->volume.circle.height;
         if (activity->edge_only) {
-            return 2.0f * PI * activity->volume.radius;
+            return 2.0f * M_PI * activity->volume.radius;
         }
-        return PI * activity->volume.radius * activity->volume.radius;
+        return M_PI * activity->volume.radius * activity->volume.radius;
     }
     case zParticleAsset::VOLUME_MODEL:
     {
@@ -782,7 +782,7 @@ F32 zParticleLocator::get_area() const
         }
     }
     case zParticleAsset::VOLUME_SPHERE:
-        return 4.0f * PI * activity->volume.radius * activity->volume.radius;
+        return 4.0f * M_PI * activity->volume.radius * activity->volume.radius;
     default:
         return 0.0f;
     }

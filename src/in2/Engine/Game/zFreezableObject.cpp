@@ -255,11 +255,11 @@ void zFreezableObject::Update(F32 dt)
     }
 
     mRotation += 10.0f * (dt * (mTimeToFreeze / mAsset->timeToFreeze));
-    while (mRotation >= PI) {
-        mRotation -= 2.0f * PI;
+    while (mRotation >= M_PI) {
+        mRotation -= 2.0f * M_PI;
     }
-    while (mRotation < -PI) {
-        mRotation += 2.0f * PI;
+    while (mRotation < -M_PI) {
+        mRotation += 2.0f * M_PI;
     }
 
     xMat3x3RotY((xMat3x3*)model->Mat, mRotation);
@@ -312,12 +312,12 @@ void zFreezableObject::EmitSparksNow(S32 count, F32 dt)
     F32 ratio = mTimeToFreeze / mAsset->timeToFreeze;
     mSparkDelay = xrand_GenRandFloat();
     sSparkAsset.num_sparks = 30.0f * (1.0f - ratio) + 10.0f;
-    sSparkAsset.dir_vary = PI / 2;
+    sSparkAsset.dir_vary = M_PI / 2;
 
     while (count-- > 0) {
-        F32 yaw = 2.0f * PI * xrand_GenRandFloatLessThanOne() - PI;
+        F32 yaw = 2.0f * M_PI * xrand_GenRandFloatLessThanOne() - M_PI;
         xVec3 dir;
-        dir.assign(isin(yaw) * icos(PI / 4), isin(PI / 4), icos(yaw) * icos(PI / 4));
+        dir.assign(isin(yaw) * icos(M_PI / 4), isin(M_PI / 4), icos(yaw) * icos(M_PI / 4));
 
         xVec3 pos = *(xVec3*)&model->Mat->pos;
         if (mSparkRaised) {

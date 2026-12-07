@@ -353,7 +353,7 @@ S32 _iAnimSKBExtractYaw(iAnimSKBHeader* data, U32 bone, F32* yawArray, S32)
     S16* tran = times + ((tcount + 1) & ~1);
     U16* offsets = (U16*)(tran + ((tranCount * 3 + 1) & ~1));
     xQuat currQuat;
-    F32 currYaw, lastYaw, lastCurrYaw = PI;
+    F32 currYaw, lastYaw, lastCurrYaw = M_PI;
     S32 yawFound = 0, lastTime, currTime;
 
     keyfirst = offsets[bone];
@@ -371,11 +371,11 @@ S32 _iAnimSKBExtractYaw(iAnimSKBHeader* data, U32 bone, F32* yawArray, S32)
 
         currYaw = QuatToYaw(&currQuat);
 
-        while (currYaw + PI < lastCurrYaw) {
-            currYaw += 2.0f * PI;
+        while (currYaw + M_PI < lastCurrYaw) {
+            currYaw += 2.0f * M_PI;
         }
-        while (currYaw - PI > lastCurrYaw) {
-            currYaw -= 2.0f * PI;
+        while (currYaw - M_PI > lastCurrYaw) {
+            currYaw -= 2.0f * M_PI;
         }
 
         if (lastTime >= 0 && currTime > lastTime + 1) {

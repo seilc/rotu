@@ -142,7 +142,7 @@ void zNPCChickenWalk::updateBehavior(F32 dt)
         if (toDest.length2() <= 0.4f * 0.4f || timeElapsed >= 8.0f) {
             arrived = true;
         } else {
-            apply_angle_diff(get_angle_difference(&owner->frame->mat.at, &toDest), dt, 2.0f * PI);
+            apply_angle_diff(get_angle_difference(&owner->frame->mat.at, &toDest), dt, 2.0f * M_PI);
         }
     }
 }
@@ -190,7 +190,7 @@ void zNPCChickenRun::updateBehavior(F32 dt)
             timeElapsed = 0.0f;
             toDest.Sub(targetPos, owner->frame->mat.pos);
         }
-        apply_angle_diff(get_angle_difference(&owner->frame->mat.at, &toDest), dt, 2.0f * PI);
+        apply_angle_diff(get_angle_difference(&owner->frame->mat.at, &toDest), dt, 2.0f * M_PI);
     }
 }
 

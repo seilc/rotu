@@ -410,7 +410,7 @@ void zFX::zNPCDrillMovementDust::_emit(const xVec3& position, const xVec3& norma
             p->vel.y *= cfg->velocity_dir_scale.y;
             p->vel.z *= cfg->velocity_dir_scale.z;
             p->vel += cfg->start_velocity;
-            p->rot = PI * (xurand() - 0.5f);
+            p->rot = M_PI * (xurand() - 0.5f);
             p->rot_delta = xurand() * (cfg->max_rot - cfg->min_rot) + cfg->min_rot;
 
             F32 dir_dot = p->vel.dot(normal);

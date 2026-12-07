@@ -256,7 +256,7 @@ void zCamHalfAngleIntercept(xVec3& o, const xVec3& A, const xVec3& B, const xVec
 
     F32 angleA2 = 0.5f * xacos(BA.dot(CA) / (lengthBA * lengthCA));
     F32 angleB = xacos(BA.dot(BC) / (lengthBA * lengthBC));
-    F32 angleCPrime = PI - (angleB + angleA2);
+    F32 angleCPrime = M_PI - (angleB + angleA2);
 
     F32 lengthBCPrime = lengthBA * isin(angleA2) / isin(angleCPrime);
     o.AddScale(B, BC, lengthBCPrime / lengthBC);

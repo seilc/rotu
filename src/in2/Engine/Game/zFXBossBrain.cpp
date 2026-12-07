@@ -91,9 +91,9 @@ void zFXBossBrain::randomizeCard(card& c, F32 time, bool full)
     bool reset = full || xrand_GenRandFloat() < 0.5f;
 
     if (reset) {
-        F32 yaw = 2.0f * PI * xrand_GenRandFloatLessThanOne() - PI;
-        F32 pitch = 2.0f * PI * xrand_GenRandFloatLessThanOne() - PI;
-        F32 roll = 2.0f * PI * xrand_GenRandFloatLessThanOne() - PI;
+        F32 yaw = 2.0f * M_PI * xrand_GenRandFloatLessThanOne() - M_PI;
+        F32 pitch = 2.0f * M_PI * xrand_GenRandFloatLessThanOne() - M_PI;
+        F32 roll = 2.0f * M_PI * xrand_GenRandFloatLessThanOne() - M_PI;
         xMat3x3Euler(&c.mat, yaw, pitch, roll);
         c.flags = xrand_RandomInt32() & k_ZFXBOSSBRAINCARD_ALL;
     } else {

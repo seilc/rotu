@@ -688,8 +688,8 @@ F32 zFrozonePlayerFreeze::GetTurnValue()
     F32 angle = player->GetAngleCameraSpace(xatan2(x, y));
     F32 mag = MAX(xabs(x), xabs(y));
     F32 diff = xClampAnglePI_PI(angle - xatan2(player->frame->mat.at.x, player->frame->mat.at.z));
-    if (mag > 0.0f && (diff < -5.0f * PI / 180.0f || diff > 5.0f * PI / 180.0f)) {
-        return mag * CLAMP(diff / (PI / 2), -1.0f, 1.0f);
+    if (mag > 0.0f && (diff < -5.0f * M_PI / 180.0f || diff > 5.0f * M_PI / 180.0f)) {
+        return mag * CLAMP(diff / (M_PI / 2), -1.0f, 1.0f);
     }
     return 0.0f;
 }
@@ -1035,7 +1035,7 @@ void zFrozonePlayerIceGlide::Move(xScene* s, F32 dt, xEntFrame* frame)
         F32 angle = player->GetAngleCameraSpace(xatan2(x, y));
         F32 mag = MAX(xabs(x), xabs(y));
         F32 diff = xClampAnglePI_PI(angle - frame->rot.angle);
-        F32 turn = CLAMP(diff / (PI / 2), -1.0f, 1.0f);
+        F32 turn = CLAMP(diff / (M_PI / 2), -1.0f, 1.0f);
         F32 move = speed * dt;
         F32 speedScale = 1.0f;
 
@@ -1048,7 +1048,7 @@ void zFrozonePlayerIceGlide::Move(xScene* s, F32 dt, xEntFrame* frame)
             blend = single->BilinearLerp[0];
         }
 
-        if (mag > 0.0f && (diff < -5.0f * PI / 180.0f || diff > 5.0f * PI / 180.0f)) {
+        if (mag > 0.0f && (diff < -5.0f * M_PI / 180.0f || diff > 5.0f * M_PI / 180.0f)) {
             frame->drot.angle = turn * mag * xatan(move);
             frame->mode |= k_XENT_SET_DROT;
             speedScale = 0.75f * (1.0f - xabs(turn)) + 0.25f;

@@ -111,7 +111,7 @@ void zFlameEmitter::kill(F32)
 
 void zFlameEmitter::update(F32 dt)
 {
-    oscil += xrmod(dt * (2.0f * PI * tweak::oscil_rate));
+    oscil += xrmod(dt * (2.0f * M_PI * tweak::oscil_rate));
 
     if (props.driver)
         xMat4x3ToWorld(&mat.pos, &props.driver->frame->mat, &driverOffset);

@@ -314,10 +314,10 @@ F32 xParInterpCompute(S32 interp_mode, xParInterp* r, F32 time, S32 time_has_ela
         else val = (r->val[1] - r->val[0]) * (time / r->freq) + r->val[0];
         break;
     case eParInterpSine:
-        val = (r->val[1] - r->val[0]) * (0.5f * isin(2.0f * PI * (time * r->oofreq)) + 0.5f) + r->val[0];
+        val = (r->val[1] - r->val[0]) * (0.5f * isin(2.0f * M_PI * (time * r->oofreq)) + 0.5f) + r->val[0];
         break;
     case eParInterpCosine:
-        val = (r->val[1] - r->val[0]) * (0.5f * icos(2.0f * PI * (time * r->oofreq)) + 0.5f) + r->val[0];
+        val = (r->val[1] - r->val[0]) * (0.5f * icos(2.0f * M_PI * (time * r->oofreq)) + 0.5f) + r->val[0];
         break;
     case eParInterpStep:
         if (time * r->freq >= 0.5f)

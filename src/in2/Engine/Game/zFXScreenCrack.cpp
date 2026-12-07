@@ -164,7 +164,7 @@ bool zFXScreenCrackSegment::Start(const xVec2& pos, const xVec2& dir, F32 minLen
 {
     for (S32 i = 0; i < 5; i++) {
         xVec2 newDir;
-        Rotate2d(newDir, dir, xrand_RandomFloatRange((PI / 180.0f) * -30.0f, (PI / 180.0f) * 30.0f));
+        Rotate2d(newDir, dir, xrand_RandomFloatRange((M_PI / 180.0f) * -30.0f, (M_PI / 180.0f) * 30.0f));
         F32 dist = segments.Intersection(pos, newDir, maxLength, NULL);
         if (dist >= minLength) {
             StartWithDir(pos, newDir, xrand_RandomFloatRange(minLength, dist), life, branches);
@@ -258,11 +258,11 @@ void zFXScreenCrackSegment::Grow()
     F32 minLength = 0.4f * length, maxLength = 0.8f * length;
 
     if (segments.FreeCount() >= 2 && xrand_GenRandFloat() < 0.15f) {
-        F32 angle = xrand_RandomFloatRange((PI / 180.0f) * 30.0f, (PI / 180.0f) * 60.0f);
+        F32 angle = xrand_RandomFloatRange((M_PI / 180.0f) * 30.0f, (M_PI / 180.0f) * 60.0f);
         xVec2 newDir;
         S32 i;
         for (i = 0; i < 5; i++) {
-            Rotate2d(newDir, dir, xrand_RandomFloatRange((PI / 180.0f) * -60.0f, 0.0f));
+            Rotate2d(newDir, dir, xrand_RandomFloatRange((M_PI / 180.0f) * -60.0f, 0.0f));
             F32 dist = segments.Intersection(end, newDir, maxLength, NULL);
             if (dist >= minLength) {
                 zFXScreenCrackSegment* branch = segments.GetFree();
@@ -320,7 +320,7 @@ bool zFXScreenCrackSegment::CreateBranch(zFXScreenCrackSegment& parent)
     for (S32 i = 0; i < 5; i++) {
         branchPos = xrand_RandomFloatRange(0.1f, 0.9f);
         start.AddScale(parent.start, parent.dir, branchPos * parent.length);
-        F32 angle = xrand_RandomFloatRange((PI / 180.0f) * 20.0f, (PI / 180.0f) * 60.0f);
+        F32 angle = xrand_RandomFloatRange((M_PI / 180.0f) * 20.0f, (M_PI / 180.0f) * 60.0f);
         // BUG: xrand_RandomChoice(1) is always 0
         if (xrand_RandomChoice(1)) {
             angle = -angle;

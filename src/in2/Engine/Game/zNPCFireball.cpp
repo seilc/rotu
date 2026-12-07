@@ -54,8 +54,8 @@ struct FireballParams
 };
 
 FireballParams fireballParams[] = {
-    { HASH_proj_excav_bullet, HASH_fx_excav_pock, 0.5f, 5.0f, 5.0f, 20.0f, 6.0f * PI, 1.0f, 20 },
-    { HASH_proj_excav_bullet, HASH_fx_excav_pock, 0.5f, 5.0f, 5.0f, 20.0f, 6.0f * PI, 1.0f, 30 }
+    { HASH_proj_excav_bullet, HASH_fx_excav_pock, 0.5f, 5.0f, 5.0f, 20.0f, 6.0f * M_PI, 1.0f, 20 },
+    { HASH_proj_excav_bullet, HASH_fx_excav_pock, 0.5f, 5.0f, 5.0f, 20.0f, 6.0f * M_PI, 1.0f, 30 }
 };
 
 const xDecal::curve_node decalCurve[] = {

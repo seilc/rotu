@@ -49,7 +49,7 @@ struct xEnt::anim_coll_data
     xMat4x3& mat = *(xMat4x3*)model.Mat;        \
     xEnt::anim_coll_data& ac = *ent.anim_coll;
 
-static F32 nsn_angle = PI / 6.0f;
+static F32 nsn_angle = M_PI / 6.0f;
 static xBox all_ents_box;
 static S32 all_ents_box_init;
 
@@ -1309,7 +1309,7 @@ void xEntCollCheckEnv(xEnt* p, xScene* sc)
     xCollis* coll = &p->collis->colls[p->collis->idx];
     coll->flags = k_HIT_CALC_ALL;
 
-    U8 ncolls = xSphereHitsEnv3(&p->bound.sph, sc->env, coll, k_XENT_MAX_COLL - p->collis->idx, PI / 4.0f);
+    U8 ncolls = xSphereHitsEnv3(&p->bound.sph, sc->env, coll, k_XENT_MAX_COLL - p->collis->idx, M_PI / 4.0f);
 
     p->collis->idx = p->collis->idx + ncolls;
     p->collis->env_eidx = p->collis->idx;
@@ -1466,7 +1466,7 @@ xEnt* xEntCollCheckOneEntNoDepen(xEnt* ent, xScene*, void* data)
             U8 ncolls = 0;
             if (p->bound.type == k_XBOUNDTYPE_SPHERE) {
                 xModelInstance* collModel = ent->collModel ? ent->collModel : ent->model;
-                ncolls = xSphereHitsModel3(&p->bound.sph, collModel, coll, 15 - p->collis->idx, PI / 4.0f);
+                ncolls = xSphereHitsModel3(&p->bound.sph, collModel, coll, 15 - p->collis->idx, M_PI / 4.0f);
             } else if (p->bound.type == k_XBOUNDTYPE_BOX || p->bound.type == k_XBOUNDTYPE_OBB) {
                 tmp.type = k_XBOUNDTYPE_SPHERE; xVec3* upper = &p->bound.box.box.upper, *lower = &p->bound.box.box.lower;
                 xVec3Add(&tmp.sph.center, upper, lower);
@@ -1474,7 +1474,7 @@ xEnt* xEntCollCheckOneEntNoDepen(xEnt* ent, xScene*, void* data)
                 tmp.sph.r = 0.167f * (upper->x + upper->y + upper->z - lower->x - lower->y - lower->z);
 
                 xModelInstance* collModel = ent->collModel ? ent->collModel : ent->model;
-                ncolls = xSphereHitsModel3(&p->bound.sph, collModel, coll, 15 - p->collis->idx, PI / 4.0f);
+                ncolls = xSphereHitsModel3(&p->bound.sph, collModel, coll, 15 - p->collis->idx, M_PI / 4.0f);
             }
 
             for (U8 idx = 0; idx < ncolls; idx++) {
@@ -1554,7 +1554,7 @@ void xEntCollideFloor(xEnt* p, xScene* sc, F32 dt)
         }
 
         if (mf->dist < ml->dist)
-            if (mf->hdng.y < -icos(PI / 3.0f) && (mf->norm.y > icos(nsn_angle) || p->frame->oldmat.pos.y > p->frame->mat.pos.y + dt * (sc->gravity * dt))) {
+            if (mf->hdng.y < -icos(M_PI / 3.0f) && (mf->norm.y > icos(nsn_angle) || p->frame->oldmat.pos.y > p->frame->mat.pos.y + dt * (sc->gravity * dt))) {
                 ml = mf;
                 stepping = FALSE;
             } else if (mlen > 0.001f && mf->hdng.y < 0.65f / sbr - 1.0f && mf->norm.y > icos(nsn_angle)) {
@@ -1605,7 +1605,7 @@ void xEntCollideCeiling(xEnt* p, xScene* sc, F32 dt)
             }
         }
 
-        if (mf->hdng.y > icos(PI / 4.0f) && mf->dist < ml->dist) {
+        if (mf->hdng.y > icos(M_PI / 4.0f) && mf->dist < ml->dist) {
             ml = mf;
         }
     }

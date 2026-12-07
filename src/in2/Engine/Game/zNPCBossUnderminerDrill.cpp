@@ -879,8 +879,8 @@ void zNPCBossUnderminerDrillMissile::Aim(F32 dt, bool left)
         xVec3Normalize(&axis, &axis);
 
         F32 angle = xacos(dot);
-        if (angle > 8.0f * PI * dt) {
-            angle = 8.0f * PI * dt;
+        if (angle > 8.0f * M_PI * dt) {
+            angle = 8.0f * M_PI * dt;
         }
 
         xMat3x3Rot(&boss->aimRot, &axis, angle);
@@ -2022,9 +2022,9 @@ void zNPCBossUnderminerDrillSpin::updateBehavior(F32 dt)
         F32 delta = DEG2RAD(18.0f);
         angle += delta;
 
-        if (angle > 2.0f * PI) {
+        if (angle > 2.0f * M_PI) {
             boss->slashNext = 1;
-            delta -= angle - 2.0f * PI;
+            delta -= angle - 2.0f * M_PI;
         }
 
         apply_angle_diff(delta, dt, turn_speed);
@@ -2313,12 +2313,12 @@ void zNPCBossUnderminerDrillLaser::EmitBolts(F32 dt)
 
 void zNPCBossUnderminerDrillLaser::InterpolateRotation(S32 which, F32)
 {
-    F32 diff = xrmod(cannons[which].yaw_goal - cannons[which].yaw + PI) - PI;
+    F32 diff = xrmod(cannons[which].yaw_goal - cannons[which].yaw + M_PI) - M_PI;
     xAccelMove(cannons[which].yaw, cannons[which].yaw_vel, cannons[which].yaw_accel, globals.update_dt,
                cannons[which].yaw + diff, cannons[which].yaw_max_vel);
     xAccelMove(cannons[which].pitch, cannons[which].pitch_vel, cannons[which].pitch_accel, globals.update_dt,
                cannons[which].pitch_goal, cannons[which].pitch_max_vel);
-    cannons[which].yaw = xrmod(cannons[which].yaw + PI) - PI;
+    cannons[which].yaw = xrmod(cannons[which].yaw + M_PI) - M_PI;
 }
 
 void zNPCBossUnderminerDrillLaser::set_turn_speed(F32 yaw_accel, F32 yaw_max_vel, F32 pitch_accel, F32 pitch_max_vel)
@@ -2340,7 +2340,7 @@ F32 zNPCBossUnderminerDrillLaser::GetPitchToTarget(const xVec3& from, const xVec
 {
     F32 pitch = -xatan2(to.y - from.y, to.z - from.z);
     if (pitch < 0.0f) {
-        pitch += 2.0f * PI;
+        pitch += 2.0f * M_PI;
     }
     return pitch;
 }
@@ -3597,7 +3597,7 @@ void zUMBodyIcicle::Grow(F32 dt)
             icicles[last].alpha = 0.0f;
             icicles[last].fadeTime = 0.75f;
             icicles[last].model->Alpha = 0.0f;
-            icicles[last].rot = xrand_RandomFloatRange(-PI, PI);
+            icicles[last].rot = xrand_RandomFloatRange(-M_PI, M_PI);
             count--;
         }
     }

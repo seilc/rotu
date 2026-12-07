@@ -511,7 +511,7 @@ bool image_widget::render_rotate_ccw(U32 uLayer)
         return false;
     }
 
-    F32 fRadians = 2.0f * PI * -m_pLayers[uLayer].fCurPercent;
+    F32 fRadians = 2.0f * M_PI * -m_pLayers[uLayer].fCurPercent;
 
     F32 fTopU = m_pLayers[uLayer].upperLeft.u;
     F32 fTopV = m_pLayers[uLayer].upperLeft.v;
@@ -570,7 +570,7 @@ bool image_widget::render_offset_rotate_ccw(U32 uLayer)
         return false;
     }
 
-    F32 fRadians = 2.0f * PI * -m_pLayers[uLayer].fCurPercent;
+    F32 fRadians = 2.0f * M_PI * -m_pLayers[uLayer].fCurPercent;
 
     F32 fTopU = m_pLayers[uLayer].upperLeft.u;
     F32 fTopV = m_pLayers[uLayer].upperLeft.v;

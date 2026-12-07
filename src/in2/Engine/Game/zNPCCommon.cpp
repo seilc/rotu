@@ -1468,7 +1468,7 @@ void zNPCCommon::render_npc_stun()
     xMat3x3Identity(&rotMat1);
 
     xMat3x3MulRotC(&rotMat1, &rotMat1, 0.0f, 1.0f, 0.0f, stunRotation);
-    xMat3x3MulRotC(&rotMat1, &rotMat1, 0.0f, 0.0f, 1.0f, PI / 6);
+    xMat3x3MulRotC(&rotMat1, &rotMat1, 0.0f, 0.0f, 1.0f, M_PI / 6);
     xMat3x3MulRotC(&rotMat1, &rotMat1, 0.0f, 1.0f, 0.0f, stunAxisRotation);
 
     xVec3ScaleC(rotMat1.right, 0.6f);

@@ -991,7 +991,7 @@ void zNPCDriller::render_extra()
                     gBlurFXModelSpinAttack->Scale = scale;
                     xMat4x3 rot;
                     xMat4x3Identity(&rot);
-                    xMat3x3Euler(&rot, 0.0f, 0.0f, PI);
+                    xMat3x3Euler(&rot, 0.0f, 0.0f, M_PI);
                     xMat4x3Mul((xMat4x3*)gBlurFXModelSpinAttack->Mat, &rot, &boneMat);
                     xModelRender(gBlurFXModelSpinAttack);
 
@@ -1007,7 +1007,7 @@ void zNPCDriller::render_extra()
                     gBlurFXModelSpinAttack->Scale = scale2;
                     xMat4x3 rot2;
                     xMat4x3Identity(&rot2);
-                    xMat3x3Euler(&rot2, 0.0f, 0.0f, PI);
+                    xMat3x3Euler(&rot2, 0.0f, 0.0f, M_PI);
                     xMat4x3Mul((xMat4x3*)gBlurFXModelSpinAttack->Mat, &rot2, &boneMat2);
                     xModelRender(gBlurFXModelSpinAttack);
                 }
