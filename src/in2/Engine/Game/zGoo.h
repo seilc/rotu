@@ -10,10 +10,6 @@ S32 zGooIs(xEnt* obj, F32& depth, U32 playerCheck);
 void zGooCollsBegin(); // UNUSED
 void zGooMeltFinished(RpAtomic* atomic);
 
-inline S32 zGooIs(xEnt* obj)
-{
-    F32 dummy;
-    return zGooIs(obj, dummy, FALSE);
-}
+inline S32 zGooIs(xEnt* obj) { F32 dummy; return zGooIs(obj, dummy, FALSE); }
 
 #endif
