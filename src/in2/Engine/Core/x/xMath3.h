@@ -253,221 +253,6 @@ inline void xBoxFromCircle(xBox& box, const xVec3& center, const xVec3& dir, F32
     xVec3Sub(&box.lower, &center, &offset);
 }
 
-inline void xMat3x3Copy(xMat3x3* o, const xMat3x3* m)
-{
-    *o = *m;
-}
-
-inline void xMat3x3SMul(xMat3x3* o, const xMat3x3* m, F32 s)
-{
-    xVec3SMul(&o->right, &m->right, s);
-    xVec3SMul(&o->up, &m->up, s);
-    xVec3SMul(&o->at, &m->at, s);
-    o->flags = 0;
-}
-
-inline void xMat3x3Identity(xMat3x3* m)
-{
-    xMat3x3Copy(m, &g_I3);
-}
-
-void xMat3x3RotC(xMat3x3* m, F32 _x, F32 _y, F32 _z, F32 t);
-void xMat3x3RotX(xMat3x3* m, F32 t);
-void xMat3x3RotY(xMat3x3* m, F32 t);
-void xMat3x3RotZ(xMat3x3* m, F32 t);
-void xMat3x3LMulRotY(xMat3x3* o, const xMat3x3* m, F32 t);
-void xMat3x3RMulRotY(xMat3x3* o, const xMat3x3* m, F32 t);
-
-inline void xMat3x3Rot(xMat3x3* m, const xVec3* a, F32 t)
-{
-    xMat3x3RotC(m, a->x, a->y, a->z, t);
-}
-
-inline void xMat3x3Scale(xMat3x3* m, const xVec3* s)
-{
-    xMat3x3ScaleC(m, s->x, s->y, s->z);
-}
-
-static inline void xMat3x3RMulVec(xVec3* o, const xMat3x3* m, const xVec3* v)
-{
-    F32 x = m->right.x * v->x + m->up.x * v->y + m->at.x * v->z;
-    F32 y = m->right.y * v->x + m->up.y * v->y + m->at.y * v->z;
-    F32 z = m->right.z * v->x + m->up.z * v->y + m->at.z * v->z;
-    o->x = x, o->y = y, o->z = z;
-}
-
-inline F32 xMat3x3LookAt(xMat3x3* m, const xVec3* from, const xVec3* to)
-{
-    xVec3 at;
-    xVec3Sub(&at, to, from);
-    return xMat3x3LookVec(m, &at);
-}
-
-inline void xMat3x3RotC(xMat3x3* m, const xVec3* vec_axis, F32 t) { xMat3x3RotC(m, vec_axis->x, vec_axis->y, vec_axis->z, t); }
-
-inline void xMat3x3MulRotC(xMat3x3* o, xMat3x3* m, F32 x, F32 y, F32 z, F32 t)
-{
-    xMat3x3 temp;
-    xMat3x3RotC(&temp, x, y, z, t);
-    xMat3x3Mul(o, m, &temp);
-}
-
-inline void xMat3x3MulScaleC(xMat3x3* o, const xMat3x3* m, F32 x, F32 y, F32 z)
-{
-    o->right.assign(m->right.x * x, m->right.y * x, m->right.z * x);
-    o->up.assign(m->up.x * y, m->up.y * y, m->up.z * y);
-    o->at.assign(m->at.x * z, m->at.y * z, m->at.z * z);
-}
-
-inline void xMat3x3MulScaleC(xMat3x3& m, F32 scale)
-{
-    xVec3ScaleC(m.right, scale);
-    xVec3ScaleC(m.up, scale);
-    xVec3ScaleC(m.at, scale);
-}
-
-inline void xMat3x3MulScale(xMat3x3* o, const xMat3x3* m, xVec3* s)
-{
-    return xMat3x3MulScaleC(o, m, s->x, s->y, s->z);
-}
-
-inline void xMat4x3ScaleC(xMat4x3* m, F32 x, F32 y, F32 z)
-{
-    xMat3x3ScaleC(m, x, y, z);
-    xVec3Copy(&m->pos, &g_O3);
-}
-
-inline void xMat4x3Scale(xMat4x3* m, const xVec3* s)
-{
-    xMat4x3ScaleC(m, s->x, s->y, s->z);
-}
-
-inline void xMat4x3TranslC(xMat4x3* m, F32 x, F32 y, F32 z)
-{
-    xMat3x3Identity(m);
-    xVec3Init(&m->pos, x, y, z);
-}
-
-inline F32 xMat3x3LookVec3(xMat3x3& mat, const xVec3& at)
-{
-    F32 mag = at.length();
-    if (xfeq0(mag)) { mat = g_I3; return 0.0f; }
-    mat.at = at;
-    mat.at *= 1.0f / mag;
-
-    F32 ax = xabs(mat.at.x), ay = xabs(mat.at.y), az = xabs(mat.at.z);
-    if (ax < ay && ax < az) mat.right.assign(0.0f, mat.at.z, -mat.at.y);
-    else if (ay < az) mat.right.assign(-mat.at.z, 0.0f, mat.at.x);
-    else mat.right.assign(mat.at.y, -mat.at.x, 0.0f);
-
-    mat.right.normalize();
-    mat.up.cross(mat.right, mat.at);
-
-    return mag;
-}
-
-inline F32 xMat3x3LookVec4(xMat3x3& mat, const xVec3& at, const xVec3& hint_right)
-{
-    return xMat3x3LookVec4(mat, at.x, at.y, at.z, hint_right);
-}
-
-inline F32 xMat3x3LookAt4(xMat3x3& mat, const xVec3& from, const xVec3& to, const xVec3& hint_right)
-{
-    return xMat3x3LookVec4(mat, to.x - from.x, to.y - from.y, to.z - from.z, hint_right);
-}
-
-inline F32 xMat3x3LookVec5(xMat3x3& mat, const xVec3& at, const xVec3& hint_up)
-{
-    return xMat3x3LookVec5(mat, at.x, at.y, at.z, hint_up);
-}
-
-inline void xMat4x3Copy(xMat4x3* o, const xMat4x3* m)
-{
-    *o = *m;
-}
-
-void xMat4x3Rot(xMat4x3* m, const xVec3* a, F32 t, const xVec3* p);
-void xMat4x3RotY(xMat4x3* m, F32 t, const xVec3* p);
-void xMat4x3Mul(xMat4x3* o, const xMat4x3* a, const xMat4x3* b);
-void xMat4x3RMul3x3(xMat4x3* o, const xMat3x3* m3x3, const xMat4x3* m);
-
-inline void xMat4x3Identity(xMat4x3* m)
-{
-    xMat4x3Copy(m, &g_I3);
-}
-
-inline void xMat4x3RotC(xMat4x3* m, F32 x, F32 y, F32 z, F32 t)
-{
-    xMat3x3RotC(m, x, y, z, t);
-    xVec3Copy(&m->pos, &g_O3);
-}
-
-inline void xMat4x3RotY(xMat4x3* m, F32 t)
-{
-    xMat3x3RotY(m, t);
-    xVec3Copy(&m->pos, &g_O3);
-}
-
-inline void xMat4x3OrthoInv(xMat4x3* o, const xMat4x3* m)
-{
-    xVec3 tinv;
-    xMat3x3Transpose(o, m);
-    xMat3x3RMulVec(&tinv, o, &m->pos);
-    xVec3Inv(&o->pos, &tinv);
-}
-
-inline void xMat4x3ToWorld(xVec3* o, const xMat4x3* m, const xVec3* v)
-{
-    xMat3x3RMulVec(o, m, v);
-    xVec3AddMacro(o, o, &m->pos);
-}
-
-inline void xMat4x3ToLocal(xVec3* o, const xMat4x3* m, const xVec3* v)
-{
-    xVec3SubMacro(o, v, &m->pos);
-    xMat3x3Tolocal(o, m, o);
-}
-
-// UNUSED: needed to match (speculative code)
-inline void xMat4x3ToLocal(xVec3* o, const xMat3x3* m, const xVec3* pos, const xVec3* v)
-{
-    xVec3SubMacro(o, v, pos);
-    xMat3x3Tolocal(o, m, o);
-}
-
-inline void xBoxFromCapsule(xBox& box, const xVec3& s, const xVec3& e, F32 r)
-{
-    xVec3& l = box.lower;
-    xVec3& u = box.upper;
-
-    if (s.x < e.x) { l.x = s.x; u.x = e.x; }
-    else { l.x = e.x; u.x = s.x; }
-    if (s.y < e.y) { l.y = s.y; u.y = e.y; }
-    else { l.y = e.y; u.y = s.y; }
-    if (s.z < e.z) { l.z = s.z; u.z = e.z; }
-    else { l.z = e.z; u.z = s.z; }
-    l -= r;
-    u += r;
-}
-
-inline void xBoxFromCapsule(xBox& box, const xCapsule& capsule)
-{
-    xBoxFromCapsule(box, capsule.start, capsule.end, capsule.r);
-}
-
-inline void xMat3x3LookVec(const xVec3& at, xVec3& right, xVec3& up)
-{
-    if (at.x > 0.8f || at.x < -0.8f) {
-        right.cross_ypos(at);
-    } else {
-        right.cross_xpos(at);
-    }
-
-    xVec3NormalizeSafe(right);
-
-    up.cross(at, right);
-}
-
 #define xBoxCenter(o, b)                        \
 do {                                            \
     xVec3Add((o), &(b)->lower, &(b)->upper);    \
@@ -521,6 +306,221 @@ inline void xBoxFromRay(xBox& box, const xRay3& ray)
     xLine3FromRay(line, &ray);
 
     xBoxFromLine(box, line);
+}
+
+inline void xBoxFromCapsule(xBox& box, const xVec3& s, const xVec3& e, F32 r)
+{
+    xVec3& l = box.lower;
+    xVec3& u = box.upper;
+
+    if (s.x < e.x) { l.x = s.x; u.x = e.x; }
+    else { l.x = e.x; u.x = s.x; }
+    if (s.y < e.y) { l.y = s.y; u.y = e.y; }
+    else { l.y = e.y; u.y = s.y; }
+    if (s.z < e.z) { l.z = s.z; u.z = e.z; }
+    else { l.z = e.z; u.z = s.z; }
+    l -= r;
+    u += r;
+}
+
+inline void xBoxFromCapsule(xBox& box, const xCapsule& capsule)
+{
+    xBoxFromCapsule(box, capsule.start, capsule.end, capsule.r);
+}
+
+inline void xMat3x3Copy(xMat3x3* o, const xMat3x3* m)
+{
+    *o = *m;
+}
+
+inline void xMat3x3SMul(xMat3x3* o, const xMat3x3* m, F32 s)
+{
+    xVec3SMul(&o->right, &m->right, s);
+    xVec3SMul(&o->up, &m->up, s);
+    xVec3SMul(&o->at, &m->at, s);
+    o->flags = 0;
+}
+
+inline void xMat3x3Identity(xMat3x3* m)
+{
+    xMat3x3Copy(m, &g_I3);
+}
+
+void xMat3x3RotC(xMat3x3* m, F32 _x, F32 _y, F32 _z, F32 t);
+void xMat3x3RotX(xMat3x3* m, F32 t);
+void xMat3x3RotY(xMat3x3* m, F32 t);
+void xMat3x3RotZ(xMat3x3* m, F32 t);
+void xMat3x3LMulRotY(xMat3x3* o, const xMat3x3* m, F32 t);
+void xMat3x3RMulRotY(xMat3x3* o, const xMat3x3* m, F32 t);
+
+inline F32 xMat3x3LookVec3(xMat3x3& mat, const xVec3& at)
+{
+    F32 mag = at.length();
+    if (xfeq0(mag)) { mat = g_I3; return 0.0f; }
+    mat.at = at;
+    mat.at *= 1.0f / mag;
+
+    F32 ax = xabs(mat.at.x), ay = xabs(mat.at.y), az = xabs(mat.at.z);
+    if (ax < ay && ax < az) mat.right.assign(0.0f, mat.at.z, -mat.at.y);
+    else if (ay < az) mat.right.assign(-mat.at.z, 0.0f, mat.at.x);
+    else mat.right.assign(mat.at.y, -mat.at.x, 0.0f);
+
+    mat.right.normalize();
+    mat.up.cross(mat.right, mat.at);
+
+    return mag;
+}
+
+inline F32 xMat3x3LookVec4(xMat3x3& mat, const xVec3& at, const xVec3& hint_right)
+{
+    return xMat3x3LookVec4(mat, at.x, at.y, at.z, hint_right);
+}
+
+inline F32 xMat3x3LookAt4(xMat3x3& mat, const xVec3& from, const xVec3& to, const xVec3& hint_right)
+{
+    return xMat3x3LookVec4(mat, to.x - from.x, to.y - from.y, to.z - from.z, hint_right);
+}
+
+inline F32 xMat3x3LookVec5(xMat3x3& mat, const xVec3& at, const xVec3& hint_up)
+{
+    return xMat3x3LookVec5(mat, at.x, at.y, at.z, hint_up);
+}
+
+inline void xMat3x3LookVec(const xVec3& at, xVec3& right, xVec3& up)
+{
+    if (at.x > 0.8f || at.x < -0.8f) {
+        right.cross_ypos(at);
+    } else {
+        right.cross_xpos(at);
+    }
+
+    xVec3NormalizeSafe(right);
+
+    up.cross(at, right);
+}
+
+inline F32 xMat3x3LookAt(xMat3x3* m, const xVec3* from, const xVec3* to)
+{
+    xVec3 at;
+    xVec3Sub(&at, to, from);
+    return xMat3x3LookVec(m, &at);
+}
+
+inline void xMat3x3RotC(xMat3x3* m, const xVec3* vec_axis, F32 t) { xMat3x3RotC(m, vec_axis->x, vec_axis->y, vec_axis->z, t); }
+
+inline void xMat3x3Rot(xMat3x3* m, const xVec3* a, F32 t)
+{
+    xMat3x3RotC(m, a->x, a->y, a->z, t);
+}
+
+inline void xMat3x3Scale(xMat3x3* m, const xVec3* s)
+{
+    xMat3x3ScaleC(m, s->x, s->y, s->z);
+}
+
+static inline void xMat3x3RMulVec(xVec3* o, const xMat3x3* m, const xVec3* v)
+{
+    F32 x = m->right.x * v->x + m->up.x * v->y + m->at.x * v->z;
+    F32 y = m->right.y * v->x + m->up.y * v->y + m->at.y * v->z;
+    F32 z = m->right.z * v->x + m->up.z * v->y + m->at.z * v->z;
+    o->x = x, o->y = y, o->z = z;
+}
+
+inline void xMat3x3MulRotC(xMat3x3* o, xMat3x3* m, F32 x, F32 y, F32 z, F32 t)
+{
+    xMat3x3 temp;
+    xMat3x3RotC(&temp, x, y, z, t);
+    xMat3x3Mul(o, m, &temp);
+}
+
+inline void xMat3x3MulScaleC(xMat3x3* o, const xMat3x3* m, F32 x, F32 y, F32 z)
+{
+    o->right.assign(m->right.x * x, m->right.y * x, m->right.z * x);
+    o->up.assign(m->up.x * y, m->up.y * y, m->up.z * y);
+    o->at.assign(m->at.x * z, m->at.y * z, m->at.z * z);
+}
+
+inline void xMat3x3MulScaleC(xMat3x3& m, F32 scale)
+{
+    xVec3ScaleC(m.right, scale);
+    xVec3ScaleC(m.up, scale);
+    xVec3ScaleC(m.at, scale);
+}
+
+inline void xMat3x3MulScale(xMat3x3* o, const xMat3x3* m, xVec3* s)
+{
+    return xMat3x3MulScaleC(o, m, s->x, s->y, s->z);
+}
+
+inline void xMat4x3Copy(xMat4x3* o, const xMat4x3* m)
+{
+    *o = *m;
+}
+
+void xMat4x3Rot(xMat4x3* m, const xVec3* a, F32 t, const xVec3* p);
+void xMat4x3RotY(xMat4x3* m, F32 t, const xVec3* p);
+void xMat4x3Mul(xMat4x3* o, const xMat4x3* a, const xMat4x3* b);
+void xMat4x3RMul3x3(xMat4x3* o, const xMat3x3* m3x3, const xMat4x3* m);
+
+inline void xMat4x3Identity(xMat4x3* m)
+{
+    xMat4x3Copy(m, &g_I3);
+}
+
+inline void xMat4x3RotC(xMat4x3* m, F32 x, F32 y, F32 z, F32 t)
+{
+    xMat3x3RotC(m, x, y, z, t);
+    xVec3Copy(&m->pos, &g_O3);
+}
+
+inline void xMat4x3RotY(xMat4x3* m, F32 t)
+{
+    xMat3x3RotY(m, t);
+    xVec3Copy(&m->pos, &g_O3);
+}
+
+inline void xMat4x3ScaleC(xMat4x3* m, F32 x, F32 y, F32 z)
+{
+    xMat3x3ScaleC(m, x, y, z);
+    xVec3Copy(&m->pos, &g_O3);
+}
+
+inline void xMat4x3Scale(xMat4x3* m, const xVec3* s)
+{
+    xMat4x3ScaleC(m, s->x, s->y, s->z);
+}
+
+inline void xMat4x3TranslC(xMat4x3* m, F32 x, F32 y, F32 z)
+{
+    xMat3x3Identity(m);
+    xVec3Init(&m->pos, x, y, z);
+}
+
+inline void xMat4x3OrthoInv(xMat4x3* o, const xMat4x3* m)
+{
+    xVec3 tinv;
+    xMat3x3Transpose(o, m);
+    xMat3x3RMulVec(&tinv, o, &m->pos);
+    xVec3Inv(&o->pos, &tinv);
+}
+
+inline void xMat4x3ToWorld(xVec3* o, const xMat4x3* m, const xVec3* v)
+{
+    xMat3x3RMulVec(o, m, v);
+    xVec3AddMacro(o, o, &m->pos);
+}
+
+inline void xMat4x3ToLocal(xVec3* o, const xMat4x3* m, const xVec3* v)
+{
+    xVec3SubMacro(o, v, &m->pos);
+    xMat3x3Tolocal(o, m, o);
+}
+
+// UNUSED: needed to match (speculative code)
+inline void xMat4x3ToLocal(xVec3* o, const xMat3x3* m, const xVec3* pos, const xVec3* v)
+{
+    xVec3SubMacro(o, v, pos);
+    xMat3x3Tolocal(o, m, o);
 }
 
 inline void xQuatIdent(xQuat* q)
