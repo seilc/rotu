@@ -503,7 +503,7 @@ public:
         }
 
         xCollis coll;
-        coll.flags = 0x1F00;
+        coll.flags = k_HIT_CALC_ALL;
         xSphereHitsBound(sphere, &ent.bound, &coll);
         if (!(coll.flags & 0x1)) {
             return true;
