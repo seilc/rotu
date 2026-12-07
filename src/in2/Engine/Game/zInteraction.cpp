@@ -226,12 +226,12 @@ void zInteraction::RenderIcon()
     }
 
     bool wasBright = xFXHighDynamicRangeIsBright();
-    xFXHighDynamicRangeBrighten(true, false);
-    xFXHighDynamicRangeSetGlowClamp(2, false);
+    xFXHighDynamicRangeBrighten(true);
+    xFXHighDynamicRangeSetGlowClamp(2);
 
     zIcon_Render(mat, logoAlpha, type);
 
-    xFXHighDynamicRangeBrighten(wasBright, false);
+    xFXHighDynamicRangeBrighten(wasBright);
     xFXHighDynamicRangeResetGlowClamp();
 }
 

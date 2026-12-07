@@ -740,7 +740,7 @@ bool zLightningCull(zLightning* l, F32& distanceFade)
 
 void zLightningRender()
 {
-    xFXHighDynamicRangeBrighten(true, false);
+    xFXHighDynamicRangeBrighten(true);
 
     for (S32 i = 0; i < MAX_LIGHTNING; i++) {
         if ((sLightning[i].flags & (f_LIGHTNING_ACTIVE | f_LIGHTNING_VISIBLE)) == (f_LIGHTNING_ACTIVE | f_LIGHTNING_VISIBLE)) {
@@ -781,7 +781,7 @@ void zLightningRender()
         }
     }
 
-    xFXHighDynamicRangeBrighten(false, false);
+    xFXHighDynamicRangeBrighten(false);
 }
 
 void zLightningKill(zLightning* l)
