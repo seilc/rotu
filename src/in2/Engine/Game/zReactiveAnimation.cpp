@@ -142,8 +142,8 @@ void load_genre(zReactiveGenre& genre, const asset_entry& entry)
     U32 model_static_id;
 
     genre.model_static = xModelFindAtomic(entry.model_static, &model_static_id);
-    genre.model_bound = xModelFindAtomic(entry.model_bound, NULL);
-    genre.model_burnt = xModelFindAtomic(entry.model_burnt, NULL);
+    genre.model_bound = xModelFindAtomic(entry.model_bound);
+    genre.model_burnt = xModelFindAtomic(entry.model_burnt);
     genre.sound_idle = xSndMgrGetSoundGroup(entry.sound_idle);
     genre.sound_move_through = xSndMgrGetSoundGroup(entry.sound_move_through);
     genre.sound_hit = xSndMgrGetSoundGroup(entry.sound_hit);
