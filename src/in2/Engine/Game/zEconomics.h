@@ -2,6 +2,7 @@
 #define ZECONOMICS_H
 
 #include "xIni.h"
+#include "zNPCTypes.h"
 
 struct xEnt;
 
@@ -22,7 +23,7 @@ struct AwardXP
 class zEconomics
 {
 public:
-    enum { MAX_LEVELS = 15, MAX_NPC_TYPES = 12, MAX_COMBOS = 10, MAX_UPGRADES = 12 };
+    enum { MAX_LEVELS = 15, MAX_COMBOS = 10, MAX_UPGRADES = 12 };
 
     static void Init(xIniFile* ini);
     zEconomics();
@@ -43,7 +44,7 @@ public:
 
 private:
     Threshold thresholdPointsRange[MAX_LEVELS];
-    AwardXP NPCAwardXP[MAX_NPC_TYPES][MAX_LEVELS];
+    AwardXP NPCAwardXP[eNPCTypeCount][MAX_LEVELS];
     S32 missionCompleteBonus[MAX_LEVELS];
     AwardXP NPCCombo[MAX_COMBOS];
     S32 upgrades[MAX_UPGRADES];
