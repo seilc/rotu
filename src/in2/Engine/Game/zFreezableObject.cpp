@@ -316,7 +316,7 @@ void zFreezableObject::EmitSparksNow(S32 count, F32 dt)
     while (count-- > 0) {
         F32 yaw = 2.0f * M_PI * xrand_GenRandFloatLessThanOne() - M_PI;
         xVec3 dir;
-        dir.assign(isin(yaw) * icos(M_PI / 4), isin(M_PI / 4), icos(yaw) * icos(M_PI / 4));
+        dir.assign(isin(yaw) * icos(M_PI_4), isin(M_PI_4), icos(yaw) * icos(M_PI_4));
 
         xVec3 pos = *(xVec3*)&model->Mat->pos;
         if (mSparkRaised) {

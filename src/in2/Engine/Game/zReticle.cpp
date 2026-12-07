@@ -164,7 +164,7 @@ void zReticle_RenderSwirl(xMat4x3* mat, F32 angle, xColor color1, xColor color2)
     S32 currVert = 0, currIndx = 0;
     F32 x, y, ang, aspect = sXMult * ((sSwirlMaxU - sSwirlMinU) / (sSwirlMaxV - sSwirlMinV));
 
-    ang = angle + M_PI / 4.0f;
+    ang = angle + M_PI_4;
     xColor& color = color1;
 
     for (S32 i = 0; i < 2; i++) {
@@ -217,7 +217,7 @@ void zReticle_RenderSwirl(xMat4x3* mat, F32 angle, xColor color1, xColor color2)
 
         xIMRenderIndexedLegacy(&vert[i * 4], 4, (RwMatrix*)mat, rwPRIMTYPETRISTRIP, &indx[i * 4], 4);
 
-        ang = angle + M_PI / 4.0f + M_PI_2;
+        ang = angle + M_PI_4 + M_PI_2;
         color = color2;
     }
 }
@@ -233,7 +233,7 @@ void zReticle_RenderLetter(xMat4x3* mat, xColor color)
     S32 currVert = 0;
     F32 x, y, ang, aspect = (sLetterMaxV - sLetterMinV) / (sLetterMaxU - sLetterMinU);
 
-    ang = M_PI / 4.0f;
+    ang = M_PI_4;
 
     x = aspect * icos(ang);
     y = isin(ang);

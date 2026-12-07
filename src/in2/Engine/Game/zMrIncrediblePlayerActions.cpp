@@ -922,7 +922,7 @@ U32 zMrIPlayerCarry::GrabThrowCB(xAnimTransition*, xAnimSingle*)
         angle = zThrowableSystemGetLaunchDirAngle();
     }
 
-    player->model->Anim->Single->BilinearLerp[0] = CLAMP(angle / (M_PI / 4), 0.0f, 1.0f);
+    player->model->Anim->Single->BilinearLerp[0] = CLAMP(angle / M_PI_4, 0.0f, 1.0f);
     return 0;
 }
 
