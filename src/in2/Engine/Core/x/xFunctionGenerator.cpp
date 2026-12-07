@@ -28,8 +28,9 @@ xFunctionGenerator::xFunctionGenerator(const xFunctionGeneratorAsset* asset)
 
 void xFunctionGenerator::Update(F32 dt)
 {
-    if (!IsEnabled())
+    if (!IsEnabled()) {
         return;
+    }
 
     currentTime += dt;
 
@@ -73,8 +74,9 @@ void xFunctionGenerator::Update(F32 dt)
                 currentState = true;
                 firedAny = true;
                 zEntEvent(this, this, eEventTrue);
-                if (!IsEnabled())
+                if (!IsEnabled()) {
                     return;
+                }
                 lastUpTime = lastDownTime + currentOffWidth;
             }
         }
@@ -84,8 +86,9 @@ void xFunctionGenerator::Update(F32 dt)
                 currentState = false;
                 firedAny = true;
                 zEntEvent(this, this, eEventFalse);
-                if (!IsEnabled())
+                if (!IsEnabled()) {
                     return;
+                }
                 lastDownTime = lastUpTime + currentPulseWidth;
             }
         }
