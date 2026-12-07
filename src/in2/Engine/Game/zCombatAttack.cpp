@@ -8,7 +8,7 @@ zCombatAttack::zCombatAttack()
     memset(this, 0, sizeof(*this));
 
     source = 1;
-    effect = 0;
+    effect = zAE_NONE;
     hitEffect = 0;
 
     for (S32 i = 0; i < MAX_HIT_BONES; i++) {
