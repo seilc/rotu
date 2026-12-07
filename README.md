@@ -1,10 +1,11 @@
-The Incredibles: Rise of the Underminer (GameCube)  
-[![Build Status]][actions] [![GIQE78 Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
-=============
+# The Incredibles: Rise of the Underminer
+
+[![Build Status]][actions] [![GIQE78 Progress]][treemap] [![GIQX78 Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
 
 [Build Status]: https://github.com/seilc/rotu/actions/workflows/build.yml/badge.svg
 [actions]: https://github.com/seilc/rotu/actions/workflows/build.yml
 [GIQE78 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frotu%2FGIQE78.json
+[GIQX78 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frotu%2FGIQX78.json
 [treemap]: https://seilc.github.io/rotu/treemap.png
 <!--
 decomp.dev progress badges (hidden until the project is registered on decomp.dev)
@@ -16,39 +17,124 @@ See https://decomp.dev/api for an API overview.
 [Discord Badge]: https://img.shields.io/discord/829152115322257436?color=%237289DA&logo=discord&logoColor=%23FFFFFF
 [discord]: https://discord.gg/dVbGFdYU6A
 
-A work-in-progress matching decompilation of *The Incredibles: Rise of the Underminer* for the GameCube,
-built on Heavy Iron's EvilEngine. Much of the engine is shared with the
-[Ratatouille prototype decomp](https://github.com/seilc/rat), which this project ports matched code from.
+A decompilation of *The Incredibles: Rise of the Underminer* for the GameCube. The game runs on
+[EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' (unofficially named) game engine for the
+PlayStation 2, GameCube, and Xbox. All of Heavy Iron's code is decompiled, the engine included, and each version matches
+its original executable byte for byte.
+
+Most of the engine code comes from the [Ratatouille prototype](https://github.com/seilc/rat) decompilation, since both
+games share the engine. EvilEngine itself is also being decompiled, in
+[evilengine](https://github.com/seilc/evilengine).
 
 ![Progress treemap][treemap]
 
 This repository does **not** contain any game assets or assembly whatsoever. An existing copy of the game is required.
 
-Full disclosure: this project is AI-assisted. It was set up with the help of an LLM, and new code is decompiled with
-its help, then reviewed and checked against the original binary. Most of the code ported from Rat was
-decompiled by hand there, before Rat started using AI on October 21, 2026. Matching code is byte-identical to the
-original, but names, types and source structure beyond what the binary and its debug info prove may be guesses.
+This project was set up with the help of an LLM. New code is decompiled with its help, then reviewed and checked
+against the original binary. Most of the code that comes from Ratatouille was decompiled there by hand, before
+October 21, 2026.
 
-Supported versions:
+Matching code is byte-for-byte identical to the original. Names, types, and the layout of the source may still be
+guesses where the binary doesn't show them.
 
-- `GIQE78` - Rise of the Underminer (USA), retail (SHA-1 `ef1087df2c1f04bf820b975483adf0d0d3f4d8bf`)
-- `GIQX78` - Rise of the Underminer (Europe), retail (SHA-1 `a1d7029b04a15ebf664d63f0867e33bc2f69c1dd`); the
-  `GIQY78` disc has the same `main.dol`
+## Versions
 
-Building
-========
+| Version | Disc |
+| --- | --- |
+| `GIQE78` | USA |
+| `GIQX78` | Europe (English/French) |
 
-- Install Python 3 and ninja (on Linux/macOS also [wibo](https://github.com/decompals/wibo) or wine; `configure.py`
-  downloads wibo automatically).
-- Copy `sys/main.dol` from the disc to `orig/<version>/sys/main.dol` (its SHA-1 is listed above).
-- Run `python configure.py`, then `ninja`. To build a version other than `GIQE78`, pass it with `--version`.
+The European French/German disc (`GIQY78`) has the same executable as `GIQX78`, so it builds as `GIQX78`.
 
-The project is built with [decomp-toolkit](https://github.com/encounter/decomp-toolkit) on the
-[dtk-template](https://github.com/encounter/dtk-template) layout; [objdiff](https://github.com/encounter/objdiff)
-reads the generated `objdiff.json`.
+## Dependencies
 
-Credits
-=======
+### Windows
 
-Most of the code here is ported from the [Ratatouille prototype decomp](https://github.com/seilc/rat), whose
-contributors are credited there.
+On Windows, it's **highly recommended** to use native tooling. WSL or msys2 are **not** required.  
+When running under WSL, [objdiff](#diffing) is unable to get filesystem notifications for automatic rebuilds.
+
+- Install [Python](https://www.python.org/downloads/) and add it to `%PATH%`.
+  - Also available from the [Windows Store](https://apps.microsoft.com/store/detail/python-311/9NRWMJP3717K).
+- Download [ninja](https://github.com/ninja-build/ninja/releases) and add it to `%PATH%`.
+  - Quick install via pip: `pip install ninja`
+
+### macOS
+
+- Install [ninja](https://github.com/ninja-build/ninja/wiki/Pre-built-Ninja-packages):
+
+  ```sh
+  brew install ninja
+  ```
+
+- Install [wine-crossover](https://github.com/Gcenx/homebrew-wine):
+
+  ```sh
+  brew install --cask --no-quarantine gcenx/wine/wine-crossover
+  ```
+
+After OS upgrades, if macOS complains about `Wine Crossover.app` being unverified, you can unquarantine it using:
+
+```sh
+sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
+```
+
+### Linux
+
+- Install [ninja](https://github.com/ninja-build/ninja/wiki/Pre-built-Ninja-packages).
+- For non-x86(_64) platforms: Install wine from your package manager.
+  - For x86(_64), [wibo](https://github.com/decompals/wibo), a minimal 32-bit Windows binary wrapper, will be automatically downloaded and used.
+
+## Building
+
+- Clone the repository:
+
+  ```sh
+  git clone https://github.com/seilc/rotu.git
+  ```
+
+- Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/GIQE78`, or `orig/GIQX78` for either
+  European disc.
+  - To save space, the only necessary file is `sys/main.dol`. Any others can be deleted.
+- Configure:
+
+  ```sh
+  python configure.py              # USA
+  python configure.py -v GIQX78    # Europe
+  ```
+
+- Build:
+
+  ```sh
+  ninja
+  ```
+
+  The game's executable is written to `build/<VERSION>/main.dol`.
+
+## Running
+
+To run a build, copy its executable over `sys/main.dol` in a full extracted copy of the disc, then open that file in
+Dolphin.
+
+## Code style
+
+The code is formatted by hand, not with clang-format. Most of it comes from the Ratatouille decompilation and keeps
+its layout, so some of it looks inconsistent on purpose.
+
+Please don't run an auto-formatter over the C/C++ source. New code uses 4-space indents, puts function braces on their
+own line, and keeps control-statement braces on the same line.
+
+## Diffing
+
+Once the initial build succeeds, an `objdiff.json` should exist in the project root.
+
+Download the latest release from [encounter/objdiff](https://github.com/encounter/objdiff). Under project settings, set `Project directory`. The configuration should be loaded automatically.
+
+Select an object from the left sidebar to begin diffing. Changes to the project will rebuild automatically: changes to source files, headers, `configure.py`, `splits.txt` or `symbols.txt`.
+
+## Credits
+
+**[@encounter](https://github.com/encounter)** -
+Creating [decomp-toolkit](https://github.com/encounter/decomp-toolkit),
+[dtk-template](https://github.com/encounter/dtk-template), and [objdiff](https://github.com/encounter/objdiff).
+
+Code from the [Ratatouille prototype](https://github.com/seilc/rat) decompilation is credited in that repository.
