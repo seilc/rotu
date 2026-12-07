@@ -1176,7 +1176,7 @@ void zCommonPlayer::HandleMovement(xScene* s, F32 dt, xEntFrame* frame)
 
     if (!cheatMode && !Get_gravityDisabled() && (!Get_floor_collision() || floor_normal.y < 0.85f) && !GetJump() &&
         !(model->Anim->Single->State->Data->FileFlags & AnimFile_PhysicsKillVelY)) {
-        frame->mode |= 0x4;
+        frame->mode |= k_XENT_SET_VEL;
         frame->vel.y += globals.sceneCur->gravity * dt;
     }
 
