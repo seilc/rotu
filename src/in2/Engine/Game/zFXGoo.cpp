@@ -370,8 +370,9 @@ RpAtomic* zFXGooRenderAtomic(RpAtomic* atomic)
 
             imv = &Im3DBuffer[Im3DBufferPos];
 
-            xVec3 v0 = vert[tri->vertIndex[0]], v1 = vert[tri->vertIndex[1]], v2 = vert[tri->vertIndex[2]];
-
+            xVec3 v0 = vert[tri->vertIndex[0]];
+            xVec3 v1 = vert[tri->vertIndex[1]];
+            xVec3 v2 = vert[tri->vertIndex[2]];
             if (addParentOffset) {
                 v0 += vec_parMotion;
                 v1 += vec_parMotion;

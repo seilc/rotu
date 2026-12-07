@@ -697,7 +697,8 @@ namespace {
             return;
         }
 
-        F32 alpha_vel = -cfg.spark.alpha / cfg.spark.life, velrange = cfg.spark.vel_max - cfg.spark.vel_min;
+        F32 alpha_vel = -cfg.spark.alpha / cfg.spark.life;
+        F32 velrange = cfg.spark.vel_max - cfg.spark.vel_min;
         for (S32 i = 0; i < amount; i++) {
             spark_particle* spark = alloc_spark(group);
             spark->scale = cfg.spark.scale;
@@ -706,7 +707,6 @@ namespace {
             spark->alpha_vel = alpha_vel;
             spark->gravity = cfg.spark.gravity;
             random_direction(spark->vel);
-
             spark->loc = loc;
             if (cfg.spark.radius > 0.0f) {
                 F32 r = cfg.spark.radius * xurand();

@@ -1568,9 +1568,9 @@ void zSceneSwitch(zPortal* p, S32 forceSameScene, bool sameScene, S32 playerNum)
 
     U32 nextSceneID = passet->sceneID;
     if ((!forceSameScene && nextSceneID == globals.sceneCur->sceneID) || sameScene) {
-        U32 PlayerMarkerStartID = passet->assetMarkerID, PlayerMarkerStartCamID = passet->assetCameraID;
+        U32 PlayerMarkerStartID = passet->assetMarkerID;
+        U32 PlayerMarkerStartCamID = passet->assetCameraID;
         F32 PlayerStartAngle = passet->ang;
-
         if (!sameScene) {
             globals.checkPoint.initCamID = PlayerMarkerStartCamID;
         }

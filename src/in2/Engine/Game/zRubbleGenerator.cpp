@@ -659,7 +659,9 @@ void zRubble::Update(F32 dt)
                 mPos.AddScale(source, initVelXZ, time);
                 mPos.y = target.y;
 
-                F32 currentBounceVelY0 = inAirEndVelY, currentBounceTime = oneBounceTimeCoef, checkTime = inFlightTime;
+                F32 currentBounceVelY0 = inAirEndVelY;
+                F32 currentBounceTime = oneBounceTimeCoef;
+                F32 checkTime = inFlightTime;
                 U32 i;
                 for (i = 0; i < 5; i++) {
                     currentBounceTime *= bounceCoef; currentBounceVelY0 *= bounceCoef;
@@ -670,7 +672,6 @@ void zRubble::Update(F32 dt)
                         break;
                     }
                 }
-
                 if (i < 3) {
                     if (currentBounceNum != i) {
                         currentBounceNum = i;
@@ -684,7 +685,6 @@ void zRubble::Update(F32 dt)
                 motionState = MS_SETTLING;
             }
         }
-
         UpdateRubbleModel();
         break;
     case MS_SETTLING:

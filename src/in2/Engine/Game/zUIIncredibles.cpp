@@ -662,9 +662,9 @@ void zUIIncrediblesSave(xSerial* serial)
         serial->Write(b);
     }
 
-    const U32 TOTAL_BONUS_CONST = zUIIncrediblesGet_TOTAL_BONUS(), INDEX_COUNT = (TOTAL_BONUS_CONST + 31) / 32;
+    const U32 TOTAL_BONUS_CONST = zUIIncrediblesGet_TOTAL_BONUS();
+    const U32 INDEX_COUNT = (TOTAL_BONUS_CONST + 31) / 32;
     U32 index[1024];
-
     for (S32 i = 0; i < (S32)INDEX_COUNT; i++) {
         index[i] = 0;
     }
@@ -705,9 +705,9 @@ void zUIIncrediblesLoad(xSerial* serial)
         unlockedMovies[i] = b;
     }
 
-    const U32 TOTAL_BONUS_CONST = zUIIncrediblesGet_TOTAL_BONUS(), INDEX_COUNT = (TOTAL_BONUS_CONST + 31) / 32;
+    const U32 TOTAL_BONUS_CONST = zUIIncrediblesGet_TOTAL_BONUS();
+    const U32 INDEX_COUNT = (TOTAL_BONUS_CONST + 31) / 32;
     U32 index[1024];
-
     for (S32 i = 0; i < (S32)INDEX_COUNT; i++) {
         serial->Read(&index[i]);
     }
