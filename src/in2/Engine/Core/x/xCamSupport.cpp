@@ -782,7 +782,7 @@ bool xCamSupportLOSBar::collide_compress()
     o.r = cfg.compress_ball_radius;
 
     xCollis coll;
-    coll.flags = 0x800;
+    coll.flags = k_HIT_CALC_DEPEN;
     sphere_hits_scene(o, coll);
     start.assign(origin.x, origin.y + rail_yoffset, origin.z);
     end = stern_loc;

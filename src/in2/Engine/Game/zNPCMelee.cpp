@@ -1565,7 +1565,7 @@ void zNPCMeleeProjectile::ray_check_from_player()
 
     xRay3 ray;
     xCollis rayCollis;
-    rayCollis.flags = k_HIT_CALC_BOUND;
+    rayCollis.flags = k_HIT_CALC_DIST;
     xVec3Copy(&ray.origin, xBoundCenter(&CURPLAYERS[0]->bound));
     xVec3Copy(&ray.dir, &dir);
     ray.max_t = len + sProjNPCRadius;

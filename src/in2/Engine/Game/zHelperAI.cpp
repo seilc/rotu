@@ -250,7 +250,7 @@ void zHelperAI::DoStaticCollisions()
 
     xEntCollis* collis = player->collis;
     xCollis& coll = collis->colls[collis->idx];
-    coll.flags = k_HIT_CALC_BOUND;
+    coll.flags = k_HIT_CALC_DIST;
 
     xBound tempBound;
     tempBound.type = k_XBOUNDTYPE_SPHERE;
@@ -1107,7 +1107,7 @@ void zHelperAI::AttackEntInTheWay()
 
                 xCollis rayColl;
                 memset(&rayColl, 0, sizeof(rayColl));
-                rayColl.flags = k_HIT_CALC_BOUND;
+                rayColl.flags = k_HIT_CALC_DIST;
                 rayColl.dist = HUGE;
                 xRayHitsBound(&ray, &ent->bound, &rayColl);
                 if (!(rayColl.flags & k_HIT_IT)) {

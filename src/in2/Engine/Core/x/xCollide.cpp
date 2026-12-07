@@ -81,7 +81,7 @@ U32 xSphereHitsSphere(const xSphere* a, const xSphere* b, xCollis* coll)
         }
     }
 
-    if (coll->flags & 0x800) {
+    if (coll->flags & k_HIT_CALC_DEPEN) {
         if (isx.dist == 0.0f) {
             xVec3Copy(&coll->depen, &g_O3);
         } else {
@@ -122,7 +122,7 @@ U32 xSphereHitsBox(const xSphere* a, const xBox* b, xCollis* coll)
         xVec3Copy(&coll->tohit, &isx.norm);
     }
 
-    if (coll->flags & 0x800) {
+    if (coll->flags & k_HIT_CALC_DEPEN) {
         if (isx.dist == 0.0f) {
             xVec3Copy(&coll->depen, &g_O3);
         } else {
@@ -160,7 +160,7 @@ U32 xSphereHitsOBB(const xSphere* a, const xBox* b, const xMat4x3* m, xCollis* c
         xMat3x3RMulVec(&coll->norm, &mnormal, &coll->norm);
     }
 
-    if (coll->flags & 0x800) {
+    if (coll->flags & k_HIT_CALC_DEPEN) {
         xMat3x3RMulVec(&coll->depen, m, &coll->depen);
     }
 
@@ -201,7 +201,7 @@ U32 xSphereHitsOBB_nu(const xSphere* s, const xBox* b, const xMat4x3* m, xCollis
         xMat3x3RMulVec(&coll->norm, &mnormal, &coll->norm);
     }
 
-    if (coll->flags & 0x800) {
+    if (coll->flags & k_HIT_CALC_DEPEN) {
         xMat3x3RMulVec(&coll->depen, &mnormal, &coll->depen);
     }
 
@@ -386,7 +386,7 @@ static RpCollisionTriangle* sphereHitsEnvCB(RpIntersection* isx, RpWorldSector* 
         xVec3Copy(&coll->tohit, &tohit);
     }
 
-    if (coll->flags & 0x800) {
+    if (coll->flags & k_HIT_CALC_DEPEN) {
         F32 scale = 1.0f - radius / coll->dist;
         scale -= EPSILON;
 
@@ -452,7 +452,7 @@ U32 xSphereHitsModel(const xSphere* b, const xModelInstance* m, xCollis* coll)
     if (coll->flags & k_HIT_CALC_TOHIT)
         xMat3x3RMulVec(&coll->tohit, mat, &coll->tohit);
 
-    if (coll->flags & 0x800)
+    if (coll->flags & k_HIT_CALC_DEPEN)
         xMat3x3RMulVec(&coll->depen, mat, &coll->depen);
 
     if (coll->flags & k_HIT_CALC_HDNG)
@@ -977,7 +977,7 @@ U32 xBoxHitsSphere(const xBox* a, const xSphere* b, xCollis* coll)
         xVec3Copy(&coll->tohit, &isx.norm);
     }
 
-    if (coll->flags & 0x800) {
+    if (coll->flags & k_HIT_CALC_DEPEN) {
         if (isx.dist == 0.0f) {
             xVec3Copy(&coll->depen, &g_O3);
         } else {
@@ -1573,7 +1573,7 @@ U32 xSphereHitsVCylinder(const xSphere* sph, const xCylinder* cyl, xCollis* coll
         }
     }
 
-    if (coll->flags & 0x800) {
+    if (coll->flags & k_HIT_CALC_DEPEN) {
         coll->depen.Scale(coll->norm, -coll->dist);
     }
 
@@ -1616,7 +1616,7 @@ U32 xCylinderHitsSphere(const xCylinder* cyl, const xSphere* sph, xCollis* coll)
         }
     }
 
-    if (coll->flags & 0x800) {
+    if (coll->flags & k_HIT_CALC_DEPEN) {
         coll->depen.Scale(coll->norm, -coll->dist);
     }
 
@@ -2160,7 +2160,7 @@ static RpCollisionTriangle* sphereHitsEnv3CB(RpIntersection* isx, RpWorldSector*
         xVec3Copy(&colls[idx].tohit, &tohit);
     }
 
-    if (colls->flags & 0x800) {
+    if (colls->flags & k_HIT_CALC_DEPEN) {
         F32 scale = dist - radius;
         xVec3Copy(&colls[idx].depen, &hdng);
         xVec3SMulBy(&colls[idx].depen, scale);

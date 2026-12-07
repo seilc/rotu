@@ -26,7 +26,7 @@ struct xBase
 #define k_XBASE_RECEIVES_SHADOWS ((U16)(1 << 4))
 #define k_XBASE_IS_ENTITY ((U16)(1 << 5))
 #define k_XBASE_IS_UPDATE_CULLED ((U16)(1 << 6))
-#define k_XBASE_UNK_0x80 ((U16)(1 << 7))
+#define k_XBASE_NO_UPDATE_CULL ((U16)(1 << 7))
 #define k_XBASE_IS_NPC ((U16)(1 << 8))
 
 struct xSerial;

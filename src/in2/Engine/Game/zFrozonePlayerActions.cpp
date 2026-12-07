@@ -582,7 +582,7 @@ void zFrozonePlayerFreeze::FreezeRayCollision(F32 dt)
     sphere.r = 0.38f;
 
     xCollis sphereColl;
-    sphereColl.flags = k_HIT_CALC_BOUND | k_HIT_CALC_DEPEN;
+    sphereColl.flags = k_HIT_CALC_DIST | k_HIT_CALC_DEPEN;
     sphereColl.dist = HUGE;
     sphereColl.optr = NULL;
     sphereColl.mptr = NULL;

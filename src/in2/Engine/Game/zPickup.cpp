@@ -639,7 +639,7 @@ bool zPickup::GenerateExtra(U32 typeHash, eType etype, const xVec3& loc, U32 poi
             pickup.pointsMultiplier = pointsMultiplier;
             memset(&asset, 0, sizeof(InstanceAsset));
             asset.baseType = eBaseTypeInPickup;
-            asset.baseFlags = k_XBASE_IS_ENABLED | k_XBASE_IS_VALID | k_XBASE_IS_VISIBLE_IN_CUTSCENES | k_XBASE_UNK_0x80;
+            asset.baseFlags = k_XBASE_IS_ENABLED | k_XBASE_IS_VALID | k_XBASE_IS_VISIBLE_IN_CUTSCENES | k_XBASE_NO_UPDATE_CULL;
             asset.type = xStrHash(InstanceAsset::type_name());
             asset.version = InstanceAsset::VERSION;
             asset.typeHash = typeHash;
@@ -726,7 +726,7 @@ bool zPickup::SpawnExtra(U32 type, eType etype, const xVec3& loc, xEnt* killer, 
 
         memset(&asset, 0, sizeof(InstanceAsset));
         asset.baseType = eBaseTypeInPickup;
-        asset.baseFlags = k_XBASE_IS_ENABLED | k_XBASE_IS_VALID | k_XBASE_IS_VISIBLE_IN_CUTSCENES | k_XBASE_UNK_0x80;
+        asset.baseFlags = k_XBASE_IS_ENABLED | k_XBASE_IS_VALID | k_XBASE_IS_VISIBLE_IN_CUTSCENES | k_XBASE_NO_UPDATE_CULL;
         asset.type = xStrHash(InstanceAsset::type_name());
         asset.version = InstanceAsset::VERSION;
         asset.typeHash = type;

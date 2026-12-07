@@ -234,7 +234,7 @@ RunningThrow* AllocateThrow(xEnt* object, const zThrowableProperty* property)
     S32 index = zThrowableSystemFindRunningThrow(NULL);
 
     object->bupdate(object, (xVec3*)&object->model->Mat->pos);
-    object->baseFlags |= k_XBASE_UNK_0x80;
+    object->baseFlags |= k_XBASE_NO_UPDATE_CULL;
 
     RunningThrow* thr = &runningThrows[index];
     thr->object = object;
