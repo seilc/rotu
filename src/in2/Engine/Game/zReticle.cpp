@@ -173,7 +173,7 @@ void zReticle_RenderSwirl(xMat4x3* mat, F32 angle, xColor color1, xColor color2)
 
         RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f);
         RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
-        ang += M_PI / 2.0f;
+        ang += M_PI_2;
         RwIm3DVertexSetU(&vert[currVert], sSwirlMaxU);
         RwIm3DVertexSetV(&vert[currVert], sSwirlMinV);
         currVert++;
@@ -183,7 +183,7 @@ void zReticle_RenderSwirl(xMat4x3* mat, F32 angle, xColor color1, xColor color2)
 
         RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f);
         RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
-        ang += M_PI / 2.0f;
+        ang += M_PI_2;
         RwIm3DVertexSetU(&vert[currVert], sSwirlMinU);
         RwIm3DVertexSetV(&vert[currVert], sSwirlMinV);
         currVert++;
@@ -193,7 +193,7 @@ void zReticle_RenderSwirl(xMat4x3* mat, F32 angle, xColor color1, xColor color2)
 
         RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f);
         RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
-        ang += M_PI / 2.0f;
+        ang += M_PI_2;
         RwIm3DVertexSetU(&vert[currVert], sSwirlMinU);
         RwIm3DVertexSetV(&vert[currVert], sSwirlMaxV);
         currVert++;
@@ -217,7 +217,7 @@ void zReticle_RenderSwirl(xMat4x3* mat, F32 angle, xColor color1, xColor color2)
 
         xIMRenderIndexedLegacy(&vert[i * 4], 4, (RwMatrix*)mat, rwPRIMTYPETRISTRIP, &indx[i * 4], 4);
 
-        ang = angle + M_PI / 4.0f + M_PI / 2.0f;
+        ang = angle + M_PI / 4.0f + M_PI_2;
         color = color2;
     }
 }
@@ -240,7 +240,7 @@ void zReticle_RenderLetter(xMat4x3* mat, xColor color)
 
     RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f);
     RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
-    ang += M_PI / 2.0f;
+    ang += M_PI_2;
     RwIm3DVertexSetU(&vert[currVert], sLetterMinU);
     RwIm3DVertexSetV(&vert[currVert], sLetterMinV);
     currVert++;
@@ -250,7 +250,7 @@ void zReticle_RenderLetter(xMat4x3* mat, xColor color)
 
     RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f);
     RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
-    ang += M_PI / 2.0f;
+    ang += M_PI_2;
     RwIm3DVertexSetU(&vert[currVert], sLetterMinU);
     RwIm3DVertexSetV(&vert[currVert], sLetterMaxV);
     currVert++;
@@ -260,7 +260,7 @@ void zReticle_RenderLetter(xMat4x3* mat, xColor color)
 
     RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f);
     RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
-    ang += M_PI / 2.0f;
+    ang += M_PI_2;
     RwIm3DVertexSetU(&vert[currVert], sLetterMaxU);
     RwIm3DVertexSetV(&vert[currVert], sLetterMaxV);
     currVert++;

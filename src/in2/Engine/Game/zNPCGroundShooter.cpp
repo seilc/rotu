@@ -416,7 +416,7 @@ void zNPCGroundShooterShoot::FiringPatternPrepare(F32)
         direction = -1.0f;
     case 2:
         shotsRemaining = 4;
-        sweepStep = M_PI / 2 / shotsRemaining * direction;
+        sweepStep = M_PI_2 / shotsRemaining * direction;
         sweepAngle = 0.0f;
         turnAngle = 1.25f * (-M_PI / 4 * direction);
         break;

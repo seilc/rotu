@@ -311,7 +311,7 @@ void zFreezableObject::EmitSparksNow(S32 count, F32 dt)
     F32 ratio = mTimeToFreeze / mAsset->timeToFreeze;
     mSparkDelay = xrand_GenRandFloat();
     sSparkAsset.num_sparks = 30.0f * (1.0f - ratio) + 10.0f;
-    sSparkAsset.dir_vary = M_PI / 2;
+    sSparkAsset.dir_vary = M_PI_2;
 
     while (count-- > 0) {
         F32 yaw = 2.0f * M_PI * xrand_GenRandFloatLessThanOne() - M_PI;

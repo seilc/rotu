@@ -887,7 +887,7 @@ void zPlayerDodge::Timestep(F32 dt)
                 dodgeDRot = rel;
             } else if (rel <= 3 * M_PI / 4) {
                 dodgeDir = DODGE_LEFT;
-                dodgeDRot = rel - M_PI / 2;
+                dodgeDRot = rel - M_PI_2;
             } else if (rel <= 5 * M_PI / 4) {
                 dodgeDir = DODGE_BACK;
                 dodgeDRot = rel - M_PI;

@@ -36,7 +36,7 @@ static NCINEntry g_cinfx_CC12_13_manager[] = {
       { zFrozoneBlast::cinfxUpdate, zFrozoneBlast::cinfxAnimate, zFrozoneBlast::cinfxRender,
         zFrozoneBlast::cinfxAddTweaks },
       { 0, 0 },
-      { { { -8.9f, 0.6f, 1.7f }, { -1.3f, M_PI / 2, 0.0f } } },
+      { { { -8.9f, 0.6f, 1.7f }, { -1.3f, M_PI_2, 0.0f } } },
       (void*)&spraytext_cc_e_13 },
     { 0 }
 };

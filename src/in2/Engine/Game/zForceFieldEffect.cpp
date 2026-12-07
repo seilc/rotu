@@ -418,10 +418,10 @@ void zForceFieldEffect::nearest_surface_point(xVec2& loc2, const xVec3& dir)
         loc2.y = 0.5f * (mesh_rows + -Ny * midRows / halfHeight);
     } else if (Ny > 0.0f) {
         F32 pitch = -xasin(Ny - halfHeight);
-        loc2.y = (M_PI / 2 + pitch) * (2.0f * sphereRows / M_PI) - 1.0f;
+        loc2.y = (M_PI_2 + pitch) * (2.0f * sphereRows / M_PI) - 1.0f;
     } else {
         F32 pitch = -xasin(Ny + halfHeight);
-        loc2.y = midRows + ((M_PI / 2 + pitch) * (2.0f * sphereRows / M_PI) - 1.0f);
+        loc2.y = midRows + ((M_PI_2 + pitch) * (2.0f * sphereRows / M_PI) - 1.0f);
     }
 }
 

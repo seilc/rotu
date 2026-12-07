@@ -1081,7 +1081,7 @@ void zNPCProjectileGrubBigHitExplosionEmit(const xMat4x3& mat, F32 radius, xEnt*
                 xMat4x3* frame = (xMat4x3*)sBigHitExplosions[i].model->Mat;
                 frame->pos = mat.pos;
                 xMat3x3* frameRot = (xMat3x3*)sBigHitExplosions[i].model->Mat;
-                xMat3x3RotX(frameRot, M_PI / 2);
+                xMat3x3RotX(frameRot, M_PI_2);
 
                 sBigHitExplosions[i].model->Scale.x = 0.01f;
                 sBigHitExplosions[i].model->Scale.y = 0.01f;
