@@ -380,7 +380,7 @@ void xParCmdRotateAround_Update(xParCmd* c, xParGroup* ps, F32 dt)
     xParCmdRotateAround* cmd = (xParCmdRotateAround*)c->tasset;
 
     F32 yaw = dt * cmd->yaw;
-    yaw = (PI / 180.0f) * yaw;
+    yaw = DEG2RAD(yaw);
     F32 radius_growth = dt * cmd->radius_growth;
 
     p = ps->m_root;
