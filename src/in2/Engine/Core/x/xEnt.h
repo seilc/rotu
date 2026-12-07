@@ -193,72 +193,6 @@ struct xEnt : xBase
     void* user_data;
 };
 
-inline xVec3* xEntGetCenter(const xEnt* ent)
-{
-    return xBoundCenter(&ent->bound);
-}
-
-inline xVec3* xEntGetPos(const xEnt* ent)
-{
-    return &xModelGetFrame(ent->model)->pos;
-}
-
-inline xVec3* xEntGetFacingDirection(const xEnt* ent)
-{
-    return &xModelGetFrame(ent->model)->at;
-}
-
-inline xVec3* xEntGetUpDirection(const xEnt* ent)
-{
-    return &xModelGetFrame(ent->model)->up;
-}
-
-inline xVec3* xEntGetRightDirection(const xEnt* ent)
-{
-    return &xModelGetFrame(ent->model)->right;
-}
-
-inline U32 xEntGetAnimFlags(const xEnt* ent)
-{
-    return ent->model->Anim->Single->State->UserFlags;
-}
-
-inline void xEntEnable(xEnt* ent)
-{
-    xBaseEnable(ent);
-}
-
-inline void xEntDisable(xEnt* ent)
-{
-    xBaseDisable(ent);
-}
-
-inline U32 xEntIsEnabled(const xEnt* ent)
-{
-    return xBaseIsEnabled(ent);
-}
-
-inline void xEntVisibilityCullOn(xEnt* ent)
-{
-    ent->flags |= k_XENT_IS_VISIBILITY_CULLED;
-    if (ent->visUpdate) {
-        ent->visUpdate(ent);
-    }
-}
-
-inline void xEntVisibilityCullOff(xEnt* ent)
-{
-    ent->flags &= (U8)~k_XENT_IS_VISIBILITY_CULLED;
-    if (ent->visUpdate) {
-        ent->visUpdate(ent);
-    }
-}
-
-inline xMat4x3* xEntGetFrame(const xEnt* ent)
-{
-    return xModelGetFrame(ent->model);
-}
-
 struct xEntOpacity
 {
     F32 startAlpha;
@@ -320,6 +254,72 @@ void xEntOpacityInit(xEntOpacity* opacity, xEnt* ent);
 void xEntOpacityUpdate(xEntOpacity* opacity, xEnt* ent, F32 dt);
 void xEntLoadCheckPoint();
 void xEntStoreCheckPoint();
+
+inline xVec3* xEntGetCenter(const xEnt* ent)
+{
+    return xBoundCenter(&ent->bound);
+}
+
+inline xVec3* xEntGetPos(const xEnt* ent)
+{
+    return &xModelGetFrame(ent->model)->pos;
+}
+
+inline xVec3* xEntGetFacingDirection(const xEnt* ent)
+{
+    return &xModelGetFrame(ent->model)->at;
+}
+
+inline xVec3* xEntGetUpDirection(const xEnt* ent)
+{
+    return &xModelGetFrame(ent->model)->up;
+}
+
+inline xVec3* xEntGetRightDirection(const xEnt* ent)
+{
+    return &xModelGetFrame(ent->model)->right;
+}
+
+inline xMat4x3* xEntGetFrame(const xEnt* ent)
+{
+    return xModelGetFrame(ent->model);
+}
+
+inline U32 xEntGetAnimFlags(const xEnt* ent)
+{
+    return ent->model->Anim->Single->State->UserFlags;
+}
+
+inline void xEntEnable(xEnt* ent)
+{
+    xBaseEnable(ent);
+}
+
+inline void xEntDisable(xEnt* ent)
+{
+    xBaseDisable(ent);
+}
+
+inline U32 xEntIsEnabled(const xEnt* ent)
+{
+    return xBaseIsEnabled(ent);
+}
+
+inline void xEntVisibilityCullOn(xEnt* ent)
+{
+    ent->flags |= k_XENT_IS_VISIBILITY_CULLED;
+    if (ent->visUpdate) {
+        ent->visUpdate(ent);
+    }
+}
+
+inline void xEntVisibilityCullOff(xEnt* ent)
+{
+    ent->flags &= (U8)~k_XENT_IS_VISIBILITY_CULLED;
+    if (ent->visUpdate) {
+        ent->visUpdate(ent);
+    }
+}
 
 inline void xEntShow(xEnt* ent)
 {
