@@ -48,8 +48,7 @@ void xNurbs::find_basis_functions(F32 u, S32 i, F32* N) const
 {
     N[0] = 1.0f;
 
-    F32 left[5];
-    F32 right[5];
+    F32 left[5], right[5];
     for (S32 j = 1; j <= degree; j++) {
         left[j] = u - knot[i + 1 - j];
         right[j] = knot[i + j] - u;
@@ -70,8 +69,7 @@ void xNurbs::find_derivative_basis_functions(F32 u, S32 i, S32 order, F32 ders[5
     F32 ndu[5][5];
     ndu[0][0] = 1.0f;
 
-    F32 left[5];
-    F32 right[5];
+    F32 left[5], right[5];
     S32 j;
     for (j = 1; j <= degree; j++) {
         left[j] = u - knot[i + 1 - j];
@@ -92,8 +90,7 @@ void xNurbs::find_derivative_basis_functions(F32 u, S32 i, S32 order, F32 ders[5
     F32 a[2][5];
     S32 r;
     for (r = 0; r <= degree; r++) {
-        S32 s1 = 0;
-        S32 s2 = 1;
+        S32 s1 = 0, s2 = 1;
         a[0][0] = 1.0f;
         for (S32 k = 1; k <= order; k++) {
             F32 d = 0.0f;
