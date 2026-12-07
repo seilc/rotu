@@ -17,7 +17,8 @@ void xRenderSceneExit()
 void xRenderStateSetZBias(RwReal bias)
 {
     RwCamera* cam = RwCameraGetCurrentCamera();
-    if (!cam) return;
+    if (!cam)
+        return;
 
     static xTWEAKABLE RwReal bias_scale = 0.005f;
     bias *= bias_scale;
@@ -34,7 +35,8 @@ void xRenderStateSetZBias(RwReal bias)
 void xRenderStateResetZBias()
 {
     RwCamera* cam = RwCameraGetCurrentCamera();
-    if (!cam) return;
+    if (!cam)
+        return;
 
     RwCameraEndUpdate(cam);
     RwCameraSetNearClipPlane(cam, old_near_plane);

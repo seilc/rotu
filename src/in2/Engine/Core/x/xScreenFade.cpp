@@ -62,8 +62,10 @@ void xScreenFade::StartFade()
 
 void xScreenFade::update(F32 seconds)
 {
-    if (zGameIsPaused()) return;
-    if (state == eScreenFadeStateOff) return;
+    if (zGameIsPaused())
+        return;
+    if (state == eScreenFadeStateOff)
+        return;
 
     time_passed += seconds;
 
