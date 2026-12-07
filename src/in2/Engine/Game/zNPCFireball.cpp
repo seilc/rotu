@@ -165,7 +165,7 @@ void zNPCFireball::SceneSetup()
 {
     for (S32 i = 0; i < ARRAY_LENGTH(fireballParams); i++) {
         fireballParams[i].model = xModelFindAtomic(fireballParams[i].modelID);
-        fireballParams[i].texture = (RwTexture*)xSTFindAsset(fireballParams[i].textureID, NULL);
+        fireballParams[i].texture = (RwTexture*)xSTFindAsset(fireballParams[i].textureID);
     }
 
     decalResponseCurve.reset(sizeof(xDecal::animix) / sizeof(F32), decalCurve, ARRAY_LENGTH(decalCurve));

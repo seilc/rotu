@@ -135,15 +135,15 @@ void zFX::zNPCDrillMovementDust::scene_setup()
     trailDecal.uv[1].assign(1.0f, 1.0f);
 
     if (zNPCLevelSpecificIsIceLevel()) {
-        trailDecal.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_drills_trail_decal_icy"), NULL);
+        trailDecal.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_drills_trail_decal_icy"));
     }
 
     if (zNPCLevelSpecificIsMetalLevel()) {
-        trailDecal.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_drills_trail_decal_metal"), NULL);
+        trailDecal.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_drills_trail_decal_metal"));
     }
 
     if (zNPCLevelSpecificIsDirtLevel()) {
-        trailDecal.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_drills_trail_decal"), NULL);
+        trailDecal.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_drills_trail_decal"));
     }
 
     trailDecal.curve = &trailDecalResponseCurve;
@@ -154,15 +154,15 @@ void zFX::zNPCDrillMovementDust::scene_setup()
     RwTexture* texture = NULL;
 
     if (zNPCLevelSpecificIsIceLevel()) {
-        texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_dust_icy"), NULL);
+        texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_dust_icy"));
     }
 
     if (zNPCLevelSpecificIsMetalLevel()) {
-        texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_dust_metal"), NULL);
+        texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_dust_metal"));
     }
 
     if (zNPCLevelSpecificIsDirtLevel()) {
-        texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_dust"), NULL);
+        texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_dust"));
     }
 
     xParticleBatchSystem batch_system;
@@ -178,15 +178,15 @@ void zFX::zNPCDrillMovementDust::scene_setup()
     dust_system_id = xPARTICLEBATCHADDSYSTEM(batch_system);
 
     if (zNPCLevelSpecificIsIceLevel()) {
-        texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_clods_icy"), NULL);
+        texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_clods_icy"));
     }
 
     if (zNPCLevelSpecificIsMetalLevel()) {
-        texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_clods_metal"), NULL);
+        texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_clods_metal"));
     }
 
     if (zNPCLevelSpecificIsDirtLevel()) {
-        texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_clods"), NULL);
+        texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_clods"));
     }
 
     batch_system.rs.texture = texture;

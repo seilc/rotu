@@ -223,7 +223,7 @@ bool zNPCProjectileExplodingGrub::Setup(void* configData)
     decalContext.curve = &decalResponseCurve;
     decalContext.uv[0].assign(0.0f, 0.0f);
     decalContext.uv[1].assign(1.0f, 1.0f);
-    decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_grub_splat_UM"), NULL);
+    decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_grub_splat_UM"));
     decalContext.life = 5.0f;
     decalContext.max_dist = 3.0f;
     decalContext.size.assign(EGRUB_DECAL_SIZE, EGRUB_DECAL_SIZE);
@@ -233,8 +233,8 @@ bool zNPCProjectileExplodingGrub::Setup(void* configData)
     emit_remaining = 0.0f;
     spark_emit_remaining = 0.0f;
     arc_emit_remaining = 0.0f;
-    launchGoo = (zShrapnelAsset*)xSTFindAsset(xStrHash("egrub_launch_goo"), NULL);
-    hitGoo = (zShrapnelAsset*)xSTFindAsset(xStrHash("egrub_hit_goo"), NULL);
+    launchGoo = (zShrapnelAsset*)xSTFindAsset(xStrHash("egrub_launch_goo"));
+    hitGoo = (zShrapnelAsset*)xSTFindAsset(xStrHash("egrub_hit_goo"));
     flyingSound = XSNDMGR_INVALID_SND_HANDLE;
     xSndMgrPlay(launchSoundGroup, 0, NULL);
     active = true;

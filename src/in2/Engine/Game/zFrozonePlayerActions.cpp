@@ -1410,7 +1410,7 @@ void zFrozonePlayerBridge::AddInternalTransitions(xAnimTable* table)
 
 void zFrozonePlayerBridge::AddActionTransitions(xAnimTable* table)
 {
-    zCommonPlayerActionsNormalTransitions(manager, table, "BridgeDone01", 1000, 0.15f, 0, 0);
+    zCommonPlayerActionsNormalTransitions(manager, table, "BridgeDone01", 1000, 0.15f);
     manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, "Bridge*");
     manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, "Bridge*");
     manager->AddStandardTransitionsTo(ezCommonPlayerActions_Defeated, table, "Bridge*");

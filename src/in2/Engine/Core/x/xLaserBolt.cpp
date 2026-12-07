@@ -34,7 +34,7 @@ void xLaserBoltEmitter::init(size_t max_bolts, const char* debug_name, bool)
 
 void xLaserBoltEmitter::set_texture(U32 id)
 {
-    set_texture((RwTexture*)xSTFindAsset(id, NULL));
+    set_texture((RwTexture*)xSTFindAsset(id));
 }
 
 void xLaserBoltEmitter::set_texture(RwTexture* texture)
@@ -577,11 +577,11 @@ void xLaserBoltEmitter::emit_sound(fx_when_enum when, effect_data& effect, bolt&
     switch (when) {
     case FX_WHEN_LAUNCH:
     case FX_WHEN_IMPACT:
-        xSndMgrPlay(effect.data.sound, 0, &b.loc, NULL, NULL, NULL, NULL);
+        xSndMgrPlay(effect.data.sound, 0, &b.loc);
         break;
     case FX_WHEN_HEAD:
         if (b.sound == XSNDMGR_INVALID_SND_HANDLE) {
-            b.sound = xSndMgrPlay(effect.data.sound, xSnd_FOLLOW, &b.loc, NULL, NULL, NULL, NULL);
+            b.sound = xSndMgrPlay(effect.data.sound, xSnd_FOLLOW, &b.loc);
         }
         break;
     case FX_WHEN_BIRTH:

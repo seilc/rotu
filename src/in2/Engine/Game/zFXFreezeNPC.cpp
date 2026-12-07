@@ -77,12 +77,12 @@ void zFXFreezeNPC::_Init()
         return;
     }
 
-    thawShrapnel[0] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_thaw"), NULL);
-    thawShrapnel[1] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_thaw_tank"), NULL);
-    thawShrapnel[2] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_thaw_enforcer"), NULL);
-    shatterShrapnel[0] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_shatter"), NULL);
-    shatterShrapnel[1] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_shatter_tank"), NULL);
-    shatterShrapnel[2] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_shatter_enforcer"), NULL);
+    thawShrapnel[0] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_thaw"));
+    thawShrapnel[1] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_thaw_tank"));
+    thawShrapnel[2] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_thaw_enforcer"));
+    shatterShrapnel[0] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_shatter"));
+    shatterShrapnel[1] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_shatter_tank"));
+    shatterShrapnel[2] = (zShrapnelAsset*)xSTFindAsset(xStrHash("ice_shatter_enforcer"));
 
     for (U32 i = 0; i < MAX_ICE_TYPES; i++) {
         blocks[i] = (block*)xMEMALLOC(type_counts[i] * sizeof(block), 0);
@@ -90,9 +90,9 @@ void zFXFreezeNPC::_Init()
 
     U32 modelIDs[MAX_ICE_TYPES] = { HASH_iced_foe_block, HASH_fx_tank_ice_block, HASH_iced_enf_block_dff };
     RpAtomic* models[MAX_ICE_TYPES] = {
-        (RpAtomic*)xSTFindAsset(modelIDs[0], NULL),
-        (RpAtomic*)xSTFindAsset(modelIDs[1], NULL),
-        (RpAtomic*)xSTFindAsset(modelIDs[2], NULL)
+        (RpAtomic*)xSTFindAsset(modelIDs[0]),
+        (RpAtomic*)xSTFindAsset(modelIDs[1]),
+        (RpAtomic*)xSTFindAsset(modelIDs[2])
     };
     U32 decalIDs[MAX_ICE_TYPES] = { HASH_frost_decal, 0, HASH_frost_decal };
     F32 decalSizes[MAX_ICE_TYPES] = { 2.0f, 0.0f, 4.0f };
@@ -145,7 +145,7 @@ void zFXFreezeNPC::_Init()
                 b->decal.blend_mode = xDecal::BLEND_MODE_AVERAGE;
                 b->decal.uv[0].assign(0.0f, 0.0f);
                 b->decal.uv[1].assign(1.0f, 1.0f);
-                b->decal.texture = decalIDs[i] ? (RwTexture*)xSTFindAsset(decalIDs[i], NULL) : NULL;
+                b->decal.texture = decalIDs[i] ? (RwTexture*)xSTFindAsset(decalIDs[i]) : NULL;
                 b->decal.curve = &b->decalCurve;
                 b->decal.life = 8.0f;
                 b->decal.max_dist = 1.0f;

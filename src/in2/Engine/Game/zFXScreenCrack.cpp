@@ -93,7 +93,7 @@ class SegmentList : public SegmentListBase
 public:
     virtual void Init(S32 size)
     {
-        RwTexture* texture = (RwTexture*)xSTFindAsset(HASH_fx_nuke_crack, NULL);
+        RwTexture* texture = (RwTexture*)xSTFindAsset(HASH_fx_nuke_crack);
         if (texture) {
             raster = RwTextureGetRaster(texture);
         } else {

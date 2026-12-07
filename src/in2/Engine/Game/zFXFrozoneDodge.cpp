@@ -43,7 +43,7 @@ void zFXFrozoneDodge::Setup()
     decalContext.priority = 0;
     decalContext.blend_mode = xDecal::BLEND_MODE_AVERAGE;
     decalContext.curve = &decalResponseCurve;
-    decalContext.texture = (RwTexture*)xSTFindAsset(HASH_ice_crystals_slide, NULL);
+    decalContext.texture = (RwTexture*)xSTFindAsset(HASH_ice_crystals_slide);
     decalContext.emitAtomicCB = NULL;
     decalContext.emitVertListCB = NULL;
     decalContext.destAtomicCB = NULL;
@@ -213,7 +213,7 @@ void zFXIceSpray::Init()
 {
     xParticleBatchSystem system;
     system.pool_type = PGT_POS_COLOR_SIZE;
-    system.rs.texture = (RwTexture*)xSTFindAsset(HASH_fx_nuke_fro_flake, NULL);
+    system.rs.texture = (RwTexture*)xSTFindAsset(HASH_fx_nuke_fro_flake);
     system.rs.src_blend = rwBLENDSRCALPHA;
     system.rs.dst_blend = rwBLENDINVSRCALPHA;
     system.rs.flags = ptank_pool::FLAG_ORDERED;

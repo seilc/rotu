@@ -589,7 +589,7 @@ xAnimTable* zNPCMgr::CreateAnimTable(en_npctyp type)
 static xModelInstance* _findFXFindModel(U32 aid)
 {
     xModelInstance* model = NULL;
-    RpAtomic* atomic = (RpAtomic*)xSTFindAsset(aid, NULL);
+    RpAtomic* atomic = (RpAtomic*)xSTFindAsset(aid);
     if (atomic) {
         model = xModelInstanceAlloc(atomic, NULL, 0);
         model->modelID = aid;

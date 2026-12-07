@@ -46,13 +46,13 @@ void zFXBossBrain::Init(zFXBossBrainAsset* asset)
         link = (xLinkAsset*)((U8*)asset + sizeof(zFXBossBrainAsset));
     }
 
-    RwTexture* tex = asset->raster_id ? (RwTexture*)xSTFindAsset(asset->raster_id, NULL) : NULL;
+    RwTexture* tex = asset->raster_id ? (RwTexture*)xSTFindAsset(asset->raster_id) : NULL;
     if (tex) {
         mRaster = RwTextureGetRaster(tex);
     }
 
     if (asset->dome_id) {
-        RpAtomic* atomic = (RpAtomic*)xSTFindAsset(asset->dome_id, NULL);
+        RpAtomic* atomic = (RpAtomic*)xSTFindAsset(asset->dome_id);
         mDome = atomic ? xModelInstanceAlloc(atomic, NULL, 0) : NULL;
         if (mDome) {
             mDome->modelID = asset->dome_id;
@@ -196,7 +196,7 @@ void zFXBossBrain::RenderAll()
             it->Render();
         }
 
-        xFXHighDynamicRangeBrighten(bright, false);
+        xFXHighDynamicRangeBrighten(bright);
         zRenderState(oldState);
     }
 }
@@ -314,11 +314,11 @@ void zFXBossBrain::cinfxUpdate(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit
     sCinFXNumCards = ctx->num_cards;
 
     if (fxrec->flg_stat & NCIN_FXF_START) {
-        RwTexture* tex = (RwTexture*)xSTFindAsset(ctx->raster_id, NULL);
+        RwTexture* tex = (RwTexture*)xSTFindAsset(ctx->raster_id);
         sCinFXBrainRaster = tex ? RwTextureGetRaster(tex) : NULL;
 
         if (ctx->dome_id) {
-            RpAtomic* atomic = (RpAtomic*)xSTFindAsset(ctx->dome_id, NULL);
+            RpAtomic* atomic = (RpAtomic*)xSTFindAsset(ctx->dome_id);
             sCinFXDomeModel = atomic ? xModelInstanceAlloc(atomic, NULL, 0) : NULL;
             if (sCinFXDomeModel) {
                 sCinFXDomeModel->modelID = ctx->dome_id;

@@ -30,7 +30,7 @@ void zNPCChickenFXFeather::Setup()
 void zNPCChickenFXFeather::SceneSetup()
 {
     xParticleBatchSystem system;
-    system.rs.texture = (RwTexture*)xSTFindAsset(xStrHash("chicken_feather"), NULL);
+    system.rs.texture = (RwTexture*)xSTFindAsset(xStrHash("chicken_feather"));
     system.context = NULL;
     system.update = Update;
     system.pool_type = PGT_POS_COLOR_SIZE_ROT_UV2;
@@ -48,7 +48,7 @@ void zNPCChickenFXFeather::Emit(const xVec3& pos, S32 emit, F32, config* cfg)
         needSetup = false;
     }
 
-    emit = xParticleBatchRequest(systemID, emit, 0);
+    emit = xParticleBatchRequest(systemID, emit);
     while (emit > 0) {
         particle* p;
         S32 count = xParticleBatchEmit(systemID, emit, (U8**)&p);

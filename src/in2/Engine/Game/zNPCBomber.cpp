@@ -50,7 +50,7 @@ struct BomberParams
     void SetupAssets()
     {
         if (!glareRaster) {
-            RwTexture* texture = (RwTexture*)xSTFindAsset(glareTextureID, NULL);
+            RwTexture* texture = (RwTexture*)xSTFindAsset(glareTextureID);
             if (texture) {
                 glareRaster = texture->raster;
             } else {
@@ -461,13 +461,13 @@ void zNPCBomberMeleeAttack::setup()
     decalContext.uv[0].assign(0.0f, 0.0f);
     decalContext.uv[1].assign(1.0f, 1.0f);
     if (zNPCLevelSpecificIsIceLevel()) {
-        decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_crater_decal_icy"), NULL);
+        decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_crater_decal_icy"));
     }
     if (zNPCLevelSpecificIsMetalLevel()) {
-        decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_crater_decal_metal"), NULL);
+        decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_crater_decal_metal"));
     }
     if (zNPCLevelSpecificIsDirtLevel()) {
-        decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_crater_decal"), NULL);
+        decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_crater_decal"));
     }
     decalContext.curve = &decalResponseCurve;
     decalContext.life = 5.0f;
@@ -1326,7 +1326,7 @@ void zNPCBomber::cinfxCraterDecalAnimate(const zCutsceneMgr*, NCINEntry* fxrec, 
         cinfxDrillCrater.blend_mode = xDecal::BLEND_MODE_AVERAGE;
         cinfxDrillCrater.uv[0].assign(0.0f, 0.0f);
         cinfxDrillCrater.uv[1].assign(1.0f, 1.0f);
-        cinfxDrillCrater.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_crater_decal"), NULL);
+        cinfxDrillCrater.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_driller_crater_decal"));
         cinfxDrillCrater.curve = &cinfxDrillCraterResponseCurve;
         cinfxDrillCrater.life = 5.0f;
         cinfxDrillCrater.max_dist = 3.0f;

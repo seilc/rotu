@@ -21,7 +21,7 @@ namespace
 
 void zTurretSmokeSystem::Setup()
 {
-    texture = (RwTexture*)xSTFindAsset(xStrHash("ExplosionFlash_Smoke_tan_64"), NULL);
+    texture = (RwTexture*)xSTFindAsset(xStrHash("ExplosionFlash_Smoke_tan_64"));
     if (!texture) {
         systemID = -1;
         return;
@@ -77,7 +77,7 @@ void zTurretSmokeSystem::Update(F32 dt)
     }
 
     F32 timePassed = (1.0f - emitAccum) / 200.0f;
-    emitAccum += xParticleBatchRequest(systemID, 200.0f * dt, 0);
+    emitAccum += xParticleBatchRequest(systemID, 200.0f * dt);
     S32 emit = emitAccum;
     emitAccum -= emit;
     while (emit > 0) {

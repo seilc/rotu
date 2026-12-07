@@ -375,7 +375,7 @@ void zNPCMeleeWaitNoEnterVolume::updateBehavior(F32 dt)
     if (targetPos) {
         xVec3 toTarget;
         toTarget.Sub(*targetPos, owner->frame->mat.pos);
-        turn_to_face(&toTarget, dt, -1.0f);
+        turn_to_face(&toTarget, dt);
     }
 }
 
@@ -498,7 +498,7 @@ void zNPCMeleeJumpBase::updateBehavior(F32 dt)
     if (faceJumpDirection) {
         xVec3 dir;
         jump.GetDirection(dir);
-        turn_to_face(&dir, dt, -1.0f);
+        turn_to_face(&dir, dt);
     }
 }
 
@@ -831,7 +831,7 @@ void zNPCMeleeShuffleAndTaunt::updateBehavior(F32 dt)
     if (targetPos) {
         xVec3 toTarget;
         toTarget.Sub(*targetPos, owner->frame->mat.pos);
-        turn_to_face(&toTarget, dt, -1.0f);
+        turn_to_face(&toTarget, dt);
     }
 }
 
@@ -1183,7 +1183,7 @@ void zNPCMeleeSwitchLever::updateBehavior(F32 dt)
     case PULL: {
         xVec3 dir;
         GetLeverFaceDir(&dir);
-        turn_to_face(&dir, dt, -1.0f);
+        turn_to_face(&dir, dt);
         if (getAnimTime() >= grabSwitchTime) {
             if (npc->leverAction == 1) {
                 zEntEvent(npc->lever, eEventOn);
@@ -1197,7 +1197,7 @@ void zNPCMeleeSwitchLever::updateBehavior(F32 dt)
     case FINISH: {
         xVec3 dir;
         GetLeverFaceDir(&dir);
-        turn_to_face(&dir, dt, -1.0f);
+        turn_to_face(&dir, dt);
         if (hasAnimEnded(NULL)) {
             state = DONE;
         }
@@ -1245,7 +1245,7 @@ void zNPCMeleeChase::updateBehavior(F32 dt)
     } else if (targetPos) {
         xVec3 dir;
         dir.Sub(*targetPos, *xEntGetPos(owner));
-        turn_to_face(&dir, dt, -1.0f);
+        turn_to_face(&dir, dt);
     }
 
     if (targetPos) {
@@ -1347,7 +1347,7 @@ void zNPCMeleeWaitInArea::updateBehavior(F32 dt)
     if (targetPos) {
         xVec3 dir;
         dir.Sub(*targetPos, owner->frame->mat.pos);
-        turn_to_face(&dir, dt, -1.0f);
+        turn_to_face(&dir, dt);
     }
 }
 
@@ -2286,7 +2286,7 @@ void zNPCMeleeProjectile::updateBehavior(F32 dt)
         if (powerMult == ezCommonPlayerUpgradeLevel_Level2 && notThrown) {
             impactSpeed = xabs(impactSpeed);
             sphere_damage(CURPLAYERS.GetMrI(), hitSws.worldContact, 3.0f, 0, damage, impactSpeed, 0.0f, zHS_THROW, hitTarget);
-            zFXShockwaveStart(&biggestThrowShockwaveConfig, hitSws.worldContact, 3.0f, false);
+            zFXShockwaveStart(&biggestThrowShockwaveConfig, hitSws.worldContact, 3.0f);
         }
         return;
     }
@@ -3256,7 +3256,7 @@ void zNPCMeleeScare::updateBehavior(F32 dt)
     if (faceJumpDirection) {
         xVec3 dir;
         jump.GetDirection(dir);
-        turn_to_face(&dir, dt, -1.0f);
+        turn_to_face(&dir, dt);
     }
 }
 
@@ -3337,7 +3337,7 @@ void zNPCMeleeBlock::updateBehavior(F32 dt)
         if (targetPos) {
             xVec3 toTarget;
             toTarget.Sub(*targetPos, owner->frame->mat.pos);
-            turn_to_face(&toTarget, dt, -1.0f);
+            turn_to_face(&toTarget, dt);
         }
     }
     zNPCOneLinerPlayInternal(owner, ezOLT_Blocking);
@@ -3417,7 +3417,7 @@ void zNPCMeleeBlockHit::updateBehavior(F32 dt)
 {
     xVec3 toHit;
     toHit.Sub(hitFrom, owner->frame->mat.pos);
-    turn_to_face(&toHit, dt, -1.0f);
+    turn_to_face(&toHit, dt);
 }
 
 bool zNPCMeleeBlockHit::damage(zCombatDamageInfo& damageInfo)
@@ -3580,7 +3580,7 @@ void zNPCMeleeCover::updateBehavior(F32 dt)
         if (targetPos) {
             xVec3 toTarget;
             xVec3Sub(&toTarget, targetPos, coverPoint->GetCoverLocation());
-            turn_to_face(&toTarget, dt, -1.0f);
+            turn_to_face(&toTarget, dt);
         }
         if (!inAnimState(xStrHash("CV_L_Crouch"), 0.0f, NULL)) {
             setAnimState(xStrHash("CV_L_Crouch"), 0.3f, NULL);
@@ -3765,7 +3765,7 @@ void zNPCMeleeShield::updateBehavior(F32 dt)
 
     xVec3 toPoi;
     toPoi.Sub(shieldPoi, owner->frame->mat.pos);
-    turn_to_face(&toPoi, dt, -1.0f);
+    turn_to_face(&toPoi, dt);
 }
 
 inline void zNPCMeleeShield::ShieldFX(F32 dt)
@@ -3930,7 +3930,7 @@ void zNPCIncidentalMoveTo::updateBehavior(F32 dt)
         if (npcPos->Distance2(*partnerPos) <= xsqr(4.0f)) {
             xVec3 toPartner;
             toPartner.Sub(*partnerPos, owner->frame->mat.pos);
-            turn_to_face(&toPartner, dt, -1.0f);
+            turn_to_face(&toPartner, dt);
             if (npc->frame->mat.at.dot(partner->frame->mat.at) <= -0.9f) {
                 arrived = true;
             }
