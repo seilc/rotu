@@ -645,12 +645,12 @@ namespace
 
             quicksort_istr(ini->Sections, ini->NumSections, sizeof(xIniSection));
 
-            xIniSection* isec = ini->Sections, *end_isec = isec + ini->NumSections;
+            xIniSection* isec = ini->Sections;
+            xIniSection* end_isec = isec + ini->NumSections;
             xIniSection* osec = sections;
             for (; isec != end_isec; isec++) {
                 if (isec > ini->Sections && stricmp(isec->sec, isec[-1].sec) == 0)
                     continue;
-
                 if (stricmp(isec->sec, "*Globals*") == 0) {
                     load_globals(ini->Values + isec->first, isec->count);
                     continue;
@@ -664,7 +664,8 @@ namespace
             planners = new (eMemStaticType_0, eMemMgrTag_Splash) splash_planner[types_size];
             type_mappings = new (eMemStaticType_0, eMemMgrTag_Splash) type_mapping[types_size];
 
-            splash_planner* plan = planners, *end_plan = planners + types_size;
+            splash_planner* plan = planners;
+            splash_planner* end_plan = planners + types_size;
             xIniSection* sec = sections;
             type_mapping* m = type_mappings;
             for (; plan != end_plan; ++plan, ++sec, ++m) {
@@ -672,7 +673,6 @@ namespace
                 m->name = plan->name;
                 m->type = plan - planners;
             }
-
             quicksort_istr(type_mappings, types_size, sizeof(type_mapping));
 
             plan = planners; sec = sections;
@@ -941,8 +941,8 @@ namespace
                 continue;
             }
 
-            F32 r0 = e->radius + e->dxz, y0 = e->dy;
-
+            F32 r0 = e->radius + e->dxz;
+            F32 y0 = e->dy;
             e->radius += e->radius_vel * dt;
             e->dxz += e->dxz_vel * dt;
 
@@ -1020,10 +1020,10 @@ namespace
 
         splash.ring.emitted -= emit;
 
-        F32 r1 = splash.radius + splash.dxz, y1 = splash.dy;
+        F32 r1 = splash.radius + splash.dxz;
+        F32 y1 = splash.dy;
         F32 dr = r1 - r0, dy = y1 - y0;
         F32 cx = splash.center.x, cy = splash.center.y, cz = splash.center.z;
-
         while (emit > 0) {
             U8* mem;
             S32 have = xParticleBatchEmit(ring_system_id, emit, &mem);
@@ -1070,9 +1070,9 @@ namespace
         F32 dr = r1 - r0, dy = y1 - y0;
         F32 cx = splash.center.x, cy = splash.center.y + y0, cz = splash.center.z;
         F32 size_start = splash.mist.size_start, size_delta = splash.mist.size_delta;
-        F32 A = splash.mist.y_accel, iA = 1.0f / A;
+        F32 A = splash.mist.y_accel;
+        F32 iA = 1.0f / A;
         F32 V0;
-
         if (splash.dy_vel <= 0.0f)
             V0 = 0.0f;
         else if (splash.dy_vel > splash.mist.y_vel)
@@ -1337,19 +1337,20 @@ namespace
 
         F32 du = (1.0f / 15.0f) * cone_texture_repeats;
 
-        const splash_emitter* splash = splash_emitters, *end_splash = splash + splash_emitters_size;
+        const splash_emitter* splash = splash_emitters;
+        const splash_emitter* end_splash = splash + splash_emitters_size;
         for (; splash != end_splash; splash++) {
             F32 cx = splash->center.x, cy = splash->center.y, cz = splash->center.z;
-            F32 radius = splash->radius, dxz = splash->dxz, dy = splash->dy;
+            F32 radius = splash->radius;
+            F32 dxz = splash->dxz;
+            F32 dy = splash->dy;
             F32 alpha = splash->alpha_start + splash->alpha_delta * splash->age;
             U32 splash_color = 0xFFFFFF00 + (U32)alpha;
             F32 u = splash->u, s = 0.0f, c = 1.0f, Ax, Ay, Az, Bx, By, Bz;
-
             if (splash != splash_emitters) {
                 pos->assign(cx, cy, cz + radius); pos++;
                 uv++; color++;
             }
-
             xVec3* const end_pos = pos + 30;
             while (pos != end_pos) {
                 Ax = radius * s + cx; Ay = cy; Az = radius * c + cz;
@@ -1362,7 +1363,6 @@ namespace
                 uv++;
                 *color = splash_color;
                 color++;
-
                 u += du;
 
                 F32 tempc = c;
@@ -1428,7 +1428,8 @@ void zSplashSceneEnter()
     bubble_emitters = new (eMemStaticType_0, eMemMgrTag_Splash) bubble_emitter[MAX_BUBBLE_EMITTERS];
     chain_emitters = new (eMemStaticType_0, eMemMgrTag_Splash) chain_emitter[MAX_CHAIN_EMITTERS];
 
-    splash_planner* plan = planners, *end_plan = plan + types_size;
+    splash_planner* plan = planners;
+    splash_planner* end_plan = plan + types_size;
     for (; plan != end_plan; plan++) {
         switch (plan->type) {
         case TYPE_SPLASH:
@@ -1444,7 +1445,6 @@ void zSplashSceneEnter()
             refresh_chain(plan->chain);
         }
     }
-
     debug_init();
 }
 

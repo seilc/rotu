@@ -386,13 +386,13 @@ bool update_activity(zReactiveAnimationData& react, F32 dt)
 
     xAnimSingle* single = model->Anim->Single;
     xAnimState* state = single->State;
-    F32 time = single->Time, duration = state->Data->Duration, time_left = duration - time;
-
+    F32 time = single->Time;
+    F32 duration = state->Data->Duration;
+    F32 time_left = duration - time;
     if (react.kill_flags && dt >= time_left) {
         deactivate_entity(ent);
         return false;
     }
-
     if (state == genre.anim_burn) {
         F32 t = time / duration;
         F32 color = 1.0f - t * (1.0f - tweak::fire::burnt_color);
@@ -571,12 +571,12 @@ void zReactiveSceneEnter()
 
 void zReactiveReset()
 {
-    zReactiveAnimationData* act = activities, *end_act = act + activities_used;
+    zReactiveAnimationData* act = activities;
+    zReactiveAnimationData* end_act = act + activities_used;
     for (; act != end_act; act++) {
         deactivate_entity(*act->owner);
     }
     activities_used = 0;
-
     zScene& scene = *globals.sceneCur;
     zEntSimpleObj* it = (zEntSimpleObj*)scene.baseList[eBaseTypeStatic], *end = it + scene.baseCount[eBaseTypeStatic];
     for (; it != end; it++) {
@@ -699,8 +699,8 @@ bool zReactiveSelectLOD(zEntSimpleObj& ent, F32 dist2)
 {
     zReactiveGenre& genre = *get_genre(ent);
 
-    bool was_active = ent.reactiveAnimationData != NULL, active = dist2 <= genre.lod_dist2;
-
+    bool was_active = ent.reactiveAnimationData != NULL;
+    bool active = dist2 <= genre.lod_dist2;
     if (!was_active && !active)
         return false;
 

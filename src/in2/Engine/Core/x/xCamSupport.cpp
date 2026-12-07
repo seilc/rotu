@@ -21,9 +21,10 @@
 void xCamSupportPath::prune(S32 start, S32 size)
 {
     S32 old_used = used;
-
     S32 i0 = mod_index(start + front);
-    S32 i1 = i0 + 1, i2 = i0 + 2, end_i2 = i0 + mod_index(front + used - i0);
+    S32 i1 = i0 + 1;
+    S32 i2 = i0 + 2;
+    S32 end_i2 = i0 + mod_index(front + used - i0);
     while (i2 < end_i2) {
         const path_node& A = path[mod_index(i0)];
         path_node& B = path[mod_index(i1)];
@@ -146,7 +147,9 @@ S32 xCamSupportPath::polar_subdivide(path_node* vert, S32 vert_size, const xCamC
 
     for (;;) {
         F32 x = start.origin.x, y = start.origin.y, z = start.origin.z;
-        F32 theta = start.theta, phi = start.phi, dist = start.dist;
+        F32 theta = start.theta;
+        F32 phi = start.phi;
+        F32 dist = start.dist;
         F32 isubdiv = 1.0f / vert_used;
         F32 dx = isubdiv * (end.origin.x - x);
         F32 dy = isubdiv * (end.origin.y - y);
@@ -154,9 +157,9 @@ S32 xCamSupportPath::polar_subdivide(path_node* vert, S32 vert_size, const xCamC
         F32 dtheta = isubdiv * (xrmod(M_PI + (end.theta - theta)) - M_PI);
         F32 dphi = isubdiv * (end.phi - phi);
         F32 ddist = isubdiv * (end.dist - dist);
-
         F32 total = 0.0f;
-        path_node* v = vert, *endv = vert + vert_used - 1;
+        path_node* v = vert;
+        path_node* endv = vert + vert_used - 1;
         for (; v != endv; ++v) {
             x += dx; y += dy; z += dz;
             theta += dtheta; phi += dphi; dist += ddist;
@@ -168,9 +171,7 @@ S32 xCamSupportPath::polar_subdivide(path_node* vert, S32 vert_size, const xCamC
             F32 ABx = v->loc.x - A.x, ABy = v->loc.y - A.y, ABz = v->loc.z - A.z;
             total += xsqrt(ABx * ABx + ABy * ABy + ABz * ABz);
         }
-
         *v = tail;
-
         const xVec3& A = v[-1].loc;
         F32 ABx = v->loc.x - A.x, ABy = v->loc.y - A.y, ABz = v->loc.z - A.z;
         total += xsqrt(ABx * ABx + ABy * ABy + ABz * ABz);
@@ -400,7 +401,8 @@ bool capsule_hits_scene(const xCapsule& cap, xCollis& coll)
     ray.dir /= ray.max_t;
     ray.flags = XRAY3_USE_MIN | XRAY3_USE_MAX;
 
-    ent_cache_entry* ite = ent_cache, *end_ite = ite + ent_cache_size;
+    ent_cache_entry* ite = ent_cache;
+    ent_cache_entry* end_ite = ite + ent_cache_size;
     for (; ite != end_ite; ++ite) {
         xEnt& ent = *ite->ent;
         if (!xQuickCullIsects(&qcd, &ent.bound.qcd))
@@ -408,7 +410,6 @@ bool capsule_hits_scene(const xCapsule& cap, xCollis& coll)
         if (!ray_hits_bound(ray, ent.bound, cap.r)) {
             continue;
         }
-
         xCollis temp_coll;
         temp_coll.flags = 0;
         if (!xCapsuleIsectsModelClosestToLine(&cap, ent.camcollModel, &temp_coll)) {
@@ -448,7 +449,8 @@ bool swept_sphere_hits_scene(xSweptSphere& sws, const xVec3& start, const xVec3&
     ray.dir /= ray.max_t;
     ray.flags = XRAY3_USE_MIN | XRAY3_USE_MAX;
 
-    ent_cache_entry* ite = ent_cache, *end_ite = ite + ent_cache_size;
+    ent_cache_entry* ite = ent_cache;
+    ent_cache_entry* end_ite = ite + ent_cache_size;
     for (; ite != end_ite; ++ite) {
         xEnt& ent = *ite->ent;
         if (!xQuickCullIsects(&qcd, &ent.bound.qcd))
@@ -456,7 +458,6 @@ bool swept_sphere_hits_scene(xSweptSphere& sws, const xVec3& start, const xVec3&
         if (!ray_hits_bound(ray, ent.bound, radius)) {
             continue;
         }
-
         xModelInstance& model = *ent.camcollModel;
         if (!xSweptSphereToModel(&sws, model.Data, model.Mat, false)) {
             continue;
@@ -481,7 +482,8 @@ bool sphere_hits_scene(const xSphere& o, xCollis& coll)
     xQCData qcd;
     xQuickCullForSphere(&qcd, &o);
 
-    ent_cache_entry* ite = ent_cache, *end_ite = ite + ent_cache_size;
+    ent_cache_entry* ite = ent_cache;
+    ent_cache_entry* end_ite = ite + ent_cache_size;
     for (; ite != end_ite; ++ite) {
         xEnt& ent = *ite->ent;
         if (!xQuickCullIsects(&qcd, &ent.bound.qcd))
@@ -489,7 +491,6 @@ bool sphere_hits_scene(const xSphere& o, xCollis& coll)
         if (!xSphereHitsBound(o, ent.bound)) {
             continue;
         }
-
         xCollis temp_coll;
         temp_coll.flags = coll.flags;
         if (!xSphereHitsModel(&o, ent.camcollModel, &temp_coll)) {
@@ -748,7 +749,9 @@ bool xCamSupportLOSBar::collide_pivot()
         from_cap.start += depen;
         from_cap.end += depen;
 
-        const xVec3& P = impact, &A = from_cap.start, &B = to_cap.start;
+        const xVec3& P = impact;
+        const xVec3& A = from_cap.start;
+        const xVec3& B = to_cap.start;
         xVec3 AP = { P.x - A.x, P.y - A.y, P.z - A.z };
         xVec3 BP = { P.x - B.x, P.y - B.y, P.z - B.z };
         xVec3 rot_axis;
@@ -764,13 +767,11 @@ bool xCamSupportLOSBar::collide_pivot()
         F32 offset_mag = cap_offset.length();
         cap_offset = BV;
         cap_offset *= offset_mag / cap_offset.length();
-
         stern_loc = to_cap.start;
         stern_loc += cap_offset;
     } else {
         return false;
     }
-
     return true;
 }
 

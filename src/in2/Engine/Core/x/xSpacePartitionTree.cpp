@@ -67,10 +67,10 @@ void xSpacePartitionTree2D::create(F32 minx, F32 miny, F32 maxx, F32 maxy, F32 m
 
 void xSpacePartitionTree2D::clear()
 {
-    cell* gc = grid, *end_gc = gc + grid_size_x * grid_size_y;
+    cell* gc = grid;
+    cell* end_gc = gc + grid_size_x * grid_size_y;
     for (; gc != end_gc; ++gc)
         create_cell(*gc, INVALID_INDEX, 0);
-
     free_entries = entry_buffer;
     entry_data* fe = entry_buffer, *end_fe = fe + entry_buffer_size - 1;
     for (; fe != end_fe; ++fe) fe->next_free_entry = fe + 1;
@@ -293,7 +293,8 @@ void xSpacePartitionTree2D::erase_internal(entry_data* e)
     entry_node* const node_list = node_buffer;
     entry_data* const entry_list = entry_buffer;
 
-    U16* owner = e->owner, *end_owner = owner + e->owner_size;
+    U16* owner = e->owner;
+    U16* end_owner = owner + e->owner_size;
     for (; owner != end_owner; ++owner) {
         cell* c = cell_list + *owner;
 

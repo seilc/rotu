@@ -24,8 +24,8 @@ F32 move::get_angle_difference(const xVec3* direction) const
 
 F32 move::get_angle_difference(const xVec3* startDir, const xVec3* endDir) const
 {
-    F32 angle_caller = xatan2(endDir->x, endDir->z), angle_true = xatan2(startDir->x, startDir->z);
-
+    F32 angle_caller = xatan2(endDir->x, endDir->z);
+    F32 angle_true = xatan2(startDir->x, startDir->z);
     return xDangleClamp(angle_caller - angle_true);
 }
 

@@ -664,7 +664,8 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
             break;
         }
 
-        S32 low = 1, up = cstate->animList->nanimations;
+        S32 low = 1;
+        S32 up = cstate->animList->nanimations;
         S32 idx = low + (S32)xrand_RandomInt32() % (up - low + 1);
         zDestructible_PlayAnim(ent, dest, cstate, idx - 1);
         break;
@@ -675,7 +676,6 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
         if (!cstate->animList) {
             break;
         }
-
         S32 idx = (S32)toParam[0];
         zDestructible_PlayAnim(ent, dest, cstate, idx - 1);
         break;

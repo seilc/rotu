@@ -1084,8 +1084,9 @@ void xMat3x3GetScale(const xMat3x3* m, xVec3* s)
 
 void xMat3x3GetEuler(const xMat3x3* m, xVec3* a)
 {
-    F32 pitch = -xasin(m->at.y), yaw, roll;
-
+    F32 pitch = -xasin(m->at.y);
+    F32 yaw;
+    F32 roll;
     if (pitch < M_PI / 2) {
         if (pitch > -M_PI / 2) {
             yaw = xatan2(m->at.x, m->at.z);
@@ -1098,7 +1099,6 @@ void xMat3x3GetEuler(const xMat3x3* m, xVec3* a)
         yaw = -xatan2(-m->up.x, m->right.x);
         roll = 0.0f;
     }
-
     a->x = yaw;
     a->y = pitch;
     a->z = roll;
@@ -1573,10 +1573,11 @@ void xMat4x3RMul3x3(xMat4x3* o, const xMat3x3* m3x3, const xMat4x3* m)
 
 void xQuatFromMat(xQuat* q, const xMat3x3* m)
 {
-    F32 *mp = (F32*)m, *qvp = (F32*)q;
-    F32 tr = m->right.x + m->up.y + m->at.z, root;
+    F32* mp = (F32*)m;
+    F32* qvp = (F32*)q;
+    F32 tr = m->right.x + m->up.y + m->at.z;
+    F32 root;
     static S32 nxt[3] = { 1, 2, 0 };
-
     if (tr > 0.0f) {
         root = xsqrt(1.0f + tr);
         q->s = 0.5f * root;
@@ -1592,8 +1593,8 @@ void xQuatFromMat(xQuat* q, const xMat3x3* m)
         if (mp[10] > mp[i * 5]) {
             i = 2;
         }
-        S32 j = nxt[i], k = nxt[j];
-
+        S32 j = nxt[i];
+        S32 k = nxt[j];
         root = xsqrt(1.0f + (mp[i * 5] - mp[j * 5] - mp[k * 5]));
         if (xabs(root) < EPSILON) {
             xQuatCopy(q, &g_IQ);

@@ -149,7 +149,8 @@ void zParticleGeneratorSnow::updateSubBoxStatus(S32& activeBoxes, S32& newBoxes)
 {
     activeBoxes = newBoxes = 0;
 
-    zParticleSnowSubBox* boxPtr = subBoxList, *endPtr = subBoxList + numSubBoxes;
+    zParticleSnowSubBox* boxPtr = subBoxList;
+    zParticleSnowSubBox* endPtr = subBoxList + numSubBoxes;
     for (; boxPtr != endPtr; boxPtr++) {
         if (!(xVec3DistFast(&boxPtr->translatedCenter, &xglobals->cam->mat.pos) > MAX_RENDER_DISTANCE + subBoxRadius)) {
             xIF_SPHERE_VISIBLE(boxPtr->translatedCenter.m_RwV3d, subBoxRadius) {
@@ -161,7 +162,6 @@ void zParticleGeneratorSnow::updateSubBoxStatus(S32& activeBoxes, S32& newBoxes)
                     boxPtr->active = true;
                     boxPtr->firstEmit = true;
                 }
-
                 continue;
             }
         }
@@ -174,11 +174,11 @@ S32 zParticleGeneratorSnow::makeLocations(particleLocation* locList, F32 dt)
 {
     const zParticleSystemSnow::asset_data& a = *(zParticleSystemSnow::asset_data*)(asset + 1);
     S32 particleCounter = 0;
-    zParticleSnowSubBox* boxPtr = subBoxList, *endPtr = subBoxList + numSubBoxes;
+    zParticleSnowSubBox* boxPtr = subBoxList;
+    zParticleSnowSubBox* endPtr = subBoxList + numSubBoxes;
     for (; boxPtr != endPtr; boxPtr++) {
         if (!boxPtr->active)
             continue;
-
         if (boxPtr->firstEmit)
             boxPtr->emitted = xParticleBatchRequest(batch_id, subBoxHeight * (asset->rate * (subBoxRowSize * subBoxColSize) * 0.01f) / a.gravity, MAX_PARTICLE_BLOCKS);
         else
@@ -236,16 +236,16 @@ void zParticleGeneratorSnow::update(F32 dt)
 
     S32 emit = makeLocations(locList, dt);
 
-    F32 minScale = a.minScale, maxScale = a.maxScale, maxRotSpeed = 128.0f * a.maxRotSpeed;
+    F32 minScale = a.minScale;
+    F32 maxScale = a.maxScale;
+    F32 maxRotSpeed = 128.0f * a.maxRotSpeed;
     particleLocation* locPtr = locList;
     for (; emit > 0;) {
         U8* mem;
         S32 have = xParticleBatchEmit(batch_id, emit, &mem);
         if (!have)
             break;
-
         zParticleSystemSnow::particle_instance* p = (zParticleSystemSnow::particle_instance*)mem, *endp = p + have;
-
         for (; p != endp; p++) {
             p->loc = locPtr->loc;
             p->subBoxPtr = locPtr->boxPtr;

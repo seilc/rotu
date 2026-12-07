@@ -250,10 +250,11 @@ void iCameraSetFogParams(iFogParams* fp, F32 time)
 
 void iCameraUpdateFog(RwCamera*, iTime t)
 {
-    iFogParams* fp = &xglobals->fog, *fa = &xglobals->fogA, *fb = &xglobals->fogB;
+    iFogParams* fp = &xglobals->fog;
+    iFogParams* fa = &xglobals->fogA;
+    iFogParams* fb = &xglobals->fogB;
     F32 a;
     RwRGBA ca, cb, color;
-
     if (xglobals->fog.type == rwFOGTYPENAFOGTYPE) {
         return;
     }

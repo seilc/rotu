@@ -179,9 +179,9 @@ void zPlatform_Init(zPlatform* plat, xEntAsset* asset)
 
     plat->destructible = NULL;
 
-    U32 size = 0, newid = xStrHashCat(plat->model->modelID, "_destruct");
+    U32 size = 0;
+    U32 newid = xStrHashCat(plat->model->modelID, "_destruct");
     xDestructibleAsset* destruct = (xDestructibleAsset*)xSTFindAsset(newid, &size);
-
     if (destruct) {
         zDestructibleAsset_Init(newid, plat->destructible, plat, plat->asset->modelInfoID);
     }
@@ -412,8 +412,8 @@ void zPlatform_Reset(zPlatform* plat, xScene* sc)
 static F32 SolvePaddleMotion(zPlatform* plat, F32* time, F32 tmr)
 {
     xPlatformPaddleData* paddle = &plat->plat_asset->paddle;
-    F32 destOrient = paddle->orient[plat->ctr], srcOrient;
-
+    F32 destOrient = paddle->orient[plat->ctr];
+    F32 srcOrient;
     if (plat->state == 1 || plat->state == 3) {
         if (plat->ctr + 1 == paddle->countOrient) {
             srcOrient = paddle->orientLoop;
@@ -656,7 +656,8 @@ static void zPlatFM_Update(zPlatform* plat, xScene*, F32 dt)
                 if (dtm > 0.0f) {
                     if (tm - dt < dtm) {
                         if (tm - dt < 0.0f) {
-                            F32 cfcs = tm - dtm, cfdec = 0.5f * dtm;
+                            F32 cfcs = tm - dtm;
+                            F32 cfdec = 0.5f * dtm;
                             ds = cfcs + cfdec;
                         } else {
                             F32 cfcs = tm - dtm;
@@ -674,7 +675,6 @@ static void zPlatFM_Update(zPlatform* plat, xScene*, F32 dt)
                     }
                 }
             }
-
             ds *= vm;
             fmrt->dss[i] -= ds;
 

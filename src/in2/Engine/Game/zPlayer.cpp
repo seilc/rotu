@@ -558,13 +558,13 @@ void zPlayer::CollideTrigger(xScene* sc)
         trigLastFramePos = end_pos;
     }
 
-    xVec3 start_pos = trigLastFramePos, frame_disp;
+    xVec3 start_pos = trigLastFramePos;
+    xVec3 frame_disp;
     xVec3Sub(frame_disp, end_pos, start_pos);
     if (frame_disp.length2() > xsqr(20.0f)) {
         start_pos = frame->mat.pos;
         xVec3Sub(frame_disp, end_pos, start_pos);
     }
-
     xVec3 frame_dir;
     F32 frame_dist = xVec3NormalizeSafe(frame_dir, frame_disp);
     if (0.0f == frame_dist) {
@@ -574,9 +574,9 @@ void zPlayer::CollideTrigger(xScene* sc)
     trigLastFramePos = end_pos;
 
     xEnt** triggers[2] = { sc->trigs, sc->specialTriggers };
-    S32 numTriggers[2] = { sc->numTrigs, sc->numSpecialTriggers }, triggerTypes;
+    S32 numTriggers[2] = { sc->numTrigs, sc->numSpecialTriggers };
+    S32 triggerTypes;
     U32 playerMask;
-
     switch (brain_id) {
     case PLAYER_TYPE_MR_INCREDIBLE_OLD_FIT:
         playerMask = 0x8;
@@ -1223,11 +1223,11 @@ void zPlayer::Update_PlaySoundInIdleAnim(F32 dt)
         if (ent->model->Anim->Single->State->ID == HASH_Idle01) {
             idleSoundTimer -= dt;
             if (idleSoundTimer < 0.0f) {
-                char idle_sound_number = '0' + (5.0f * xurand() + 0.99f), idle_sound_name[10];
+                char idle_sound_number = '0' + (5.0f * xurand() + 0.99f);
+                char idle_sound_name[10];
                 strcpy(idle_sound_name, "MRI_idle");
                 idle_sound_name[8] = idle_sound_number;
                 idle_sound_name[9] = '\0';
-
                 xSndGroupHandle sound_id = xSndMgrGetSoundGroup(idle_sound_name);
 
                 xSndMgrPlay(sound_id, xSnd_UNIQUE, NULL);

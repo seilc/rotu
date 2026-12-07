@@ -270,8 +270,8 @@ S32 zEconomics::GetLevelCompletionBonus()
 
 void zEconomics::GiveLevelCompletionBonus()
 {
-    S32 level = GetLevelNumber(), expBonus = missionCompleteBonus[level];
-
+    S32 level = GetLevelNumber();
+    S32 expBonus = missionCompleteBonus[level];
     S32 currentExp = ((zCommonPlayer*)CURPLAYERS.GetMrI())->GetExperiencePoints();
     ((zCommonPlayer*)CURPLAYERS.GetMrI())->GiveExperiencePoints(
         currentExp + expBonus > lastUpgradeValue ? lastUpgradeValue - currentExp : expBonus);

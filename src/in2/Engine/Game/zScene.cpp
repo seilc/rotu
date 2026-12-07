@@ -2638,14 +2638,14 @@ void zSceneResetLightKits()
         xLightKit* objLightKit = (xLightKit*)xSTFindAsset(easset->objectLightKit, NULL);
         zSceneSetObjectLightKit(objLightKit);
     }
-
     S32 lkitCount = xSTAssetCountByType('LKIT');
     for (i = 0; i < lkitCount; i++) {
         xLightKit* lkit = (xLightKit*)xSTFindAssetByType('LKIT', i, NULL);
         if (lkit->groupID) {
             xGroup* group = (xGroup*)zSceneFindObject(lkit->groupID);
             if (group) {
-                U32 j, nitam = xGroupGetCount(group);
+                U32 j;
+                U32 nitam = xGroupGetCount(group);
                 for (j = 0; j < nitam; j++) {
                     xBase* itamz = xGroupGetItemPtr(group, j);
                     if (itamz && (itamz->baseFlags & k_XBASE_IS_ENTITY)) {
@@ -3520,13 +3520,13 @@ void zSceneObjHashtableAdd(U32 id, xBase* base)
 
 static xBase* zSceneObjHashtableGet(U32 id)
 {
-    S32 k = id & (scobj_size - 1), chkd = 0;
+    S32 k = id & (scobj_size - 1);
+    S32 chkd = 0;
     while (chkd < scobj_size) {
         IDBasePair* idbp = &scobj_idbps[k];
         if (idbp->id == id) {
             return idbp->base;
         }
-
         if (!idbp->id) {
             return NULL;
         }
@@ -3612,14 +3612,14 @@ void zSceneMemLvlChkCB()
 
 U32 zSceneLeavingLevel()
 {
-    char c, d, current[4] = { 0 }, dest[4] = { 0 };
-
+    char c;
+    char d;
+    char current[4] = { 0 };
+    char dest[4] = { 0 };
     strncpy(current, xStrupr(xUtil_idtag2string(globals.sceneCur->sceneID, 0)), 4);
     strncpy(dest, xStrupr(xUtil_idtag2string(globals.sceneCur->pendingPortal->passet->sceneID, 0)), 4);
-
     c = current[0];
     d = dest[0];
-
     if (c == d) {
         return FALSE;
     }

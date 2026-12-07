@@ -99,10 +99,10 @@ void zGrass::reset()
 {
     if (!grass) return;
 
-    knoll_type* knoll = grass->knolls, * const end_knoll = knoll + grass->knolls_size;
+    knoll_type* knoll = grass->knolls;
+    knoll_type* const end_knoll = knoll + grass->knolls_size;
     for (; knoll != end_knoll; knoll++)
         knoll->visible = knoll->asset->flags & asset_type::FLAG_VISIBLE;
-
     grass->reset_view_area();
 
     clone_node* clone = grass->clone_buffer, * end_clone = clone + MAX_CLONES - 1;
@@ -154,8 +154,8 @@ void zGrass::load(xBase& data, xDynAsset& asset, size_t asset_size)
     if (!grass) {
         return;
     }
-
-    knoll_type* knoll = grass->knolls, * end_knoll = knoll + grass->knolls_size;
+    knoll_type* knoll = grass->knolls;
+    knoll_type* end_knoll = knoll + grass->knolls_size;
     for (; knoll != end_knoll; knoll++) {
         if (knoll->asset == &a) {
             w->knoll = knoll;
@@ -312,12 +312,12 @@ void zGrass::create_caches()
 
     knoll_type* knoll = knolls, * end_knoll = knoll + knolls_size;
     for (; knoll != end_knoll; knoll++) {
-        RpAtomic** t = atomics_found, ** endt = t + caches_size;
+        RpAtomic** t = atomics_found;
+        RpAtomic** endt = t + caches_size;
         for (; t != endt; t++) {
             if (*t == knoll->atomic)
                 break;
         }
-
         if (t == endt) {
             if (caches_size < MAX_CACHES) {
                 atomics_found[caches_size] = knoll->atomic;
@@ -429,7 +429,8 @@ void zGrass::allocate_grid_cell_boxes()
 
 void zGrass::refresh_grid_cell_boxes()
 {
-    S32 grid_size = grid.sizex * grid.sizez, box_index;
+    S32 grid_size = grid.sizex * grid.sizez;
+    S32 box_index;
     for (S32 i = 0; i < grid_size; i++) {
         grid_cell& gcell = grid.cells[i];
         if (!(i & 0xFF))
@@ -437,7 +438,6 @@ void zGrass::refresh_grid_cell_boxes()
         if (!gcell.tri_size) {
             continue;
         }
-
         F32 xlower = HUGE, xupper = -HUGE, ylower = HUGE, yupper = -HUGE, zlower = HUGE, zupper = -HUGE;
 
         const grass_mesh_tri* tri = world_mesh.tri + gcell.first_tri, * const end_tri = tri + gcell.tri_size;
@@ -492,10 +492,10 @@ void zGrass::refresh_grid_cell_boxes()
 
 void zGrass::partition_meshes()
 {
-    knoll_type* knoll, * const end_knoll = knolls + knolls_size;
+    knoll_type* knoll;
+    knoll_type* const end_knoll = knolls + knolls_size;
     F32 xlower = HUGE, xupper = -HUGE, ylower = HUGE, yupper = -HUGE, zlower = HUGE, zupper = -HUGE;
     world_mesh.tri_size = 0;
-
     for (knoll = knolls; knoll != end_knoll; knoll++) {
         if (xlower > knoll->mesh->min.x) xlower = knoll->mesh->min.x;
         if (xupper < knoll->mesh->max.x) xupper = knoll->mesh->max.x;
@@ -853,8 +853,10 @@ void zGrass::process_view_area()
     F32 zlower = 5.0f * originz;
     F32 xstart = xlower - view_area.center.x;
     F32 zstart = zlower - view_area.center.z;
-    F32 min_dist = dist_fade - 5.0f, min_dist2 = xsqr(min_dist);
-    F32 max_dist = 5.0f + dist_cull, max_dist2 = xsqr(max_dist);
+    F32 min_dist = dist_fade - 5.0f;
+    F32 min_dist2 = xsqr(min_dist);
+    F32 max_dist = 5.0f + dist_cull;
+    F32 max_dist2 = xsqr(max_dist);
     F32 z = zstart;
     for (S32 viz = 0; viz != sizez; viz++, z += 5.0f) {
         F32 znear = 5.0f + z;
@@ -873,10 +875,8 @@ void zGrass::process_view_area()
             if (HUGE == box.lower.x) {
                 continue;
             }
-
             view_cell& vcell = vcells[viz][vix];
             vcell.flags &= (U16)~vcell.FLAG_VISIBLE;
-
             F32 xnear = 5.0f + x;
             if (xabs(xnear) > xabs(x))
                 xnear = x;

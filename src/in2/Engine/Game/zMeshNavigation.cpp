@@ -90,7 +90,8 @@ namespace
     xVec2 GetMeshDirection(const zMeshPosition& start, const zMeshPosition& destination, F32 radius)
     {
         zMeshPosition nonConstStart = start;
-        xVec2 leftNormal = { 0.0f, 0.0f }, rightNormal = { 0.0f, 0.0f };
+        xVec2 leftNormal = { 0.0f, 0.0f };
+        xVec2 rightNormal = { 0.0f, 0.0f };
         return GetMeshDirection(nonConstStart, destination, radius, leftNormal, rightNormal);
     }
 } // namespace
@@ -123,12 +124,12 @@ bool zMeshNavigationFindRandomPosition(xNavigationMeshAsset* mesh, const xVec3& 
     centerMeshPosition.FindAnyValidAutoY(shellCenter, entFilter, true);
 
     for (S32 i = 0; i < 10; i++) {
-        F32 angle = 2.0f * M_PI * xurand(), rad = innerRadius + (outerRadius - innerRadius) * xurand();
+        F32 angle = 2.0f * M_PI * xurand();
+        F32 rad = innerRadius + (outerRadius - innerRadius) * xurand();
         xVec3 testPoint;
         testPoint.x = shellCenter.x + rad * icos(angle);
         testPoint.y = shellCenter.y;
         testPoint.z = shellCenter.z + rad * isin(angle);
-
         if (centerMeshPosition.QuickCanMoveToPoint(testPoint) == true) {
             pointOnMesh = testPoint;
             return true;
@@ -223,13 +224,13 @@ zMeshCircle* zMeshNavigationCommon::AvoidCircles(xEnt* entity, const zMeshPositi
 
     F32 minDist2 = HUGE;
     for (zMeshCircle* currentCircle = nearbyCircles; currentCircle; currentCircle = currentCircle->nextNearbyCircle) {
-        xVec2 targetPos = currentCircle->GetCenter2(), toTarget;
+        xVec2 targetPos = currentCircle->GetCenter2();
+        xVec2 toTarget;
         xVec2Sub(&toTarget, &targetPos, &myPos2D);
         F32 theDot = toTarget.dot(dir);
         if (theDot < 1e-38f) {
             continue;
         }
-
         xVec2 closestPt, perpVec;
         closestPt = dir * theDot + myPos2D;
         perpVec = closestPt - targetPos;
