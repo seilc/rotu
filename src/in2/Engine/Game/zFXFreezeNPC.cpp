@@ -4,7 +4,6 @@
 #include "iModel.h"
 #include "xEnt.h"
 #include "xGlobals.h"
-#include "xMath3.h"
 #include "xModel.h"
 #include "xRand.h"
 #include "xstransvc.h"

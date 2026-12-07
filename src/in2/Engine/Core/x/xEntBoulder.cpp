@@ -3,7 +3,6 @@
 
 #include "xCollideSweptSphere.h"
 #include "xGroup.h"
-#include "xMemMgr.h"
 #include "xRand.h"
 #include "xShadow.h"
 #include "xSpacePartitionTree.h"

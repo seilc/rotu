@@ -4,8 +4,6 @@
 #include "xBound.h"
 #include "xEnt.h"
 #include "xMath.h"
-#include "xMath3.h"
-#include "xMemMgr.h"
 #include "xModel.h"
 #include "xRand.h"
 #include "xSpacePartitionTree.h"

@@ -9,8 +9,6 @@
 #include "xFont.h"
 #include "xGlobals.h"
 #include "xHud.h"
-#include "xMath3.h"
-#include "xMemMgr.h"
 #include "xMemory.h"
 #include "xPtankPool.h"
 #include "xRand.h"

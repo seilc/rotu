@@ -15,7 +15,6 @@
 #include "xMath.h"
 #include "xIM.h"
 #include "xLightKit.h"
-#include "xMemMgr.h"
 #include "xModel.h"
 #include "xRenderBuffer.h"
 #include "xRenderState.h"

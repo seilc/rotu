@@ -5,7 +5,6 @@
 #include "xCollide.h"
 #include "xEvent.h"
 #include "xGlobals.h"
-#include "xMath3.h"
 #include "xModel.h"
 #include "xRand.h"
 #include "xRumbleEmitter.h"

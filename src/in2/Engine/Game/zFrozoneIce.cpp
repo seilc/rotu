@@ -6,8 +6,6 @@
 #include "xFX.h"
 #include "xIM.h"
 #include "xMath.h"
-#include "xMath3.h"
-#include "xMemMgr.h"
 #include "xParticleBatch.h"
 #include "xPtankPool.h"
 #include "xRand.h"

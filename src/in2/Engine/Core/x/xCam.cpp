@@ -4,7 +4,6 @@
 #include "iCamera.h"
 #include "xCamTransition.h"
 #include "xDebugTweak.h"
-#include "xMemMgr.h"
 #include "xScene.h"
 #include "xutil.h"
 #include "zMain.h"

@@ -4,7 +4,6 @@
 #include "xEnt.h"
 #include "xGlobals.h"
 #include "xMath.h"
-#include "xMemMgr.h"
 
 #include <string.h>
 

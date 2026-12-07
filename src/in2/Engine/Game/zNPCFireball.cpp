@@ -6,7 +6,6 @@
 #include "xDecal.h"
 #include "xEnt.h"
 #include "xGlobals.h"
-#include "xMath3.h"
 #include "xModel.h"
 #include "xScene.h"
 #include "xstransvc.h"

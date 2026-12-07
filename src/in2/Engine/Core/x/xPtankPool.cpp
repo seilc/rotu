@@ -5,7 +5,6 @@
 #include "iMemMgr.h"
 #include "xFXHighDynamicRange.h"
 #include "xGlobals.h"
-#include "xMemMgr.h"
 #include "xRenderState.h"
 #include "xutil.h"
 #include "zRenderState.h"

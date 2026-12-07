@@ -2,7 +2,6 @@
 #include "xRMemData.h"
 
 #include "xBase.h"
-#include "xMemMgr.h"
 
 #include <string.h>
 

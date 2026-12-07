@@ -7,7 +7,6 @@
 #include "xCamAsset.h"
 #include "xEnt.h"
 #include "xMath.h"
-#include "xMath3.h"
 #include "xMovePoint.h"
 #include "xstransvc.h"
 #include "zBase.h"

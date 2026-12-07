@@ -5,7 +5,6 @@
 #include "xCam.h"
 #include "xFXHighDynamicRange.h"
 #include "xGlobals.h"
-#include "xMemMgr.h"
 #include "xPtankPool.h"
 #include "xSpacePartitionTree.h"
 #include "zEvent.h"

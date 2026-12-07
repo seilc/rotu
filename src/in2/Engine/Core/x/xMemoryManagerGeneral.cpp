@@ -1,8 +1,6 @@
 #include "xCommon.h"
 #include "xMemoryManagerGeneral.h"
 
-#include "xMemMgr.h"
-
 void xMemoryManagerGeneral::Init(void* start, U32 size, Dir dir, Strategy strategy, bool debugging)
 {
     DoInit(start, size, debugging);

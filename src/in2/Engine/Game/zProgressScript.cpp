@@ -2,7 +2,6 @@
 #include "zProgressScript.h"
 
 #include "xEvent.h"
-#include "xMemMgr.h"
 #include "xstransvc.h"
 #include "zEvent.h"
 #include "zScene.h"
