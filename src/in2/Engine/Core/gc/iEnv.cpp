@@ -110,7 +110,7 @@ void iEnvLoadBegin(iEnv* env, S32 dataType, S32 count)
         RwBBox tmpbbox = { 1000.0f, 1000.0f, 1000.0f, -1000.0f, -1000.0f, -1000.0f };
         env->world = RpWorldCreate(&tmpbbox);
 
-        sPipeCamera = iCameraCreate(FB_XRES, FB_YRES, 0);
+        sPipeCamera = iCameraCreate(FB_XRES, FB_YRES);
         sPipeWorld = env->world;
         RpWorldAddCamera(sPipeWorld, sPipeCamera);
     }
@@ -444,7 +444,7 @@ static void iEnvMatOrderRenderGC(iEnv* env, bool alpha)
             if (rwObjectGetFlags(apAtom) & rpATOMICRENDER) {
                 RwFrame* frame = RpAtomicGetFrame(apAtom);
 
-                if (!xModelSphereCull(iModelWorldBoundSphere(apAtom, &frame->ltm, NULL))) {
+                if (!xModelSphereCull(iModelWorldBoundSphere(apAtom, &frame->ltm))) {
                     if (backcullon) {
                         if (nodeInfo->nodeFlags & 0x4) {
                             backcullon = FALSE;

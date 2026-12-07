@@ -283,7 +283,7 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                 case CM_ALIGN_TEXTURE: {
                     xCMtexture* tex = (xCMtexture*)&preset->box[0];
                     if (!tex->texture)
-                        tex->texture = (RwTexture*)xSTFindAsset(tex->assetID, NULL);
+                        tex->texture = (RwTexture*)xSTFindAsset(tex->assetID);
                     if (tex->texture) {
                         RwRaster* raster = RwTextureGetRaster(tex->texture);
                         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void*)raster);
@@ -328,7 +328,7 @@ static U32 xCMrender(F32 time, xCreditsData* data)
 
                     tb.font.shadowColor.a = color.a;
                     tb.set_text(hp->text2);
-                    tb.render(true);
+                    tb.render();
 
                     xRenderStateBlendModesSet(oldSrcBlend, oldDestBlend);
                     break;
@@ -360,7 +360,7 @@ static U32 xCMrender(F32 time, xCreditsData* data)
 
                     tb.font.shadowColor.a = color.a;
                     tb.set_text(hp->text1);
-                    tb.render(true);
+                    tb.render();
 
                     xRenderStateBlendModesSet(oldSrcBlend, oldDestBlend);
                     break;
@@ -406,7 +406,7 @@ static U32 xCMrender(F32 time, xCreditsData* data)
 
                         tb.font.shadowColor.a = colorL.a;
                         tb.set_text(hp->text1);
-                        tb.render(true);
+                        tb.render();
                     }
 
                     {
@@ -427,7 +427,7 @@ static U32 xCMrender(F32 time, xCreditsData* data)
 
                         tb.font.shadowColor.a = colorR.a;
                         tb.set_text(hp->text2);
-                        tb.render(true);
+                        tb.render();
                     }
 
                     xRenderStateBlendModesSet(oldSrcBlend, oldDestBlend);

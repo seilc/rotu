@@ -266,7 +266,7 @@ void xLaserBoltEmitter::render()
     zRenderState(eRenderStateLaserBolt);
 
     if (cfg.flags & FLAG_BRIGHT) {
-        xFXHighDynamicRangeBrighten(true, false);
+        xFXHighDynamicRangeBrighten(true);
     }
 
     if (cfg.blend_src != rwBLENDSRCALPHA || cfg.blend_dst != rwBLENDINVSRCALPHA) {
@@ -282,7 +282,7 @@ void xLaserBoltEmitter::render()
     }
 
     if (cfg.flags & FLAG_BRIGHT) {
-        xFXHighDynamicRangeBrighten(false, false);
+        xFXHighDynamicRangeBrighten(false);
     }
 }
 

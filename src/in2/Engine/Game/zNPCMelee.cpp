@@ -2480,7 +2480,7 @@ void zNPCMeleeProjectile::setup()
                 lerps[1] = j;
                 xVec3 tranArray[64];
                 xQuat quatArray[64];
-                xAnimFileEval(astate->Data, 0.0f, lerps, 0, tranArray, quatArray, NULL);
+                xAnimFileEval(astate->Data, 0.0f, lerps, 0, tranArray, quatArray);
                 xQuatCopy(&rootQuat[i][j], &quatArray[1]);
                 xVec3Inv(&rootOffset[i][j], &tranArray[1]);
             }

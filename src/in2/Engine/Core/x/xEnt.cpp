@@ -401,7 +401,7 @@ namespace
         }
 
         if (i != count) {
-            zEntEvent(&ent, eEventHit, 1000000.0f, 0.0f, 0.0f, 0.0f);
+            zEntEvent(&ent, eEventHit, 1000000.0f);
             loc = ((xMat4x3*)ent.model->Mat)->pos;
             loc.y -= coll.dist - lower_bound_extent;
             hit = CURPLAYERS[0];
@@ -767,7 +767,7 @@ void xEntLoadModelFromDisk(xEnt* ent, const char* filename, xMemPool*)
 
     RpAtomic* imodel;
     U32 modelID = xStrHash(fullfilename);
-    imodel = (RpAtomic*)xSTFindAsset(modelID, NULL);
+    imodel = (RpAtomic*)xSTFindAsset(modelID);
 
     ent->model = xModelInstanceAlloc(imodel, ent, 0);
 
@@ -1466,7 +1466,7 @@ xEnt* xEntCollCheckOneEntNoDepen(xEnt* ent, xScene*, void* data)
             U8 ncolls = 0;
             if (p->bound.type == k_XBOUNDTYPE_SPHERE) {
                 xModelInstance* collModel = ent->collModel ? ent->collModel : ent->model;
-                ncolls = xSphereHitsModel3(&p->bound.sph, collModel, coll, 15 - p->collis->idx, M_PI / 4.0f);
+                ncolls = xSphereHitsModel3(&p->bound.sph, collModel, coll, 15 - p->collis->idx);
             } else if (p->bound.type == k_XBOUNDTYPE_BOX || p->bound.type == k_XBOUNDTYPE_OBB) {
                 tmp.type = k_XBOUNDTYPE_SPHERE; xVec3* upper = &p->bound.box.box.upper, *lower = &p->bound.box.box.lower;
                 xVec3Add(&tmp.sph.center, upper, lower);
@@ -1474,7 +1474,7 @@ xEnt* xEntCollCheckOneEntNoDepen(xEnt* ent, xScene*, void* data)
                 tmp.sph.r = 0.167f * (upper->x + upper->y + upper->z - lower->x - lower->y - lower->z);
 
                 xModelInstance* collModel = ent->collModel ? ent->collModel : ent->model;
-                ncolls = xSphereHitsModel3(&p->bound.sph, collModel, coll, 15 - p->collis->idx, M_PI / 4.0f);
+                ncolls = xSphereHitsModel3(&p->bound.sph, collModel, coll, 15 - p->collis->idx);
             }
 
             for (U8 idx = 0; idx < ncolls; idx++) {

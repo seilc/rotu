@@ -72,7 +72,7 @@ inline RwRaster* xFXRingFindRWRaster(U32 aid_texture)
 {
     if (!aid_texture)
         return NULL;
-    RwTexture* txtr = (RwTexture*)xSTFindAsset(aid_texture, NULL);
+    RwTexture* txtr = (RwTexture*)xSTFindAsset(aid_texture);
     if (!txtr)
         return NULL;
     RwRaster* rast = RwTextureGetRaster(txtr);
@@ -176,7 +176,7 @@ void xFX_SceneEnter(RpWorld* world)
             gFXSurfaceFlags = fxp->flags;
 
             if (fxp->flags & 0x1) {
-                RwTexture* env = (RwTexture*)xSTFindAsset(fxp->envmapID, NULL);
+                RwTexture* env = (RwTexture*)xSTFindAsset(fxp->envmapID);
                 if (!env) {
                     continue;
                 }
@@ -185,7 +185,7 @@ void xFX_SceneEnter(RpWorld* world)
             }
 
             if (fxp->flags & 0x2) {
-                RwTexture* bump = (RwTexture*)xSTFindAsset(fxp->bumpmapID, NULL);
+                RwTexture* bump = (RwTexture*)xSTFindAsset(fxp->bumpmapID);
                 if (!bump) {
                     continue;
                 }
@@ -194,8 +194,8 @@ void xFX_SceneEnter(RpWorld* world)
             }
 
             if (fxp->flags & 0x4) {
-                RwTexture* env = (RwTexture*)xSTFindAsset(fxp->envmapID, NULL);
-                RwTexture* bump = (RwTexture*)xSTFindAsset(fxp->bumpmapID, NULL);
+                RwTexture* env = (RwTexture*)xSTFindAsset(fxp->envmapID);
+                RwTexture* bump = (RwTexture*)xSTFindAsset(fxp->bumpmapID);
                 if (!env || !bump) {
                     continue;
                 }
@@ -639,7 +639,7 @@ void xFXRibbon::render()
     }
 
     RwIm3DVertex* verts = gRenderBuffer.m_vertex;
-    xFXHighDynamicRangeBrighten((cfg->flags >> 2) & 1, false);
+    xFXHighDynamicRangeBrighten((cfg->flags >> 2) & 1);
 
     act->curve_index = cfg->curve_size - 2;
     S32 size = act->joints.size();
@@ -672,7 +672,7 @@ RwRaster* xFXRibbon::get_raster(const char* name)
 RwRaster* xFXRibbon::get_raster(U32 id)
 {
     if (!id) return NULL;
-    RwTexture* texture = (RwTexture*)xSTFindAsset(id, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(id);
     return (texture == NULL) ? NULL : RwTextureGetRaster(texture);
 }
 
@@ -933,5 +933,5 @@ void xFXRibbon::render_all()
         xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
     }
 
-    xFXHighDynamicRangeBrighten(false, false);
+    xFXHighDynamicRangeBrighten(false);
 }

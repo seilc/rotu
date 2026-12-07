@@ -855,7 +855,7 @@ S32 xModelCullGroup(xModelInstance* minst)
         return xModelBoxCull(&minst->combinedAnimBound);
     }
 
-    return xModelSphereCull(iModelWorldBoundSphere(minst->Data, minst->Mat, NULL));
+    return xModelSphereCull(iModelWorldBoundSphere(minst->Data, minst->Mat));
 }
 
 S32 xModelCullGroupPlusShadow(xModelInstance* minst, F32 shadowDepth, S32* shadowOutside)
@@ -873,7 +873,7 @@ S32 xModelCullGroupPlusShadow(xModelInstance* minst, F32 shadowDepth, S32* shado
     shadVec.x = minst->Mat->pos.x;
     shadVec.y = minst->Mat->pos.y - 10.0f;
     shadVec.z = minst->Mat->pos.z;
-    return xModelSphereCullPlusShadow(iModelWorldBoundSphere(minst->Data, minst->Mat, NULL), &shadVec, shadowOutside);
+    return xModelSphereCullPlusShadow(iModelWorldBoundSphere(minst->Data, minst->Mat), &shadVec, shadowOutside);
 }
 
 S32 xModelCullSingle(xModelInstance* minst)
@@ -887,7 +887,7 @@ S32 xModelCullSingle(xModelInstance* minst)
         return result;
     }
 
-    return xModelSphereCull(iModelWorldBoundSphere(minst->Data, minst->Mat, NULL));
+    return xModelSphereCull(iModelWorldBoundSphere(minst->Data, minst->Mat));
 }
 
 void xModelSetLightKit(xModelInstance* minst, xLightKit* lightKit, F32 transitionTime)
@@ -957,7 +957,7 @@ RpAtomic* find_first_atomic(xModelAssetInfo* minf)
         if (!inst->ModelID)
             continue;
 
-        void* data = xSTFindAsset(inst->ModelID, NULL);
+        void* data = xSTFindAsset(inst->ModelID);
         if (!data)
             continue;
 
@@ -979,13 +979,13 @@ RpAtomic* xModelFindAtomic(U32 id, U32* actual_id)
     U32 aid = id;
 
     if (id) {
-        atomic = (RpAtomic*)xSTFindAsset(aid, NULL);
+        atomic = (RpAtomic*)xSTFindAsset(aid);
         if (!atomic) {
             aid = xStrHashCat(id, ".dff");
-            atomic = (RpAtomic*)xSTFindAsset(aid, NULL);
+            atomic = (RpAtomic*)xSTFindAsset(aid);
             if (!atomic) {
                 aid = xStrHashCat(id, ".minf");
-                xModelAssetInfo* minf = (xModelAssetInfo*)xSTFindAsset(aid, NULL);
+                xModelAssetInfo* minf = (xModelAssetInfo*)xSTFindAsset(aid);
                 if (minf)
                     atomic = find_first_atomic(minf);
             }

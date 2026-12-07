@@ -103,7 +103,7 @@ void text_widget::update(F32 dt)
 
 void text_widget::render()
 {
-    tb.render(true);
+    tb.render();
 }
 
 void text_widget::set_text(const char* intext)

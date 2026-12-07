@@ -44,7 +44,7 @@ Decal decals[MAX_DECALS];
 
 void zFXScreenDecalConfig::SetRasterFromID()
 {
-    RwTexture* texture = (RwTexture*)xSTFindAsset(textureID, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(textureID);
     if (texture) {
         raster = texture->raster;
     } else {

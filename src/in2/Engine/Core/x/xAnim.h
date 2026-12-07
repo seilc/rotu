@@ -250,7 +250,7 @@ void xAnimCalcPhysicsData(xAnimFile* afile, xAnimFile* endPose);
 xAnimFile* xAnimFileNewBilinear(void** rawData, const char* name, U32 hashed_name_id, U32 flags, xAnimFile** linkedList, U32 numX, U32 numY);
 xAnimFile* xAnimFileNew(void* rawData, const char* name, U32 flags = 0, xAnimFile** linkedList = NULL);
 void xAnimFileSetTime(xAnimFile* data, F32 duration, F32 timeOffset);
-void xAnimFileEval(xAnimFile* data, F32 time, F32* bilinear, U32 flags, xVec3* tran, xQuat* quat, F32*);
+void xAnimFileEval(xAnimFile* data, F32 time, F32* bilinear, U32 flags, xVec3* tran, xQuat* quat, F32* = NULL);
 xAnimEffect* xAnimStateNewEffect(xAnimState* state, U16 flags, U16 probability, F32 startTime, F32 endTime, xAnimEffectCallback callback, U32 userDataSize);
 xAnimTable* xAnimTableNew(const char* name, U32 userFlags = 0);
 void xAnimDefaultBeforeEnter(xAnimPlay*, xAnimState* state, void*);

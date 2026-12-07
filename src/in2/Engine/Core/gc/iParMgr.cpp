@@ -34,7 +34,7 @@ void iParMgrRenderParSys_Sprite(void* data, xParGroup* ps)
     iRenderSetCameraViewMatrix(NULL);
 
     zParSys* s = (zParSys*)data;
-    RwTexture* texture = (RwTexture*)xSTFindAsset(s->tasset->textureID, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(s->tasset->textureID);
     if (texture) {
         RwRaster* raster = RwTextureGetRaster(texture);
         if (raster) {
@@ -387,7 +387,7 @@ void iParMgrRenderParSys_Streak(void* data, xParGroup* ps)
     iRenderSetCameraViewMatrix(NULL);
 
     zParSys* s = (zParSys*)data;
-    RwTexture* texture = (RwTexture*)xSTFindAsset(s->tasset->textureID, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(s->tasset->textureID);
     if (texture) {
         RwRaster* raster = RwTextureGetRaster(texture);
         if (raster) {
@@ -472,7 +472,7 @@ void iParMgrRenderParSys_InvStreak(void* data, xParGroup* ps)
     iRenderSetCameraViewMatrix(NULL);
 
     zParSys* s = (zParSys*)data;
-    RwTexture* texture = (RwTexture*)xSTFindAsset(s->tasset->textureID, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(s->tasset->textureID);
     if (texture) {
         RwRaster* raster = RwTextureGetRaster(texture);
         if (raster) {
@@ -553,7 +553,7 @@ void iParMgrRenderParSys_QuadStreak(void* data, xParGroup* ps)
     iRenderSetCameraViewMatrix(NULL);
 
     zParSys* s = (zParSys*)data;
-    RwTexture* texture = (RwTexture*)xSTFindAsset(s->tasset->textureID, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(s->tasset->textureID);
     if (texture) {
         RwRaster* raster = RwTextureGetRaster(texture);
         if (raster) {
@@ -584,7 +584,7 @@ void iParMgrRenderParSys_Ground(void* data, xParGroup* ps)
     iRenderSetCameraViewMatrix(NULL);
 
     zParSys* s = (zParSys*)data;
-    RwTexture* texture = (RwTexture*)xSTFindAsset(s->tasset->textureID, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(s->tasset->textureID);
     if (texture) {
         RwRaster* raster = RwTextureGetRaster(texture);
         if (raster) {
@@ -713,7 +713,7 @@ void iParMgrRenderParSys_Flat(void* data, xParGroup* ps)
     iRenderSetCameraViewMatrix(NULL);
 
     zParSys* s = (zParSys*)data;
-    RwTexture* texture = (RwTexture*)xSTFindAsset(s->tasset->textureID, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(s->tasset->textureID);
     if (texture) {
         RwRaster* raster = RwTextureGetRaster(texture);
         if (raster) {

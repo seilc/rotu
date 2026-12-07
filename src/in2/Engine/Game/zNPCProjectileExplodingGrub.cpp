@@ -137,7 +137,7 @@ void zNPCProjectileExplodingGrub::Update(F32 dt)
         zNPCProjectileEGrubSparks::Emit(spark_emit_remaining, trail_pos, velocity, dt, NULL);
 
         if (flyingSound == XSNDMGR_INVALID_SND_HANDLE && flyingSoundGroup != ISND_INVALID_SND_GROUP_HANDLE) {
-            flyingSound = xSndMgrPlay(flyingSoundGroup, xSnd_FOLLOW, &position, &velocity, NULL, NULL, NULL);
+            flyingSound = xSndMgrPlay(flyingSoundGroup, xSnd_FOLLOW, &position, &velocity);
         }
 
         if (bugModel) {
@@ -196,7 +196,7 @@ bool zNPCProjectileExplodingGrub::Setup(void* configData)
 
         zEnv* zen = globals.sceneCur->zen;
         xEnvAsset* easset = zen->easset;
-        xModelSetLightKit(bugModel, (xLightKit*)xSTFindAsset(easset->objectLightKit, NULL), 0.0f);
+        xModelSetLightKit(bugModel, (xLightKit*)xSTFindAsset(easset->objectLightKit), 0.0f);
     }
 
     position = config->startPos;
@@ -236,7 +236,7 @@ bool zNPCProjectileExplodingGrub::Setup(void* configData)
     launchGoo = (zShrapnelAsset*)xSTFindAsset(xStrHash("egrub_launch_goo"), NULL);
     hitGoo = (zShrapnelAsset*)xSTFindAsset(xStrHash("egrub_hit_goo"), NULL);
     flyingSound = XSNDMGR_INVALID_SND_HANDLE;
-    xSndMgrPlay(launchSoundGroup, 0, NULL, NULL, NULL, NULL, NULL);
+    xSndMgrPlay(launchSoundGroup, 0, NULL);
     active = true;
     return true;
 }
@@ -326,7 +326,7 @@ void zNPCProjectileExplodingGrub::Explode(bool, const xEnt* ent)
         xSndMgrStop(flyingSound);
     }
 
-    xSndMgrPlay(splatSoundGroup, 0, NULL, NULL, NULL, NULL, NULL);
+    xSndMgrPlay(splatSoundGroup, 0, NULL);
     active = false;
 }
 

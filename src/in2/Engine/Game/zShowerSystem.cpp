@@ -56,7 +56,7 @@ void zShowerParticle::Setup(const ConfigType* cfg, xLightKit* lightKit)
     xShadowSimple_CacheInit(&shadow, 0x50);
 
     if (config->shrapnelID) {
-        shrapnel = (zShrapnelAsset*)xSTFindAsset(config->shrapnelID, NULL);
+        shrapnel = (zShrapnelAsset*)xSTFindAsset(config->shrapnelID);
     } else {
         shrapnel = NULL;
     }
@@ -109,7 +109,7 @@ void zShowerParticle::Update(particle_list& list, xEnt* owner, zShowerCBInterfac
                 }
 
                 if (config->shockwaveConfig) {
-                    zFXShockwaveStart(config->shockwaveConfig, sws.worldContact, 1.0f, false);
+                    zFXShockwaveStart(config->shockwaveConfig, sws.worldContact, 1.0f);
                 }
 
                 if (collideCallback) {
@@ -182,7 +182,7 @@ xLightKit* GetGlobalLightKit()
 {
     zEnv* zen = globals.sceneCur->zen;
     if (globals.sceneCur->sceneID != IDTAG('M','N','U','S')) {
-        return (xLightKit*)xSTFindAsset(zen->easset->objectLightKit, NULL);
+        return (xLightKit*)xSTFindAsset(zen->easset->objectLightKit);
     }
     return NULL;
 }

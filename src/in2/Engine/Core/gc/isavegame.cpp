@@ -286,7 +286,7 @@ S32 iSGTgtPhysSlotIdx(st_ISGSESSION*, S32 tidx)
     S32 physslot = -1;
     S32 rc = 0;
 
-    rc = iSG_mcidx2slot(tidx, &physslot, NULL);
+    rc = iSG_mcidx2slot(tidx, &physslot);
     if (rc) return physslot;
     return -1;
 }
@@ -305,7 +305,7 @@ S32 iSGTgtFormat(st_ISGSESSION* isgdata, S32 tgtidx, S32, S32* canRecover)
     rc = iSG_mc_exists(isgdata->idx_actvcard);
     if (!rc) return 0;
 
-    rc = iSG_mcidx2slot(tgtidx, &slot, NULL);
+    rc = iSG_mcidx2slot(tgtidx, &slot);
 
     if (slot != isgdata->idx_actvcard) return 0;
 
@@ -340,7 +340,7 @@ U32 iSGTgtState(st_ISGSESSION* isgdata, S32 tgtidx, const char*)
 
     iTRC_CHECK();
 
-    rc = iSG_mcidx2slot(tgtidx, &physslot, NULL);
+    rc = iSG_mcidx2slot(tgtidx, &physslot);
     if (physslot != isgdata->idx_actvcard) {
         rc = iSGTgtSetActive(isgdata, tgtidx);
     }
@@ -410,7 +410,7 @@ S32 iSGTgtSetActive(st_ISGSESSION* isgdata, S32 tgtidx)
     S32 slot = 0;
     st_ISG_MEMCARD_DATA* mcdata = NULL;
 
-    rc = iSG_mcidx2slot(tgtidx, &slot, NULL);
+    rc = iSG_mcidx2slot(tgtidx, &slot);
 
     mcdata = &isgdata->physcard[slot];
 
@@ -1366,9 +1366,9 @@ static S32 iSG_chk_icondata()
 
 static S32 iSG_load_icondata()
 {
-    g_rawicon = (char*)iFileLoad("/ICON.TPL", NULL, (U32*)&g_iconsize, 0);
+    g_rawicon = (char*)iFileLoad("/ICON.TPL", NULL, (U32*)&g_iconsize);
 
-    g_rawbanr = (char*)iFileLoad("/BANNER.TPL", NULL, (U32*)&g_banrsize, 0);
+    g_rawbanr = (char*)iFileLoad("/BANNER.TPL", NULL, (U32*)&g_banrsize);
 
     iSG_tpl_unpack((st_ISG_TPL_TEXPALETTE*)g_rawicon);
 
@@ -2075,7 +2075,7 @@ S32 iSGAutoSave_Monitor(st_ISGSESSION* isg, S32 idx_target)
 {
     if (!isg) return 0;
 
-    U32 stat = iSGTgtState(isg, idx_target, NULL);
+    U32 stat = iSGTgtState(isg, idx_target);
     if (!stat || !(stat & 0x1)) {
         globals.autoSaveFeature = false;
         return 0;

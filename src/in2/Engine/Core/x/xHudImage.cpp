@@ -38,7 +38,7 @@ image_widget::image_widget(const image_asset& a)
     , m_VertexMax(0)
     , m_IndexMax(0)
 {
-    RwTexture* pTexture = (RwTexture*)xSTFindAsset(a.image, NULL);
+    RwTexture* pTexture = (RwTexture*)xSTFindAsset(a.image);
 
     m_pRaster = RwTextureGetRaster(pTexture);
 }
@@ -141,20 +141,20 @@ void image_widget::render()
             eLayerMode = (LAYER_FLAGS)uNewMode;
             if (uNewMode == BLEND) {
                 xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
-                iDrawSetFBMSK(0xFF000000, 0xFFFFFFFF, true);
+                iDrawSetFBMSK(0xFF000000);
             }
             else if (uNewMode == ADDITIVE) {
                 xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDONE);
-                iDrawSetFBMSK(0xFF000000, 0xFFFFFFFF, true);
+                iDrawSetFBMSK(0xFF000000);
             }
             else if (uNewMode == SET_DEST_ALPHA) {
                 xRenderStateBlendModesSet(rwBLENDONE, rwBLENDZERO);
-                iDrawSetFBMSK(0x00FFFFFF, 0xFFFFFFFF, true);
+                iDrawSetFBMSK(0x00FFFFFF);
                 RwGameCubeSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
             }
             else if (uNewMode == USE_DEST_ALPHA) {
                 xRenderStateBlendModesSet(rwBLENDDESTALPHA, rwBLENDONE);
-                iDrawSetFBMSK(0xFF000000, 0xFFFFFFFF, true);
+                iDrawSetFBMSK(0xFF000000);
             }
         }
 

@@ -263,7 +263,7 @@ basic_rect<S32> find_bounds(const xColor* bits, const basic_rect<S32>& r, S32 pi
 
 bool reset_font_spacing(font_asset& a)
 {
-    RwTexture* tex = (RwTexture*)xSTFindAsset(a.tex_id, NULL);
+    RwTexture* tex = (RwTexture*)xSTFindAsset(a.tex_id);
     if (!tex) return false;
 
     basic_rect<S32> char_bounds;
@@ -396,7 +396,7 @@ bool init_font_data(font_data& fd)
 {
     const font_asset& a = *fd.asset;
 
-    fd.texture = (RwTexture*)xSTFindAsset(a.tex_id, NULL);
+    fd.texture = (RwTexture*)xSTFindAsset(a.tex_id);
     if (!fd.texture) return false;
 
     RwTextureSetFilterMode(fd.texture, rwFILTERLINEAR);
@@ -693,7 +693,7 @@ xModelInstance* load_model(U32 id)
         if (e.order < model_cache[oldest].order) oldest = i;
     }
 
-    RpAtomic* mf = (RpAtomic*)xSTFindAsset(id, NULL);
+    RpAtomic* mf = (RpAtomic*)xSTFindAsset(id);
     if (!mf) return NULL;
 
     model_cache_entry& e = model_cache[oldest];
@@ -735,12 +735,12 @@ void xfont::init()
 
     char filename[20];
     sprintf(filename, "lfont_%i", codepage_textures_size);
-    codepage_textures[codepage_textures_size] = (RwTexture*)xSTFindAsset(xStrHash(filename), NULL);
+    codepage_textures[codepage_textures_size] = (RwTexture*)xSTFindAsset(xStrHash(filename));
     while (codepage_textures_size < MAX_CODEPAGES && codepage_textures[codepage_textures_size]) {
         RwTextureSetFilterMode(codepage_textures[codepage_textures_size], rwFILTERLINEAR);
         codepage_textures_size++;
         sprintf(filename, "lfont_%i", codepage_textures_size);
-        codepage_textures[codepage_textures_size] = (RwTexture*)xSTFindAsset(xStrHash(filename), NULL);
+        codepage_textures[codepage_textures_size] = (RwTexture*)xSTFindAsset(xStrHash(filename));
     }
 
     if (codepage_textures_size && ProportionalLFont()) {
@@ -1125,7 +1125,7 @@ void load_tex_args(tex_args& ta, const substr& s)
         else
             id = xStrHash(name.text, name.size);
 
-        RwTexture* texture = (RwTexture*)xSTFindAsset(id, NULL);
+        RwTexture* texture = (RwTexture*)xSTFindAsset(id);
         if (texture && texture->raster && texture->raster->width > 0 && texture->raster->height > 0 &&
             texture->raster->width <= 0x1000 && texture->raster->height <= 0x1000) {
             ta.raster = RwTextureGetRaster(texture);
@@ -2801,7 +2801,7 @@ static void PrintWIPText()
 {
     static const char* TXT_WIP = NULL;
     if (!TXT_WIP) {
-        TXT_WIP = xTextFindString("TXT_WIP", NULL);
+        TXT_WIP = xTextFindString("TXT_WIP");
     }
 
     static F32 wipTimer = 0.0f;
@@ -2837,7 +2837,7 @@ static void PrintWIPText()
         tb.font.shadowOffsetY = 2.0f;
         tb.font.color = color;
         tb.bounds = bounds;
-        tb.render(true);
+        tb.render();
     }
 }
 
@@ -2856,7 +2856,7 @@ static void PrintWatermark()
     tb.font.shadowOffsetY = 2.0f;
     tb.font.color = color;
     tb.bounds = bounds;
-    tb.render(true);
+    tb.render();
 }
 
 void xFontPrintTopText()

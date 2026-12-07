@@ -84,7 +84,7 @@ void zUICustomMissionCompleteManager::start_autosave()
         ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->SetInfoTimer(preupdatetimer);
         ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
             NULL, eEventUISysMessageWaitInfo, 0, NULL, NULL, NULL, 0,
-            xTextFindString(xStrHash("AUTO SAVE TXT"), NULL));
+            xTextFindString(xStrHash("AUTO SAVE TXT")));
         zSaveLoadPreAutoSave(true);
     } else {
         saved = true;
@@ -98,7 +98,7 @@ void zUICustomMissionCompleteManager::end_autosave()
         pSysMessageManager->Signal(ui, eEventUISysMessageWaitInfo);
         ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
             NULL, eEventUISysMessageWaitInfo, 0, NULL, NULL, NULL, 0,
-            xTextFindString(xStrHash("UI TXT SAVE COMPLETED"), NULL));
+            xTextFindString(xStrHash("UI TXT SAVE COMPLETED")));
         zSaveLoad_TriggerAutoSave();
     }
 }
@@ -147,6 +147,6 @@ void zUICustomMissionCompleteManager::PreUpdate(F32 dt)
         ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->infoNoPressTriangle = false;
         ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
             zSystemMessageCB, eEventUISysMessageWaitConfirm, eEventSys_Nope, NULL, NULL, NULL, 0,
-            xTextFindString(strHash, NULL));
+            xTextFindString(strHash));
     }
 }

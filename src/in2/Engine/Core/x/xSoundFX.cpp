@@ -161,12 +161,12 @@ static void xSoundFXPlay(xSoundFX* t)
         xEnt* ent = (xEnt*)zSceneFindObject(t->asset->attachID);
         if (ent) {
             sndFlags |= xSnd_FOLLOW;
-            t->sndHandle = xSndMgrPlay(t->asset->soundAsset, sndFlags, xEntGetPos(ent), NULL, ent, NULL, NULL);
+            t->sndHandle = xSndMgrPlay(t->asset->soundAsset, sndFlags, xEntGetPos(ent), NULL, ent);
         }
     } else {
         if (!zGameIsPaused() || !xSndMgrIsDialogPlaying() || xSndMgr_GetGroup(t->asset->soundAsset)->header.eSoundCategory != xSndCat_DIALOG) {
             if (!zGameIsPaused() || !xSndMgrIsStream(t->asset->soundAsset) || xSoundFXEnsureFreeAudioStream(true)) {
-                t->sndHandle = xSndMgrPlay(t->asset->soundAsset, sndFlags, &t->asset->pos, NULL, NULL, NULL, NULL);
+                t->sndHandle = xSndMgrPlay(t->asset->soundAsset, sndFlags, &t->asset->pos);
             }
         }
     }

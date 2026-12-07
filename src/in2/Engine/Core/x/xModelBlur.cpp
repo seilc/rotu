@@ -440,7 +440,7 @@ void xModelBlur::render()
 
     U32 oldFBMSK = iDrawGetFBMSK();
 
-    xLightKit_Enable(NULL, globals.currWorld, NULL, 0.0f);
+    xLightKit_Enable(NULL, globals.currWorld);
 
     RwRaster* draw_raster = RwCameraGetRaster(RwCameraGetCurrentCamera());
 
@@ -565,7 +565,7 @@ void xModelBlur::render()
 
     GXEnd();
 
-    iDrawSetFBMSK(oldFBMSK, 0xFFFFFFFF, true);
+    iDrawSetFBMSK(oldFBMSK);
 
     if (tweak::render_texture) {
         xDrawCard(camtex.raster, tex_rect, scr_rect, true);

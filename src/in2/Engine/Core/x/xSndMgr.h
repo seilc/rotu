@@ -68,7 +68,7 @@ void xSndMgr_UpdateListenerPosition(F32 dt);
 void xSndMgr_InitListenerPosition();
 bool xSndMgr_UpdateVoicePosition(xSndVoiceInfo* pVoice);
 xSndVoiceInfo* xSndMgr_GetFreeVirtualVoiceInfo(U32 priority, S32 flags, bool virtualOnly);
-void xSndMgr_Stop(xSndVoiceInfo* pVoice, bool bFreeRef);
+void xSndMgr_Stop(xSndVoiceInfo* pVoice, bool bFreeRef = true);
 void xSndMgr_Pause(xSndVoiceInfo* pVoice, bool bPaused);
 void xSndMgr_CutscenePause(xSndVoiceInfo* pVoice, bool bPaused);
 bool xSndMgr_SetInaudible(xSndVoiceInfo* pVoice);

@@ -189,7 +189,7 @@ void zFXBossBrain::RenderAll()
         SDRenderState oldState = zRenderStateCurrent();
         zRenderState(eRenderStateBossBrain);
         bool bright = xFXHighDynamicRangeIsBright();
-        xFXHighDynamicRangeBrighten(true, false);
+        xFXHighDynamicRangeBrighten(true);
 
         zFXBossBrain* it = (zFXBossBrain*)s->baseList[eBaseTypeBossBrain], *end = it + s->baseCount[eBaseTypeBossBrain];
         for (; it != end; it++) {

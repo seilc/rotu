@@ -130,7 +130,7 @@ void xLightKit_Enable(const xModelInstance& model, RpWorld* world)
     if (model.LightKitBlend) {
         xLightKit_Enable(model.LightKit, world, model.LightKitBlend, model.BlendTimeRemaining / model.BlendDuration);
     } else {
-        xLightKit_Enable(model.LightKit, world, NULL, 0.0f);
+        xLightKit_Enable(model.LightKit, world);
     }
 }
 

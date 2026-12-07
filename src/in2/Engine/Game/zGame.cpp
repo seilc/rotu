@@ -304,7 +304,7 @@ void zGameExit()
     xRumble::Manager::Get().Reset();
     zHud::hud_system::instance().destroy();
     zMusicKill();
-    xSndMgrStopSounds(xSndCat_ALL, false, false);
+    xSndMgrStopSounds(xSndCat_ALL, false);
     xSndMgrUpdate(0.0f);
 
     zCamSceneExit();
@@ -777,7 +777,7 @@ void zGameLoop()
 
         if (IsPS2Demo() && xglobals->PS2demo->quit) {
             zMusicKill();
-            xSndMgrStopSounds(xSndCat_ALL, false, false);
+            xSndMgrStopSounds(xSndCat_ALL, false);
             xSndMgrUpdate(0.0f);
 
             for (S32 j = 0; j < 4; j++) {

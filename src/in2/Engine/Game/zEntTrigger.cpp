@@ -137,7 +137,7 @@ void zEntTriggerUpdate(zEntTrigger* trig, xScene* sc, F32 dt)
 
     xTriggerAsset* tasset = &trig->Asset();
     if (!(tasset->flags & (eSpecialVolumesMask | eInteractionVolume))) {
-        xEntDriveUpdate(&trig->drive, sc, dt, NULL);
+        xEntDriveUpdate(&trig->drive, sc, dt);
     }
 
     U32 i;

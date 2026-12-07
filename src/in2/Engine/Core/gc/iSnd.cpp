@@ -61,7 +61,7 @@ static bool sReverbSetup;
 static bool loadSoundInfoAsset(U32 uInfoArrayIndex, PKRAssetTOCInfo& rAssetInfo);
 static bool unloadSoundInfoAsset(U32 uInfoArrayIndex);
 static sDSPADPCM* iSndFindCutsceneHeader(U32 id);
-static void iSndCloseStream(S32 idx, bool bFreeRef);
+static void iSndCloseStream(S32 idx, bool bFreeRef = true);
 static bool iSndPlayDone(xSndVoiceInfo* vp);
 
 void iSndInit()
@@ -482,13 +482,13 @@ bool iSndPlay(xSndVoiceInfo* vp)
             FSOUND_GCADPCMINFO* info = (FSOUND_GCADPCMINFO*)pHeader->coef;
             pSample = FSOUND_Stream_GetSample(vp->ps.pStream);
             if (!pSample) {
-                iSndCloseStream(vp - gSnd.voice, true);
+                iSndCloseStream(vp - gSnd.voice);
                 goto failed;
             }
             FSOUND_GC_Sample_SetGCADPCMInfo(pSample, info);
             S32 nChannel = FSOUND_Stream_PlayEx(FSOUND_FREE, vp->ps.pStream, NULL, TRUE);
             if (nChannel == -1) {
-                iSndCloseStream(vp - gSnd.voice, true);
+                iSndCloseStream(vp - gSnd.voice);
                 goto failed;
             }
             vp->ps.nChannel = nChannel;
@@ -525,7 +525,7 @@ bool iSndPlay(xSndVoiceInfo* vp)
                     }
                 }
                 if (nIndex == MAX_TEMP_STREAMS) {
-                    iSndCloseStream(pVoice - gSnd.voice, true);
+                    iSndCloseStream(pVoice - gSnd.voice);
                     goto failed;
                 }
             } else {
@@ -567,10 +567,10 @@ bool iSndPlay(xSndVoiceInfo* vp)
             iprintf("stolen voice detected %s(%d)\n", xSTAssetName(gSnd.voice[nRawChanZero].assetID), nRawChanZero);
 
             if (!gSnd.voice[nRawChanZero].pSndFileInfo) {
-                iSndCloseStream(nRawChanZero, true);
+                iSndCloseStream(nRawChanZero);
             }
             else if (gSnd.voice[nRawChanZero].pSndFileInfo->isStreamed()) {
-                iSndCloseStream(nRawChanZero, true);
+                iSndCloseStream(nRawChanZero);
             }
             else if (gSnd.voice[nRawChanZero].pSndFileInfo->isLooping()) {
                 S32 savePriority = vp->priority;
@@ -768,7 +768,7 @@ void iSndUpdate()
 
             if (nOpenState < 0) {
                 if (nOpenState != -1)
-                    iSndCloseStream(pTempStreams[i] - gSnd.voice, true);
+                    iSndCloseStream(pTempStreams[i] - gSnd.voice);
                 if (pTempStreams[i]) {
                     pTempStreams[i]->flags = 0;
                     pTempStreams[i] = NULL;
@@ -820,7 +820,7 @@ void iSndUpdate()
 
         if (!playing && !paused) {
             if ((gSnd.voice[i].flags & xSnd_CUTSCENE) || gSnd.voice[i].pSndFileInfo->isStreamed()) {
-                iSndCloseStream(i, true);
+                iSndCloseStream(i);
             }
             else if (islooped) {
                 if (gSnd.voice[i].pSndFileInfo->isStreamed()) {
@@ -967,7 +967,7 @@ void iSndSuspend()
     for (S16 i = 0; i < xSndCat_LAST_CATEGORY + 1; i++) {
         sOldPauseState[i] = xSndMgrIsPaused(i);
     }
-    xSndMgrPauseSounds(xSndCat_ALL, true, true);
+    xSndMgrPauseSounds(xSndCat_ALL, true);
     xSndMgrUpdate(0.0f);
 }
 
@@ -975,7 +975,7 @@ void iSndResume()
 {
     for (S16 i = 0; i < xSndCat_LAST_CATEGORY + 1; i++) {
         if (!sOldPauseState[i]) {
-            xSndMgrPauseSounds(i, false, true);
+            xSndMgrPauseSounds(i, false);
         }
     }
 }

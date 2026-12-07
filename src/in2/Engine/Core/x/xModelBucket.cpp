@@ -161,7 +161,7 @@ void xModelBucket_PreCountAlloc(S32 maxAlphaModels)
     sBucketDummyWorld = RpWorldCreate(&bbox);
     iAsyncUnlockRW();
 
-    sBucketDummyCamera = iCameraCreate(0, 0, FALSE);
+    sBucketDummyCamera = iCameraCreate(0, 0);
 
     iAsyncLockRW();
     RpWorldAddCamera(sBucketDummyWorld, sBucketDummyCamera);
@@ -568,7 +568,7 @@ void xModelBucket_RenderOpaque(S32 maxLayer)
             xModelBucket_SetBlendAndZModes(flags);
 
             if (flags & eBRIGHT) {
-                xFXHighDynamicRangeBrighten(true, false);
+                xFXHighDynamicRangeBrighten(true);
             }
             if (flags & eZBIAS) {
                 xRenderStateSetZBias(1.0f);
@@ -587,7 +587,7 @@ void xModelBucket_RenderOpaque(S32 maxLayer)
             xModelBucket_ResetBlendAndZModes(flags);
 
             if (flags & eBRIGHT) {
-                xFXHighDynamicRangeBrighten(false, false);
+                xFXHighDynamicRangeBrighten(false);
             }
             if (flags & eZBIAS) {
                 xRenderStateResetZBias();
@@ -716,7 +716,7 @@ static void xModelBucket_RenderAlphaLayerInternal(S32 maxLayer)
             }
 
             if (xorPipeFlags & eBRIGHT) {
-                xFXHighDynamicRangeBrighten((curPipeFlags & eBRIGHT) != 0, false);
+                xFXHighDynamicRangeBrighten((curPipeFlags & eBRIGHT) != 0);
             }
 
             lastPipeFlags = curPipeFlags;
@@ -750,9 +750,9 @@ static void xModelBucket_RenderAlphaLayerInternal(S32 maxLayer)
             xModelRenderSingle(minst);
         }
         else if ((curPipeFlags & eZBUFFER_MASK) == ePIPEZBUFFER_ZFIRST) {
-            iDrawSetFBMSK(0xFFFFFFFF, 0x00FFFFFF, true);
+            iDrawSetFBMSK(0xFFFFFFFF, 0x00FFFFFF);
             xModelRenderSingle(minst);
-            iDrawSetFBMSK(0, 0x00FFFFFF, true);
+            iDrawSetFBMSK(0, 0x00FFFFFF);
             xModelRenderSingle(minst);
         } else {
             xModelRenderSingle(minst);
@@ -793,7 +793,7 @@ static void xModelBucket_RenderAlphaLayerInternal(S32 maxLayer)
         }
 
         if (lastPipeFlags & eBRIGHT) {
-            xFXHighDynamicRangeBrighten(false, false);
+            xFXHighDynamicRangeBrighten(false);
         }
     }
 

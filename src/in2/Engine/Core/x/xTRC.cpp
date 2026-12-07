@@ -439,8 +439,8 @@ void xTRCInit()
 
 void xTRCInitMessages()
 {
-    k_CONTROLLER_MISSING_MESSAGE = xTextFindString("TRC_CONTROLLER_MISSING", NULL);
-    k_CONTROLLER_INVALID_MESSAGE = xTextFindString("TRC_CONTROLLER_INVALID", NULL);
+    k_CONTROLLER_MISSING_MESSAGE = xTextFindString("TRC_CONTROLLER_MISSING");
+    k_CONTROLLER_INVALID_MESSAGE = xTextFindString("TRC_CONTROLLER_INVALID");
 }
 
 // UNUSED: needed to match (code from Rat GC, TSSM GC)
@@ -465,14 +465,14 @@ static void render_message(const char* s)
     tb.set_text(s);
     tb.bounds = screen_bounds;
     tb.bounds.contract(0.1f);
-    tb.bounds.h = tb.yextent(true);
+    tb.bounds.h = tb.yextent();
     tb.bounds.y = 0.5f - 0.5f * tb.bounds.h;
     xColor c = { 0x00, 0x00, 0x00, 0xC8 };
     U32 mask = iDrawGetFBMSK();
-    iDrawSetFBMSK(0, 0xFFFFFFFF, true);
+    iDrawSetFBMSK(0);
     render_fill_rect(tb.font.clip, c);
-    iDrawSetFBMSK(mask, 0xFFFFFFFF, true);
-    tb.render(true);
+    iDrawSetFBMSK(mask);
+    tb.render();
 }
 
 static char composed_message_text[256];
@@ -634,9 +634,9 @@ void RenderText(const char* text, bool enabled)
     tb.set_text(enabled ? text : "");
     tb.bounds = screen_bounds;
     tb.bounds.contract(0.1f);
-    tb.bounds.h = tb.yextent(true);
+    tb.bounds.h = tb.yextent();
     tb.bounds.y = 0.5f - 0.5f * tb.bounds.h;
-    tb.render(true);
+    tb.render();
     xColor c2 = { 0x00, 0x00, 0x00, 0x96 };
     if (!enabled)
         render_fill_rect(tb.font.clip, c2);

@@ -118,7 +118,7 @@ void xLightInit(xBase* b, xLightAsset* tasset)
     light->lightEffect = NULL;
     light->lightCard = NULL;
     if (light->tasset->lightCardID) {
-        RpAtomic* imodel = (RpAtomic*)xSTFindAsset(light->tasset->lightCardID, NULL);
+        RpAtomic* imodel = (RpAtomic*)xSTFindAsset(light->tasset->lightCardID);
         if (imodel) {
             light->lightCard = xModelInstanceAlloc(imodel, light, 0);
             light->lightCard->modelID = light->tasset->lightCardID;
@@ -128,7 +128,7 @@ void xLightInit(xBase* b, xLightAsset* tasset)
 
 void xLightInitTempLights()
 {
-    RpAtomic* lightCardModel = (RpAtomic*)xSTFindAsset(HASH_light_card_b_tl, NULL);
+    RpAtomic* lightCardModel = (RpAtomic*)xSTFindAsset(HASH_light_card_b_tl);
     for (S32 i = 0; i < k_MAX_TEMP_LIGHTS; i++) {
         xBaseInit(&sTempLights[i], &sTempLightAssets[i]);
 

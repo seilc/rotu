@@ -31,7 +31,7 @@ void zZipLineSetup(zZipLine* zipline, zScene*)
     }
 
     U32 id = zipline->asset->startSplineID;
-    zipline->asset->spline = (xNurbs*)xSTFindAsset(id, NULL);
+    zipline->asset->spline = (xNurbs*)xSTFindAsset(id);
 }
 
 void zZipLineEventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32)

@@ -494,7 +494,7 @@ void render_one_model(xModelInstance& m, F32 alpha, const basic_rect<F32>& r, co
     xModelRender2D(m, r, from, to);
 
     if (m.LightKit) {
-        xLightKit_Enable(NULL, xglobals->currWorld, NULL, 0.0f);
+        xLightKit_Enable(NULL, xglobals->currWorld);
     }
 
     xModelSetMaterialAlpha(&m, 255);

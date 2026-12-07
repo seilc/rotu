@@ -233,11 +233,11 @@ FreezableObjectEffect::FreezableObjectEffect()
 
 void FreezableObjectEffect::Init(U32 sphereEmitterID)
 {
-    mDefaultSphericalEmitterAsset = (sphericalEmitterAsset*)xSTFindAsset(sphereEmitterID, NULL);
+    mDefaultSphericalEmitterAsset = (sphericalEmitterAsset*)xSTFindAsset(sphereEmitterID);
     if (!mDefaultSphericalEmitterAsset) {
         return;
     }
-    pEffectAsset = (effectAsset*)xSTFindAsset(mDefaultSphericalEmitterAsset->effectID, NULL);
+    pEffectAsset = (effectAsset*)xSTFindAsset(mDefaultSphericalEmitterAsset->effectID);
     if (!pEffectAsset) {
         return;
     }

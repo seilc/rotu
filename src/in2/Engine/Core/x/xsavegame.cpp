@@ -163,7 +163,7 @@ S32 xSGTgtIsFormat(st_XSAVEGAME_DATA* xsgdata, S32 tidx, S32* badEncode)
     S32 result = FALSE;
     S32 rc = TRUE;
 
-    rc = iSGTgtState(xsgdata->isgsess, tidx, NULL);
+    rc = iSGTgtState(xsgdata->isgsess, tidx);
 
     if (rc & 0x4000000) {
         if (badEncode)
@@ -978,14 +978,14 @@ S32 xSG_smem_blkopen(st_XSAVEGAME_DATA* xsgdata)
     S32 savetag = XSG_SAVETAG;
     S32 savever = XSG_SAVE_VERSION;
 
-    xSGWriteData(xsgdata, NULL, &savetag, 1);
-    xSGWriteData(xsgdata, NULL, &savever, 1);
+    xSGWriteData(xsgdata, NULL, &savetag);
+    xSGWriteData(xsgdata, NULL, &savever);
 
     xsgdata->buf_sizespot = xsgdata->buf_curpos;
-    xSGWriteData(xsgdata, NULL, &ival, 1);
+    xSGWriteData(xsgdata, NULL, &ival);
 
     xsgdata->buf_cksmspot = xsgdata->buf_curpos;
-    xSGWriteData(xsgdata, NULL, &ival, 1);
+    xSGWriteData(xsgdata, NULL, &ival);
 
     return result;
 }
@@ -1000,12 +1000,12 @@ S32 xSG_smem_blkclose(st_XSAVEGAME_DATA* xsgdata)
 
     last_bufpos = xsgdata->buf_curpos;
     xsgdata->buf_curpos = xsgdata->buf_sizespot;
-    xSGWriteData(xsgdata, NULL, &xsgdata->totamt, 1);
+    xSGWriteData(xsgdata, NULL, &xsgdata->totamt);
     xsgdata->buf_curpos = last_bufpos;
 
     last_bufpos = xsgdata->buf_curpos;
     xsgdata->buf_curpos = xsgdata->buf_cksmspot;
-    xSGWriteData(xsgdata, NULL, &xsgdata->chksum, 1);
+    xSGWriteData(xsgdata, NULL, &xsgdata->chksum);
     xsgdata->buf_curpos = last_bufpos;
 
     xsgdata->upd_tally = TRUE;
@@ -1022,13 +1022,13 @@ S32 xSG_smem_cltopen(st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_CLIENT* clt)
     XSG_PRINT(xUtil_idtag2string(clt->idtag, 0));
 
     ival = clt->idtag;
-    xSGWriteData(xsgdata, NULL, &ival, 1);
+    xSGWriteData(xsgdata, NULL, &ival);
 
     clt->buf_maxpos = xsgdata->buf_curpos;
-    xSGWriteData(xsgdata, NULL, &dummy, 1);
+    xSGWriteData(xsgdata, NULL, &dummy);
 
     clt->buf_sizepos = xsgdata->buf_curpos;
-    xSGWriteData(xsgdata, NULL, &dummy, 1);
+    xSGWriteData(xsgdata, NULL, &dummy);
 
     XSG_PRINT(xUtil_idtag2string(clt->idtag, 0));
 
@@ -1052,11 +1052,11 @@ S32 xSG_smem_cltclose(st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_CLIENT* clt)
     last_bufpos = xsgdata->buf_curpos;
 
     xsgdata->buf_curpos = clt->buf_maxpos;
-    xSGWriteData(xsgdata, NULL, &clt->maxamt, 1);
+    xSGWriteData(xsgdata, NULL, &clt->maxamt);
     xsgdata->buf_curpos = last_bufpos;
 
     xsgdata->buf_curpos = clt->buf_sizepos;
-    xSGWriteData(xsgdata, NULL, &clt->realamt, 1);
+    xSGWriteData(xsgdata, NULL, &clt->realamt);
     xsgdata->buf_curpos = last_bufpos;
 
     xsgdata->upd_tally = TRUE;
@@ -1146,22 +1146,22 @@ S32 xSG_ld_readhead(st_XSAVEGAME_DATA* xsgdata)
     xsgdata->walkpos = xsgdata->loadbuf;
     xsgdata->walkremain = xsgdata->loadsize;
 
-    xSGReadData(xsgdata, NULL, &ival, 1);
+    xSGReadData(xsgdata, NULL, &ival);
     if (ival != XSG_SAVETAG) {
         result = FALSE;
         damagedSave = true;
     }
 
-    xSGReadData(xsgdata, NULL, &ival, 1);
+    xSGReadData(xsgdata, NULL, &ival);
     if (ival != XSG_SAVE_VERSION) {
         result = FALSE;
         damagedSave = true;
     }
 
-    xSGReadData(xsgdata, NULL, &ival, 1);
+    xSGReadData(xsgdata, NULL, &ival);
     xsgdata->readsize = ival;
 
-    xSGReadData(xsgdata, NULL, &ival, 1);
+    xSGReadData(xsgdata, NULL, &ival);
     xsgdata->file_chksum = ival;
 
     if (damagedSave) {
@@ -1207,10 +1207,10 @@ S32 xSG_ld_findcltblk(st_XSAVEGAME_DATA* xsgdata)
     xsgdata->walkpos = xsgdata->loadbuf;
     xsgdata->walkremain = xsgdata->loadsize;
 
-    xSGReadData(xsgdata, NULL, &ival, 1);
-    xSGReadData(xsgdata, NULL, &ival, 1);
-    xSGReadData(xsgdata, NULL, &ival, 1);
-    xSGReadData(xsgdata, NULL, &ival, 1);
+    xSGReadData(xsgdata, NULL, &ival);
+    xSGReadData(xsgdata, NULL, &ival);
+    xSGReadData(xsgdata, NULL, &ival);
+    xSGReadData(xsgdata, NULL, &ival);
 
     while (xsgdata->walkremain > 0) {
         tag = 0;
@@ -1218,9 +1218,9 @@ S32 xSG_ld_findcltblk(st_XSAVEGAME_DATA* xsgdata)
         actamt = 0;
         found = FALSE;
 
-        xSGReadData(xsgdata, NULL, &tag, 1);
-        xSGReadData(xsgdata, NULL, &maxamt, 1);
-        xSGReadData(xsgdata, NULL, &actamt, 1);
+        xSGReadData(xsgdata, NULL, &tag);
+        xSGReadData(xsgdata, NULL, &maxamt);
+        xSGReadData(xsgdata, NULL, &actamt);
 
         XSG_PRINT(xUtil_idtag2string(tag, 0));
 

@@ -64,7 +64,7 @@ void zFrostEffect::_Init()
     mDecalEmitContext.uv[0].assign(0.0f, 0.0f);
     mDecalEmitContext.uv[1].assign(1.0f, 1.0f);
     mDecalEmitContext.curve = &mDecalResponseCurve;
-    mDecalEmitContext.texture = (RwTexture*)xSTFindAsset(HASH_frost_decal, NULL);
+    mDecalEmitContext.texture = (RwTexture*)xSTFindAsset(HASH_frost_decal);
     mDecalEmitContext.emitAtomicCB = zFrostIcicle::DecalCreateAtomicCB;
     mDecalEmitContext.emitVertListCB = zFrostIcicle::DecalCreateVertListCB;
     mDecalEmitContext.destAtomicCB = NULL;
@@ -162,7 +162,7 @@ namespace
 
 void zFrostIcicle::Init()
 {
-    RpAtomic* imodel = (RpAtomic*)xSTFindAsset(HASH_iced_foe_iceblooms, NULL);
+    RpAtomic* imodel = (RpAtomic*)xSTFindAsset(HASH_iced_foe_iceblooms);
 
     for (S32 i = 0; i < MAX_ICICLES; i++) {
         icicleList[i].model = imodel ? xModelInstanceAlloc(imodel, NULL, 0) : NULL;

@@ -184,7 +184,7 @@ xCamPathBias::xCamPathBias(zEntTrigger* triggerEnt)
 
 void xCamPathBias::ResetCurve()
 {
-    mCurve = (const xNurbs*)xSTFindAsset(mTrigger->Asset().camTransition.curveID, NULL);
+    mCurve = (const xNurbs*)xSTFindAsset(mTrigger->Asset().camTransition.curveID);
 
     if (!mCurve) {
         return;
