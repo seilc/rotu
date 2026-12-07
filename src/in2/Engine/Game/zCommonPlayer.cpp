@@ -812,7 +812,7 @@ void zCommonPlayer::DefaultUpdate(F32 dt, bool defeated)
 
     dust_time -= dt;
     if (dust_time > 0.0f) {
-        zFX::light_dust::emit(frame->mat.pos, frame->mat.up, dust_emit_remaining, g_O3, dt, &dust_config, 1.0f, 1.0f);
+        zFX::light_dust::emit(frame->mat.pos, frame->mat.up, dust_emit_remaining, g_O3, dt, &dust_config);
     }
 
     smoke_emit_timer -= dt;
@@ -3405,7 +3405,7 @@ void zCommonPlayer::StepFX::Update_StepFXDust(F32 dt, const xVec3& unprojAnklePo
     if (dust_time > 0.0f) {
         xVec3 anklePos;
         floor_plane.Project(anklePos, unprojAnklePos);
-        zFX::light_dust::emit(anklePos, player->GetFloorNormal(), dust_emit_remaining, g_O3, dt, &sFootstepDustConfig, 1.0f, 1.0f);
+        zFX::light_dust::emit(anklePos, player->GetFloorNormal(), dust_emit_remaining, g_O3, dt, &sFootstepDustConfig);
     }
 }
 

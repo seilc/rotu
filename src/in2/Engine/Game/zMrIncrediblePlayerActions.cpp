@@ -949,7 +949,7 @@ void zMrIPlayerCarry::UpdateGrabObject(F32 dt)
 
     grab_dust_time -= dt;
     if (grab_dust_time > 0.0f && grab_dust_time < 0.3f) {
-        zFX::light_dust::emit(xEntGetFrame(carry.grabbed)->pos, g_Y3, grab_emit_remaining, g_O3, dt, &grab_dust_config, 1.0f, 1.0f);
+        zFX::light_dust::emit(xEntGetFrame(carry.grabbed)->pos, g_Y3, grab_emit_remaining, g_O3, dt, &grab_dust_config);
     }
 
     char tmpStateName[256];
