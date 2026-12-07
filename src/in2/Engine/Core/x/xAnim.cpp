@@ -24,7 +24,7 @@ enum
 
 #define xANIMALLOC(size) (gxAnimUseGrowAlloc ? xMEMGROWALLOC((size)) : xMEMALLOC((size), 0))
 
-#define xAnimFileRawDuration(afile) (((afile)->FileFlags & 0x8000) ? xMorphSeqDuration((xMorphSeqFile*)(afile)->RawData[0]) : iAnimDuration((afile)->RawData[0]))
+#define xAnimFileRawDuration(afile) (((afile)->FileFlags & AnimFile_Morph) ? xMorphSeqDuration((xMorphSeqFile*)(afile)->RawData[0]) : iAnimDuration((afile)->RawData[0]))
 
 static bool _xSingleCompare(char ch, char pattern)
 {
@@ -264,7 +264,7 @@ xAnimTransition* xAnimTempTransitionAlloc(const xAnimTransition* source)
     else
         memset(tran, 0, sizeof(xAnimTransition));
     tran->Next = NULL;
-    tran->Flags |= 0x2;
+    tran->Flags |= AnimTransition_Temp;
 
     return tran;
 }
@@ -381,7 +381,7 @@ static inline void SetTransition(xAnimTransition*& dest, xAnimTransition* tran)
         return;
     }
 
-    if (dest && (dest->Flags & 0x2))
+    if (dest && (dest->Flags & AnimTransition_Temp))
         xMemPoolFree(&sxAnimTempTranPool, dest);
     dest = tran;
 }
@@ -403,8 +403,8 @@ static inline void SetState(xAnimState*& dest, xAnimState* state)
 
 static void TransitionTimeInit(xAnimSingle* single, xAnimTransition* tran)
 {
-    switch (tran->Flags & 0xE0) {
-    case 0x20:
+    switch (tran->Flags & AnimTransition_TimeMask) {
+    case AnimTransition_TimeKeep:
     {
         xAnimFile* src = single->State->Data;
         xAnimFile* dest = tran->Dest->Data;
@@ -413,7 +413,7 @@ static void TransitionTimeInit(xAnimSingle* single, xAnimTransition* tran)
         }
         break;
     }
-    case 0x40:
+    case AnimTransition_TimeScale:
     {
         xAnimFile* src = single->State->Data;
         xAnimFile* dest = tran->Dest->Data;
@@ -423,7 +423,7 @@ static void TransitionTimeInit(xAnimSingle* single, xAnimTransition* tran)
         }
         break;
     }
-    case 0x80:
+    case AnimTransition_TimeReverse:
     {
         xAnimFile* src = single->State->Data;
         xAnimFile* dest = tran->Dest->Data;
@@ -573,11 +573,11 @@ xAnimFile* xAnimFileNewBilinear(void** rawData, const char* name, U32 hashed_nam
     xAnimFile* afile = (xAnimFile*)xANIMALLOC(numX * numY * sizeof(void*) + sizeof(xAnimFile));
 
     if (numX > 1 || numY > 1) {
-        flags |= 0x4000;
+        flags |= AnimFile_Bilinear;
     }
 
     if (*(U32*)rawData[0] == 'QSPM') {
-        flags |= 0x8000;
+        flags |= AnimFile_Morph;
     }
 
     if (linkedList) {
@@ -598,7 +598,7 @@ xAnimFile* xAnimFileNewBilinear(void** rawData, const char* name, U32 hashed_nam
         2.0f * xAnimFileRawDuration(afile) :
         xAnimFileRawDuration(afile);
     afile->TimeOffset = 0.0f;
-    afile->BoneCount = (flags & 0x8000) ? 0 : iAnimBoneCount(rawData[0]);
+    afile->BoneCount = (flags & AnimFile_Morph) ? 0 : iAnimBoneCount(rawData[0]);
     afile->NumAnims[0] = numX;
     afile->NumAnims[1] = numY;
     afile->PhysicsData = NULL;
@@ -635,7 +635,7 @@ void xAnimFileEval(xAnimFile* data, F32 time, F32* bilinear, U32 flags, xVec3* t
     time = CLAMP(time, 0.0f, data->Duration);
     F32 evalTime = xAnimFileRawTime(data, time);
 
-    if (data->FileFlags & 0x8000) {
+    if (data->FileFlags & AnimFile_Morph) {
         return;
     }
 
@@ -645,7 +645,7 @@ void xAnimFileEval(xAnimFile* data, F32 time, F32* bilinear, U32 flags, xVec3* t
         return;
     }
 
-    if (bilinear && (fileflags & 0x4000)) {
+    if (bilinear && (fileflags & AnimFile_Bilinear)) {
         F32 bilerp[2], lerp, tmpf;
         U32 biindex[2], biplus[2];
         for (i = 0; i < 2; i++) {
@@ -989,7 +989,7 @@ xAnimState* xAnimTableAddFileID(xAnimTable* table, xAnimFile* file, U32 stateID,
             state->Data = file;
         }
 
-        if (file->FileFlags & 0x8000) {
+        if (file->FileFlags & AnimFile_Morph) {
             table->MorphIndex |= 1 << (state->Flags & AnimState_IndexMask);
         } else {
             table->AnimIndex |= 1 << (state->Flags & AnimState_IndexMask);
@@ -1059,22 +1059,22 @@ static void EffectSingleStart(xAnimSingle* single)
 
     while (effect && effect->StartTime < time) {
         U32 flags = effect->Flags;
-        if (flags & 0x1) {
-            if (flags & 0x4) {
+        if (flags & AnimEffect_Enabled) {
+            if (flags & AnimEffect_StartMid) {
                 tempActive.Effect = effect;
-                tempActive.Handle = effect->Callback(1, &tempActive, single, single->Play->Object);
-                if (effect->Flags & 0x2) {
+                tempActive.Handle = effect->Callback(AnimEffectCB_Start, &tempActive, single, single->Play->Object);
+                if (effect->Flags & AnimEffect_Duration) {
                     if (effect->EndTime <= time) {
-                        effect->Callback(3, &tempActive, single, single->Play->Object);
+                        effect->Callback(AnimEffectCB_End, &tempActive, single, single->Play->Object);
                     } else {
                         EffectActiveInsert(single, &tempActive);
                     }
-                } else if (effect->Flags & 0x20) {
+                } else if (effect->Flags & AnimEffect_Persistent) {
                     EffectActiveInsert(single, &tempActive);
                 }
-            } else if ((flags & 0x2) && !(flags & 0x10) && effect->EndTime > time) {
+            } else if ((flags & AnimEffect_Duration) && !(flags & AnimEffect_NoLateStart) && effect->EndTime > time) {
                 tempActive.Effect = effect;
-                tempActive.Handle = effect->Callback(1, &tempActive, single, single->Play->Object);
+                tempActive.Handle = effect->Callback(AnimEffectCB_Start, &tempActive, single, single->Play->Object);
                 EffectActiveInsert(single, &tempActive);
             }
         }
@@ -1092,22 +1092,22 @@ void EffectSingleStart_ForceEffect(xAnimSingle* single, xAnimEffect* force_effec
 
     while (effect && effect->StartTime < time) {
         U32 flags = effect->Flags;
-        if (flags & 0x1) {
-            if (flags & 0x4) {
+        if (flags & AnimEffect_Enabled) {
+            if (flags & AnimEffect_StartMid) {
                 tempActive.Effect = effect;
-                tempActive.Handle = effect->Callback(1, &tempActive, single, single->Play->Object);
-                if (effect->Flags & 0x2) {
+                tempActive.Handle = effect->Callback(AnimEffectCB_Start, &tempActive, single, single->Play->Object);
+                if (effect->Flags & AnimEffect_Duration) {
                     if (effect->EndTime <= time) {
-                        effect->Callback(3, &tempActive, single, single->Play->Object);
+                        effect->Callback(AnimEffectCB_End, &tempActive, single, single->Play->Object);
                     } else {
                         EffectActiveInsert(single, &tempActive);
                     }
-                } else if (effect->Flags & 0x20) {
+                } else if (effect->Flags & AnimEffect_Persistent) {
                     EffectActiveInsert(single, &tempActive);
                 }
-            } else if ((flags & 0x2) && !(flags & 0x10) && effect->EndTime > time) {
+            } else if ((flags & AnimEffect_Duration) && !(flags & AnimEffect_NoLateStart) && effect->EndTime > time) {
                 tempActive.Effect = effect;
-                tempActive.Handle = effect->Callback(1, &tempActive, single, single->Play->Object);
+                tempActive.Handle = effect->Callback(AnimEffectCB_Start, &tempActive, single, single->Play->Object);
                 EffectActiveInsert(single, &tempActive);
             }
         }
@@ -1124,11 +1124,11 @@ static void EffectSingleDuration(xAnimSingle* single)
     U32 index = 0, count = single->ActiveCount;
 
     while (index < count && alist->Effect) {
-        if (!(alist->Effect->Flags & 0x20) && alist->Effect->EndTime <= time) {
-            alist->Effect->Callback(3, alist, single, single->Play->Object);
+        if (!(alist->Effect->Flags & AnimEffect_Persistent) && alist->Effect->EndTime <= time) {
+            alist->Effect->Callback(AnimEffectCB_End, alist, single, single->Play->Object);
             EffectActiveRemove(alist, index, count);
         } else {
-            alist->Effect->Callback(2, alist, single, single->Play->Object);
+            alist->Effect->Callback(AnimEffectCB_Update, alist, single, single->Play->Object);
             alist++;
             index++;
         }
@@ -1143,17 +1143,17 @@ static void EffectSingleRun(xAnimSingle* single)
 
     while (effect && effect->StartTime <= time) {
         U32 flags = effect->Flags;
-        if (flags & 0x1) {
-            if (!(flags & 0x20) || !EffectPlaying(single, effect)) {
+        if (flags & AnimEffect_Enabled) {
+            if (!(flags & AnimEffect_Persistent) || !EffectPlaying(single, effect)) {
                 tempActive.Effect = effect;
-                tempActive.Handle = effect->Callback(1, &tempActive, single, single->Play->Object);
-                if (flags & 0x2) {
+                tempActive.Handle = effect->Callback(AnimEffectCB_Start, &tempActive, single, single->Play->Object);
+                if (flags & AnimEffect_Duration) {
                     if (effect->EndTime <= time) {
-                        effect->Callback(3, &tempActive, single, single->Play->Object);
+                        effect->Callback(AnimEffectCB_End, &tempActive, single, single->Play->Object);
                     } else {
                         EffectActiveInsert(single, &tempActive);
                     }
-                } else if (flags & 0x20) {
+                } else if (flags & AnimEffect_Persistent) {
                     EffectActiveInsert(single, &tempActive);
                 }
             }
@@ -1171,8 +1171,8 @@ static void EffectSingleLoop(xAnimSingle* single)
     U32 index = 0, count = single->ActiveCount;
 
     while (index < count && alist->Effect) {
-        if (!(alist->Effect->Flags & 0x20)) {
-            alist->Effect->Callback(3, alist, single, single->Play->Object);
+        if (!(alist->Effect->Flags & AnimEffect_Persistent)) {
+            alist->Effect->Callback(AnimEffectCB_End, alist, single, single->Play->Object);
             EffectActiveRemove(alist, index, count);
         } else {
             alist++;
@@ -1194,19 +1194,19 @@ static void EffectSingleStop(xAnimSingle* single)
     }
 
     for (U32 i = 0; i < single->ActiveCount && single->ActiveList[i].Effect; i++) {
-        if (single->ActiveList[i].Effect->Flags & 0x22)
-            single->ActiveList[i].Effect->Callback(3, &single->ActiveList[i], single, single->Play->Object);
+        if (single->ActiveList[i].Effect->Flags & (AnimEffect_Duration | AnimEffect_Persistent))
+            single->ActiveList[i].Effect->Callback(AnimEffectCB_End, &single->ActiveList[i], single, single->Play->Object);
     }
     single->ActiveList->Effect = NULL;
 
     xAnimEffect* effect = single->Effect;
     xAnimActiveEffect tempActive;
     while (effect) {
-        if ((effect->Flags & 0x9) == 0x9) {
+        if ((effect->Flags & (AnimEffect_Enabled | AnimEffect_OnStop)) == (AnimEffect_Enabled | AnimEffect_OnStop)) {
             tempActive.Effect = effect;
-            tempActive.Handle = effect->Callback(1, &tempActive, single, single->Play->Object);
-            if (effect->Flags & 0x2) {
-                effect->Callback(3, &tempActive, single, single->Play->Object);
+            tempActive.Handle = effect->Callback(AnimEffectCB_Start, &tempActive, single, single->Play->Object);
+            if (effect->Flags & AnimEffect_Duration) {
+                effect->Callback(AnimEffectCB_End, &tempActive, single, single->Play->Object);
             }
         }
         effect = effect->Next;
@@ -1281,7 +1281,7 @@ static void LoopUpdate(xAnimSingle* single)
             }
 
             single->YawDisp += yaw;
-            single->SingleFlags |= 0x4;
+            single->SingleFlags |= AnimSingle_PhysDisp;
         }
 
         single->Time = remainDelta;
@@ -1322,7 +1322,7 @@ static void SingleUpdate(xAnimSingle* single, F32 timeDelta)
 
     xVec3Init(&single->PhysDisp, 0.0f, 0.0f, 0.0f);
     single->YawDisp = 0.0f;
-    single->SingleFlags &= ~0x4;
+    single->SingleFlags &= ~AnimSingle_PhysDisp;
 
     if (single->State == NULL) {
         return;
@@ -1380,7 +1380,7 @@ static void SingleUpdate(xAnimSingle* single, F32 timeDelta)
             F32 timeCmp = single->State->Default->T->SrcTime;
             if (timeCmp == 0.0f || timeCmp > duration) timeCmp = duration;
 
-            if (singleTime >= timeCmp && (!(single->State->Default->T->Flags & 0x4) || bl == NULL)) {
+            if (singleTime >= timeCmp && (!(single->State->Default->T->Flags & AnimTransition_WaitBlend) || bl == NULL)) {
                 xAnimTransitionList* curr = single->State->Default;
                 while (curr && curr->T->Conditional && !curr->T->Conditional(curr->T, single, object))
                     curr = curr->Next;
@@ -1422,7 +1422,7 @@ static void SingleUpdate(xAnimSingle* single, F32 timeDelta)
         if (!firstStep) {
             if (foundBlendstop) {
                 single->BlendFactor = 0.0f;
-                if (single->Tran->Flags & 0x8) {
+                if (single->Tran->Flags & AnimTransition_HoldSpeed) {
                     single->CurrentSpeed = single->State->Speed;
                 }
 
@@ -1486,7 +1486,7 @@ static void SingleUpdate(xAnimSingle* single, F32 timeDelta)
                     }
 
                     single->YawDisp += yaw;
-                    single->SingleFlags |= 0x4;
+                    single->SingleFlags |= AnimSingle_PhysDisp;
                 }
 
                 TransitionTimeInit(single, foundTransition);
@@ -1499,7 +1499,7 @@ static void SingleUpdate(xAnimSingle* single, F32 timeDelta)
                 single->BilinearLerp[1] = 0.0f;
                 SetTransition(single->Sync, NULL);
 
-                if (transferredState && (foundTransition->Flags & 0x8)) {
+                if (transferredState && (foundTransition->Flags & AnimTransition_HoldSpeed)) {
                     single->CurrentSpeed = 0.0f;
                 }
 
@@ -1572,7 +1572,7 @@ static void SingleUpdate(xAnimSingle* single, F32 timeDelta)
         }
 
         single->YawDisp += yaw;
-        single->SingleFlags |= 0x4;
+        single->SingleFlags |= AnimSingle_PhysDisp;
     }
 }
 
@@ -1611,7 +1611,7 @@ void xAnimPlaySetup(xAnimPlay* play, void* object, xAnimTable* table, xModelInst
     }
 
     for (S32 i = 0; i < play->NumSingle; i++) {
-        play->Single[i].SingleFlags = ((1 << i) & table->MorphIndex) ? 0x8000 : 0x1;
+        play->Single[i].SingleFlags = ((1 << i) & table->MorphIndex) ? AnimSingle_Morph : AnimSingle_Blend;
         play->Single[i].State = NULL;
         play->Single[i].Tran = NULL;
         if (play->Single[i].Blend)
@@ -1661,7 +1661,7 @@ void xAnimPlayStartTransition(xAnimPlay* play, xAnimTransition* transition)
     xAnimSingle* single = &play->Single[index];
     xAnimSingle* bl = single->Blend;
 
-    if (transition->SrcTime != 0.0f || ((transition->Flags & 0x4) && bl && bl->State)) {
+    if (transition->SrcTime != 0.0f || ((transition->Flags & AnimTransition_WaitBlend) && bl && bl->State)) {
         SetTransition(single->Sync, transition);
         return;
     }
@@ -1708,7 +1708,7 @@ void xAnimPlayStartTransition(xAnimPlay* play, xAnimTransition* transition)
     single->BilinearLerp[1] = 0.0f;
     SetTransition(single->Sync, NULL);
 
-    if (transferredState && (transition->Flags & 0x8)) {
+    if (transferredState && (transition->Flags & AnimTransition_HoldSpeed)) {
         single->CurrentSpeed = 0.0f;
     }
 
@@ -1755,7 +1755,7 @@ void xAnimPlayEval(xAnimPlay* play)
 
         for (i = 1; i < play->NumSingle; i++) {
             xAnimSingle* si = &play->Single[i];
-            if (si->State && !(si->SingleFlags & 0x8000)) {
+            if (si->State && !(si->SingleFlags & AnimSingle_Morph)) {
                 F32 blendF = 1.0f, blendR = 1.0f;
                 U16* blendO = NULL;
                 SingleEval(si, tranblend, quatblend);
@@ -1772,7 +1772,7 @@ void xAnimPlayEval(xAnimPlay* play)
                     }
                 }
 
-                if ((si->SingleFlags & 0x3) == 0x2) {
+                if ((si->SingleFlags & AnimSingle_BlendMask) == AnimSingle_Additive) {
                     iAnimBlend(blendF, blendR, blendO, si->State->BoneBlend, play->BoneCount - 1, tranblend + 1, quatblend + 1, NULL, NULL, tranblend + 1, quatblend + 1);
 
                     for (bone = 1; bone < play->BoneCount; bone++) {
@@ -1910,7 +1910,7 @@ void xAnimPoolFree(xAnimPlay* play)
         }
     }
 
-    if (play->Single->Tran && (play->Single->Tran->Flags & 0x2)) {
+    if (play->Single->Tran && (play->Single->Tran->Flags & AnimTransition_Temp)) {
         SetTransition(play->Single->Tran, NULL);
     }
 
