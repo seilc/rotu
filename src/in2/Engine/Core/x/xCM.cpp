@@ -183,7 +183,7 @@ static void xCMprep(xCreditsData* data)
 
         dp = (char*)hp;
     }
-    
+
     U32 newState = ((hdr->state & 0x1) == 0) ? 1 : 0;
     hdr->state &= ~0x1;
     hdr->state |= newState;
@@ -323,7 +323,7 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                             0.0f,
                             color),
                         bounds);
-                    
+
                     tb.font.shadowColor.a = color.a;
                     tb.set_text(hp->text2);
                     tb.render(true);
@@ -355,7 +355,7 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                             0.0f,
                             color),
                         bounds);
-                    
+
                     tb.font.shadowColor.a = color.a;
                     tb.set_text(hp->text1);
                     tb.render(true);
@@ -401,7 +401,7 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                                 colorL),
                             bounds,
                             alignL);
-                        
+
                         tb.font.shadowColor.a = colorL.a;
                         tb.set_text(hp->text1);
                         tb.render(true);
@@ -422,7 +422,7 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                                 colorR),
                             bounds,
                             alignR);
-                        
+
                         tb.font.shadowColor.a = colorR.a;
                         tb.set_text(hp->text2);
                         tb.render(true);
@@ -479,7 +479,7 @@ void xCMupdate(F32 dt)
         scale *= 2.0f * mPad[port].analog1.y / 128.0f + 1.0f;
 
     credits_time += dt * scale;
-    
+
     xCMheader* hdr = (xCMheader*)credits_data;
     if (credits_time >= hdr->total_time) {
         xCMstop();

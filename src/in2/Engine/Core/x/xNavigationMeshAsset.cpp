@@ -103,7 +103,7 @@ zMeshCircle* xNavigationMeshAsset::GetNearbyCircles(const xVec3& position, F32 r
             nearbyCircles = circle;
         }
     }
-    
+
     return nearbyCircles;
 }
 
@@ -216,7 +216,7 @@ S32 xNavigationMeshAssetSubMesh::getTriangle(const xVec3& point, S32 current_tri
                 }
         }
     }
-    
+
     for (S32 i = 0; i < numTriangles; i++) {
         if (inTriangle(i, point)) {
             F32 triangleHeight = getHeight(i, point.x, point.z);
@@ -225,7 +225,7 @@ S32 xNavigationMeshAssetSubMesh::getTriangle(const xVec3& point, S32 current_tri
             }
         }
     }
-    
+
     return NO_TRIANGLE;
 }
 
@@ -341,7 +341,7 @@ void xNavigationMeshAsset::CheckSubMeshExits(S32& subMeshIndex, S32& triangleInd
     if (triangleIndex < 0 || triangleIndex >= subMesh->numTriangles) {
         return;
     }
-    
+
     for (S32 i = 0; i < subMesh->numExits; i++) {
         if (triangleIndex == subMesh->exits[i].exitTriangleIndex) {
             subMeshIndex = subMesh->exits[i].neighborMeshIndex;

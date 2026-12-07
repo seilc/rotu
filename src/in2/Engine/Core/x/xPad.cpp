@@ -117,7 +117,7 @@ S32 xPadUpdate(S32 idx, F32 time_passed)
     p->pressed = new_on & ~p->on;
     p->released = p->on & ~new_on;
     p->on = new_on;
-    
+
     for (S32 i = 0; i < k_XPAD_BUTTON_MAX; i++) {
         if (p->pressed & (1<<i)) {
             p->down_tmr[i] = 0.0f;

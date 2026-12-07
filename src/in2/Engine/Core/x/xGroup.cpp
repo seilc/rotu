@@ -27,7 +27,7 @@ void xGroupInit(xBase* b, xGroupAsset* asset)
         t->link = NULL;
 
     U32 count = xGroupGetCount(t);
-    
+
     t->item = (count > 0) ? (xBase**)xMEMALLOC(sizeof(xBase*) * count, 0) : NULL;
     t->last_index = 0;
     t->ptr_last_index = 0;
@@ -52,7 +52,7 @@ void xGroupSetup(xGroup* g)
             }
         }
     }
-    
+
     g->flg_group |= 0x1;
 }
 

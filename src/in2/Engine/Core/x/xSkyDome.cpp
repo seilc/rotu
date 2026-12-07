@@ -32,7 +32,7 @@ void xSkyDome_AddEntity(xEnt* ent, S32 sortorder, S32 lockY, S32 lockXZ)
     if (xSkyDome_EntityIsSkyDome(ent)) {
         return;
     }
-    
+
     bool inList = false;
     S32 i, j;
     for (i = 0; i < sSkyCount; i++) {

@@ -110,16 +110,16 @@ void xCamTransition::Start()
         ((xCamPathBias*)mCamBlendBias)->SetDirection(forward);
 
         destCamera = forward ? cameraB : cameraA;
-        
+
         if (globals.cam->primary && destCamera->id == globals.cam->primary->owner)
             return;
-        
+
         break;
     }
     default:
         return;
     }
-    
+
     if (!destCamera) {
         return;
     }
@@ -154,7 +154,7 @@ void xCamTransition::Completed(bool sendCompletionEvents)
             break;
         }
         }
-    
+
 }
 
 void zCamTransition_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32)
@@ -185,14 +185,14 @@ xCamPathBias::xCamPathBias(zEntTrigger* triggerEnt)
 void xCamPathBias::ResetCurve()
 {
     mCurve = (const xNurbs*)xSTFindAsset(mTrigger->Asset().camTransition.curveID, NULL);
-    
+
     if (!mCurve) {
         return;
     }
 
     mCurve->evaluate(0.0f, mCurveEnd0);
     mCurve->evaluate(1.0f, mCurveEnd1);
-    
+
     xVec3 normal;
     normal.Sub(mCurveEnd1, mCurveEnd0);
     normal.y = 0.0f;
@@ -337,7 +337,7 @@ F32 xCamPathBias::CurveIntersectPlane(const xVec3& planePoint, F32& u, F32 guess
         segmentV.Sub(hiPt, loPt);
         segmentLen2 = segmentV.length2();
     }
-    
+
     F32 t = -(plane.norm.dot(loPt) - plane.d) / plane.norm.dot(segmentV);
     u = t * (hiU - loU) + loU;
     return u;

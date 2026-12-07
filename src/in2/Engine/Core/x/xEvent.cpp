@@ -23,7 +23,7 @@ void zEntEvent(char* to, U32 toEvent)
 void zEntEvent(U32 toID, U32 toEvent)
 {
     xBase* sendTo;
-    
+
     sendTo = zSceneFindObject(toID);
 
     if (sendTo)

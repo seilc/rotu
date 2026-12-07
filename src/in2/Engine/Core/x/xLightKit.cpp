@@ -211,5 +211,5 @@ void xLightKit_Destroy(xLightKit* lkit)
 
         currLight++;
     }
-    
+
 }

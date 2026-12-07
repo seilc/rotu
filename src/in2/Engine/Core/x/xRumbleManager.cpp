@@ -35,7 +35,7 @@ void effectInternal::EndCameraShake()
 {
     xCameraFXShakeEnd(cameraEffect, 0.3f);
     cameraEffect = NULL;
-    
+
     prevMagFraction = 0.0f;
 }
 
@@ -103,7 +103,7 @@ bool Manager::Add(xPad* pad, emitterBase* pEmitter)
     if (!pad) {
         return false;
     }
-    
+
     S32 counter = 0;
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         if (CURPLAYERS[i]->IsDead() && pEmitter->pEffectAsset->id != xStrHash("VibrationSet"))
@@ -120,7 +120,7 @@ bool Manager::Add(xPad* pad, emitterBase* pEmitter)
     padInfo* pInfo = &m_padInfo[pad->port];
     F32 timeToLive = pEmitter->pEffectAsset->time;
     bool rumbleForever = (pEmitter->pEffectAsset->time == 0.0f);
-    
+
     effectInternal* currentExclusive = pInfo->m_currentExclusive;
 
     const emitterBase* pCurrentEmitter = NULL;

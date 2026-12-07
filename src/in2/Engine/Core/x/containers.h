@@ -65,7 +65,7 @@ public:
         }
 
         T& operator*() const { return _owner->_buffer[_it]; }
-        
+
         size_t _it;
         static_queue* _owner;
     };

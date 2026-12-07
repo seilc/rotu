@@ -17,7 +17,7 @@ public:
 
     bool IsEnabled() const { return (baseFlags & k_XBASE_IS_ENABLED) && started; }
     const xFunctionGeneratorAsset* GetAsset() const { return asset; }
-    
+
 private:
     const xFunctionGeneratorAsset* asset;
     bool started;

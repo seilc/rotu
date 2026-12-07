@@ -196,7 +196,7 @@ void xParSysInit(xBase* b, xParSysAsset* tasset)
         cmdPtr += xParCmdGetSize(((xParCmdAsset*)cmdPtr)->type);
     }
 
-    
+
     t->group = (xParGroup*)xMEMALLOC(sizeof(xParGroup), 0);
 
     xParGroupInit(t->group);

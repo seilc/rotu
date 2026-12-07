@@ -88,7 +88,7 @@ effect::effect(effectAsset* pAsset)
 
     pEffectAsset = pAsset;
     eventFunc = emitter_EventCB;
-    
+
     if (linkCount) {
         link = (xLinkAsset*)((U8*)pAsset + sizeof(effectAsset));
     }
