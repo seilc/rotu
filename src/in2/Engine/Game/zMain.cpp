@@ -255,7 +255,7 @@ void zMainLanguageSelection()
     do {
         xPadUpdateAllPads(dt);
 #if PAL
-        iTRCDisk::TRCCheck();
+        iTRC_CHECK();
 #endif
 
         RwCameraClear(cam, &bg, rwCAMERACLEARIMAGE | rwCAMERACLEARZ | rwCAMERACLEARSTENCIL);
