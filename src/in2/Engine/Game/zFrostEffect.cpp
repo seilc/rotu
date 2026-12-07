@@ -166,7 +166,7 @@ void zFrostIcicle::Init()
 
     for (S32 i = 0; i < MAX_ICICLES; i++) {
         icicleList[i].model = imodel ? xModelInstanceAlloc(imodel, NULL, 0) : NULL;
-        icicleList[i].model->modelID = HASH_iced_foe_iceblooms;
+        xModelInstanceSetID(icicleList[i].model, HASH_iced_foe_iceblooms);
         icicleList[i].lifetime = 0.0f;
     }
 
