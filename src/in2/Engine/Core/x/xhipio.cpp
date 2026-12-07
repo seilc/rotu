@@ -82,14 +82,13 @@ static st_HIPLOADDATA* HIPLCreate(const char* filename, char* dblbuf, S32 bufsiz
     S32 i = 0;
     S32 uselock = -1;
 
-    for (i = 0; i < MAX_LOADINST; i++) {
+    for (i = 0; i < MAX_LOADINST; i++)
         if (!(g_loadlock & (1 << i))) {
             uselock = i;
             g_loadlock |= 1 << i;
             lddata = &g_hiploadinst[i];
             break;
         }
-    }
 
     if (lddata) {
         memset(lddata, 0, sizeof(st_HIPLOADDATA));
