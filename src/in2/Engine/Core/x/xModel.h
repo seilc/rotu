@@ -35,6 +35,8 @@ enum
     ModelInstance_Eval = 0x2,
     ModelInstance_UpdateAnim = 0x4,
     ModelInstance_ShareSkeleton = 0x8,
+    ModelInstance_RemapSkeleton = 0x10,
+    ModelInstance_AttachToBone = 0x20,
     ModelInstance_ChildTransform = 0x40,
     ModelInstance_Morph = 0x80,
     ModelInstance_ChooseTransition = 0x100,

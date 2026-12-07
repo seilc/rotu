@@ -113,7 +113,7 @@ xModelInstance* xModelInstanceAllocReuse(RpAtomic* data, void* object, U16 flags
         dude = reuse_instance;
     } else {
         if (xModelInstStaticAlloc) {
-            if (flags & 0x2000) {
+            if (flags & ModelInstance_NoMatrices) {
                 dude = (xModelInstance*)xMEMALLOC(sizeof(xModelInstance), 0);
                 dude->Pool = NULL;
                 dude->Mat = NULL;
@@ -124,9 +124,9 @@ xModelInstance* xModelInstanceAllocReuse(RpAtomic* data, void* object, U16 flags
                 dude->Mat = allocmats;
             }
         } else {
-            if (flags & 0x2000) {
-                flags &= (U16)~0x2000;
-                flags |= 0x8;
+            if (flags & ModelInstance_NoMatrices) {
+                flags &= (U16)~ModelInstance_NoMatrices;
+                flags |= ModelInstance_ShareSkeleton;
             }
 
             curr = sxModelPoolList;
@@ -286,7 +286,7 @@ void xModelEvalSingle(xModelInstance* modelInst, xBox* combinedAnimBound)
     S32 i;
     U16 flags = modelInst->Flags;
 
-    if (flags & 0x2) {
+    if (flags & ModelInstance_Eval) {
         modelInst->Flags &= (U16)~ModelInstance_AnimCollValid;
 
         if (modelInst->Anim) {
@@ -296,16 +296,16 @@ void xModelEvalSingle(xModelInstance* modelInst, xBox* combinedAnimBound)
         if (modelInst->Parent) {
             xModelInstance* dad = modelInst->Parent;
 
-            if (flags & 0x8) {
+            if (flags & ModelInstance_ShareSkeleton) {
                 xMemoryCopyUpA128(modelInst->Mat, dad->Mat, (modelInst->BoneCount + 1) * sizeof(RwMatrix));
-            } else if (flags & 0x10) {
+            } else if (flags & ModelInstance_RemapSkeleton) {
                 U8* remap = modelInst->BoneRemap;
                 xMemoryCopyUpA128(modelInst->Mat, dad->Mat, sizeof(RwMatrix));
 
                 for (i = 0; i < modelInst->BoneCount; i++) {
                     xMemoryCopyUpA128(&modelInst->Mat[i + 1], &dad->Mat[remap[i] + 1], sizeof(RwMatrix));
                 }
-            } else if (flags & 0x20) {
+            } else if (flags & ModelInstance_AttachToBone) {
                 if (dad->BoneCount && modelInst->BoneIndex) {
                     xMat4x3Mul((xMat4x3*)modelInst->Mat, (xMat4x3*)&dad->Mat[modelInst->BoneIndex + 1], (xMat4x3*)dad->Mat);
                 } else {
