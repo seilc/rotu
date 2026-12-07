@@ -56,7 +56,7 @@ inline void xVec3AddTo(xVec3* a, const xVec3* b)
 
 inline void xVec3AddScaled(xVec3* a, const xVec3* b, F32 scale)
 {
-    a->x += b->x * scale, a->y += b->y * scale, a->z += b->z * scale;
+    v3maddto(a->, b->, scale);
 }
 
 inline void xVec3AddScaled(xVec3& a, const xVec3& b, F32 scale)
@@ -123,12 +123,12 @@ inline void xVec3SMulBy(xVec3& v, F32 s)
 
 inline void xVec3Cross(xVec3* o, const xVec3* a, const xVec3* b)
 {
-    o->x = a->y * b->z - b->y * a->z, o->y = a->z * b->x - b->z * a->x, o->z = a->x * b->y - b->x * a->y;
+    v3cross(o->, a->, b->);
 }
 
 inline void xVec3Cross(xVec3& o, const xVec3& a, const xVec3& b)
 {
-    o.x = a.y * b.z - b.y * a.z, o.y = a.z * b.x - b.z * a.x, o.z = a.x * b.y - b.x * a.y;
+    v3cross(o., a., b.);
 }
 
 inline F32 xVec3Length(F32 _x, F32 _y, F32 _z)
