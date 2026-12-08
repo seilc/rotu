@@ -277,8 +277,8 @@ cflags_sdk_release = [
 cflags_sdk = cflags_sdk_release
 sdk_char_signed = ["-char signed"]
 
-# SDK_REVISION: each library's build date (YYYYMMDD) from its version string; libraries without one get the date
-# most libraries carry. OS and GX are the Nov 10 2004 patch.
+# SDK_REVISION is each library's build date (YYYYMMDD), read from its version string.
+# A library without one gets the date most libraries carry. OS and GX are the Nov 10 2004 patch.
 sdk_dates = {
     "gx": 20041110,
     "os": 20041110,
@@ -394,7 +394,7 @@ cflags_rttilerd = [
     *cflags_rwcore,
 ]
 
-# Game-specific flags (Rat's MASTER flags; RotU is a retail build)
+# Game-specific flags. RotU is a retail build, so these are Rat's MASTER flags.
 cflags_in2 = [
     *cflags_base,
     "-lang=c++",
@@ -428,9 +428,8 @@ cflags_in2 = [
 ]
 config.linker_version = "GC/2.6"
 
-# Game code prefix: include/prefix.pch++, precompiled with the game flags into
-# build/<version>/include/prefix.mch (found through -i build/<version>/include) and passed to
-# every game unit with -prefix (cflags_in2).
+# include/prefix.pch++ is precompiled with the game flags into build/<version>/include/prefix.mch.
+# Every game unit gets it through -prefix (cflags_in2), found with -i build/<version>/include.
 config.precompiled_headers = [
     {
         "source": "prefix.pch++",
@@ -438,7 +437,7 @@ config.precompiled_headers = [
         "cflags": [f for f in cflags_in2 if f != "-prefix prefix.mch"],
     }
 ]
-# decomp.me contexts read the prefix header itself (scratches can't use the .mch).
+# decomp.me can't use the .mch, so its contexts read the prefix header itself.
 config.context_prefixes = {"prefix.mch": Path("include/prefix.pch++")}
 
 
@@ -483,7 +482,7 @@ def MatchingFor(*versions):
     return config.version in versions
 
 
-# A game object; keyword flags become compiler flags (sym="on" -> -sym on)
+# A game object. Keyword flags become compiler flags (sym="on" -> -sym on).
 def GameObject(completed: bool, name: str, **flags: Any) -> Object:
     return Object(completed, name, extra_cflags=[f"-{flag} {value}" for flag, value in flags.items()])
 

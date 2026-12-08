@@ -448,7 +448,8 @@ add_relocations:
   type: l
   target: _stack_addr
 block_relocations:
-  # xsavegame: `addi r6, r2, -0x731c` is xsavegame's own .sdata2 (@1033 at 0x803F0D08) minus 4 for an
-  # lwzu copy loop; dtk attributed it to xRumbleManager's @1219 (0x803F0D04, EndCameraShake's 0.3f) and
-  # made that symbol global, which a compiled xRumbleManager.o can't provide. Raw r2 offset instead.
+  # xsavegame's `addi r6, r2, -0x731c` points 4 bytes before its own .sdata2 @1033 (0x803F0D08),
+  # for an lwzu copy loop.
+  # dtk gave it to xRumbleManager's @1219 (0x803F0D04, EndCameraShake's 0.3f) and made that symbol global.
+  # A compiled xRumbleManager.o can't provide it, so this uses the raw r2 offset.
   - source: 0x8005B648
