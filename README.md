@@ -17,14 +17,13 @@ See https://decomp.dev/api for an API overview.
 [Discord Badge]: https://img.shields.io/discord/829152115322257436?color=%237289DA&logo=discord&logoColor=%23FFFFFF
 [discord]: https://discord.gg/dVbGFdYU6A
 
-A decompilation of *The Incredibles: Rise of the Underminer* for the GameCube. The game runs on
-[EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' (unofficially named) game engine for the
-PlayStation 2, GameCube, and Xbox. All of Heavy Iron's code is decompiled, the engine included, and each version matches
-its original executable byte for byte.
+A decompilation of *The Incredibles: Rise of the Underminer* for the GameCube. All of Heavy Iron's code is decompiled,
+the engine included, and each version matches its original executable byte for byte.
 
-Most of the engine code comes from the [Ratatouille prototype](https://github.com/seilc/rat) decompilation, since both
-games share the engine. EvilEngine itself is also being decompiled, in
-[evilengine](https://github.com/seilc/evilengine).
+The game runs on [EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' (unofficially named)
+game engine for the PlayStation 2, GameCube, and Xbox. Most of the engine code comes from the
+[Ratatouille prototype](https://github.com/seilc/rat) decompilation, since both games share the engine. EvilEngine
+itself is also being decompiled, in [evilengine](https://github.com/seilc/evilengine).
 
 ![Progress treemap][treemap]
 
