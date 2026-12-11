@@ -38,7 +38,7 @@ import sys
 from pathlib import Path
 
 GAME = "RotU"
-VERSIONS = ["GIQE78", "GIQX78"]
+VERSIONS = ["US", "EU"]
 MAIN_VERSIONS = VERSIONS[:1]  # a line each, the other versions share one
 USERNAME = "Underminer"
 CATEGORY = "game"

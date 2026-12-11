@@ -29,8 +29,8 @@ from tools.project import (
 # Game versions
 DEFAULT_VERSION = 0
 VERSIONS = [
-    "GIQE78",  # 0: The Incredibles: Rise of the Underminer (USA), retail
-    "GIQX78",  # 1: The Incredibles: Rise of the Underminer (Europe), retail
+    "US",  # 0: GIQE78, The Incredibles: Rise of the Underminer (USA), retail
+    "EU",  # 1: GIQX78, The Incredibles: Rise of the Underminer (Europe), retail
 ]
 
 parser = argparse.ArgumentParser()
@@ -419,7 +419,7 @@ cflags_in2 = [
     "-DMASTERDEBUG=0",
     "-DMASTER=1",
     "-DBUILDNUM=0",
-    "-DPAL=1" if config.version == "GIQX78" else "-DPAL=0",
+    "-DPAL=1" if config.version == "EU" else "-DPAL=0",
     "-prefix prefix.mch",
     "-opt level=4, peep, space",
     "-sdata 64",

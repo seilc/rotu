@@ -1,11 +1,11 @@
 # The Incredibles: Rise of the Underminer
 
-[![Build Status]][actions] [![GIQE78 Progress]][treemap] [![GIQX78 Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
+[![Build Status]][actions] [![US Progress]][treemap] [![EU Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
 
 [Build Status]: https://github.com/seilc/rotu/actions/workflows/build.yml/badge.svg
 [actions]: https://github.com/seilc/rotu/actions/workflows/build.yml
-[GIQE78 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frotu%2FGIQE78.json
-[GIQX78 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frotu%2FGIQX78.json
+[US Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frotu%2FUS.json
+[EU Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frotu%2FEU.json
 [treemap]: https://seilc.github.io/rotu/treemap.png
 <!--
 decomp.dev progress badges (hidden until the project is registered on decomp.dev)
@@ -38,12 +38,12 @@ guesses where the binary doesn't show them.
 
 ## Versions
 
-| Version | Disc |
-| --- | --- |
-| `GIQE78` | USA |
-| `GIQX78` | Europe (English/French) |
+| Version | Disc ID | What it is |
+| --- | --- | --- |
+| `US` | `GIQE78` | USA |
+| `EU` | `GIQX78` | Europe (English/French) |
 
-The European French/German disc (`GIQY78`) has the same executable as `GIQX78`, so it builds as `GIQX78`.
+The European French/German disc (`GIQY78`) has the same executable as `GIQX78`, so it builds as `EU`.
 
 ## Dependencies
 
@@ -91,14 +91,14 @@ sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
   git clone https://github.com/seilc/rotu.git
   ```
 
-- Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/GIQE78`, or `orig/GIQX78` for either
+- Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/US`, or `orig/EU` for either
   European disc.
   - To save space, the only necessary file is `sys/main.dol`. Any others can be deleted.
 - Configure:
 
   ```sh
-  python configure.py              # USA
-  python configure.py -v GIQX78    # Europe
+  python configure.py          # USA
+  python configure.py -v EU    # Europe
   ```
 
 - Build:
