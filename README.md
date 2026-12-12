@@ -41,9 +41,7 @@ guesses where the binary doesn't show them.
 | Version | Disc ID | What it is |
 | --- | --- | --- |
 | `US` | `GIQE78` | USA |
-| `EU` | `GIQX78` | Europe (English/French) |
-
-The European French/German disc (`GIQY78`) has the same executable as `GIQX78`, so it builds as `EU`.
+| `EU` | `GIQX78`<br>`GIQY78` | Europe (English/French)<br>Europe (French/German) |
 
 ## Dependencies
 
