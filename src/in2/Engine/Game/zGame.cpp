@@ -645,7 +645,7 @@ void zGameLoop()
         xSndMgrUpdate(sTimeElapsed);
 
         for (S32 i = 0; i < 4; i++) {
-#if PAL
+#if IN2_SEP15
             if (xTRCPadIsPort(i, TRC_PadActive)) {
                 S32 charIndex = 0;
                 if (!CURPLAYERS[0]->Get_humanPlayer() && CURPLAYERS[1]->Get_humanPlayer() && !CURPLAYERS[1]->IsDead())

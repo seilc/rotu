@@ -1220,7 +1220,7 @@ static void BuildIt(char* build_txt, S32 i)
 
     memset(displaySizeUnit, 0, sizeof(displaySizeUnit));
 
-#if PAL
+#if IN2_SEP15
     xRegion region = xSTGetLocalizationEnum();
     if (zSaveLoadGameTable[i].size == 1) {
         switch (region) {
@@ -1309,7 +1309,7 @@ void zSaveLoad_BuildName(char* name_txt, size_t max_len, S32 idx)
     }
 }
 
-#if PAL
+#if IN2_SEP15
 namespace {
 
 void zSaveLoad_ClearCache()
@@ -1331,7 +1331,7 @@ S32 zSaveLoad_GameSelect(S32 mode, bool waitInput)
     S32 done = 0;
     badCard = TRUE;
 
-#if PAL
+#if IN2_SEP15
     zSaveLoad_ClearCache();
 #else
     zUIText* uiTxtSavedGame1 = (zUIText*)zSceneFindObject(xStrHash("UI SAVE SLOT0 TEXT"));
@@ -1508,7 +1508,7 @@ S32 zSaveLoad_GameSelect(S32 mode, bool waitInput)
                     }
                 } else {
                     currentGame = -1; done = 0;
-#if PAL
+#if IN2_SEP15
                     zSaveLoad_ClearCache();
 #endif
                 }
@@ -1550,7 +1550,7 @@ void zSaveLoadAutoSaveUpdate()
 {
     xBase* sendTo = NULL;
     if (globals.autoSaveFeature) {
-#if !PAL
+#if !IN2_SEP15
         if (preAutoSaving && xSTGetLocalizationEnum() == eRegionKR) {
             char* list[3] = { "AUTO_SAVE", "AUTO_SAVE_CHANGED", NULL };
             for (S32 i = 0; list[i]; i++) {
@@ -1737,7 +1737,7 @@ S32 zSaveLoad_SaveGame()
 
     U32 progress = zSceneCalcProgress();
     char label[256];
-#if PAL
+#if IN2_SEP15
     const char* area = zSceneGetLevelName(startSceneID == IDTAG('M','N','U','S') ? IDTAG('U','T','0','1') : startSceneID);
 #else
     const char* area = zSceneGetLevelName(startSceneID);

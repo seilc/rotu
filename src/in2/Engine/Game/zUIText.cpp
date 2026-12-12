@@ -219,7 +219,7 @@ void zUITextInitSystem()
         break;
 
     case eRegionKR:
-#if PAL
+#if IN2_SEP15
         isCJK = false;
 #else
         isCJK = true;

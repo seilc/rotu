@@ -48,7 +48,7 @@ void iAsyncTerminate()
 void iAsyncBeginUpdate()
 {
     OSCancelAlarms(IDTAG('A','S','Y','N'));
-#if !PAL
+#if !IN2_SEP15
     xPadUpdate(0, 0.0f);
 #endif
 }

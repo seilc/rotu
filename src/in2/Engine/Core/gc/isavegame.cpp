@@ -1237,7 +1237,7 @@ static S32 iSG_curKosher(CARDStat* stat, CARDFileInfo* finf)
             } else
                 strcpy((char*)game_name, "The Incredibles: RotU");
 
-#if PAL
+#if IN2_SEP15
             U32 langConfig = xSTGetDiscLanguageConfig();
             if (langConfig == 0x110 || langConfig == 0x100100) {
                 strcpy((char*)game_name, "Les Indestructibles : LTADD");

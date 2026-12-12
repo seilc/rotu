@@ -419,7 +419,7 @@ cflags_in2 = [
     "-DMASTERDEBUG=0",
     "-DMASTER=1",
     "-DBUILDNUM=0",
-    "-DPAL=1" if config.version == "EU" else "-DPAL=0",
+    "-DIN2_SEP15=1" if config.version == "EU" else "-DIN2_SEP15=0",
     "-prefix prefix.mch",
     "-opt level=4, peep, space",
     "-sdata 64",

@@ -125,7 +125,7 @@ bool boxEmitter::GetIntensity(const xVec3& playerPos, F32& intensity) const
 {
     intensity = 0.0f;
 
-#if PAL
+#if IN2_SEP15
     S32 charIndex = 0;
     if (CURPLAYERS[1]->Get_humanPlayer() && !CURPLAYERS[1]->IsDead())
         charIndex = 1;
@@ -184,7 +184,7 @@ bool sphericalEmitter::GetIntensity(const xVec3& playerPos, F32& intensity) cons
         return false;
     }
 
-#if PAL
+#if IN2_SEP15
     S32 charIndex = 0;
     if (CURPLAYERS[1]->Get_humanPlayer() && !CURPLAYERS[1]->IsDead())
         charIndex = 1;

@@ -92,7 +92,7 @@ bool zUICustomSaveLoadManager::HandleEvent(xBase* from, U32 toEvent, const F32* 
                 xTextFindString(*(const U32*)&toParam[0]));
             break;
         case 1:
-#if PAL
+#if IN2_SEP15
         case 8:
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->invisibleUICount = 0;
 #endif
@@ -188,7 +188,7 @@ bool zUICustomSaveLoadManager::HandleEvent(xBase* from, U32 toEvent, const F32* 
         case 6:
             zSaveLoad_DispatchCB(eEventDispatcher_SLRetry, NULL);
             break;
-#if PAL
+#if IN2_SEP15
         case 8:
             break;
 #endif

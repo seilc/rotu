@@ -151,7 +151,7 @@ void zUICustomStatsScreen::FormatTextLines(zUIText** lines, S32 playerIndex, S32
         }
 
         lines[i]->SetText(line);
-#if PAL
+#if IN2_SEP15
         lines[i]->SetCached(false);
 #endif
     }
@@ -168,7 +168,7 @@ void zUICustomStatsScreen::FormatPrevNumberLines(zUIText** lines, char (*buffers
 
         sprintf(buffers[i], "%d", stat);
         lines[i]->SetText(buffers[i]);
-#if PAL
+#if IN2_SEP15
         lines[i]->SetCached(false);
 #endif
     }
@@ -203,7 +203,7 @@ bool zUICustomStatsScreen::FormatLastNumberLine(zUIText** lines, char (*buffers)
 
     sprintf(buffers[curLine], "%d", dispStat);
     lines[curLine]->SetText(buffers[curLine]);
-#if PAL
+#if IN2_SEP15
     lines[curLine]->SetCached(false);
 #endif
     return stillCounting;
@@ -463,30 +463,30 @@ void zUICustomParrBestScreen::SetupText()
             sprintf(numBuff1[i], "%d", points);
             sprintf(numBuff2[i], "%d", goal);
             scoreNum[i]->SetText(numBuff1[i]);
-#if PAL
+#if IN2_SEP15
             scoreNum[i]->SetCached(false);
 #endif
             goalNum[i]->SetText(numBuff2[i]);
-#if PAL
+#if IN2_SEP15
             goalNum[i]->SetCached(false);
 #endif
         } else {
             if (sceneFlags & (SCENEFLAGS_GOAL1 << i)) {
                 goalNum[i]->SetText(xTextFindString(xStrHash("UI TXT PARRBEST N/A")));
-#if PAL
+#if IN2_SEP15
                 goalNum[i]->SetCached(false);
 #endif
                 passed = true;
             } else {
                 sprintf(numBuff2[i], "%d", goal);
                 goalNum[i]->SetText(numBuff2[i]);
-#if PAL
+#if IN2_SEP15
                 goalNum[i]->SetCached(false);
 #endif
             }
             sprintf(numBuff1[i], "%d", points);
             scoreNum[i]->SetText(numBuff1[i]);
-#if PAL
+#if IN2_SEP15
             scoreNum[i]->SetCached(false);
 #endif
         }
@@ -507,7 +507,7 @@ void zUICustomParrBestScreen::SetupText()
             if (sceneFlags & (SCENEFLAGS_GOAL1 << i)) {
                 zEntEvent(goalNum[i], eEventUIResetMotion);
                 goalNum[i]->SetText(xTextFindString(xStrHash("UI TXT PARRBEST N/A")));
-#if PAL
+#if IN2_SEP15
                 goalNum[i]->SetCached(false);
 #endif
             }

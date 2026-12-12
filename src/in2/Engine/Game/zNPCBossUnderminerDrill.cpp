@@ -386,7 +386,7 @@ bool zNPCBossUnderminerDrillJumpToArena::AttackHit(bool* hitPlayer0, bool* hitPl
             continue;
         }
 
-#if PAL
+#if IN2_SEP15
         if (!CURPLAYERS[i]->CanTakeDamage() || ((zCommonPlayer*)CURPLAYERS[i])->Get_Invincibility()) {
             continue;
         }
@@ -1243,7 +1243,7 @@ bool zNPCBossUnderminerDrillSlash::AttackHit(bool* hitPlayer0, bool* hitPlayer1)
             continue;
         }
 
-#if PAL
+#if IN2_SEP15
         if (!CURPLAYERS[i]->CanTakeDamage() || ((zCommonPlayer*)CURPLAYERS[i])->Get_Invincibility()) {
             continue;
         }
@@ -1490,7 +1490,7 @@ bool zNPCBossUnderminerDrillSwing::AttackHit(bool* hitPlayer0, bool* hitPlayer1)
             continue;
         }
 
-#if PAL
+#if IN2_SEP15
         if (!CURPLAYERS[i]->CanTakeDamage() || ((zCommonPlayer*)CURPLAYERS[i])->Get_Invincibility()) {
             continue;
         }
@@ -1961,7 +1961,7 @@ bool zNPCBossUnderminerDrillRun::AttackHit(bool* hitPlayer0, bool* hitPlayer1)
             continue;
         }
 
-#if PAL
+#if IN2_SEP15
         if (!CURPLAYERS[i]->CanTakeDamage() || ((zCommonPlayer*)CURPLAYERS[i])->Get_Invincibility()) {
             continue;
         }
@@ -2054,7 +2054,7 @@ bool zNPCBossUnderminerDrillSpin::AttackHit(bool* hitPlayer0, bool* hitPlayer1)
             continue;
         }
 
-#if PAL
+#if IN2_SEP15
         if (!CURPLAYERS[i]->CanTakeDamage() || ((zCommonPlayer*)CURPLAYERS[i])->Get_Invincibility()) {
             continue;
         }
@@ -3042,7 +3042,7 @@ void zNPCBossUnderminerDrill::SoundInitAssetTable()
     sounds[eSoundRamLoop] = xSndMgrGetSoundGroup(xStrHash("UM_ramloop"));
     sounds[eSoundRamStop] = xSndMgrGetSoundGroup(xStrHash("UM_ramstop"));
     sounds[eSoundJumpLoop] = xSndMgrGetSoundGroup(xStrHash("UM_jumploop"));
-#if PAL
+#if IN2_SEP15
     sounds[eSoundJumpStop] = xSndMgrGetSoundGroup(xStrHash("UM_jumpland"));
 #else
     sounds[eSoundJumpStop] = xSndMgrGetSoundGroup(xStrHash("UM_jumpstop"));
@@ -3166,7 +3166,7 @@ void zNPCBossUnderminerDrill::damage(const zCombatDamageInfo& damageInfo)
         dustActive = true;
     }
 
-#if PAL
+#if IN2_SEP15
     boss->SoundPlayEffect(eSoundHit);
 #endif
 }

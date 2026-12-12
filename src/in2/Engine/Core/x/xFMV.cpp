@@ -28,7 +28,7 @@ static void DefaultFMVPauseSoundCB(bool doPause)
     if (zGameIsPaused()) {
         xSndMgrPauseSounds(xSndCat_UI, doPause);
 
-#if PAL
+#if IN2_SEP15
         if (globals.sceneCur && globals.sceneCur->sceneID == IDTAG('M','N','U','S')) {
 #else
         if (globals.sceneCur->sceneID == IDTAG('M','N','U','S')) {

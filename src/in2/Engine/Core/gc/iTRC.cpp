@@ -60,14 +60,14 @@ char* diskNotIdentifiedMessage[eRegionCount] = {
     "",
     "Bitte warten... Die Unglaublichen: Der Angriff des Tunnelgr\344bers-Disc wird gepr\374ft.",
     "",
-#if PAL
+#if IN2_SEP15
     "Por favor, espere... Comprobando el disco de juego de Los Incre\355bles: La amenaza del Socavador.",
 #else
     "",
 #endif
     "",
     "Merci de patienter... Recherche du disque Les Indestructibles : La terrible attaque du D\351molisseur en cours.",
-#if PAL
+#if IN2_SEP15
     "Attendere... Verifica del disco di gioco Gli Incredibili: L'ascesa del Minatore.",
 #else
     "Attendere... Verifica del disco di gioco Gli Incredibili: L'ascesa del Minatore",
@@ -116,14 +116,14 @@ char* diskNoDiskMessage[eRegionCount] = {
     "",
     "Bitte legen Sie die Die Unglaublichen: Der Angriff des Tunnelgr\344bers-Disc ein.",
     "",
-#if PAL
+#if IN2_SEP15
     "Coloca el disco de Los Incre\355bles: La amenaza del Socavador.",
 #else
     "Coloca el disco de Los Incre\355bles.",
 #endif
     "",
     "Veuillez ins\351rer le disque Les Indestructibles : La terrible attaque du D\351molisseur.",
-#if PAL
+#if IN2_SEP15
     "Inserisci il disco di gioco Gli Incredibili: L'ascesa del Minatore.",
 #else
     "nserisci il disco di gioco Gli Incredibili.",
@@ -148,14 +148,14 @@ char* diskWrongDiskMessage[eRegionCount] = {
     "",
     "Bitte legen Sie die Die Unglaublichen: Der Angriff des Tunnelgr\344bers-Disc ein.",
     "",
-#if PAL
+#if IN2_SEP15
     "Coloca el disco de Los Incre\355bles: La amenaza del Socavador.",
 #else
     "Coloca el disco de Los Incre\355bles.",
 #endif
     "",
     "Veuillez ins\351rer le disque Les Indestructibles : La terrible attaque du D\351molisseur.",
-#if PAL
+#if IN2_SEP15
     "Inserisci il disco di gioco Gli Incredibili: L'ascesa del Minatore.",
 #else
     "Inserisci il disco di gioco Gli Incredibili.",
