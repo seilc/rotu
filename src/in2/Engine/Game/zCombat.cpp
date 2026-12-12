@@ -446,7 +446,7 @@ void zCombat::SendObjectHit(xEnt* attacker, xEnt* target, xSurface* surface, zHi
             dir.y = 7.0f;
         }
 
-        zCombatDamageInfo params(attacker, currentDamage, (zHitSource)runningAttack->source, hitTarget, dir, *hit_loc, *direction, 0);
+        zCombatDamageInfo params(attacker, currentDamage, (zHitSource)runningAttack->source, hitTarget, dir, *hit_loc, *direction);
 
         if (attacker->baseType == eBaseTypePlayer) {
             if (target->baseType == eBaseTypeNPC && ((zNPC::zNPCCommon*)target)->giveBonus() &&

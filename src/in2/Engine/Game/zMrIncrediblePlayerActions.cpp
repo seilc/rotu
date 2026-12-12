@@ -762,7 +762,7 @@ void zMrIPlayerCarry::DoThrow()
                 zEntEvent(player, npc, eEventThrown);
             }
 
-            zCombatDamageInfo damageInfo = zCombatDamageInfo(player, szMrIHitPoints_Throw[player->GetUpgradeLevel(ezCommonPlayerUpgradeType_Distance)], zHS_THROW, zHT_GENERAL, throwVelocity, xVec3::m_Null, xVec3::m_Null, 0);
+            zCombatDamageInfo damageInfo = zCombatDamageInfo(player, szMrIHitPoints_Throw[player->GetUpgradeLevel(ezCommonPlayerUpgradeType_Distance)], zHS_THROW, zHT_GENERAL, throwVelocity, xVec3::m_Null, xVec3::m_Null);
             npc->damage(damageInfo);
         } else {
             zOneLinerSystemPlay(player, (zOneLinerTypes)46);

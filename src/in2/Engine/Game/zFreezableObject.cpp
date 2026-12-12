@@ -287,7 +287,7 @@ void zFreezableObject::Update(F32 dt)
                 knockback.Scale(10.0f);
                 knockback.y = 7.0f;
                 CURPLAYERS[i]->Damage(zCombatDamageInfo(this, 5, zHS_KNOCKBACK, zHT_GENERAL, knockback,
-                                                               xVec3::m_Null, xVec3::m_Null, 0));
+                                                               xVec3::m_Null, xVec3::m_Null));
                 break;
             }
         }

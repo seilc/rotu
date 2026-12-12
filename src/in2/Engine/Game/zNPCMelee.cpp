@@ -1797,7 +1797,7 @@ bool zNPCMeleeProjectile::systemEvent(xBase*, xBase*, U32 toEvent, const F32* to
             xMat3x3 mat;
             xMat3x3Euler(&mat, DEG2RAD(pointer->yaw), DEG2RAD(pointer->pitch), DEG2RAD(pointer->roll));
             initial_velocity.Scale(mat.at, toParam[0]);
-            zCombatDamage(owner, zCombatDamageInfo(CURPLAYERS[0], 1, zHS_THROW, zHT_GENERAL, initial_velocity, xVec3::m_Null, xVec3::m_Null, 0));
+            zCombatDamage(owner, zCombatDamageInfo(CURPLAYERS[0], 1, zHS_THROW, zHT_GENERAL, initial_velocity, xVec3::m_Null, xVec3::m_Null));
         }
         break;
     }
@@ -2201,7 +2201,7 @@ void zNPCMeleeProjectile::updateBehavior(F32 dt)
                 hitSws = sws;
 
                 if (zCombatGetFrom(owner)->currentHitPoints > 0 || throwIndex == -1 || powerMult != ezCommonPlayerUpgradeLevel_Level2) {
-                    zCombatDamage(hitEnt, zCombatDamageInfo(lastDamageFrom, damage, throwIndex != -1 ? zHS_THROW : zHS_PROJECTILE, hitTarget, hitVel, sws.worldContact, xVec3::m_Null, 0));
+                    zCombatDamage(hitEnt, zCombatDamageInfo(lastDamageFrom, damage, throwIndex != -1 ? zHS_THROW : zHS_PROJECTILE, hitTarget, hitVel, sws.worldContact, xVec3::m_Null));
                 }
 
                 if (hitEnt->baseType == eBaseTypeNPC) {
@@ -2514,7 +2514,7 @@ void zNPCMeleeProjectile::setup()
 void zNPCMeleeProjectile::initial_damage()
 {
     if (flags & 0x1000) {
-        zCombatDamage(owner, zCombatDamageInfo(CURPLAYERS[0], 1, zHS_THROW, zHT_GENERAL, initial_velocity, xVec3::m_Null, xVec3::m_Null, 0));
+        zCombatDamage(owner, zCombatDamageInfo(CURPLAYERS[0], 1, zHS_THROW, zHT_GENERAL, initial_velocity, xVec3::m_Null, xVec3::m_Null));
     }
 }
 
@@ -2653,7 +2653,7 @@ bool zNPCMeleeCarry::systemEvent(xBase*, xBase*, U32 toEvent, const F32*, xBase*
             xVec3SMulBy(&hitVel, atVel / len);
             hitVel.y += upVel;
 
-            zCombatDamageInfo info = zCombatDamageInfo(player, 0, zHS_THROW, zHT_GENERAL, hitVel, xVec3::m_Null, xVec3::m_Null, 0);
+            zCombatDamageInfo info = zCombatDamageInfo(player, 0, zHS_THROW, zHT_GENERAL, hitVel, xVec3::m_Null, xVec3::m_Null);
             npc->manager.getThrowBehavior()->damage(info);
             npc->manager.setBehavior(npc->manager.getThrowBehavior());
             ((zNPCMeleeProjectile*)npc->manager.getThrowBehavior())->reset_position(1, 1, false);
@@ -2704,7 +2704,7 @@ U32 zNPCMeleeFrozenCarry::ThrowDone(xAnimTransition*, xAnimSingle*)
     xVec3SMulBy(&hitVel, atVel);
     hitVel.y += upVel;
 
-    zCombatDamageInfo info = zCombatDamageInfo(player, zCombatGetFrom(npc)->currentHitPoints, zHS_THROW, zHT_GENERAL, hitVel, xVec3::m_Null, xVec3::m_Null, 0);
+    zCombatDamageInfo info = zCombatDamageInfo(player, zCombatGetFrom(npc)->currentHitPoints, zHS_THROW, zHT_GENERAL, hitVel, xVec3::m_Null, xVec3::m_Null);
     npc->manager.getFrozenThrowBehavior()->damage(info);
     npc->manager.setBehavior(npc->manager.getFrozenThrowBehavior());
     npc->chkby |= k_XENT_COLLTYPE_PC;
@@ -2855,7 +2855,7 @@ bool zNPCMeleeFrozenCarry::systemEvent(xBase*, xBase*, U32 toEvent, const F32*, 
             xVec3SMulBy(&hitVel, atVel / len);
             hitVel.y += upVel;
 
-            zCombatDamageInfo info = zCombatDamageInfo(player, 0, zHS_THROW, zHT_GENERAL, hitVel, xVec3::m_Null, xVec3::m_Null, 0);
+            zCombatDamageInfo info = zCombatDamageInfo(player, 0, zHS_THROW, zHT_GENERAL, hitVel, xVec3::m_Null, xVec3::m_Null);
             npc->manager.getFrozenThrowBehavior()->damage(info);
             npc->manager.setBehavior(npc->manager.getFrozenThrowBehavior());
             npc->manager.getFrozenThrowBehavior();
@@ -3354,7 +3354,7 @@ bool zNPCMeleeBlock::damage(zCombatDamageInfo& damageInfo)
     unblockable = false;
     blocked = true;
     if (blockDamage > 0) {
-        zCombatDamage((xEnt*)damageInfo.from, zCombatDamageInfo(owner, blockDamage, zHS_MELEE_MID, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0));
+        zCombatDamage((xEnt*)damageInfo.from, zCombatDamageInfo(owner, blockDamage, zHS_MELEE_MID, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
     }
     return true;
 }
@@ -3428,7 +3428,7 @@ bool zNPCMeleeBlockHit::damage(zCombatDamageInfo& damageInfo)
     }
 
     if (blockDamage > 0) {
-        zCombatDamage((xEnt*)damageInfo.from, zCombatDamageInfo(owner, blockDamage, zHS_MELEE_MID, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0));
+        zCombatDamage((xEnt*)damageInfo.from, zCombatDamageInfo(owner, blockDamage, zHS_MELEE_MID, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
     }
     SetupBlockHit(&damageInfo);
     return true;
@@ -4761,7 +4761,7 @@ bool zNPCMelee::systemEvent(xBase* from, xBase* to, U32 to_event, const F32* to_
             }
 
             damage(zCombatDamageInfo(NULL, combat->currentHitPoints, zHS_EVENT, zHT_GENERAL, knockback, xVec3::m_Null,
-                                     dir, 0));
+                                     dir));
         } else {
             xVec3Copy(&dir, xEntGetFacingDirection(this));
             xVec3Inv(dir);
@@ -4773,7 +4773,7 @@ bool zNPCMelee::systemEvent(xBase* from, xBase* to, U32 to_event, const F32* to_
             }
 
             damage(zCombatDamageInfo(NULL, combat->currentHitPoints, zHS_LASERBEAM, zHT_GENERAL, knockback,
-                                     xVec3::m_Null, dir, 0));
+                                     xVec3::m_Null, dir));
         }
         return true;
     }

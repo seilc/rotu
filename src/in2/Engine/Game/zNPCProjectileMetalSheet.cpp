@@ -232,7 +232,7 @@ void zNPCProjectileMetalSheet::Collide(const xVec3& dpos, F32)
             xSweptSphereGetResults(&sws);
             zNPC::zNPCCommon* npc = (zNPC::zNPCCommon*)sws.optr;
             if (npc->GetNPCType() != eNPCType_RobotTank) {
-                npc->damage(zCombatDamageInfo(NULL, npc->get_combat()->maximumHitPoints, zHS_GENERAL, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0));
+                npc->damage(zCombatDamageInfo(NULL, npc->get_combat()->maximumHitPoints, zHS_GENERAL, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
             }
             Hit();
             return;

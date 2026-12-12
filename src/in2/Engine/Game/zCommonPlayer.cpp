@@ -1110,7 +1110,7 @@ bool zCommonPlayer::DefaultCollisionResponse(const xVec3& currentDir, const Sphe
         else if (base->baseType == eBaseTypeNPC) {
             zNPC::zNPCCommon* npc = (zNPC::zNPCCommon*)ent;
             if (IsInteractioning() && npc->IsFrozen()) {
-                zCombatDamage(npc, zCombatDamageInfo(this, npc->GetMaxHitPoints(), zHS_DODGE_ROLL_LEVEL1, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0));
+                zCombatDamage(npc, zCombatDamageInfo(this, npc->GetMaxHitPoints(), zHS_DODGE_ROLL_LEVEL1, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
             }
         }
     }
@@ -1215,7 +1215,7 @@ void zCommonPlayer::HandleMovement(xScene* s, F32 dt, xEntFrame* frame)
 
             currentHitType = eHitType_FallInGoo;
         } else if (surfaceDamage > 0) {
-            Damage(zCombatDamageInfo(NULL, surfaceDamage, surfaceSource, zHT_GENERAL, surfaceKnockback, xVec3::m_Null, xVec3::m_Null, 0));
+            Damage(zCombatDamageInfo(NULL, surfaceDamage, surfaceSource, zHT_GENERAL, surfaceKnockback, xVec3::m_Null, xVec3::m_Null));
         }
 
         if (!Get_onMesh() && Get_floor_collision() && !IsCheating() && GetCurrentHitPoints() > 0) {
@@ -1798,7 +1798,7 @@ void zCommonPlayer::EGenUpdate(F32)
             xLine3VecDist2(&eg->src_pos, &eg->dst_pos, &bound.sph.center, &isx);
             F32 ra = bound.sph.r;
             if (isx.dist < xsqr(ra) + 2.0f * ra * 0.1f + xsqr(0.1f)) {
-                Damage(zCombatDamageInfo(eg, 1, zHS_EXPLOSION, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0));
+                Damage(zCombatDamageInfo(eg, 1, zHS_EXPLOSION, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
             }
         }
     }

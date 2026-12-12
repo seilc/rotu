@@ -919,7 +919,7 @@ bool zFrozonePlayerIceGlide::CollisionResponse(const xVec3& pos, const SphereCol
             if (found) {
                 stop = ent->baseType != eBaseTypeNPC;
             } else {
-                zCombatDamage(ent, zCombatDamageInfo(player, attack->damage, (zHitSource)attack->source, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0));
+                zCombatDamage(ent, zCombatDamageInfo(player, attack->damage, (zHitSource)attack->source, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
                 combat->hitObjects[combat->hitObjectCount] = ent;
                 combat->hitObjectCount++;
                 player->Rumble(4);

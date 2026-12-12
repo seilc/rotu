@@ -2225,7 +2225,7 @@ bool zNPCCommon::Freeze(F32 intensity)
 
     behavior* cur = manager.getCurrentBehavior();
     if (cur == manager.getShieldBehavior()) {
-        zCombatDamageInfo params(NULL, 0, zHS_FREEZE, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0);
+        zCombatDamageInfo params(NULL, 0, zHS_FREEZE, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null);
         cur->damage(params);
         return false;
     }

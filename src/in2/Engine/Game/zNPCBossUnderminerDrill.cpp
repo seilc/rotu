@@ -3101,7 +3101,7 @@ void zNPCBossUnderminerDrill::DoDamageAndKnockback(S32 player, bool knockback, S
 
     knockVec *= 46.0f;
 
-    zCombatDamageInfo info(this, damage, zHS_KNOCKBACK, zHT_GENERAL, knockVec, xVec3::m_Null, xVec3::m_Null, 0);
+    zCombatDamageInfo info(this, damage, zHS_KNOCKBACK, zHT_GENERAL, knockVec, xVec3::m_Null, xVec3::m_Null);
     zCombatDamage(CURPLAYERS[player], info);
 }
 
