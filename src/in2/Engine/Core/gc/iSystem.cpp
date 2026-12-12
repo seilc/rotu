@@ -325,7 +325,7 @@ void iSystemExitRWFailSafe()
 
     ret = RwEngineStop();
     ret = RwEngineClose();
-#if JAPANESE
+#if IN2_OCT21
     _RwDlRenderMode = NULL;
 #endif
 }

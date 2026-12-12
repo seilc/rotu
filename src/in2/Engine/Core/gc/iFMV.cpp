@@ -478,7 +478,7 @@ static U32 iFMVPlay(const char* filename, U32 buttons, F32, U32 uSubtitlesAID, b
 
         if (!waiting) {
             dwTimeNow = iTimeGet();
-#if JAPANESE
+#if IN2_OCT21
             F32 fTimeNow = iTimeDiffSec(dwTimeNow); // GUESSED NAME
             if (fTimeNow - iTimeDiffSec(fmvAbortDelay) >= 2.0f && skippable) {
 #else

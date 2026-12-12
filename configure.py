@@ -421,6 +421,7 @@ cflags_in2 = [
     "-DMASTER=1",
     "-DBUILDNUM=0",
     f"-DIN2_SEP15={int(config.version in ('EU', 'JP'))}",
+    f"-DIN2_OCT21={int(config.version == 'JP')}",
     f"-DJAPANESE={int(config.version == 'JP')}",
     "-prefix prefix.mch",
     "-opt level=4, peep, space",

@@ -899,7 +899,7 @@ S32 zSaveLoad_CardCheck(S32 cardNumber, S32 mode)
         currentCard = -1;
     else
         currentCard = cardNumber;
-#if JAPANESE
+#if IN2_OCT21
     if (cardResult == 9)
         currentCard = cardNumber;
 #endif
@@ -917,7 +917,7 @@ S32 zSaveLoad_CardCheck(S32 cardNumber, S32 mode)
                 cardResult = zSaveLoad_CardCheckSingle(cardNumber);
             currentCard = cardNumber;
         }
-#if JAPANESE
+#if IN2_OCT21
         if (cardResult == 9 && zSaveLoad_CardCount() == 0)
             currentCard = cardNumber;
 #endif

@@ -598,7 +598,7 @@ inline void mchar_render(U32 c, U32 font_index, basic_rect<F32> bounds, const ba
     basic_rect<F32> src, dest;
 
     if (ProportionalLFont()) {
-#if JAPANESE
+#if IN2_OCT21
         const font_data& fd = active_fonts[font_index];
         basic_rect<F32> fixed; // GUESSED NAME
         fixed = fd.bounds[fd.fixed_width_character];
@@ -611,7 +611,7 @@ inline void mchar_render(U32 c, U32 font_index, basic_rect<F32> bounds, const ba
         dest.scale(bounds.w, bounds.h);
         dest.x += bounds.x;
         dest.y += bounds.y;
-#if JAPANESE
+#if IN2_OCT21
         dest.y = fixed.y;
 #endif
     } else {
@@ -784,7 +784,7 @@ basic_rect<F32> xfont::bounds(U32 c) const
 
     const font_data& fd = active_fonts[id];
     basic_rect<F32> r;
-#if JAPANESE
+#if IN2_OCT21
     if (ProportionalLFont()) {
         r = fd.bounds[fd.fixed_width_character];
         r.w = codepage_bounds[c - 0x100].w;
