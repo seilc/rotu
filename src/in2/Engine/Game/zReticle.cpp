@@ -402,7 +402,7 @@ void zReticle_ActiveOff()
 void zReticle_MoveActive(const xVec3* pos, F32 radius)
 {
     if (activeReticle < 0) {
-        zReticle_NewActive(pos, radius, NULL);
+        zReticle_NewActive(pos, radius);
     } else {
         xVec3Copy(&reticle[activeReticle].pos, pos);
         reticle[activeReticle].radius = radius;

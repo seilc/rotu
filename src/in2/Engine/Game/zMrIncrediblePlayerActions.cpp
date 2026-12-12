@@ -401,7 +401,7 @@ void zMrIPlayerCarry::GetThrowTargets()
             }
 
             if (carry.currentTarget != newTarget) {
-                zReticle_NewActive(&reticle_pos, 1.5f, NULL);
+                zReticle_NewActive(&reticle_pos, 1.5f);
             } else {
                 zReticle_MoveActive(&reticle_pos, 1.5f);
             }
