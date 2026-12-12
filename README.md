@@ -1,11 +1,12 @@
 # The Incredibles: Rise of the Underminer
 
-[![Build Status]][actions] [![US Progress]][treemap] [![EU Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
+[![Build Status]][actions] [![US Progress]][treemap] [![EU Progress]][treemap] [![JP Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
 
 [Build Status]: https://github.com/seilc/rotu/actions/workflows/build.yml/badge.svg
 [actions]: https://github.com/seilc/rotu/actions/workflows/build.yml
 [US Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frotu%2FUS.json
 [EU Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frotu%2FEU.json
+[JP Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frotu%2FJP.json
 [treemap]: https://seilc.github.io/rotu/treemap.png
 <!--
 decomp.dev progress badges (hidden until the project is registered on decomp.dev)
@@ -42,6 +43,7 @@ guesses where the binary doesn't show them.
 | --- | --- | --- |
 | `US` | `GIQE78` | USA |
 | `EU` | `GIQX78`<br>`GIQY78` | Europe (English/French)<br>Europe (French/German) |
+| `JP` | `GIQJ8P` | Japan (*Mr. Incredible: Kyouteki Underminer Toujou*) |
 
 ## Dependencies
 
@@ -89,14 +91,15 @@ sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
   git clone https://github.com/seilc/rotu.git
   ```
 
-- Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/US`, or `orig/EU` for either
-  European disc.
+- Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/<VERSION>`, such as `orig/US`,
+  with the version from the table above.
   - To save space, the only necessary file is `sys/main.dol`. Any others can be deleted.
 - Configure:
 
   ```sh
   python configure.py          # USA
   python configure.py -v EU    # Europe
+  python configure.py -v JP    # Japan
   ```
 
 - Build:

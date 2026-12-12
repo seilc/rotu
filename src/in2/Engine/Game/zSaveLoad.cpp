@@ -899,6 +899,10 @@ S32 zSaveLoad_CardCheck(S32 cardNumber, S32 mode)
         currentCard = -1;
     else
         currentCard = cardNumber;
+#if JAPANESE
+    if (cardResult == 9)
+        currentCard = cardNumber;
+#endif
     while (cardResult == 0) {
         badCard = TRUE;
         result = zSaveLoad_CardPrompt(mode);
@@ -913,6 +917,10 @@ S32 zSaveLoad_CardCheck(S32 cardNumber, S32 mode)
                 cardResult = zSaveLoad_CardCheckSingle(cardNumber);
             currentCard = cardNumber;
         }
+#if JAPANESE
+        if (cardResult == 9 && zSaveLoad_CardCount() == 0)
+            currentCard = cardNumber;
+#endif
     }
     if (cardResult == 9) {
         return 9;

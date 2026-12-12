@@ -19,6 +19,40 @@ namespace
     F32 VSCALE;
 } // namespace
 
+#if JAPANESE
+U32 hackTable[] = {
+    xStrHash("UI STATS TEXT 1 TITLE"),
+    xStrHash("UI PARRBEST GOAL NUM 1"),
+    xStrHash("UI PARRBEST GOAL NUM 2"),
+    xStrHash("UI PARRBEST GOAL NUM 3"),
+    xStrHash("UI PARRBEST GOAL NUM 4"),
+    xStrHash("UI PARRBEST POINTS NUM 1"),
+    xStrHash("UI PARRBEST POINTS NUM 2"),
+    xStrHash("UI PARRBEST POINTS NUM 3"),
+    xStrHash("UI PARRBEST POINTS NUM 4"),
+    xStrHash("UI STATS LEFT NUMBERS 1"),
+    xStrHash("UI STATS LEFT NUMBERS 2"),
+    xStrHash("UI STATS LEFT NUMBERS 3"),
+    xStrHash("UI STATS LEFT NUMBERS 4"),
+    xStrHash("UI STATS LEFT NUMBERS 5"),
+    xStrHash("UI STATS LEFT NUMBERS 6"),
+    xStrHash("UI STATS LEFT NUMBERS 7"),
+    xStrHash("UI STATS LEFT NUMBERS 8"),
+    xStrHash("UI STATS RIGHT NUMBERS 1"),
+    xStrHash("UI STATS RIGHT NUMBERS 2"),
+    xStrHash("UI STATS RIGHT NUMBERS 3"),
+    xStrHash("UI STATS RIGHT NUMBERS 4"),
+    xStrHash("UI STATS RIGHT NUMBERS 5"),
+    xStrHash("UI STATS RIGHT NUMBERS 6"),
+    xStrHash("UI STATS RIGHT NUMBERS 7"),
+    xStrHash("UI STATS RIGHT NUMBERS 8"),
+    xStrHash("UI SAVE SLOT0 TEXT"),
+    xStrHash("UI SAVE SLOT1 TEXT"),
+    xStrHash("UI SAVE SLOT2 TEXT"),
+    0
+};
+#endif
+
 void zUIText::DoInit()
 {
     zUI::DoInit();
@@ -111,7 +145,33 @@ void zUIText::DoRender() const
     const zUITextAsset* asset = GetAsset();
 
     xtextbox tb;
+#if JAPANESE
+    if (xSTGetLocalizationEnum() == eRegionJP) {
+        bool hack = false; // GUESSED NAME
+        for (S32 i = 0; hackTable[i] != 0; i++) {
+            if (asset->id == hackTable[i]) {
+                hack = true;
+                break;
+            }
+        }
+        if (hack) {
+            zUITextAsset hackAsset = *asset; // GUESSED NAME
+            if (asset->id == hackTable[25] || asset->id == hackTable[26] || asset->id == hackTable[27]) {
+                hackAsset.fontSpacingX *= 1.3f;
+            } else {
+                hackAsset.fontSizeH *= 0.7f;
+                hackAsset.fontSizeW *= 0.7f;
+            }
+            setup_textbox(tb, &hackAsset);
+        } else {
+            setup_textbox(tb, asset);
+        }
+    } else {
+        setup_textbox(tb, asset);
+    }
+#else
     setup_textbox(tb, asset);
+#endif
 
     tb.set_text(text);
 

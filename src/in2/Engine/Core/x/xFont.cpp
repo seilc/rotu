@@ -598,11 +598,22 @@ inline void mchar_render(U32 c, U32 font_index, basic_rect<F32> bounds, const ba
     basic_rect<F32> src, dest;
 
     if (ProportionalLFont()) {
+#if JAPANESE
+        const font_data& fd = active_fonts[font_index];
+        basic_rect<F32> fixed; // GUESSED NAME
+        fixed = fd.bounds[fd.fixed_width_character];
+        fixed.scale(bounds.w, bounds.h);
+        fixed.x += bounds.x;
+        fixed.y += bounds.y;
+#endif
         src = codepage_tex_bounds[c];
         dest = codepage_bounds[c];
         dest.scale(bounds.w, bounds.h);
         dest.x += bounds.x;
         dest.y += bounds.y;
+#if JAPANESE
+        dest.y = fixed.y;
+#endif
     } else {
         src.x = (offset % 12) * (21.0f / 256);
         src.y = (offset / 12) * (21.0f / 256);
@@ -773,10 +784,18 @@ basic_rect<F32> xfont::bounds(U32 c) const
 
     const font_data& fd = active_fonts[id];
     basic_rect<F32> r;
+#if JAPANESE
+    if (ProportionalLFont()) {
+        r = fd.bounds[fd.fixed_width_character];
+        r.w = codepage_bounds[c - 0x100].w;
+    } else
+        r = fd.bounds[fd.fixed_width_character];
+#else
     if (ProportionalLFont())
         r = codepage_bounds[c - 0x100];
     else
         r = fd.bounds[fd.fixed_width_character];
+#endif
     r.scale(width, height);
     r.w += space;
     return r;

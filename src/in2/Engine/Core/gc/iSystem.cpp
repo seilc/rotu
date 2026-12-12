@@ -325,6 +325,9 @@ void iSystemExitRWFailSafe()
 
     ret = RwEngineStop();
     ret = RwEngineClose();
+#if JAPANESE
+    _RwDlRenderMode = NULL;
+#endif
 }
 
 static RwTexture* TextureRead(const RwChar* name, const RwChar* maskName)

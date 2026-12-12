@@ -129,6 +129,13 @@ void init_textbox(ztextbox& e)
         e.tb.line_space *= 1.33f;
     }
 
+#if JAPANESE
+    if (xSTGetLocalizationEnum() == eRegionJP && a.id == xStrHash("TUTORIAL_3L_TEXTBOX")) {
+        e.tb.font.width *= 1.4f;
+        e.tb.font.height *= 1.4f;
+    }
+#endif
+
     e.tb.font.color = convert(a.color);
 
     e.tb.bounds.w = a.bounds.w - a.inset.left - a.inset.right;

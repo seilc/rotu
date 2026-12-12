@@ -31,6 +31,7 @@ DEFAULT_VERSION = 0
 VERSIONS = [
     "US",  # 0: GIQE78, The Incredibles: Rise of the Underminer (USA), retail
     "EU",  # 1: GIQX78, The Incredibles: Rise of the Underminer (Europe), retail
+    "JP",  # 2: GIQJ8P, Mr. Incredible: Kyouteki Underminer Toujou (Japan), retail
 ]
 
 parser = argparse.ArgumentParser()
@@ -419,7 +420,8 @@ cflags_in2 = [
     "-DMASTERDEBUG=0",
     "-DMASTER=1",
     "-DBUILDNUM=0",
-    "-DIN2_SEP15=1" if config.version == "EU" else "-DIN2_SEP15=0",
+    f"-DIN2_SEP15={int(config.version in ('EU', 'JP'))}",
+    f"-DJAPANESE={int(config.version == 'JP')}",
     "-prefix prefix.mch",
     "-opt level=4, peep, space",
     "-sdata 64",

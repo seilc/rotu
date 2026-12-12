@@ -624,6 +624,11 @@ void render_mem_card_no_space(S32 needed, S32 available, S32 neededFiles, bool e
     else if (neededFiles > 0 || needed > available || neededFiles == -1) {
         error_text = "{i:text_mem_card_no_space_no_save}";
     }
+#if JAPANESE
+    if (xSTGetLocalizationEnum() == eRegionJP && neededFiles == 0 && needed <= available) {
+        error_text = "{i:text_mem_card_no_space_overwrite}";
+    }
+#endif
     RenderText(error_text, enabled);
 }
 
