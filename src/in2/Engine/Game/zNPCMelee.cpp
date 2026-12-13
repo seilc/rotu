@@ -492,7 +492,7 @@ void zNPCMeleeJumpBase::updateBehavior(F32 dt)
     }
 
     owner->frame->mat.pos = jump.GetPosition();
-    owner->frame->mode = 1;
+    owner->frame->mode = k_XENT_SET_POS;
     owner->navigation_behavior->dont_apply_dpos();
 
     if (faceJumpDirection) {
@@ -1974,8 +1974,8 @@ void zNPCMeleeProjectile::updateBehavior(F32 dt)
         }
     }
 
-    owner->frame->mode &= ~0x6;
-    owner->frame->mode |= 0x1;
+    owner->frame->mode &= ~(k_XENT_SET_DPOS | k_XENT_SET_VEL);
+    owner->frame->mode |= k_XENT_SET_POS;
 
     if ((inAnimState(xStrHash("PR_T_Getup03"), 0.0f, NULL) && !inAnimState(xStrHash("PR_T_Getup03"), dt, NULL)) ||
         (inAnimState(xStrHash("PR_T_Getup02"), 0.0f, NULL) && !inAnimState(xStrHash("PR_T_Getup02"), dt, NULL)) ||
@@ -3250,7 +3250,7 @@ void zNPCMeleeScare::updateBehavior(F32 dt)
     }
 
     owner->frame->mat.pos = jump.GetPosition();
-    owner->frame->mode = 1;
+    owner->frame->mode = k_XENT_SET_POS;
     owner->navigation_behavior->dont_apply_dpos();
 
     if (faceJumpDirection) {
