@@ -1722,6 +1722,7 @@ static S32 iSG_mc_fopen(st_ISG_MEMCARD_DATA* mcdata, const char* fname, S32 fsiz
 #endif
     }
 
+    // FAKEMATCH: dead store
     finf = &mcdata->cur_finf;
     stat = &mcdata->cur_stat;
     stat = NULL;
@@ -1802,11 +1803,11 @@ static S32 iSG_mc_fdel(st_ISG_MEMCARD_DATA* mcdata, const char* fname)
         en_ASYNC_OPERR whyFail;
         switch (rc) {
         case CARD_RESULT_NOFILE:
-            whyFail = ISG_OPERR_NOCARD;
+            whyFail = ISG_OPERR_NOCARD; // FAKEMATCH: invented values
         case CARD_RESULT_NOCARD:
             whyFail = ISG_OPERR_NOCARD;
         case CARD_RESULT_NOPERM:
-            whyFail = ISG_OPERR_OTHER;
+            whyFail = ISG_OPERR_OTHER; // FAKEMATCH: invented values
             break;
 
         case CARD_RESULT_IOERROR:
@@ -1818,7 +1819,7 @@ static S32 iSG_mc_fdel(st_ISG_MEMCARD_DATA* mcdata, const char* fname)
             break;
         case CARD_RESULT_READY:
         case CARD_RESULT_BUSY:
-            whyFail = ISG_OPERR_NONE;
+            whyFail = ISG_OPERR_NONE; // FAKEMATCH: invented values
             break;
         }
     }
@@ -1890,13 +1891,13 @@ static S32 iSG_mcqa_fread(st_ISG_MEMCARD_DATA* mcdata, char* buf, S32 bufsize, S
         switch (rc) {
         case CARD_RESULT_NOPERM:
         case CARD_RESULT_CANCELED:
-        case CARD_RESULT_NOFILE: whyFail = ISG_OPERR_LDREAD;
+        case CARD_RESULT_NOFILE: whyFail = ISG_OPERR_LDREAD; // FAKEMATCH: invented values
         case CARD_RESULT_NOCARD: whyFail = ISG_OPERR_NOCARD;
             break;
 
         case CARD_RESULT_READY:
         case CARD_RESULT_BUSY:
-            whyFail = ISG_OPERR_NONE;
+            whyFail = ISG_OPERR_NONE; // FAKEMATCH: invented values
             break;
         }
     }
