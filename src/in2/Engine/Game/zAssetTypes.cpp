@@ -517,19 +517,19 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
     }
 
     for (i = 0; i < zaTbl->NumFiles; i++) {
-        zaFile[i].RawData = zaBytes + (U32)zaFile[i].RawData;
+        zaFile[i].RawData = (void**)(zaBytes + (U32)zaFile[i].RawData);
 
         S32 k;
         S32 num_raw_data = zaFile[i].NumAnims[0] * zaFile[i].NumAnims[1];
         for (k = 0; k < num_raw_data; k++) {
-            ((void**)zaFile[i].RawData)[k] = zaRaw[((U32*)zaFile[i].RawData)[k]];
+            zaFile[i].RawData[k] = zaRaw[(U32)zaFile[i].RawData[k]];
         }
     }
 
     xAnimFile** fList = (xAnimFile**)zaFile;
     for (i = 0; i < zaTbl->NumFiles; i++) {
         const char* animation_name = "";
-        fList[i] = xAnimFileNewBilinear((void**)zaFile[i].RawData, animation_name, 0,
+        fList[i] = xAnimFileNewBilinear(zaFile[i].RawData, animation_name, 0,
                                         zaFile[i].FileFlags, NULL, zaFile[i].NumAnims[0], zaFile[i].NumAnims[1]);
 
         if (zaFile[i].TimeOffset >= 0.0f) {
