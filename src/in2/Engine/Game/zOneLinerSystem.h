@@ -5,6 +5,7 @@ struct zPlayer;
 
 enum zOneLinerTypes
 {
+    // GUESSED NAMES
     zOLT_AIGuard = 12,
     zOLT_AIFollow = 13,
     zOLT_AINatural = 14,

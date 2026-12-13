@@ -10,7 +10,7 @@
 #include "xutil.h"
 #include "zHashes.h"
 
-#define MAX_ICICLES 128
+#define MAX_ICICLES 128 // GUESSED NAME
 
 namespace
 {

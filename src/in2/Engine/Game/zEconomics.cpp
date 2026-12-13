@@ -202,6 +202,7 @@ void zEconomics::GivePlayersHealthFromNPC(S32 NPCtype, xEnt* owner)
 {
     struct
     {
+        // GUESSED NAMES
         S32 available;
         zPlayer* player;
         S32 health;

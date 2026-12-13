@@ -20,8 +20,9 @@ struct xParSys : xBase
     RwTexture* txtr_particle;
 };
 
-enum eParSysRenderFunc
+enum eParSysRenderFunc // GUESSED NAME
 {
+    // GUESSED NAMES, except eParSysRenderFuncCount
     eParSysRenderFuncSprite,
     eParSysRenderFuncStreak,
     eParSysRenderFuncFlat,

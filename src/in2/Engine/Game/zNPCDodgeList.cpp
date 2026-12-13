@@ -18,7 +18,7 @@
 #include "zPlayerContainer.h"
 #include "zThrowableSystem.h"
 
-#define MAX_DODGE_LIST_OBJECTS 40
+#define MAX_DODGE_LIST_OBJECTS 40 // GUESSED NAME
 
 struct zNPCDodgeListObject
 {

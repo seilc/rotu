@@ -30,7 +30,7 @@
 #include "zScene.h"
 #include "zUICustomHUD.h"
 
-#define MAX_FREEZE_RESULTS 32
+#define MAX_FREEZE_RESULTS 32 // GUESSED NAME
 
 namespace
 {
@@ -49,12 +49,14 @@ struct Results
 {
     struct Result
     {
+        // GUESSED NAMES
         T* object;
         F32 dist;
     };
 
     void Freeze(S32 closest, const xCone& cone);
 
+    // GUESSED NAMES
     Result results[MAX_FREEZE_RESULTS];
     S32 count;
 };
@@ -86,6 +88,7 @@ struct FindFreezeEnt
 
     bool operator()(xEnt& ent);
 
+    // GUESSED NAMES
     const xCone* cone;
     Results<T>* results;
 };
@@ -285,7 +288,7 @@ inline T* PushTempArray(S32 count)
     return (T*)xMEMPUSHTEMP(count * sizeof(T));
 }
 
-typedef Results<zNPCProjectile> ProjectileResults;
+typedef Results<zNPCProjectile> ProjectileResults; // GUESSED NAME
 
 bool FreezeGrubCollision(const xCone& cone, ProjectileResults& results)
 {

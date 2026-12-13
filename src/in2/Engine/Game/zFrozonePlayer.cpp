@@ -23,8 +23,9 @@
 #include "xSndMgr.h"
 #include "xTRC.h"
 
-#define NUM_FRO_ATTACK_STATES 21
+#define NUM_FRO_ATTACK_STATES 21 // GUESSED NAME
 
+// GUESSED NAMES
 struct fist_curve_node
 {
     F32 time;

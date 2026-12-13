@@ -5,6 +5,7 @@
 
 enum xJawSpeaker
 {
+    // GUESSED NAMES
     exJawSpeaker_MrIncredible,
     exJawSpeaker_Frozone,
     exJawSpeaker_Other,

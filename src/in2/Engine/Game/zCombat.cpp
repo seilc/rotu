@@ -244,7 +244,7 @@ void zCombat::PostUpdate(xEnt* ent, F32 dt)
     UpdateBlur(ent, dt);
 }
 
-#define MAX_DAMAGE_INFO_STACK 4
+#define MAX_DAMAGE_INFO_STACK 4 // GUESSED NAME
 
 namespace {
 

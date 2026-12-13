@@ -20,6 +20,7 @@ public:
     bool WaitTimeIsUp() { return waitTime <= 0.0f; }
 
 private:
+    // GUESSED NAMES
     F32 waitTime;
     F32 animTime;
     bool switchToRun;
@@ -41,6 +42,7 @@ public:
     bool SwitchToFly() { return switchToFly; }
 
 private:
+    // GUESSED NAMES
     xVec3 targetPos;
     F32 timeElapsed;
     bool arrived;
@@ -62,6 +64,7 @@ public:
     void PickDest();
 
 private:
+    // GUESSED NAMES
     xVec3 targetPos;
     F32 timeElapsed;
     bool arrived;
@@ -78,6 +81,7 @@ public:
     virtual bool EscapeNoEnterTransitionAllowable() { return false; }
 
 private:
+    // GUESSED NAMES
     xVec3 targetPos;
     S32 numFeathers;
     F32 featherTime;
@@ -119,6 +123,7 @@ public:
     virtual bool systemEvent(xBase* from, xBase* to, U32 to_event, const F32* to_param, xBase* to_param_widget, U32 to_param_widget_id);
 
 private:
+    // GUESSED NAMES
     zNPCChickenIdle* idleState;
     zNPCChickenWalk* walkState;
     zNPCChickenRun* runState;

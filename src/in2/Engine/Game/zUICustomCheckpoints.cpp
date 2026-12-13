@@ -11,7 +11,7 @@
 #include "zRenderState.h"
 #include "zUI.h"
 
-#define MAX_CHECKPOINTS 8
+#define MAX_CHECKPOINTS 8 // GUESSED NAME
 
 namespace {
 

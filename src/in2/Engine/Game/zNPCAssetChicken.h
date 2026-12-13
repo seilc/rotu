@@ -3,7 +3,7 @@
 
 #include "zNPCAsset.h"
 
-struct zNPCAssetChicken : zNPCAsset
+struct zNPCAssetChicken : zNPCAsset // GUESSED NAME
 {
     enum { VERSION = 1 };
 };

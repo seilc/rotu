@@ -197,7 +197,7 @@
 
 #include <cstring>
 
-#define ZSCENE_PRINT
+#define ZSCENE_PRINT // GUESSED NAME
 
 static S32 bytesNeeded;
 static S32 availOnDisk;
@@ -2680,7 +2680,7 @@ S32 zSceneSetup_serialTraverseCB(U32 clientID, xSerial* xser)
     return 1;
 }
 
-#define NUM_PAUSE_TIMERS 10
+#define NUM_PAUSE_TIMERS 10 // GUESSED NAME
 
 F32 gSceneUpdateTime;
 static xVec3 sOldPosPlayer;

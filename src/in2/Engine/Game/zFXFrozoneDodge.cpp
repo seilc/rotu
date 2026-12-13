@@ -166,6 +166,7 @@ F32 iceSprayTimeToEmit;
 
 struct sprayParticle
 {
+    // GUESSED NAMES
     xVec3 pos;
     F32 life;
     xVec3 vel;

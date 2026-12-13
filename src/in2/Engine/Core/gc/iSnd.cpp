@@ -15,6 +15,7 @@
 #include <string.h>
 
 #define MAX_SND_TABLES (12)
+// GUESSED NAMES
 #define MAX_TEMP_STREAMS (4)
 #define MAX_EXTERNAL_STREAMS (2)
 

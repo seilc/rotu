@@ -5,6 +5,7 @@
 #include "zFXFrozoneDodge.h"
 #include "zShowerSystem.h"
 
+// GUESSED NAMES
 enum ezFrozonePlayerActions
 {
     ezFrozonePlayerActions_Freeze = 0x12,
@@ -16,6 +17,7 @@ enum ezFrozonePlayerActions
 class zFrozonePlayerFreeze : public zCommonPlayerAction
 {
 public:
+    // GUESSED NAMES
     enum RotateDir
     {
         ROTATE_LEFT,
@@ -68,6 +70,7 @@ public:
     }
 
 protected:
+    // GUESSED NAMES
     bool freezing;
     bool buttonReleased;
     bool stopped;
@@ -117,6 +120,7 @@ public:
     }
 
 protected:
+    // GUESSED NAMES
     F32 glideTime;
     F32 speed;
     F32 verticalSpeed;
@@ -204,7 +208,7 @@ public:
     PLAYER_ACTION_STATE_CHECK(zFrozonePlayerDodge, DodgeFreezeCheck)
 
 protected:
-    zFXFrozoneDodge fx;
+    zFXFrozoneDodge fx; // GUESSED NAME
 };
 
 class zFrozonePlayerNuke : public zPlayerNuke, public zShowerCBInterface
@@ -218,6 +222,7 @@ public:
     virtual void End();
 
 protected:
+    // GUESSED NAMES
     zShowerSystem shower;
     bool visualStarted;
     U32 leftStream;
@@ -248,7 +253,7 @@ public:
     virtual void End();
 
 protected:
-    U32 stream;
+    U32 stream; // GUESSED NAME
 };
 
 class zFrozonePlayerPunch : public zPlayerPunch

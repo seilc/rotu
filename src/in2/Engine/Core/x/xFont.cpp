@@ -22,6 +22,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+// GUESSED NAMES
 #define CHARS_PER_CODEPAGE ((U32)144)
 #define TEXT_SIZE_UNBOUNDED 0x40000000
 
@@ -29,18 +30,18 @@ namespace {
 
 enum
 {
-    MAX_JOT_BLOCKS = 64,
-    MAX_JOT_LINE_BLOCKS = 64,
-    MAX_CONTEXT_BUFFER_BLOCKS = 64,
+    MAX_JOT_BLOCKS = 64, // GUESSED NAME
+    MAX_JOT_LINE_BLOCKS = 64, // GUESSED NAME
+    MAX_CONTEXT_BUFFER_BLOCKS = 64, // GUESSED NAME
     MAX_FONTS = 4,
     MAX_LAYOUTS = 16,
     MAX_ENTRIES = 16,
     MAX_ARGS = 32,
     MAX_RECUR = 16,
     MAX_DYNAMICS = 64,
-    MAX_CODEPAGES = 16,
-    MAX_CACHED_MODELS = 8,
-    MAX_FORMAT_TAGS = 128,
+    MAX_CODEPAGES = 16, // GUESSED NAME
+    MAX_CACHED_MODELS = 8, // GUESSED NAME
+    MAX_FORMAT_TAGS = 128, // GUESSED NAME
     CONTEXT_BUFFER_BLOCK_SIZE = 64,
     CHAR_VERT_SIZE = 6,
     CHAR_VERT_SIZE_SHADOWED = 12,
@@ -600,7 +601,7 @@ inline void mchar_render(U32 c, U32 font_index, basic_rect<F32> bounds, const ba
     if (ProportionalLFont()) {
 #if IN2_OCT21
         const font_data& fd = active_fonts[font_index];
-        basic_rect<F32> fixed; // GUESSED NAME
+        basic_rect<F32> fixed;
         fixed = fd.bounds[fd.fixed_width_character];
         fixed.scale(bounds.w, bounds.h);
         fixed.x += bounds.x;
@@ -2092,6 +2093,7 @@ bool xtextbox::layout::changed(const xtextbox& ctb)
     return false;
 }
 
+// GUESSED NAME
 #define DEFINE_COLOR_TAG(name, field)                                                                                                               \
     void update_tag_##name(const xtextbox::jot& j, xtextbox& tb, const xtextbox&)                                                                   \
     {                                                                                                                                               \
@@ -2131,6 +2133,7 @@ bool xtextbox::layout::changed(const xtextbox& ctb)
         a.cb = &cb;                                                                                                                                 \
     }
 
+// GUESSED NAME
 #define DEFINE_FLOAT_TAG(name, field, vmin, vmax, layout, render)                                                                                   \
     void update_tag_##name(const xtextbox::jot& j, xtextbox& tb, const xtextbox&)                                                                   \
     {                                                                                                                                               \

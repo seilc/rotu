@@ -73,7 +73,7 @@ void zShowerParticle::Exit()
     model = NULL;
 }
 
-typedef pool_list<zShowerParticle> particle_list;
+typedef pool_list<zShowerParticle> particle_list; // GUESSED NAME
 
 void zShowerParticle::Update(particle_list& list, xEnt* owner, zShowerCBInterface* collideCallback, F32 dt)
 {

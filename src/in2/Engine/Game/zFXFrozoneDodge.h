@@ -16,6 +16,7 @@ public:
     void Update(F32 dt, xEntFrame* frame, zFrozonePlayerDodge* dodge);
 
 private:
+    // GUESSED NAMES
     bool firstUpdate;
     bool finished;
     bool blastPending;

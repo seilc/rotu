@@ -168,7 +168,7 @@ inline bool SurfDamageCheckSurface(zCommonPlayer* player, xSurface* surface, S32
     return false;
 }
 
-#define NUM_FRUSTUM_PLANES 5
+#define NUM_FRUSTUM_PLANES 5 // GUESSED NAME
 
 F32 GetApproxNavMeshDist(const zMeshPosition& from, const zMeshPosition& to)
 {

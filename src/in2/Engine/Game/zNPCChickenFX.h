@@ -9,10 +9,10 @@ class zNPCChickenFXFeather
 public:
     struct config
     {
-        F32 minLife;
-        F32 maxLife;
+        F32 minLife; // GUESSED NAME
+        F32 maxLife; // GUESSED NAME
         F32 size;
-        F32 fadeStart;
+        F32 fadeStart; // GUESSED NAME
         U8 r, g, b;
     };
 
@@ -21,11 +21,11 @@ public:
         xVec3 pos;
         F32 size;
         xVec2 vel;
-        U32 flip;
+        U32 flip; // GUESSED NAME
         F32 life;
-        F32 fadeTime;
+        F32 fadeTime; // GUESSED NAME
         F32 rot;
-        F32 rotChange;
+        F32 rotChange; // GUESSED NAME
         config* cfg;
     };
 

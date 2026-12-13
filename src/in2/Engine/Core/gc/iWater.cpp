@@ -32,6 +32,7 @@
 #include <rpworld.h>
 #include <rpmatfx.h>
 
+// GUESSED NAME
 #define WATER_PRESET(width, shininess, height, frame)                                             \
 {                                                                                                 \
     BumpWidth = (width);                                                                          \

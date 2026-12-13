@@ -3,11 +3,11 @@
 
 #include "zNPCAsset.h"
 
-struct zNPCAssetRobotTank : zNPCAsset
+struct zNPCAssetRobotTank : zNPCAsset // GUESSED NAME
 {
     enum { VERSION = 1 };
 
-    S32 attackPattern;
+    S32 attackPattern; // GUESSED NAME
 };
 
 #endif

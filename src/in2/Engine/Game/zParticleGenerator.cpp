@@ -15,6 +15,7 @@
 
 #include <stdlib.h>
 
+// GUESSED NAMES
 #define EXTRA_GENERATORS 128
 #define NUM_HANDLER_SETS 7
 

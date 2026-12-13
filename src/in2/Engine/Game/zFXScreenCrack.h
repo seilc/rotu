@@ -15,7 +15,7 @@ public:
     const xVec2& GetPosition();
 
 private:
-    zFXScreenCrackSegment* root;
+    zFXScreenCrackSegment* root; // GUESSED NAME
 };
 
 #endif

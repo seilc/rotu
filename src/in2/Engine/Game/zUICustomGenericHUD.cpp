@@ -13,6 +13,7 @@
 
 namespace {
 
+// GUESSED NAMES
 struct zUIModelUVs
 {
     U32 id;

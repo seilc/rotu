@@ -3,7 +3,7 @@
 
 #include "xPtankPool.h"
 
-typedef S32(*xParticleBatchUpdateCallback)(U8*, S32, ptank_pool&, F32, void*);
+typedef S32(*xParticleBatchUpdateCallback)(U8*, S32, ptank_pool&, F32, void*); // GUESSED NAME
 
 struct xParticleBatchSystem
 {
@@ -26,9 +26,9 @@ public:
     S32 create_system(const xParticleBatchSystem& system);
 };
 
-#define xPARTICLEBATCHGROUP_CREATE_SYSTEM_NAMED(group, system) (group).create_system((system))
+#define xPARTICLEBATCHGROUP_CREATE_SYSTEM_NAMED(group, system) (group).create_system((system)) // GUESSED NAME
 
-#define xPARTICLEBATCHGROUP_CREATE_SYSTEM(group, system) (group).create_system((system))
+#define xPARTICLEBATCHGROUP_CREATE_SYSTEM(group, system) (group).create_system((system)) // GUESSED NAME
 
 void xParticleBatchSceneEnter();
 void xParticleBatchSceneExit();
@@ -36,8 +36,8 @@ void xParticleBatchReset();
 void xParticleBatchPreRender();
 
 S32 xParticleBatchAddSystem(const xParticleBatchSystem& system);
-#define xPARTICLEBATCHADDSYSTEM(system) xParticleBatchAddSystem((system))
-#define xPARTICLEBATCHADDSYSTEM_NAMED(system) xParticleBatchAddSystem((system))
+#define xPARTICLEBATCHADDSYSTEM(system) xParticleBatchAddSystem((system)) // GUESSED NAME
+#define xPARTICLEBATCHADDSYSTEM_NAMED(system) xParticleBatchAddSystem((system)) // GUESSED NAME
 void xParticleBatchReplaceSystem(S32 system_id, const xParticleBatchSystem& system);
 F32 xParticleBatchRequest(S32 system_id, F32 amount, S32 max_blocks = 0);
 S32 xParticleBatchEmit(S32 system_id, S32 amount, U8** mem);

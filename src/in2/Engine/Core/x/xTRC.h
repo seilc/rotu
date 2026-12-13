@@ -24,7 +24,7 @@ typedef enum _tagTRCState
     TRC_DiskRetry,
     TRC_DiskFatal,
     TRC_Total
-} TRCState;
+} TRCState; // GUESSED NAME
 
 typedef enum _tagTRCPadState
 {
@@ -35,20 +35,20 @@ typedef enum _tagTRCPadState
     TRC_PadStateMissingDuringMainMenu,
     TRC_PadStateMissingDuringMovie,
     TRC_PadStateMissingDuringLoadSave
-} TRCPadState;
+} TRCPadState; // GUESSED NAME
 
 typedef struct _tagTRCPadInfo : iTRCPadInfo
 {
     S32 id;
     TRCState state;
     TRCPadState padstate;
-} TRCPadInfo;
+} TRCPadInfo; // GUESSED NAME
 
 typedef struct _tagTRCDiskInfo
 {
     TRCState state;
     TRCState id;
-} TRCDiskInfo;
+} TRCDiskInfo; // GUESSED NAME
 
 bool xTRCMemCardCheck();
 TRCPadInfo& xTRCPadGetNextAvailablePad();

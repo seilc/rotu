@@ -15,7 +15,7 @@
 #include "zPlayer.h"
 #include "zScene.h"
 
-#define MAX_SNAPSHOTS 12
+#define MAX_SNAPSHOTS 12 // GUESSED NAME
 
 enum zFilterType
 {
@@ -126,7 +126,7 @@ public:
     F32 timer;
     F32 scale;
     U32 counter;
-    F32 elapsed;
+    F32 elapsed; // GUESSED NAME
     bool active;
     bool use_snapshots;
 

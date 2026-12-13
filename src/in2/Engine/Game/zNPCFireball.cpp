@@ -25,18 +25,20 @@
 
 #include <string.h>
 
-#define MAX_FIREBALLS 40
+#define MAX_FIREBALLS 40 // GUESSED NAME
 
 namespace {
 
-enum DecalType
+enum DecalType // GUESSED NAME
 {
     DECAL_TYPE_NONE,
+    // GUESSED NAMES
     DECAL_TYPE_DAMAGEABLE,
     DECAL_TYPE_ENV,
     DECAL_TYPE_ENT
 };
 
+// GUESSED NAMES
 struct FireballParams
 {
     U32 modelID;
@@ -149,6 +151,7 @@ public:
     void PostRender2d() const {}
 
 private:
+    // GUESSED NAMES
     bool strong;
     xVec3 dir;
     xModelInstance* model;

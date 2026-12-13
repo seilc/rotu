@@ -7,7 +7,7 @@
 #include "zGlobals.h"
 #include "xJaw.h"
 
-#define MAX_EXP_POINTS 27500
+#define MAX_EXP_POINTS 27500 // GUESSED NAME
 
 struct pointer_asset;
 struct xNearFloorPoly;
@@ -36,8 +36,9 @@ enum zCommonPlayerUpgradeLevel
     ezCommonPlayerUpgradeLevel_Count
 };
 
-enum ezCommonPlayerRumbleType
+enum ezCommonPlayerRumbleType // GUESSED NAME
 {
+    // GUESSED NAMES, except ezCommonPlayerRumbleType_Count
     ezCommonPlayerRumbleType_Small,
     ezCommonPlayerRumbleType_Medium,
     ezCommonPlayerRumbleType_Large,
@@ -57,7 +58,7 @@ struct zCommonPlayer : zPlayer
         eHitType_FrontPlayerHit,
         eHitType_InfiniteFall,
         eHitType_FallInGoo,
-        eHitType_OffMesh
+        eHitType_OffMesh // GUESSED NAME
     };
 
     enum LedgeState
@@ -177,7 +178,7 @@ struct zCommonPlayer : zPlayer
     F32 stickFlickAngle;
     F32 stickFlickUnit[2];
     LedgeGrabParams ledge;
-    F32 walkOnTimer;
+    F32 walkOnTimer; // GUESSED NAME
 
 protected:
     zPlayerOneLinerData oneLinerData;
@@ -185,7 +186,7 @@ protected:
 
 public:
     zPlayerJump normal_jump;
-    zHelperAIJump helper_ai_jump;
+    zHelperAIJump helper_ai_jump; // GUESSED NAME
     S32 surfaceDamage;
     zHitSource surfaceSource;
     xVec3 surfaceKnockback;
@@ -210,7 +211,7 @@ protected:
     F32 smoke_offset;
     FootLockInfo leftFoot;
     FootLockInfo rightFoot;
-    S32 splashType;
+    S32 splashType; // GUESSED NAME
 
 public:
     StepFX stepfx;
@@ -224,7 +225,7 @@ public:
     xVec3 damageVec;
     F32 hitTimer;
     S32 hitJuggleCount;
-    F32 respawnTimer;
+    F32 respawnTimer; // GUESSED NAME
 
 private:
     MoveSupressParams move_supress;
@@ -260,9 +261,9 @@ private:
     xVec3 lastFloorNorm;
     F32 maxVelmag;
     F32 leanLerp;
-    F32 helperAIMoveSpeedNormal[6];
-    F32 helperAIMoveSpeedJump[6];
-    F32 helperAIMoveSpeedSwim[6];
+    F32 helperAIMoveSpeedNormal[6]; // GUESSED NAME
+    F32 helperAIMoveSpeedJump[6]; // GUESSED NAME
+    F32 helperAIMoveSpeedSwim[6]; // GUESSED NAME
     F32 moveSpeedNormal[6];
     F32 moveSpeedJump[6];
     F32 moveSpeedSwim[6];

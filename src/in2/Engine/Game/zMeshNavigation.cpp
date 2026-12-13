@@ -17,7 +17,7 @@
 #include "zPlayer.h"
 #include "zScene.h"
 
-#define MAX_COLLISION_DEPTH 8
+#define MAX_COLLISION_DEPTH 8 // GUESSED NAME
 
 namespace
 {

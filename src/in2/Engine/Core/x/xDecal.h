@@ -48,6 +48,7 @@ namespace xDecal
         // flags
         enum
         {
+            // GUESSED NAMES
             FLAG_NO_MOUNT = 0x1,
             FLAG_PERMANENT = 0x2,
             FLAG_CYCLE = 0x4,
@@ -108,6 +109,7 @@ struct xDecalEmitter
     enum
     {
         FLAG_NOZTEST = 0x1,
+        // GUESSED NAMES
         FLAG_ORIENT_CAMERA = 0x2,
         FLAG_BRIGHT = 0x4
     };

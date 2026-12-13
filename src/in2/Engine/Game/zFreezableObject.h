@@ -38,6 +38,7 @@ public:
     static F32 mTimeToFreezeMultiplier;
 
 protected:
+    // GUESSED NAMES
     bool mActive;
     bool mCanFreeze;
     zFreezableObjectAsset* mAsset;

@@ -10,7 +10,7 @@
 #include "zEvent.h"
 #include "zPlayerContainer.h"
 
-#define MAX_OCCLUDERS 10
+#define MAX_OCCLUDERS 10 // GUESSED NAME
 
 static zVolume* vols;
 static U16 nvols;

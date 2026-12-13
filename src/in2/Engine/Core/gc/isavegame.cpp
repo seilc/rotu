@@ -17,10 +17,11 @@
 #include <stdio.h>
 #include <string.h>
 
+// GUESSED NAMES
 #define ISG_MAX_TARGET 2
 #define ISG_MAX_SAVEGAME 3
 
-#define ISG_ROUNDUP(n, a) (((n) + (a) - 1) & -(a))
+#define ISG_ROUNDUP(n, a) (((n) + (a) - 1) & -(a)) // GUESSED NAME
 
 enum en_ISGMC_ERRSTATUS
 {
@@ -1235,8 +1236,8 @@ static S32 iSG_curKosher(CARDStat* stat, CARDFileInfo* finf)
                 strtosjis(mister, game_name);
                 strcpy((char*)&game_name[6], (char*)incredibles_sjis);
 #if JAPANESE
-                U8 underminer_sjis[32] = { 0 }; // GUESSED NAME
-                U8 underminer[32] = "UM"; // GUESSED NAME
+                U8 underminer_sjis[32] = { 0 };
+                U8 underminer[32] = "UM";
                 strtosjis(underminer, underminer_sjis);
                 strcpy((char*)&game_name[22], (char*)underminer_sjis);
 #endif
@@ -1413,8 +1414,8 @@ static char* iSG_bfr_icondata(char* buffer, CARDStat*, char* label, S32 sectsize
         strtosjis(mister, game_name);
         strcpy((char*)&game_name[6], (char*)incredibles_sjis);
 #if JAPANESE
-        U8 underminer_sjis[32] = { 0 }; // GUESSED NAME
-        U8 underminer[32] = "UM"; // GUESSED NAME
+        U8 underminer_sjis[32] = { 0 };
+        U8 underminer[32] = "UM";
         strtosjis(underminer, underminer_sjis);
         strcpy((char*)&game_name[22], (char*)underminer_sjis);
 #endif

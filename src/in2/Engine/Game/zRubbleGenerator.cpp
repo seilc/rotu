@@ -38,7 +38,7 @@
 
 #include <stdio.h>
 
-#define zRubble_MAX_RUBBLES 64
+#define zRubble_MAX_RUBBLES 64 // GUESSED NAME
 
 S32 numActiveGenerators;
 

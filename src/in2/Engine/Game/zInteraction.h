@@ -19,6 +19,7 @@ struct zScene;
 
 enum zInteractionType
 {
+    // GUESSED NAMES, except eInteractionTypeCount
     eInteractionTypeLift,
     eInteractionTypeIceBridge,
     eInteractionTypeSwitchLever,
@@ -85,7 +86,7 @@ struct zLiftInfo
 };
 
 // zLift::runFlags
-#define k_ZLIFT_COMPLETED 0x1
+#define k_ZLIFT_COMPLETED 0x1 // GUESSED NAME
 
 class zLift : public zInteraction
 {
@@ -125,6 +126,7 @@ protected:
     U32 runFlags;
 };
 
+// GUESSED NAMES
 enum zIceBridgeState
 {
     eIceBridgeStateIdle,
@@ -153,6 +155,7 @@ public:
     xVec3 GetCurrentPos() { return endPos; }
 
 protected:
+    // GUESSED NAMES
     zIceBridgeState bridgeState;
     xNurbs* path;
     pointer_asset* stand;

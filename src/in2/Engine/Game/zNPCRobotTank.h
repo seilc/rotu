@@ -20,6 +20,7 @@ struct emit_context;
 
 namespace zNPC {
 
+// GUESSED NAMES
 enum ezTankAction
 {
     ezTankAction_None = -1,
@@ -44,15 +45,17 @@ public:
     void ResetAction() { action = 0; }
 
 private:
+    // GUESSED NAMES
     S32 pattern;
     S32 action;
 };
 
-#define MAX_TANK_ICICLES 13
+#define MAX_TANK_ICICLES 13 // GUESSED NAME
 
 class zTankBodyIcicle
 {
 public:
+    // GUESSED NAMES
     struct TankIcicle
     {
         xModelInstance* model;
@@ -69,19 +72,21 @@ public:
     void Render();
     void Shatter();
 
+    // GUESSED NAMES
     TankIcicle icicles[MAX_TANK_ICICLES];
     S32 lastIcicle;
     xEnt* owner;
     F32 growth;
 };
 
-#define MAX_TANK_FROSTS 12
+#define MAX_TANK_FROSTS 12 // GUESSED NAME
 
 class zTankBodyFrost
 {
 public:
     struct TankFrost
     {
+        // GUESSED NAMES
         xModelInstance* model;
         S32 bone;
         F32 alpha;
@@ -93,6 +98,7 @@ public:
     void Render();
     void Shatter();
 
+    // GUESSED NAMES
     TankFrost frosts[MAX_TANK_FROSTS];
     xEnt* owner;
     S32 numFrosts;
@@ -114,6 +120,7 @@ public:
     void SetIsSpinAttack(bool inSpin) { isSpinAttack = inSpin; }
 
 private:
+    // GUESSED NAMES
     S32 spinning;
     xEnt* target;
     U8 unk58[4];
@@ -136,6 +143,7 @@ public:
     void UpdateTarget();
 
 private:
+    // GUESSED NAMES
     F32 tauntTimer;
     xEnt* target;
     F32 targetTimer;
@@ -156,12 +164,13 @@ public:
     void UpdateTarget();
 
 private:
+    // GUESSED NAMES
     F32 tauntTimer;
     xEnt* target;
     F32 targetTimer;
 };
 
-#define MAX_TANK_THROWN_SHEETS 3
+#define MAX_TANK_THROWN_SHEETS 3 // GUESSED NAME
 
 class zNPCRobotTankThrowAttack : public zNPCMove
 {
@@ -175,6 +184,7 @@ public:
     virtual F32 GetAIHelperHintSafeDistance() { return 7.0f; }
 
 private:
+    // GUESSED NAMES
     xEnt* target;
     U8 unk54[4];
     S32 numSheets;
@@ -214,6 +224,7 @@ public:
     void UpdateTarget();
 
 private:
+    // GUESSED NAMES
     xEnt* target;
     F32 targetTimer;
     F32 idleTimer;
@@ -234,6 +245,7 @@ public:
     bool HaveArrived() const { return arrived; }
 
 private:
+    // GUESSED NAMES
     S32 moveType;
     xVec3 dest;
     bool arrived;
@@ -267,6 +279,7 @@ public:
     }
 
 private:
+    // GUESSED NAMES
     F32 timer;
     F32 thawTime;
     S32 state;
@@ -295,7 +308,7 @@ public:
     bool ToProne() { return DamageDone() && damageType == 2; }
 
 private:
-    S32 damageType;
+    S32 damageType; // GUESSED NAME
 };
 
 class zNPCRobotTankProne : public zNPCCommonBehavior
@@ -324,6 +337,7 @@ public:
     }
 
 private:
+    // GUESSED NAMES
     F32 proneTime;
     F32 timer;
     bool recovering;
@@ -344,11 +358,13 @@ public:
     bool PreDeathDone() const { return timer <= 0.0f; }
 
 private:
+    // GUESSED NAMES
     zShrapnelAsset* deathShrapnel;
     zShrapnelAsset* thawShrapnel;
     F32 timer;
 };
 
+// GUESSED NAMES
 #define MAX_TANK_SPARKS 5
 #define MAX_TANK_BURST_SPARKS 3
 #define MAX_TANK_DAMAGE_MODELS 3
@@ -356,6 +372,7 @@ private:
 class zNPCRobotTank : public zNPCCommon
 {
 public:
+    // GUESSED NAMES
     struct TankSpark
     {
         bool burst;
@@ -453,6 +470,7 @@ public:
     static xDecal::emit_context slamDecal;
     static xResponseCurve slamDecalResponseCurve;
 
+    // GUESSED NAMES
     zNPCRobotTankIdle* idleState;
     npc_death* deathState;
     zNPCRobotTankNotice* noticeState;

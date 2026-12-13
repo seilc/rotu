@@ -7,7 +7,7 @@
 #include <new>
 
 struct xMemPool;
-typedef void(*xMemPoolInitCallback)(xMemPool*, void*);
+typedef void(*xMemPoolInitCallback)(xMemPool*, void*); // GUESSED NAME
 
 struct xMemPool
 {
@@ -138,6 +138,7 @@ struct xMemInfo
 
 enum { XMEM_MAX_HEAPS = 2 };
 
+// GUESSED NAMES
 typedef void(*xMemFreeFunc)(void*);
 typedef void(*xMemBaseNotifyFunc)();
 
@@ -165,7 +166,7 @@ struct xMemBlock
     S32 align;
 };
 
-#define XMEM_MAX_OPP_HEAPS 2
+#define XMEM_MAX_OPP_HEAPS 2 // GUESSED NAME
 
 struct xMemHeap
 {
@@ -185,13 +186,13 @@ extern U32 gActiveHeap;
 extern xMemHeap gxHeap[XMEM_MAX_HEAPS];
 extern U32 scratch_mem_used;
 
-#define xMEMGROWALLOC(size) xMemGrowAlloc(gActiveHeap, (size))
+#define xMEMGROWALLOC(size) xMemGrowAlloc(gActiveHeap, (size)) // GUESSED NAME
 
-#define xMEMALLOC(size, align) xMemAlloc(gActiveHeap, (size), (align))
+#define xMEMALLOC(size, align) xMemAlloc(gActiveHeap, (size), (align)) // GUESSED NAME
 
-#define xMEMPUSHTEMP(amt) xMemPushTemp((amt))
+#define xMEMPUSHTEMP(amt) xMemPushTemp((amt)) // GUESSED NAME
 
-#define xMEMPOPTEMP(pointer) iMemPopTemp((pointer))
+#define xMEMPOPTEMP(pointer) iMemPopTemp((pointer)) // GUESSED NAME
 
 void xMemDebug_SoakLog(U32 SceneId);
 void xMemInit();

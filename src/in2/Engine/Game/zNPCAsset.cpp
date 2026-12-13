@@ -32,6 +32,7 @@ struct DynNPCInfo
     U32 hash_npcAssetType;
 };
 
+// GUESSED NAME
 #define NPC_VALIDATOR(name, T)                                                                    \
 static S32 Valid##name(const xDynAsset* dynAsset, U32 dynAssetSize)                               \
 {                                                                                                 \

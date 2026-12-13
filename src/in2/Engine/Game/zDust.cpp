@@ -15,7 +15,7 @@
 #include "zHashes.h"
 #include "zPlayer.h"
 
-#define RING_CHAINS 2
+#define RING_CHAINS 2 // GUESSED NAME
 
 struct zDustRingEmitter::activity_data
 {

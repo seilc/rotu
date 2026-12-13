@@ -6,6 +6,7 @@
 class zUIText;
 class zUIModel;
 
+// GUESSED NAMES
 enum zUICustomHUDIcon
 {
     eHUDIcon_CloseFollow,
@@ -63,6 +64,7 @@ public:
         return hudOn;
     }
 
+    // GUESSED NAMES
     zUIText* healthPly1Text;
     zUIText* healthPly2Text;
     zUIText* expPointsPly1Text;

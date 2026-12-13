@@ -479,7 +479,7 @@ static U32 iFMVPlay(const char* filename, U32 buttons, F32, U32 uSubtitlesAID, b
         if (!waiting) {
             dwTimeNow = iTimeGet();
 #if IN2_OCT21
-            F32 fTimeNow = iTimeDiffSec(dwTimeNow); // GUESSED NAME
+            F32 fTimeNow = iTimeDiffSec(dwTimeNow);
             if (fTimeNow - iTimeDiffSec(fmvAbortDelay) >= 2.0f && skippable) {
 #else
             if (fmvAbortDelay + 2000.0f <= dwTimeNow && skippable) {

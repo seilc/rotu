@@ -25,6 +25,7 @@
 #include <string.h>
 #include <rpmatfx.h>
 
+// GUESSED NAMES
 #define MAX_RINGS 8
 #define MAX_STRIP_JOINTS 240
 

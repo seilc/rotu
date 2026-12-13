@@ -12,6 +12,7 @@
 
 struct zNPCBlurDriver
 {
+    // GUESSED NAMES
     U32 animID;
     F32 spin;
     S32 type;

@@ -8,7 +8,7 @@ typedef enum _PLAYER_ENUM
     MR_INCREDIBLE_OLD_FIT,
     FROZONE,
     PLAYER_COUNT
-} PLAYER_ENUM;
+} PLAYER_ENUM; // GUESSED NAME
 
 void zConfigSwitchPlayers(U32 sceneID);
 U8 zConfigIsMRIOnLeft(U32 sceneID);

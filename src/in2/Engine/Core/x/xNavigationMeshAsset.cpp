@@ -7,7 +7,7 @@
 #include "zNPCCommon.h"
 #include "xSpacePartitionTree.h"
 
-#define MAX_CIRCLES 50
+#define MAX_CIRCLES 50 // GUESSED NAME
 
 namespace {
     zMeshCircle* sFreeCirclePool = NULL;

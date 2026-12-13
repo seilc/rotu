@@ -19,7 +19,7 @@ public:
     void SetRandomTimer();
 
 private:
-    F32 timer;
+    F32 timer; // GUESSED NAME
 };
 
 class zNPCScientistInvestigate : public move
@@ -35,6 +35,7 @@ public:
     void SetRandomTimer();
 
 private:
+    // GUESSED NAMES
     F32 timer;
     xBase* object;
 };
@@ -60,7 +61,7 @@ public:
     void SetObject(xBase* inObject);
 
 private:
-    xBase* object;
+    xBase* object; // GUESSED NAME
 };
 
 class zNPCScientistComputer : public move
@@ -76,6 +77,7 @@ public:
     void PickComputerAnimation();
 
 private:
+    // GUESSED NAMES
     xBase* object;
     F32 timer;
 };
@@ -107,7 +109,7 @@ public:
     virtual void updateBehavior(F32 dt);
 
 private:
-    S32 explosionType;
+    S32 explosionType; // GUESSED NAME
 };
 
 class zNPCScientist : public zNPCCommon
@@ -151,6 +153,7 @@ public:
     virtual void SetCombat();
 
 private:
+    // GUESSED NAMES
     zNPCScientistIdle* idleState;
     zNPCScientistInvestigate* investigateState;
     zNPCScientistScared* scaredState;

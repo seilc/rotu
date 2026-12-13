@@ -13,6 +13,7 @@ class zNPCCommon;
 
 struct zNPCBlurInstance
 {
+    // GUESSED NAMES
     S32 type;
     RpAtomic* data;
     U32 modelID;
@@ -24,6 +25,7 @@ struct zNPCBlurInstance
     zNPCBlurInstance* next;
 };
 
+// GUESSED NAMES
 enum ezSpinBoneState
 {
     ezSpinBoneState_SpinUp,
@@ -34,6 +36,7 @@ enum ezSpinBoneState
 
 struct zSpinBone
 {
+    // GUESSED NAMES
     ezSpinBoneState state;
     F32 targetSpeed;
     F32 waitTime;

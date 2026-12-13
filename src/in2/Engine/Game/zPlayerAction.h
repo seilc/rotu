@@ -44,6 +44,7 @@ public:
     static U32 ActionChange(xAnimTransition* tran, xAnimSingle*, void*);
 };
 
+// GUESSED NAME
 #define PLAYER_ACTION_CHECK(cls, name)                                                            \
     U32 name(xAnimTransition*, xAnimSingle*);                                                     \
     static U32 an##name(xAnimTransition* tran, xAnimSingle* anim, void*)                          \
@@ -51,6 +52,7 @@ public:
         return ((cls*)anim->State->CallbackData)->name(tran, anim);                               \
     }
 
+// GUESSED NAME
 #define PLAYER_ACTION_DEST_CHECK(cls, name)                                                       \
     U32 name(xAnimTransition*, xAnimSingle*);                                                     \
     static U32 an##name(xAnimTransition* tran, xAnimSingle* anim, void*)                          \
@@ -58,6 +60,7 @@ public:
         return ((cls*)tran->Dest->CallbackData)->name(tran, anim);                                \
     }
 
+// GUESSED NAME
 #define PLAYER_ACTION_STATE_CHECK(cls, name)                                                      \
     U32 name(xAnimTransition*, xAnimSingle*);                                                     \
     static U32 an##name(xAnimTransition* tran, xAnimSingle* anim, void*)                          \
@@ -65,6 +68,7 @@ public:
         return ((cls*)anim->State->CallbackData)->name(tran, anim);                               \
     }
 
+// GUESSED NAME
 #define PLAYER_ACTION_BEFORE(cls, name)                                                           \
     void name(xAnimPlay*, xAnimState*);                                                           \
     static void an##name(xAnimPlay* play, xAnimState* state, void*)                               \
@@ -72,6 +76,7 @@ public:
         ((cls*)state->CallbackData)->name(play, state);                                           \
     }
 
+// GUESSED NAME
 #define PLAYER_ACTION_PUNCH_INTERRUPT_CHECK(cls, name)                                            \
     static U32 anPunchInterrupt##name(xAnimTransition* tran, xAnimSingle* anim, void*)            \
     {                                                                                             \

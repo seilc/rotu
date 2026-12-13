@@ -240,7 +240,7 @@ struct ent_cache_entry
     xEnt* ent;
 };
 
-#define MAX_ENT_CACHE_SIZE 256
+#define MAX_ENT_CACHE_SIZE 256 // GUESSED NAME
 
 ent_cache_entry ent_cache[MAX_ENT_CACHE_SIZE];
 S32 ent_cache_size;

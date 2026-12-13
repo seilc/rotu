@@ -21,6 +21,7 @@ public:
     virtual void enterBehavior(const zNPCCommonBehavior* prev_behavior);
     virtual void updateBehavior(F32 dt);
 
+    // GUESSED NAMES
     F32 sparkEmitRemaining;
     F32 plumeEmitRemaining;
     xVec3 lastSparkPos;
@@ -45,6 +46,7 @@ public:
     virtual void exitBehavior();
     virtual void updateBehavior(F32 dt);
 
+    // GUESSED NAMES
     F32 dirtEmitRemaining;
     F32 rocksEmitRemaining;
     F32 dustRingEmitRemaining;
@@ -119,6 +121,7 @@ public:
                            xBase* to_param_widget, U32 to_param_widget_id);
     void EmitScarDecal(U32 bone);
 
+    // GUESSED NAMES
     zNPCEnforcerFallingSpawn* fallingSpawnState;
     F32 nukeBoneHeight;
     zSpinBone spinBone;

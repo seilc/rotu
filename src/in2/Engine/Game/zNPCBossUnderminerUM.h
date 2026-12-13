@@ -22,7 +22,7 @@ public:
     void syncPosAndAnim();
 
 private:
-    bool headShown;
+    bool headShown; // GUESSED NAME
 };
 
 class zNPCBossUnderminerUM : public zNPC::zNPCCommon
@@ -63,6 +63,7 @@ public:
 
     bool ShouldBeInvincible();
 
+    // GUESSED NAMES
     zNPCBossUnderminerUMIdle idleState;
     zNPCBossUnderminerDrill* cart;
     U8 unk4A8[3];

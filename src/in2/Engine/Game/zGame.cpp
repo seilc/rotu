@@ -1780,7 +1780,7 @@ static void SpamTheFaceButtons()
     }
 }
 
-#define MASHER_ACTION_COUNT 18
+#define MASHER_ACTION_COUNT 18 // GUESSED NAME
 
 static void DoTheMenuMasher()
 {
@@ -1929,7 +1929,7 @@ static void DoTheMenuMasher()
     superSoakExtraPadPressInput = action;
 }
 
-#define MAX_LOOPED_SOUNDS 256
+#define MAX_LOOPED_SOUNDS 256 // GUESSED NAME
 
 static void DoTheAudioAnnihilator(F32 dt)
 {

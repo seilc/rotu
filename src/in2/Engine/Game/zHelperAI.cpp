@@ -28,7 +28,7 @@
 
 #include <string.h>
 
-#define MAX_PROJECTILES 80
+#define MAX_PROJECTILES 80 // GUESSED NAME
 
 U8 zHelperAI::ProjectileDecisionTable[3][3] = { { 75, 25, 0 }, { 33, 33, 34 }, { 10, 45, 45 } };
 

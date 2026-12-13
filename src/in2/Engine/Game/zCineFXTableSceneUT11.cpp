@@ -11,13 +11,14 @@
 struct incrediball_params
 {
     S32 ball_index;
-    F32 scale;
-    F32 height_offset;
+    F32 scale; // GUESSED NAME
+    F32 height_offset; // GUESSED NAME
     S32 num_models_inside;
     S32 models_inside_indices[3];
     U8 model_falls_out;
     F32 fall_out_time;
     S32 fall_out_index;
+    // GUESSED NAMES
     F32 impact_amount_scale;
     F32 impact_amount_min;
     F32 impact_amount_max;
@@ -28,8 +29,10 @@ struct incrediball_params
     F32 roll_radius;
     F32 roll_scale;
     bool no_distortion;
+
     struct _runtime
     {
+        // GUESSED NAMES
         xVec3 last_vel;
         xMat3x3 rot;
     } runtime;

@@ -35,7 +35,7 @@
 #include "zScene.h"
 #include "zShrapnel.h"
 
-#define ZPLAT_PRINT
+#define ZPLAT_PRINT // GUESSED NAME
 
 struct zPlatFMEventsTable
 {

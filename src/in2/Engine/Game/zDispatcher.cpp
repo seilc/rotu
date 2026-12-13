@@ -49,6 +49,7 @@
 #include <stdio.h>
 #include <string.h>
 
+// GUESSED NAMES
 #define MAX_WORLDS 20
 #define MAX_TASKS 10
 

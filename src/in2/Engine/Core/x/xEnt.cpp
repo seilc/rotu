@@ -42,6 +42,7 @@ struct xEnt::anim_coll_data
     xVec3* normals;
 };
 
+// GUESSED NAME
 #define ANIM_COLL_SETUP()                       \
     xModelInstance& model = *ent.model;         \
     xMat4x3& mat = *(xMat4x3*)model.Mat;        \

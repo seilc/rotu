@@ -1,7 +1,7 @@
 #include "xCommon.h"
 #include "xSplineAsset.h"
 
-#define MAX_DEPTH ((U32)10)
+#define MAX_DEPTH ((U32)10) // GUESSED NAME
 
 F32 xNurbs::approximate_length(S32 divisions) const
 {

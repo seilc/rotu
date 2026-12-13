@@ -47,6 +47,7 @@ private:
         firstBranch = branch;
     }
 
+    // GUESSED NAMES
     F32 growSpeed;
     F32 progress;
     F32 length;
@@ -86,7 +87,7 @@ inline void SetVertex(RwIm2DVertex& vert, const xVec2& pos, F32 u, F32 v, U8 alp
     RwIm2DVertexSetV(&vert, v, 1.0f);
 }
 
-typedef zLightweightList<zFXScreenCrackSegment> SegmentListBase;
+typedef zLightweightList<zFXScreenCrackSegment> SegmentListBase; // GUESSED NAME
 
 class SegmentList : public SegmentListBase
 {
@@ -150,6 +151,7 @@ public:
     }
 
 private:
+    // GUESSED NAMES
     RwRaster* raster;
     mutable RwIm2DVertex* vertices;
     mutable S32 numVertices;

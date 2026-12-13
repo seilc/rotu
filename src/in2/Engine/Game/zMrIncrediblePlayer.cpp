@@ -27,7 +27,7 @@
 #include <stdio.h>
 
 #define MAX_MULTIATOMICS_COUNT 12
-#define NUM_MRI_ATTACK_STATES 20
+#define NUM_MRI_ATTACK_STATES 20 // GUESSED NAME
 
 struct HitFX
 {

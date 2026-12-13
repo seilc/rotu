@@ -27,7 +27,7 @@ public:
     }
 
 protected:
-    char text[256];
+    char text[256]; // GUESSED NAME
 };
 
 class hud_system

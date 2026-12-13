@@ -469,7 +469,7 @@ Cheat cheats[] = {
     { "XXXXX", Cheat_GiveXP10000 },
 };
 
-#define NUM_CHEATS (sizeof(cheats) / sizeof(cheats[0]))
+#define NUM_CHEATS (sizeof(cheats) / sizeof(cheats[0])) // GUESSED NAME
 
 } // namespace
 

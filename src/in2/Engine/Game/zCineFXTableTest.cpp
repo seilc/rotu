@@ -6,6 +6,7 @@
 #include "zCutsceneMgr.h"
 #include "zParEmitter.h"
 
+// GUESSED NAME
 #define DEFINE_CINFX_PAR_UPD(name, emitname)                                                      \
     static void zCinFX_Par_##name##_Upd(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit)        \
     {                                                                                             \

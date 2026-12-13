@@ -22,6 +22,7 @@ class zSwitchLever;
 struct xModelAssetParam;
 struct zNPCCombatInitData;
 
+// GUESSED NAME
 #define zNPC_ADD_BEHAVIOR(state, type)                                                            \
     if (!(state)) {                                                                               \
         (state) = new (eMemStaticType_0, eMemMgrTag_Enemy) type;                                  \

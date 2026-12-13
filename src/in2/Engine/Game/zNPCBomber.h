@@ -108,6 +108,7 @@ public:
 
     bool ShouldBeInvincible();
 
+    // GUESSED NAMES
     zForceFieldEffect* shieldEffect;
     F32 runawayTimer;
     F32 dirtEmitRemaining;

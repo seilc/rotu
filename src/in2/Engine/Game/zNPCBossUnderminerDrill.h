@@ -18,6 +18,7 @@ struct zShrapnelAsset;
 
 enum eUMBossStage
 {
+    // GUESSED NAMES
     eUMBossStageA,
     eUMBossStageB,
     eUMBossStageC,
@@ -29,6 +30,7 @@ enum eUMBossStage
 enum eDamage
 {
     eDamageNone,
+    // GUESSED NAMES
     eDamageLight,
     eDamageHeavy,
     eDamageCount
@@ -36,6 +38,7 @@ enum eDamage
 
 enum eSound
 {
+    // GUESSED NAMES
     eSoundNone,
     eSoundHit,
     eSoundTaunt,
@@ -61,6 +64,7 @@ enum eSound
     eSoundCount
 };
 
+// GUESSED NAMES, except MAX_SPARKS
 #define MAX_BODY_ICICLES 13
 #define MAX_SPARKS 5
 #define MAX_SPARK_TIMERS 3
@@ -75,6 +79,7 @@ public:
 
     struct icicle
     {
+        // GUESSED NAMES, except model, scale
         xModelInstance* model;
         U32 bone;
         F32 maxScale;
@@ -84,6 +89,7 @@ public:
         F32 rot;
     };
 
+    // GUESSED NAMES
     icicle icicles[MAX_BODY_ICICLES];
     S32 last;
     xEnt* ent;
@@ -115,6 +121,7 @@ public:
     virtual bool CanBeFrozen() { return false; }
     virtual bool CanBeTargeted() { return false; }
 
+    // GUESSED NAMES
     xSndHandle dialogHandle;
     U8 done;
     bool unk55;
@@ -132,6 +139,7 @@ public:
     virtual bool CanBeFrozen() { return false; }
     virtual bool CanBeTargeted() { return false; }
 
+    // GUESSED NAMES
     S32 tauntIndex;
     xSndHandle dialogHandle;
 };
@@ -150,6 +158,7 @@ public:
 
     bool AttackHit(bool* hitPlayer0, bool* hitPlayer1);
 
+    // GUESSED NAMES
     xVec3 target;
     xVec3 dir;
     xSndHandle jumpSound;
@@ -167,6 +176,7 @@ public:
     virtual bool CanBeFrozen() { return false; }
     virtual bool CanBeTargeted() { return false; }
 
+    // GUESSED NAMES
     xVec3 target;
     xVec3 dir;
     xSndHandle jumpSound;
@@ -186,6 +196,7 @@ public:
 
     bool AttackHit(bool* hitPlayer0, bool* hitPlayer1);
 
+    // GUESSED NAMES
     xSndHandle loopSound;
     xVec3 targetPos;
     F32 speed;
@@ -207,6 +218,7 @@ public:
 
     bool SetStateFrozen();
 
+    // GUESSED NAMES
     F32 timer;
     F32 thawTime;
     S32 state;
@@ -235,6 +247,7 @@ public:
     void FireProjectile(bool left);
 
     U8 unk50[0x18];
+    // GUESSED NAMES
     F32 timer;
     F32 shotTimer;
     F32 lastDt;
@@ -257,6 +270,7 @@ public:
 
     bool AttackHit(bool* hitPlayer0, bool* hitPlayer1);
 
+    // GUESSED NAMES
     xSndHandle loopSound;
     F32 stateTimer;
     U8 unk58[0xC];
@@ -276,7 +290,7 @@ public:
 
     bool AttackHit(bool* hitPlayer0, bool* hitPlayer1);
 
-    F32 angle;
+    F32 angle; // GUESSED NAME
 };
 
 class zNPCBossUnderminerDrillHitReact : public zNPCMove
@@ -288,6 +302,7 @@ public:
     virtual bool CanBeFrozen() { return false; }
     virtual bool CanBeTargeted() { return false; }
 
+    // GUESSED NAMES
     xSndHandle dialogHandle;
     F32 timer;
     U8 unk58[0xC];
@@ -306,6 +321,7 @@ public:
 
     bool AttackHit(bool* hitPlayer0, bool* hitPlayer1);
 
+    // GUESSED NAMES
     xSndHandle loopSound;
     xVec3 target;
     xVec3 moveDir;
@@ -315,6 +331,7 @@ public:
 class zNPCBossUnderminerDrillLaser : public zNPCMove
 {
 public:
+    // GUESSED NAMES
     struct cannon
     {
         F32 yaw;
@@ -351,6 +368,7 @@ public:
     F32 GetPitchToTarget(const xVec3& from, const xVec3& to);
     void AimAtTarget(F32 dt);
 
+    // GUESSED NAMES
     bool firstVolley;
     U8 unk51[0xF];
     bool delayed;
@@ -460,6 +478,7 @@ public:
 
     eDamage GetDamageLevel() const { return damageLevel; }
 
+    // GUESSED NAMES
     zNPCBossUnderminerDrillIdle idleState;
     zNPCBossUnderminerDrillRun runState;
     zNPCBossUnderminerDrillTaunt tauntState;

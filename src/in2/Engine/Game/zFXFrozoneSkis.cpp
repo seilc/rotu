@@ -13,6 +13,7 @@
 
 namespace {
 
+// GUESSED NAMES
 enum SkiState
 {
     SKI_FADE_IN,

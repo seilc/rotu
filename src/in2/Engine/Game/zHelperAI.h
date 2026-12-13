@@ -21,6 +21,7 @@ class zHelperAIState
 public:
     enum eHelperAIState
     {
+        // GUESSED NAMES
         eHelperAIState_Follow,
         eHelperAIState_CloseFollow,
         eHelperAIState_Guard,
@@ -41,6 +42,7 @@ public:
     void SetOwner(zHelperAI* newOwner);
     void SetStateID(eHelperAIState id);
 
+    // GUESSED NAMES
     zHelperAI* owner;
     eHelperAIState stateID;
 };
@@ -58,6 +60,7 @@ public:
     void ExitState();
     void SwitchNavMesh(F32 dt);
 
+    // GUESSED NAMES
     bool entered;
     F32 farDistance;
     F32 nearDistance;
@@ -78,6 +81,7 @@ public:
     void ExitState();
     void SwitchNavMesh(F32 dt);
 
+    // GUESSED NAMES
     zMeshPosition guardPos;
     bool movingToGuardPos;
     F32 blockedTimer;
@@ -104,6 +108,7 @@ public:
     bool FinishedSpecialMove();
     void SwitchNavMesh(F32 dt);
 
+    // GUESSED NAMES
     zNPC::zNPCCommon* target;
     F32 specialMoveTimer;
     F32 jumpAttackTimer;
@@ -127,6 +132,7 @@ public:
     void SwitchNavMesh(F32 dt);
     bool FinishedMovingAway(F32 dt);
 
+    // GUESSED NAMES
     bool moving;
     F32 moveTimer;
     F32 moveTime;
@@ -151,6 +157,7 @@ public:
     void SwitchNavMesh(F32 dt);
     bool FinishedGettingOut(F32 dt);
 
+    // GUESSED NAMES
     bool moving;
     zMeshPosition targetPos;
     F32 timeLeft;
@@ -159,6 +166,7 @@ public:
 class zHelperAI
 {
 public:
+    // GUESSED NAMES
     enum eProjectileDecision
     {
         eProjectileDecision_None,
@@ -207,6 +215,7 @@ public:
 
     static U8 ProjectileDecisionTable[3][3];
 
+    // GUESSED NAMES
     FollowHumanPlayerState followState;
     FollowHumanPlayerState closeFollowState;
     GuardPositionState guardState;

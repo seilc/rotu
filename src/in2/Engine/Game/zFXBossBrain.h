@@ -13,9 +13,10 @@ struct zCutsceneMgr;
 struct NCINEntry;
 struct RpAtomic;
 
-#define MAX_BRAIN_CARDS 20
+#define MAX_BRAIN_CARDS 20 // GUESSED NAME
 
 // zFXBossBrain::card::flags
+// GUESSED NAMES
 #define k_ZFXBOSSBRAINCARD_U_HALF 0x1
 #define k_ZFXBOSSBRAINCARD_V_HALF 0x2
 #define k_ZFXBOSSBRAINCARD_FLIP_U 0x4
@@ -23,6 +24,7 @@ struct RpAtomic;
 #define k_ZFXBOSSBRAINCARD_QUARTER 0x3
 #define k_ZFXBOSSBRAINCARD_ALL 0xF
 
+// GUESSED NAMES
 struct cinfx_bossbrain_context
 {
     U32 raster_id;
@@ -39,11 +41,13 @@ class zFXBossBrain : public xBase
 public:
     struct card
     {
+        // GUESSED NAMES
         xMat3x3 mat;
         F32 time;
         U32 flags;
     };
 
+    // GUESSED NAMES
     card mCards[MAX_BRAIN_CARDS];
     bool mOn;
     zFXBossBrainAsset* mAsset;

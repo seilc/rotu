@@ -6,6 +6,7 @@
 
 struct zFXBossBrainAsset : xDynAsset
 {
+    // GUESSED NAMES
     U32 flags;
     xVec3 pos;
     U32 attach_id;
@@ -18,6 +19,6 @@ struct zFXBossBrainAsset : xDynAsset
 };
 
 // zFXBossBrainAsset::flags
-#define k_ZFXBOSSBRAIN_START_ON 0x1
+#define k_ZFXBOSSBRAIN_START_ON 0x1 // GUESSED NAME
 
 #endif

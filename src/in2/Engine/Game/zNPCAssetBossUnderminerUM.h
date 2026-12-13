@@ -3,7 +3,7 @@
 
 #include "zNPCAsset.h"
 
-struct zNPCAssetBossUnderminerUM : zNPCAsset
+struct zNPCAssetBossUnderminerUM : zNPCAsset // GUESSED NAME
 {
     enum { VERSION = 1 };
 };

@@ -184,6 +184,7 @@ S32 zUIGetPadPortInitiatedPause();
 void zUI_Init(zUI* text, zUIAsset* asset);
 void* zUIAllocStaticMemory(U32 size);
 
+// GUESSED NAMES
 typedef void* (*zUICustomStaticAllocator)(U32, void*);
 typedef void (*zUICustomSignalHandler)(zUI*, U32, U32, const F32*, xBase*, U32, void*);
 

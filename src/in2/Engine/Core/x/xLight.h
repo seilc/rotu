@@ -10,7 +10,7 @@ struct xEnv;
 class xLightEffectBase;
 
 // xLight::flags
-#define f_XLIGHT_ON (1u<<0)
+#define f_XLIGHT_ON (1u<<0) // GUESSED NAME
 #define f_XLIGHT_USED (1u<<1)
 
 struct xLightEffectFlickerData
@@ -59,6 +59,7 @@ void xLightInitTempLights();
 
 xLight* xLightCreateTempInternal(bool useLightCard);
 void xLightDestroyTempInternal(xLight* xl);
+// GUESSED NAMES
 #define xLightCreateTemp(useLightCard) xLightCreateTempInternal((useLightCard))
 #define xLightDestroyTemp(xl) xLightDestroyTempInternal((xl))
 

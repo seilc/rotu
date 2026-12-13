@@ -18,7 +18,7 @@ struct xLaserBoltEmitter
     // config::flags
     enum
     {
-        FLAG_BRIGHT = 0x1
+        FLAG_BRIGHT = 0x1 // GUESSED NAME
     };
 
     struct config
@@ -55,7 +55,7 @@ struct xLaserBoltEmitter
         xEnt* hit_ent;
         F32 emitted;
         void* context;
-        xSndHandle sound;
+        xSndHandle sound; // GUESSED NAME
     };
 
     enum fx_when_enum
@@ -75,7 +75,7 @@ struct xLaserBoltEmitter
         FX_TYPE_PARTICLE,
         FX_TYPE_DECAL,
         FX_TYPE_DECAL_DIST,
-        FX_TYPE_SOUND,
+        FX_TYPE_SOUND, // GUESSED NAME
         FX_TYPE_CALLBACK
     };
 
@@ -98,7 +98,7 @@ struct xLaserBoltEmitter
         union
         {
             xDecalEmitter* decal;
-            xSndGroupHandle sound;
+            xSndGroupHandle sound; // GUESSED NAME
             struct
             {
                 void (*fp)(bolt&, void*);
@@ -112,7 +112,7 @@ struct xLaserBoltEmitter
     static_queue<bolt> bolts;
     xBase* owner;
     F32 ialpha;
-    F32 ilength;
+    F32 ilength; // GUESSED NAME
     RwRaster* bolt_raster;
     S32 start_collide;
     effect_data* fx[MAX_FX_WHEN];

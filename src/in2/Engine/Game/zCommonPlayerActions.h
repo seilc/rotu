@@ -5,6 +5,7 @@
 #include "zCommonPlayer.h"
 #include "zInteraction.h"
 
+// GUESSED NAMES
 enum ezCommonPlayerActions
 {
     ezCommonPlayerActions_Idle,
@@ -344,6 +345,7 @@ public:
     PLAYER_ACTION_CHECK(zPlayerDefeated, EndCB)
 
 protected:
+    // GUESSED NAMES
     F32 recoverTimer;
     F32 switchTimer;
     bool canStandUp;

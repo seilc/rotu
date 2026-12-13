@@ -147,7 +147,7 @@ void zUIText::DoRender() const
     xtextbox tb;
 #if JAPANESE
     if (xSTGetLocalizationEnum() == eRegionJP) {
-        bool hack = false; // GUESSED NAME
+        bool hack = false;
         for (S32 i = 0; hackTable[i] != 0; i++) {
             if (asset->id == hackTable[i]) {
                 hack = true;
@@ -155,7 +155,7 @@ void zUIText::DoRender() const
             }
         }
         if (hack) {
-            zUITextAsset hackAsset = *asset; // GUESSED NAME
+            zUITextAsset hackAsset = *asset;
             if (asset->id == hackTable[25] || asset->id == hackTable[26] || asset->id == hackTable[27]) {
                 hackAsset.fontSpacingX *= 1.3f;
             } else {

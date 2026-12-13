@@ -31,6 +31,7 @@
 #include "zShrapnel.h"
 #include "zUICustomGenericHUD.h"
 
+// GUESSED NAMES
 #define MAX_TANK_ATTACK_PATTERNS 10
 #define MAX_TANK_PATTERN_ACTIONS 10
 #define MAX_TANK_COMBAT_ATTACKS 4

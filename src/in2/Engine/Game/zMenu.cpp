@@ -47,9 +47,9 @@
 #include <rwcore.h>
 #include <string.h>
 
-#define ZMENU_PRINT
+#define ZMENU_PRINT // GUESSED NAME
 
-#define ATTRACTMODE_WAITTIME 45.0f
+#define ATTRACTMODE_WAITTIME 45.0f // GUESSED NAME
 
 S32 sFirstBoot = TRUE;
 static F32 time_elapsed = 0.01f;

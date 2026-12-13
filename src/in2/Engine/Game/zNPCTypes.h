@@ -28,6 +28,7 @@ enum eNPCType
     eNPCType_None = -1,
     eNPCType_Unknown = -1,
     eNPCType_First = 0,
+    // GUESSED NAMES
     eNPCType_Common = 0,
     eNPCType_Humanoid,
     eNPCType_Rat,
@@ -40,6 +41,7 @@ enum eNPCType
     eNPCType_Scientist,
     eNPCType_BossUnderminerDrill,
     eNPCType_BossUnderminerUM,
+
     eNPCTypeCount,
     eNPCTypeForceInt = FORCEENUMSIZEINT
 };
@@ -51,7 +53,7 @@ struct zNPCTypeInfo
     void(*scene_enter)();
     void(*setup)();
     void(*reset)();
-    void(*scene_exit)();
+    void(*scene_exit)(); // GUESSED NAME
 };
 
 const zNPCTypeInfo* zNPCTypesGetInfo();

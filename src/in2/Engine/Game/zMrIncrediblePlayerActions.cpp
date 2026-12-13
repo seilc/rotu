@@ -40,6 +40,7 @@
 
 #include <string.h>
 
+// GUESSED NAMES
 #define MAX_CARRY_OBJECTS 32
 #define MAX_THROW_TARGETS 32
 
@@ -1440,6 +1441,7 @@ namespace
 
 struct DustFXConfig
 {
+    // GUESSED NAMES
     F32 rate;
     F32 decay;
     F32 radius;
@@ -1456,6 +1458,7 @@ struct DustFXConfig
 
 struct PebbleFXConfig
 {
+    // GUESSED NAMES
     F32 rate;
     F32 decay;
     F32 radius;

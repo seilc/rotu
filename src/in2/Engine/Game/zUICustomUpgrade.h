@@ -40,9 +40,9 @@ private:
     zPlayer* pPlayer;
     zUIText** upgrades;
     zUIText** counts;
-    zUIText* leftDescText;
-    zUIText* rightDescText;
-    zUIText* continueText;
+    zUIText* leftDescText; // GUESSED NAME
+    zUIText* rightDescText; // GUESSED NAME
+    zUIText* continueText; // GUESSED NAME
     xBase* soundFXLeft;
     xBase* soundFXRight;
     xBase* soundFXUp;

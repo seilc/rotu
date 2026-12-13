@@ -163,7 +163,7 @@ enum en_ZBASETYPE
     eBaseTypeFrozenProjectile,
     eBaseTypeInterestPointer,
     eBaseTypeCheckpoint,
-    eBaseTypeBossBrain,
+    eBaseTypeBossBrain, // GUESSED NAME
     eBaseTypeCount
 };
 

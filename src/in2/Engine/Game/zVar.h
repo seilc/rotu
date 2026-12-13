@@ -6,6 +6,7 @@
 struct substr;
 
 // zVarEntry::entry
+// GUESSED NAMES
 enum
 {
     eVarEntrySndMode,

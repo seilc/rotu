@@ -20,7 +20,7 @@
 #include <rpmatfx.h>
 #include <string.h>
 
-#define MAX_FREEZING_FX 8
+#define MAX_FREEZING_FX 8 // GUESSED NAME
 
 namespace {
 

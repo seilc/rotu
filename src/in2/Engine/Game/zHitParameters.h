@@ -70,7 +70,7 @@ enum zHitSource
     zHS_PUNCH_FRO_4_LEVEL3,
     zHS_ENEMY_DAMAGE,
     zHS_ENEMY_FLYBACK,
-    zHS_FREEZE,
+    zHS_FREEZE, // GUESSED NAME
     zHS_COUNT,
     zHS_FORCE_INT = -1
 };

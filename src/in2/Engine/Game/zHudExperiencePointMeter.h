@@ -24,11 +24,12 @@ public:
     virtual void render();
 
 private:
+    // GUESSED NAMES
     S32 m_nExpPoints;
     S32 m_nExpPointsToUpgrade;
 
 public:
-    U32 m_nCharacter;
+    U32 m_nCharacter; // GUESSED NAME
 };
 
 } // namespace zHud

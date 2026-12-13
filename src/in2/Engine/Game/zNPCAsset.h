@@ -8,6 +8,7 @@ struct zScene;
 
 struct zNPCAsset : xDynAsset
 {
+    // GUESSED NAMES
     xEntAsset ent_asset;
     U32 navigation_mesh_id;
     U32 npcFlags;

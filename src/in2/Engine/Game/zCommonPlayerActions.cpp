@@ -18,6 +18,7 @@ namespace
 
 enum eHudPlayerStateEvent
 {
+    // GUESSED NAMES
     eHudPlayerStateEvent_Active,
     eHudPlayerStateEvent_Follow,
     eHudPlayerStateEvent_Stunned

@@ -7,6 +7,7 @@
 #include "zSmashRing.h"
 #include "zTransientModel.h"
 
+// GUESSED NAMES
 enum ezMrIPlayerActions
 {
     ezMrIPlayerActions_Carry = 0x12,
@@ -37,8 +38,8 @@ struct zPlayerCarryInfo
     bool lobAtMe;
     bool orientToPlayer;
     bool destroyed;
-    bool lastStaticCarry;
-    bool escaped;
+    bool lastStaticCarry; // GUESSED NAME
+    bool escaped; // GUESSED NAME
     F32 targetRot;
     F32 startRot;
     U32 grabTarget;
@@ -107,6 +108,7 @@ public:
     PLAYER_ACTION_PUNCH_INTERRUPT_CHECK(zMrIPlayerCarry, GrabCheck)
 
 protected:
+    // GUESSED NAMES
     zPlayerCarryInfo carry;
     xEnt* grabFound;
     xEnt* tossObject;
@@ -198,6 +200,7 @@ public:
     PLAYER_ACTION_CHECK(zMrIPlayerSlam, StartSlamEffectCB)
 
 protected:
+    // GUESSED NAMES
     U16 hitSource;
     bool streaking;
 };
@@ -266,7 +269,7 @@ public:
     virtual void AddActionTransitions(xAnimTable* table);
 };
 
-#define MAX_SCREEN_CRACKS 5
+#define MAX_SCREEN_CRACKS 5 // GUESSED NAME
 
 class zMrIPlayerNuke : public zPlayerNuke
 {
@@ -284,6 +287,7 @@ public:
     void CrackScreen();
 
 protected:
+    // GUESSED NAMES
     S32 slamCount;
     S32 crackCount;
     zSmashRingEmitter smashRing;

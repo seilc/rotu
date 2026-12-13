@@ -7,7 +7,7 @@
 #include "xstransvc.h"
 #include "zMain.h"
 
-#define MAX_DECALS 8
+#define MAX_DECALS 8 // GUESSED NAME
 
 namespace {
 

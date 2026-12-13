@@ -10,7 +10,7 @@
 struct xModelInstance;
 struct zShrapnelAsset;
 
-#define EGRUB_MAX_PROJECTILES 10
+#define EGRUB_MAX_PROJECTILES 10 // GUESSED NAME
 
 class zNPCProjectileExplodingGrub
     : public zNPCProjectileBase<zNPCProjectileExplodingGrub, eProjectileExplodingGrub, EGRUB_MAX_PROJECTILES>
@@ -34,6 +34,7 @@ public:
     static xSndGroupHandle launchSoundGroup;
 
 private:
+    // GUESSED NAMES
     xEnt* owner;
     xModelInstance* bugModel;
     xVec3 startPos;

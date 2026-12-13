@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define MAX_FORCE_FIELDS 9
+#define MAX_FORCE_FIELDS 9 // GUESSED NAME
 
 namespace {
 
@@ -313,6 +313,7 @@ void zForceFieldEffect::load_energy_raster()
     energy_raster = !texture ? NULL : RwTextureGetRaster(texture);
 }
 
+// GUESSED NAME
 #define WAVE_STEP(sum)                          \
     val = d * (A * (sum) + B * *M0 - *M1);      \
     *M1 = val

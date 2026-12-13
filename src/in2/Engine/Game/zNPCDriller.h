@@ -31,7 +31,7 @@ public:
     virtual bool DamageTransitionAllowable();
     virtual void setup();
 
-    S32 firstUpdate;
+    S32 firstUpdate; // GUESSED NAME
 };
 
 class zNPCDrillerDrillDown : public move
@@ -49,7 +49,7 @@ public:
     virtual void updateBehavior(F32 dt);
     virtual void setup();
 
-    F32 drillTime;
+    F32 drillTime; // GUESSED NAME
 };
 
 class zNPCDrillerDrillDownAndWait : public zNPCMove
@@ -85,6 +85,7 @@ public:
     virtual void updateBehavior(F32 dt);
     virtual void exitBehavior();
 
+    // GUESSED NAMES
     xVec3 destination;
     F32 angle;
     F32 distance;
@@ -133,7 +134,7 @@ public:
     virtual void exitBehavior();
     virtual void updateBehavior(F32 dt);
 
-    xVec3 coverPos;
+    xVec3 coverPos; // GUESSED NAME
 };
 
 class zNPCDriller : public zNPCMelee
@@ -215,6 +216,7 @@ public:
     virtual void EmitDrillDirt(U32 type, F32 dt);
     virtual void EmitTunnelDecal();
 
+    // GUESSED NAMES
     zNPCDrillerDrillUp* drillUpState;
     zNPCDrillerDrillDown* drillDownState;
     zNPCDrillerTunnel* tunnelState;
@@ -241,7 +243,7 @@ public:
     bool TimeToDrill();
     void RestartTunnelTimer(bool longWait);
 
-    F32 tunnelTimer;
+    F32 tunnelTimer; // GUESSED NAME
 };
 
 extern zNPCDrillerMgr gzNPCDrillerMgr;

@@ -6,6 +6,7 @@
 
 struct zFreezableObjectAsset : xDynAsset
 {
+    // GUESSED NAMES
     xVec3 pos;
     U32 modelID;
     U32 shrapnelID;
@@ -17,6 +18,6 @@ struct zFreezableObjectAsset : xDynAsset
 };
 
 // zFreezableObjectAsset::flags
-#define k_ZFREEZABLEOBJECT_START_ON 0x1
+#define k_ZFREEZABLEOBJECT_START_ON 0x1 // GUESSED NAME
 
 #endif

@@ -26,12 +26,13 @@
 #include "zPlayer.h"
 #include "zTurretSmoke.h"
 
-#define NUM_LASER_OFFSETS 4
+#define NUM_LASER_OFFSETS 4 // GUESSED NAME
 
 namespace {
 
 struct BomberParams
 {
+    // GUESSED NAMES
     xVec3 laserOffsets[NUM_LASER_OFFSETS];
     xVec3 lightTagOffset;
     F32 chaseStartDelay;
@@ -141,6 +142,7 @@ public:
     xVec3 GetSmokePos();
     void NewMoveToPoint(bool init);
 
+    // GUESSED NAMES
     bool negateAngle;
     xVec3 moveToPoint;
     U32 smokeHandle;
@@ -159,6 +161,7 @@ public:
     virtual bool TimeExpired();
     virtual void EndUpdate(F32 dt);
 
+    // GUESSED NAMES
     F32 chaseTimer;
     F32 lightTimer;
     xLight* light;
@@ -186,6 +189,7 @@ public:
 
     U32 IsTimerUp(xAnimTransition*, xAnimSingle*);
 
+    // GUESSED NAMES
     F32 pauseTimer;
     F32 angle;
     S32 decalEmitted;

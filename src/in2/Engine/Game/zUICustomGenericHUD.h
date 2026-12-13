@@ -9,6 +9,7 @@ struct xIniValue;
 
 struct zUIGenericHUDModel
 {
+    // GUESSED NAMES
     zUIModel* model;
     S32 offset;
     S32 uvsIdx;
@@ -37,7 +38,7 @@ public:
     void SetRatio(F32 ratio, S32 index, bool decrease);
 
 private:
-    bool visible;
+    bool visible; // GUESSED NAME
 };
 
 extern zUICustomGenericHUDManager* pUICustomGenericHUDManager;

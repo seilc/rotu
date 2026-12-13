@@ -22,7 +22,7 @@
 
 #include <string.h>
 
-#define PROP_INTERP_COUNT 14
+#define PROP_INTERP_COUNT 14 // GUESSED NAME
 
 static xParEmitterAsset sSaveEmmiterSettings;
 static xParEmitterPropsAsset sSaveEmmiterPropSettings;

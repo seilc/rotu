@@ -21,6 +21,7 @@ public:
         bool actionMove : 1;
         bool contextMove : 1;
         bool otherMove : 1;
+        // GUESSED NAMES
         bool interact : 1;
         bool bothTriggers : 1;
         bool leftTrigger : 1;
@@ -52,6 +53,7 @@ public:
     Buttons released;
 
 private:
+    // GUESSED NAMES, except mPad, mActionTimer
     void (zPlayerInput::*mUpdateFunc)(F32 dt);
     bool mHumanControl;
     U8 mReserved;

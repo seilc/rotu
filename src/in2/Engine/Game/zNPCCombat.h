@@ -10,6 +10,7 @@ struct zNPCCombatInitData
 {
     xHierarchyBoundInitData* hierarchy;
     F32 masterRadius;
+    // GUESSED NAMES
     zCombatAttack* stateTable;
     U16 stateTableSize;
 };

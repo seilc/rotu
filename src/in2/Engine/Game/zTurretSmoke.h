@@ -23,7 +23,7 @@ public:
     F32 time;
     xVec3 pos;
     xVec3 dir;
-    F32 emitAccum;
+    F32 emitAccum; // GUESSED NAME
     F32 emitRemaining;
 
     static RwTexture* texture;

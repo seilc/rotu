@@ -45,7 +45,7 @@ struct BrainTableEntry
     U32 id;
 };
 
-typedef xAnimTable*(*AnimTableConstructor)();
+typedef xAnimTable*(*AnimTableConstructor)(); // GUESSED NAME
 
 static void* Model_Read(void*, U32 assetid, void* indata, U32 insize, U32* outsize);
 static void* Navigation_Mesh_Read(void*, U32, void* indata, U32 insize, U32* outsize);

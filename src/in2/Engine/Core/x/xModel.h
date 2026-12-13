@@ -31,6 +31,7 @@ enum eModelPoolStressor
 // xModelInstance::Flags
 enum
 {
+    // GUESSED NAMES, except ModelInstance_ChildTransform
     ModelInstance_Render = 0x1,
     ModelInstance_Eval = 0x2,
     ModelInstance_UpdateAnim = 0x4,
@@ -48,7 +49,7 @@ enum
     ModelInstance_Unk0x8000 = 0x8000
 };
 
-#define k_MAX_MODEL_LIGHTS 4
+#define k_MAX_MODEL_LIGHTS 4 // GUESSED NAME
 
 struct xModelInstance
 {
@@ -132,6 +133,7 @@ struct xModelTag
 inline void xModelPoolStressTestEnable(eModelPoolStressor) {}
 inline void xModelPoolStressTestDisable(eModelPoolStressor) {}
 
+// GUESSED NAMES
 #define xModelInstanceSetID(m, id) (m)->modelID = (id)
 #define xModelInstanceSetIDSafe(m, id) if (m) (m)->modelID = (id)
 #define xModelInstanceSetIDSafeDesign(m, id) if (m) (m)->modelID = (id)

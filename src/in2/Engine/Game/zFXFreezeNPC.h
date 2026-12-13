@@ -8,7 +8,7 @@ struct xEnt;
 struct xModelInstance;
 struct zShrapnelAsset;
 
-#define MAX_ICE_TYPES 3
+#define MAX_ICE_TYPES 3 // GUESSED NAME
 
 class zFXFreezeNPC
 {
@@ -28,6 +28,7 @@ public:
 private:
     struct block
     {
+        // GUESSED NAMES
         F32 angle;
         xModelInstance* model;
         xEnt* ent;
@@ -38,6 +39,7 @@ private:
         xResponseCurve decalCurve;
     };
 
+    // GUESSED NAMES
     struct freezing_fx
     {
         xEnt* ent;
@@ -59,6 +61,7 @@ private:
     void _StopFreezing(xEnt* ent);
     void _Render();
 
+    // GUESSED NAMES
     zShrapnelAsset* thawShrapnel[MAX_ICE_TYPES];
     zShrapnelAsset* shatterShrapnel[MAX_ICE_TYPES];
     block* blocks[MAX_ICE_TYPES];

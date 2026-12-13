@@ -179,7 +179,7 @@ struct zLaserBeamAsset : xDynAsset
     } color_anim;
 };
 
-#define MAX_SUBDIV 8
+#define MAX_SUBDIV 8 // GUESSED NAME
 
 struct zLaserBeam : xBase
 {

@@ -6,8 +6,9 @@
 
 struct xParGroup;
 
-enum eParCmd
+enum eParCmd // GUESSED NAME
 {
+    // GUESSED NAMES, except eParCmdCount
     eParCmdMove,
     eParCmdMoveRandom,
     eParCmdAccelerate,
@@ -274,7 +275,7 @@ struct xParCmd
     xParCmdAsset* tasset;
 };
 
-typedef void(*xParCmdUpdateFunction)(xParCmd* c, xParGroup* ps, F32 dt);
+typedef void(*xParCmdUpdateFunction)(xParCmd* c, xParGroup* ps, F32 dt); // GUESSED NAME
 
 void xParCmdInit();
 void xParCmdRegister(U32 parType, U32 size, xParCmdUpdateFunction func);

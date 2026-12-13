@@ -207,7 +207,7 @@ public:
     void add_tweaks(const char*) {}
 };
 
-#define MAX_BLEND_CAMS 4
+#define MAX_BLEND_CAMS 4 // GUESSED NAME
 
 struct xCamGroup
 {

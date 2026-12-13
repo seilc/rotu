@@ -38,6 +38,7 @@ public:
     U32 ShotsRemaining();
     U32 ResetCoolDown();
 
+    // GUESSED NAMES
     S32 action;
     F32 actionTime;
     F32 aimTime;
@@ -63,6 +64,7 @@ public:
 
     bool ShootFromCover() { return atCover && shootTimer <= 0.0f; }
 
+    // GUESSED NAMES
     bool leaveCover;
     F32 shootTimer;
 };
@@ -140,6 +142,7 @@ public:
     F32 GetVerticalAimAngle() { return verticalAimAngle; }
     xVec3* GetRotationAxis() { return &rotationAxis; }
 
+    // GUESSED NAMES
     F32 turnSpeed;
     zNPCGroundShooterShoot* shootState;
     F32 verticalAimAngle;

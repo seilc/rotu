@@ -18,6 +18,7 @@ public:
     bool WaitTimeIsUp() { return waitTime <= 0.0f; }
 
 private:
+    // GUESSED NAMES
     F32 waitTime;
     F32 animTime;
 };
@@ -36,6 +37,7 @@ public:
     void PickDest();
 
 private:
+    // GUESSED NAMES
     xVec3 targetPos;
     F32 timeElapsed;
     bool arrived;
@@ -77,6 +79,7 @@ public:
     virtual bool systemEvent(xBase* from, xBase* to, U32 to_event, const F32* to_param, xBase* to_param_widget, U32 to_param_widget_id);
 
 private:
+    // GUESSED NAMES
     zNPCRatIdle* idleState;
     zNPCRatRun* moveState;
 };
