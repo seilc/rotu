@@ -129,7 +129,7 @@ void zCombat::PostUpdate(xEnt* ent, F32 dt)
         if (runningAttack->shrapnelEffect.id && runningAttackTimer < runningAttack->shrapnelEffect.startTime &&
             runningAttackTimer + dt >= runningAttack->shrapnelEffect.startTime) {
             if (!runningAttack->shrapnelEffect.asset) {
-                ((zCombatAttack*)runningAttack)->shrapnelEffect.asset = (zShrapnelAsset*)xSTFindAsset(runningAttack->shrapnelEffect.id, NULL);
+                ((zCombatAttack*)runningAttack)->shrapnelEffect.asset = (zShrapnelAsset*)xSTFindAsset(runningAttack->shrapnelEffect.id);
             }
 
             if (runningAttack->shrapnelEffect.asset && runningAttack->shrapnelEffect.asset->initCB) {

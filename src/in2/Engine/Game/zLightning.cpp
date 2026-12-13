@@ -230,7 +230,7 @@ void zLightningInit()
         sLightning[i].sndHandle = XSNDMGR_INVALID_SND_HANDLE;
     }
 
-    sLightningParticleRaster = (RwTexture*)xSTFindAsset(HASH_lightning, NULL);
+    sLightningParticleRaster = (RwTexture*)xSTFindAsset(HASH_lightning);
 
     posArray = (xVec3*)xMEMALLOC(MAX_LIGHTNING_POINTS * sizeof(xVec3), 0);
 
@@ -342,12 +342,12 @@ zLightning* _zLightningAdd(LightningAdd* add)
     l->widget = NULL;
 
     if (add->isMain) {
-        RwTexture* tex = (RwTexture*)xSTFindAsset(add->mainTexture, NULL);
+        RwTexture* tex = (RwTexture*)xSTFindAsset(add->mainTexture);
         if (tex) {
             l->mainTexture = RwTextureGetRaster(tex);
         }
 
-        tex = (RwTexture*)xSTFindAsset(add->branchTexture, NULL);
+        tex = (RwTexture*)xSTFindAsset(add->branchTexture);
         if (tex) {
             l->branchTexture = RwTextureGetRaster(tex);
         }

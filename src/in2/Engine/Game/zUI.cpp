@@ -106,7 +106,7 @@ void zUI::Signal(xBase* from, U32 event)
                     if (link[i].paramWidgetAssetID) {
                         base = zSceneFindObject(link[i].paramWidgetAssetID);
                         if (!base)
-                            base = (xBase*)xSTFindAsset(link[i].paramWidgetAssetID, NULL);
+                            base = (xBase*)xSTFindAsset(link[i].paramWidgetAssetID);
                     }
                     zEntEvent(from, dest, link[i].dstEvent, link[i].param, base, link[i].paramWidgetAssetID);
                 }
@@ -116,7 +116,7 @@ void zUI::Signal(xBase* from, U32 event)
             if (event == link[i].srcEvent) {
                 xBase* base = NULL;
                 if (link[i].paramWidgetAssetID)
-                    base = (xBase*)xSTFindAsset(link[i].paramWidgetAssetID, NULL);
+                    base = (xBase*)xSTFindAsset(link[i].paramWidgetAssetID);
                 zUI* uiFrom = (zUI*)from;
                 signalHandler(uiFrom, link[i].dstAssetID, link[i].dstEvent, link[i].param, base, link[i].paramWidgetAssetID, signalUser);
             }
@@ -125,8 +125,8 @@ void zUI::Signal(xBase* from, U32 event)
 
 void zUI::DoInit()
 {
-    selectedMotion = GetAsset()->selectedMotion == 0 ? NULL : (zUIMotionAsset*)xSTFindAsset(GetAsset()->selectedMotion, NULL);
-    unselectedMotion = GetAsset()->unselectedMotion == 0 ? NULL : (zUIMotionAsset*)xSTFindAsset(GetAsset()->unselectedMotion, NULL);
+    selectedMotion = GetAsset()->selectedMotion == 0 ? NULL : (zUIMotionAsset*)xSTFindAsset(GetAsset()->selectedMotion);
+    unselectedMotion = GetAsset()->unselectedMotion == 0 ? NULL : (zUIMotionAsset*)xSTFindAsset(GetAsset()->unselectedMotion);
     hdrPass = false;
     locked = false;
     forcepreupdate = false;

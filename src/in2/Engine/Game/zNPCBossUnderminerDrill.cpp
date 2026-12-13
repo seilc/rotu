@@ -2605,15 +2605,15 @@ void zNPCBossUnderminerDrill::init(zNPC::zNPCInstance* init_inst)
     xEnvAsset* easset = zen->easset;
 
     if (easset->objectLightKit) {
-        lightKit = (xLightKit*)xSTFindAsset(easset->objectLightKit, NULL);
+        lightKit = (xLightKit*)xSTFindAsset(easset->objectLightKit);
     }
 
     if (!lightKit && easset->bspLightKit) {
-        lightKit = (xLightKit*)xSTFindAsset(easset->bspLightKit, NULL);
+        lightKit = (xLightKit*)xSTFindAsset(easset->bspLightKit);
     }
 
     if (npcAsset->lightKitID) {
-        lightKit = (xLightKit*)xSTFindAsset(npcAsset->lightKitID, NULL);
+        lightKit = (xLightKit*)xSTFindAsset(npcAsset->lightKitID);
     }
 
     damageShrapnel = (zShrapnelAsset*)xSTFindAsset(xStrHash("damage"));

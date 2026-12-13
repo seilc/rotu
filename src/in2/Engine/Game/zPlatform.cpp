@@ -134,8 +134,8 @@ void zPlatform_Init(zPlatform* plat, xEntAsset* asset)
         void* spring_anim, *idle_anim;
         xAnimFile* spring_file = NULL, *idle_file = NULL;
 
-        spring_anim = plat_asset->sb.animID[0] ? xSTFindAsset(plat_asset->sb.animID[0], NULL) : NULL;
-        idle_anim = plat_asset->sb.animID[1] ? xSTFindAsset(plat_asset->sb.animID[1], NULL) : NULL;
+        spring_anim = plat_asset->sb.animID[0] ? xSTFindAsset(plat_asset->sb.animID[0]) : NULL;
+        idle_anim = plat_asset->sb.animID[1] ? xSTFindAsset(plat_asset->sb.animID[1]) : NULL;
 
         if (spring_anim || idle_anim) {
             gxAnimUseGrowAlloc = 1;
@@ -256,7 +256,7 @@ void zPlatform_Reset(zPlatform* plat, xScene* sc)
     U32 size = 0;
 
     if (plat->destructible) {
-        RpAtomic* imodel = (RpAtomic*)xSTFindAsset(plat->destructible->base_modelID, NULL);
+        RpAtomic* imodel = (RpAtomic*)xSTFindAsset(plat->destructible->base_modelID);
         if (imodel) {
             xSurface* surf = NULL;
             if (plat && plat->model) {
@@ -403,7 +403,7 @@ void zPlatform_Reset(zPlatform* plat, xScene* sc)
     xEnvAsset* easset = zen->easset;
 
     if (easset->objectLightKit) {
-        xLightKit* objLightKit = (xLightKit*)xSTFindAsset(easset->objectLightKit, NULL);
+        xLightKit* objLightKit = (xLightKit*)xSTFindAsset(easset->objectLightKit);
         xModelSetLightKit(plat->model, objLightKit, 0.0f);
     }
 }
@@ -1245,7 +1245,7 @@ void zPlatform_Move(xEnt* entplat, xScene* s, F32 dt, xEntFrame* frame)
     zPlatform* plat = (zPlatform*)entplat;
 
     xEntMotionMove(&plat->motion, s, dt, frame);
-    xEntDriveUpdate(&plat->drv, s, dt, NULL);
+    xEntDriveUpdate(&plat->drv, s, dt);
 }
 
 void zPlatform_Shake(zPlatform* plat, F32, F32 ampl, F32 freq)

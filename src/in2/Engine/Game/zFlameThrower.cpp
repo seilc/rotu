@@ -709,7 +709,7 @@ inline zFlameThrowerMgr* zFlameThrowerMgr::Get()
 {
     if (!flameThrowerMgr) {
         flameThrowerMgr = new (eMemStaticType_0, eMemMgrTag_FlameThrower) zFlameThrowerMgr;
-        particleTex = (RwTexture*)xSTFindAsset(xStrHash("FlameThrowerAnims"), NULL);
+        particleTex = (RwTexture*)xSTFindAsset(xStrHash("FlameThrowerAnims"));
     }
     return flameThrowerMgr;
 }

@@ -195,7 +195,7 @@ void zGrass::create_knolls(knoll_type*& knolls, S32& knolls_size)
             continue;
         }
 
-        zGrassMeshAsset* mesh = (zGrassMeshAsset*)xSTFindAsset(asset->mesh, NULL);
+        zGrassMeshAsset* mesh = (zGrassMeshAsset*)xSTFindAsset(asset->mesh);
         if (!mesh) {
             continue;
         }
@@ -227,7 +227,7 @@ void zGrass::create_knolls(knoll_type*& knolls, S32& knolls_size)
         asset_type* asset = (asset_type*)xSTFindAssetByType('DYNA', i, &asset_size);
         if (asset->type != type) continue;
 
-        zGrassMeshAsset* mesh = (zGrassMeshAsset*)xSTFindAsset(asset->mesh, NULL);
+        zGrassMeshAsset* mesh = (zGrassMeshAsset*)xSTFindAsset(asset->mesh);
         if (!mesh) continue;
 
         U32 model_id;
