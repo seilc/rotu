@@ -1094,8 +1094,8 @@ done:
 
 void zNPCMeleeSwitchLever::create_anim_table(xAnimTable* table)
 {
-    xAnimTableNewState(table, "SW_T_LeverUp", 0, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
-    xAnimTableNewState(table, "SW_T_LeverDown", 0, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SW_T_LeverUp", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SW_T_LeverDown", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
 void zNPCMeleeSwitchLever::GetLeverMoveToPos(xVec3* pos)
