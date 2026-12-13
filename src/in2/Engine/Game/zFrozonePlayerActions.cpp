@@ -364,7 +364,7 @@ bool FreezeGrubCollision(const xCone& cone, ProjectileResults& results)
 
 bool PlayerCollision(zPlayer* player, xRay3& ray)
 {
-    const xSphere* spheres[5];
+    const xSphere* spheres[zPlayer::MAX_EXTRA_SPHERES];
     S32 count = player->GetCollisionSpheres(spheres);
     bool hit = false;
     for (S32 i = 0; i < count; i++) {

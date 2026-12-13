@@ -101,7 +101,7 @@ void RayCast(xCollis& coll, const xEnt* ignore, const xVec3& origin, const xVec3
         playerColl.mptr = NULL;
 
         for (S32 i = 0; i < CURPLAYERS.size(); i++) {
-            const xSphere* spheres[5];
+            const xSphere* spheres[zPlayer::MAX_EXTRA_SPHERES];
             S32 count = CURPLAYERS[i]->GetCollisionSpheres(spheres);
             for (S32 j = 0; j < count; j++) {
                 xBound bound;

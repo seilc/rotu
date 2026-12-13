@@ -694,7 +694,7 @@ void zIceBridge::PostUpdate(F32)
         return;
     }
 
-    const xSphere* spheres[5];
+    const xSphere* spheres[zPlayer::MAX_EXTRA_SPHERES];
     S32 count = CURPLAYERS.GetMrI()->GetCollisionSpheres(spheres);
 
     xSphere avg = { 0.0f, 0.0f, 0.0f, 0.0f };

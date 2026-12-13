@@ -274,7 +274,7 @@ void zFreezableObject::Update(F32 dt)
     }
 
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
-        const xSphere* spheres[5];
+        const xSphere* spheres[zPlayer::MAX_EXTRA_SPHERES];
         S32 count = CURPLAYERS[i]->GetCollisionSpheres(spheres);
         xVec3* pos = (xVec3*)&model->Mat->pos;
 
