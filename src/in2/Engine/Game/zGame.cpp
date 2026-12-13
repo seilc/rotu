@@ -760,7 +760,7 @@ void zGameLoop()
 
             sprintf(tmpstr, " \n");
 
-            if (memfree % 3) {
+            if (memfree % 3) { // FAKEMATCH: invented condition
             }
 
             static xtextbox tb =
