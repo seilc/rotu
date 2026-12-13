@@ -199,7 +199,7 @@ en_npctyp GetBrainID(U32 brainNameHash, U32 assetid)
     return NPC_TYPE_UNKNOWN;
 }
 
-DECOMP_FORCEACTIVE("<unknown>");
+DECOMP_FORCEACTIVE("<unknown>")
 
 void zAssetStartup()
 {

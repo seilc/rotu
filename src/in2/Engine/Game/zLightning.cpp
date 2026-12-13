@@ -537,7 +537,7 @@ void zLightningUpdate(F32 dt)
     sLFuncNew[0] = sLFuncNew[1];
 }
 
-DECOMP_FORCEACTIVE("X to test lightning\n", "               ", "1", "0", "\n");
+DECOMP_FORCEACTIVE("X to test lightning\n", "               ", "1", "0", "\n")
 
 static void zLightningFunc_Render(zLightning* l)
 {

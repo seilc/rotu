@@ -397,7 +397,7 @@ DECOMP_FORCEACTIVE(
     "Particle_a_extend",
     "Particle_b_fadetime",
     "Particle_b_alpha"
-);
+)
 
 void zFlameThrower::RemoveTweaks(U32 number)
 {

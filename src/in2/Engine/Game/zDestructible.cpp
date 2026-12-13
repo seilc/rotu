@@ -940,4 +940,4 @@ zDestructible* zDestructibleGetFromEntity(xEnt* ent)
     }
 }
 
-DECOMP_FORCEACTIVE("_destruct");
+DECOMP_FORCEACTIVE("_destruct")

@@ -1240,7 +1240,7 @@ const char* zStealthDebugGetAssertionHeader()
     return "BUILD\tCONFIG\tSCENE\tPOS\tPLAYER";
 }
 
-DECOMP_FORCEACTIVE("ui_DEMO_I2_Splash_Screen_6_24");
+DECOMP_FORCEACTIVE("ui_DEMO_I2_Splash_Screen_6_24")
 
 S32 percentageDone;
 
