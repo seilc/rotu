@@ -53,7 +53,7 @@ struct zNPCTypeInfo
     void(*scene_enter)();
     void(*setup)();
     void(*reset)();
-    void(*scene_exit)(); // GUESSED NAME
+    void(*scene_exit)();
 };
 
 const zNPCTypeInfo* zNPCTypesGetInfo();
