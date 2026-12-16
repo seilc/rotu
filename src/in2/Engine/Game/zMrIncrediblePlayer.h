@@ -46,8 +46,8 @@ struct zMrIncrediblePlayer : zCommonPlayer
     U32 surfSticky;
 
 private:
-    F32 ShockRadius; // GUESSED NAME
-    F32 ShockRadiusOld; // GUESSED NAME
+    F32 ShockRadius;
+    F32 ShockRadiusOld;
     U32* atomics_order;
     U32 atomics_count;
     xVec3 bone_adjust;
@@ -57,9 +57,9 @@ private:
     F32 y_lean;
     F32 last_sign;
     U32 frozenThrowDamage; // GUESSED NAME
-    U32 modelRender; // GUESSED NAME
+    U32 modelRender;
     U8 unk1390[0x4];
-    xResponseCurve mShockWaveAlphaCurve; // GUESSED NAME
+    xResponseCurve mShockWaveAlphaCurve;
 };
 
 void zPlayerMRICreatePartAtPort(S32 port);

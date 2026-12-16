@@ -108,7 +108,6 @@ public:
     PLAYER_ACTION_PUNCH_INTERRUPT_CHECK(zMrIPlayerCarry, GrabCheck)
 
 protected:
-    // GUESSED NAMES
     zPlayerCarryInfo carry;
     xEnt* grabFound;
     xEnt* tossObject;

@@ -400,18 +400,17 @@ public:
     static xVec3 rootOffset[2][2];
     static xQuat rootQuat[2][2];
 
-    // GUESSED NAMES
-    S32 frameCount;
+    S32 frameCount; // GUESSED NAME
     S32 flags;
     S32 damageToDo;
-    S32 splashType;
-    U32 noSplash;
-    bool landed;
+    S32 splashType; // GUESSED NAME
+    U32 noSplash; // GUESSED NAME
+    bool landed; // GUESSED NAME
     F32 default_bound_offset;
-    F32 dustEmitRemaining;
-    F32 dustTime;
-    xVec3 dustPos;
-    xVec3 dustNormal;
+    F32 dustEmitRemaining; // GUESSED NAME
+    F32 dustTime; // GUESSED NAME
+    xVec3 dustPos; // GUESSED NAME
+    xVec3 dustNormal; // GUESSED NAME
     xVec3 initial_velocity;
     F32 bilinear[2];
     xVec3 vel;
@@ -426,14 +425,14 @@ public:
     xQuat blendFromOri;
     xQuat blendToOri;
     F32 blendFactor;
-    zShrapnelAsset* deathGrndUpFrag;
-    zShrapnelAsset* deathGrndDnFrag;
-    zShrapnelAsset* deathWallFrag;
+    zShrapnelAsset* deathGrndUpFrag; // GUESSED NAME
+    zShrapnelAsset* deathGrndDnFrag; // GUESSED NAME
+    zShrapnelAsset* deathWallFrag; // GUESSED NAME
     zShrapnelAsset* hitFrag;
     xFXRibbon* ribbon;
     U32 waistBone;
     DeathType deathType;
-    xBase* lastDamageFrom;
+    xBase* lastDamageFrom; // GUESSED NAME
     xMat4x3 rootToDraw;
 };
 
@@ -491,10 +490,10 @@ public:
     U32 IsPlayerWalking(xAnimTransition*, xAnimSingle*);
     U32 IsPlayerStopped(xAnimTransition*, xAnimSingle*);
 
-    // GUESSED NAMES
     bool entered;
     xVec3 prevCenter;
     xEnt* throwTarget;
+    // GUESSED NAMES
     zPlayer* player;
     zCombatDamageInfo damageInfo;
     F32 carryTime;
