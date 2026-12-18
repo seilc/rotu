@@ -19,23 +19,21 @@ See https://decomp.dev/api for an API overview.
 [discord]: https://discord.gg/dVbGFdYU6A
 
 A decompilation of *The Incredibles: Rise of the Underminer* for the GameCube. All of Heavy Iron's code is decompiled,
-the engine included, and each version matches its original executable byte for byte.
+the engine included, and each version matches its original executable.
 
 The game runs on [EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' (unofficially named)
 game engine for the PlayStation 2, GameCube, and Xbox. Most of the engine code comes from the
-[Ratatouille prototype](https://github.com/seilc/rat) decompilation, since both games share the engine. EvilEngine
-itself is also being decompiled, in [evilengine](https://github.com/seilc/evilengine).
+[Ratatouille prototype](https://github.com/seilc/rat) decompilation, since both games share the engine. The game can
+also be built from [evilengine](https://github.com/seilc/evilengine), which merges the decompilations of the EvilEngine
+games into one source tree.
 
 ![Progress treemap][treemap]
 
 This repository does **not** contain any game assets or assembly whatsoever. An existing copy of the game is required.
 
-This project was set up with the help of an LLM. New code is decompiled with its help, then reviewed and checked
-against the original binary. Most of the code that comes from Ratatouille was decompiled there by hand, before
-October 21, 2026.
-
-Matching code is byte-for-byte identical to the original. Names, types, and the layout of the source may still be
-guesses where the binary doesn't show them.
+This project was set up with the help of an LLM. New code is decompiled with its help, then reviewed and checked against
+the original binaries. Most of the code that comes from Ratatouille was decompiled there by hand, before October 21,
+2026. Names, types, and the layout of the source may still be guesses where the binaries don't show them.
 
 ## Versions
 
