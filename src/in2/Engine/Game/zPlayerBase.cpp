@@ -65,7 +65,7 @@ void zPlayer_StoreCheckPoint(const zPlayerCheckPoint* checkPoints, U32 initialCa
 {
     globals.checkPoint.initCamID = initialCameraID;
     if (!globals.checkPoint.jsp_active) {
-        globals.checkPoint.jsp_active = (U8*)xMEMALLOC(globals.sceneCur->env->geom->jsp_count, 0);
+        globals.checkPoint.jsp_active = (bool*)xMEMALLOC(globals.sceneCur->env->geom->jsp_count, 0);
     }
 
     globals.checkPoint.currentEffect = xSndMgrGetEffect();

@@ -20,7 +20,7 @@ struct zGlobalSettings
 struct zCheckPoint
 {
     U32 initCamID;
-    U8* jsp_active;
+    bool* jsp_active;
     xSndEffect currentEffect;
 };
 
