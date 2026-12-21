@@ -207,8 +207,7 @@ static xModelInstance* FindChild(xModelInstance* inst)
 
 void xModelInstanceFree(xModelInstance* modelInst, bool animFree)
 {
-    xModelInstance* child;
-    xModelInstance* curr;
+    xModelInstance* child, *curr;
     xModelInstance** prev;
 
     while (child = FindChild(modelInst)) {
