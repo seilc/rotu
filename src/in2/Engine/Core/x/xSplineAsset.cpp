@@ -42,6 +42,7 @@ S32 xNurbs::find_span(F32 u) const
 
     return mid;
 }
+
 void xNurbs::find_basis_functions(F32 u, S32 i, F32* N) const
 {
     N[0] = 1.0f;

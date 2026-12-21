@@ -219,6 +219,7 @@ struct PointTarget
     const xVec3* target;
     U8 priority;
 };
+
 RunningThrow* runningThrows;
 PointTarget* addedTargets;
 S32 addedTargetsCount;
