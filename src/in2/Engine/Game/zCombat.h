@@ -111,11 +111,13 @@ struct zCombat
     void StopBlur(xEnt* attacker);
     void UpdateBlur(xEnt* attacker, F32);
 };
+
 void zCombatInit();
 zCombatDamageInfo* zCombatGetActiveDamageInfo();
 void zCombatDamage(xEnt* ent, const zCombatDamageInfo& damageInfo);
 U32 zCombatGetHitTarget(xEnt* attacker, xEnt* target);
 U32 zCombatGetHitTarget(xVec3* attackerPos, xEnt* target);
+
 inline zCombat* zCombatGetFrom(xEnt* ent)
 {
     if (xSkyDome_EntityIsSkyDome(ent)) {

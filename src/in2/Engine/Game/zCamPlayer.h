@@ -29,6 +29,7 @@ private:
     {
         xVec3 loc;
     };
+
     target_traits target_goal;
     target_traits target;
     struct
@@ -137,6 +138,7 @@ private:
         F32 rest_dist;
         F32 collide_dist;
     } blend_speed;
+
 public:
     void set_start_theta(F32 theta) { start_zone.theta = theta; start_zone.which |= 4; }
 };

@@ -260,6 +260,7 @@ protected:
         node_base* prev;
         node_base* next;
     };
+
 public:
     S32 size() const { return _size; }
     S32 max_size() const { return _max_size; }
@@ -483,6 +484,7 @@ public:
     {
         return blocks[at].data;
     }
+
     size_t block_size() const { return _block_size; }
     size_t block_size_shift() const { return _block_size_shift; }
     size_t mod_block_size(size_t i) const { return i & (_block_size-1); }
