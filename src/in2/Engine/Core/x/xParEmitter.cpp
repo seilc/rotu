@@ -70,9 +70,8 @@ void xParEmitterInit(xBase* b, xParEmitterAsset* pea)
     t->eventFunc = xParEmitterEventCB;
     t->tasset = pea;
     t->prop = (xParEmitterPropsAsset*)xSTFindAsset(pea->propID);
-    if (!t->prop) {
+    if (!t->prop)
         t->prop = &sDummyProp;
-    }
 
     if (t->linkCount)
         t->link = (xLinkAsset*)(t->tasset + 1);
@@ -99,14 +98,12 @@ void xParEmitterInit(xBase* b, xParEmitterAsset* pea)
     t->rate_mode = prop->rate.interp;
 
     if (t->rate_mode == eParInterpRandom) {
-        if (prop->rate.val[0] == prop->rate.val[1]) {
+        if (prop->rate.val[0] == prop->rate.val[1])
             t->rate_mode = eParInterpConstA;
-        }
     }
 
-    if (t->rate_mode == eParInterpRandom) {
+    if (t->rate_mode == eParInterpRandom)
         prop->rate.order();
-    }
 
     t->rate = t->rate_mode == eParInterpRandom ? (prop->rate.val[1] - prop->rate.val[0]) * xurand() + prop->rate.val[0] : prop->rate.val[0];
     t->rate_time = 0.0f;
@@ -129,9 +126,8 @@ void xParEmitterInit(xBase* b, xParEmitterAsset* pea)
 
 void xParEmitterSetup(xParEmitter* t)
 {
-    if (t->parSys) {
+    if (t->parSys)
         t->group = t->parSys->group;
-    }
 
     if (t->tasset->attachToID && t->tasset->emit_type == eParRegionOffsetPoint) {
         xEnt* ent = (xEnt*)zSceneFindObject(t->tasset->attachToID);
@@ -188,9 +184,8 @@ xPar* xParEmitterEmitCustom(xParEmitter* p, F32 dt, xParEmitterCustomSettings* i
 {
     U32 flags = info->custom_flags;
     xParEmitterAsset* pe = p->tasset;
-    if (!pe) {
+    if (!pe)
         return NULL;
-    }
 
     if (flags & 0x1) {
         memcpy(&sSaveEmmiterSettings, pe, sizeof(xParEmitterAsset));
@@ -201,30 +196,24 @@ xPar* xParEmitterEmitCustom(xParEmitter* p, F32 dt, xParEmitterCustomSettings* i
         pe->pos = info->pos;
         p->last_emit_position = info->last_emit_position;
     }
-    if (flags & 0x10) {
+    if (flags & 0x10)
         p->prop->rate = info->rate;
-    }
-    if (flags & 0x2) {
+    if (flags & 0x2)
         p->prop->life = info->life;
-    }
-    if (flags & 0x2000) {
+    if (flags & 0x2000)
         p->emit_volume = info->emit_volume;
-    }
-    if (flags & 0x4) {
+    if (flags & 0x4)
         p->prop->size_birth = info->size_birth;
-    }
-    if (flags & 0x8) {
+    if (flags & 0x8)
         p->prop->size_death = info->size_death;
-    }
 
     if (flags & 0x200) {
         pe->vel = info->vel;
         p->last_emit_velocity = info->last_emit_velocity;
         p->prop->vel = info->vel;
     }
-    if (flags & 0x40) {
+    if (flags & 0x40)
         pe->vel_angle_variation = info->vel_angle_variation;
-    }
 
     if (flags & 0x400) {
         p->prop->color_birth[0] = info->color_birth[0];
@@ -332,9 +321,8 @@ F32 xParInterpCompute(S32 interp_mode, xParInterp* r, F32 time, S32 time_has_ela
 xPar* xParEmitterEmitSetTexIdxs(xPar* p, const xParSys* ps)
 {
     xParCmdTex* tex = ps->group->m_cmdTex;
-    if (!tex) {
+    if (!tex)
         return NULL;
-    }
     switch (tex->birthMode) {
     case 1:
         p->m_texIdx[0] = (xrand_RandomInt32() >> 17) % tex->cols;
@@ -356,9 +344,8 @@ xPar* xParEmitterEmitSetTexIdxs(xPar* p, const xParSys* ps)
 
 xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
 {
-    if (!pe->parSys) {
+    if (!pe->parSys)
         return NULL;
-    }
     xPar* last_p = NULL;
 
     xParEmitterAsset* pea = pe->tasset;
@@ -368,9 +355,8 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
     pe->rate_time += emit_dt;
     S32 rate_has_elapsed = pe->rate_time > prop->rate.freq;
 
-    if (prop->rate.freq == 0.0f) {
+    if (prop->rate.freq == 0.0f)
         pe->rate_time = 0.0f;
-    }
     while (pe->rate_time > prop->rate.freq)
         pe->rate_time -= prop->rate.freq;
 
@@ -386,12 +372,10 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
 
     S32 count = std::floorf(pe->rate_fraction);
 
-    if (count > 0) {
+    if (count > 0)
         pe->rate_fraction -= count;
-    }
-    if (count == 0) {
+    if (count == 0)
         return NULL;
-    }
 
     xParSys* ps = pe->parSys;
     if (!ps) {
@@ -399,26 +383,22 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
     }
 
     xParGroup* g = ps->group;
-    if (!g) {
+    if (!g)
         return NULL;
-    }
 
-    if (ps->tasset->maxPar && g->m_num_of_particles >= ps->tasset->maxPar) {
+    if (ps->tasset->maxPar && g->m_num_of_particles >= ps->tasset->maxPar)
         return NULL;
-    }
 
-    if (ps->tasset->maxPar && ps->group->m_num_of_particles >= ps->tasset->maxPar) {
+    if (ps->tasset->maxPar && ps->group->m_num_of_particles >= ps->tasset->maxPar)
         return NULL;
-    }
 
     xPar* p;
     F32 life = prop->life.val[0];
     F32 size_birth = prop->size_birth.val[0];
     F32 size_death = prop->size_death.val[0];
     xVec3 emitPosition = a->pos;
-    if (ps->tasset->maxPar && ps->group->m_num_of_particles + count >= ps->tasset->maxPar) {
+    if (ps->tasset->maxPar && ps->group->m_num_of_particles + count >= ps->tasset->maxPar)
         count = ps->tasset->maxPar - ps->group->m_num_of_particles;
-    }
     xBase* attachObject = (xBase*)pe->attachTo;
     U32 attachGroupIndex = 0xFFFFFFFF, attachGroupTotal = 0xFFFFFFFF;
     S32 emitAgain, emitterIsAttachedToObject = FALSE;
@@ -452,9 +432,8 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
                     emitObj = xGroupGetItemPtr(g, attachGroupIndex);
                     if (!emitObj) {
                         emitObj = (xBase*)xSTFindAsset(xGroupGetItem(g, attachGroupIndex));
-                        if (emitObj) {
+                        if (emitObj)
                             marker = TRUE;
-                        }
                     }
                     attachGroupIndex++;
                     emitAgain = attachGroupIndex < attachGroupTotal ? TRUE : FALSE;
@@ -489,9 +468,8 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
             emitPosition = a->pos;
         }
 
-        if ((pe->emit_flags & k_XPAREMITTER_ATTACH_VISIBILITY) && attach_ent && !xEntIsVisible(attach_ent)) {
+        if ((pe->emit_flags & k_XPAREMITTER_ATTACH_VISIBILITY) && attach_ent && !xEntIsVisible(attach_ent))
             continue;
-        }
 
         const xMat4x3* bone_mat = NULL;
         xVec3 bone_vel;
@@ -616,9 +594,8 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
                     }
                     break;
                 case eParRegionEntBound:
-                    if (attach_ent) {
+                    if (attach_ent)
                         xParEmitterEmitEntBound(p, a, par_dt, attach_ent);
-                    }
                     break;
                 default:
                     break;

@@ -254,9 +254,7 @@ static void PKR_ReadDone(st_PACKER_READ_DATA* pr)
     st_PACKER_LTOC_NODE* laynode = NULL;
     st_XORDEREDARRAY* tmplist = NULL;
 
-    if (!pr) {
-        return;
-    }
+    if (!pr) return;
 
     for (j = pr->laytoc.cnt - 1; j >= 0; j--) {
         laynode = (st_PACKER_LTOC_NODE*)pr->laytoc.list[j];
@@ -273,9 +271,7 @@ static void PKR_ReadDone(st_PACKER_READ_DATA* pr)
 
     for (i = 0; i < pr->laytoc.cnt; i++) {
         laynode = (st_PACKER_LTOC_NODE*)pr->laytoc.list[i];
-        if (!laynode->laymem) {
-            continue;
-        }
+        if (!laynode->laymem) continue;
         PKR_LayerMemRelease(pr, laynode);
         laynode->laymem = NULL;
     }
@@ -320,9 +316,7 @@ static S32 PKR_SetActive(st_PACKER_READ_DATA* pr, en_LAYER_TYPE layer)
     for (i = 0; i < pr->laytoc.cnt; i++) {
         laynode = (st_PACKER_LTOC_NODE*)pr->laytoc.list[i];
 
-        if (layer > PKR_LTYPE_DEFAULT && laynode->laytyp != layer) {
-            continue;
-        }
+        if (layer > PKR_LTYPE_DEFAULT && laynode->laytyp != layer) continue;
         for (j = 0; j < laynode->assref.cnt; j++) {
             assnode = (st_PACKER_ATOC_NODE*)laynode->assref.list[j];
 
@@ -330,9 +324,7 @@ static S32 PKR_SetActive(st_PACKER_READ_DATA* pr, en_LAYER_TYPE layer)
                        laynode->laytyp, g_strz_layername[laynode->laytyp], assnode->aid, (assnode->loadflag & PKR_LDASS_READY) ? "Ready" : "Not Ready! - Skipping");
 
             if (assnode->loadflag & PKR_LDASS_ACTIVE) continue;
-            if (!(assnode->loadflag & PKR_LDASS_READY)) {
-                continue;
-            }
+            if (!(assnode->loadflag & PKR_LDASS_READY)) continue;
 
             if (!assnode->typeref) {
                 xOutWarn("PACKER",
@@ -663,9 +655,7 @@ static void PKR_updateLayerAssets(st_PACKER_LTOC_NODE* laynode)
     for (i = 0; i < laynode->assref.cnt; i++) {
         tmpass = (st_PACKER_ATOC_NODE*)laynode->assref.list[i];
 
-        if (tmpass->loadflag & PKR_LDASS_ISDUP) {
-            continue;
-        }
+        if (tmpass->loadflag & PKR_LDASS_ISDUP) continue;
 
         if (tmpass->loadflag & PKR_LDASS_ISNIL) {
             tmpass->memloc = NULL;
@@ -690,9 +680,7 @@ static void PKR_xformLayerAssets(st_PACKER_LTOC_NODE* laynode)
 
     for (i = 0; i < laynode->assref.cnt; i++) {
         tmpass = (st_PACKER_ATOC_NODE*)laynode->assref.list[i];
-        if (tmpass->loadflag & PKR_LDASS_ISDUP) {
-            continue;
-        }
+        if (tmpass->loadflag & PKR_LDASS_ISDUP) continue;
 
         PKR_xform_asset(tmpass, will_be_dumped);
 
@@ -749,9 +737,8 @@ static void* PKR_FindAsset(st_PACKER_READ_DATA* pr, U32 aid, S32* assetsize)
     st_PACKER_ATOC_NODE* assnode = NULL;
 
     idx = XOrdLookup(&pr->asstoc, (void*)aid, OrdTest_R_AssetID);
-    if (idx >= 0) {
+    if (idx >= 0)
         assnode = (st_PACKER_ATOC_NODE*)pr->asstoc.list[idx];
-    }
 
     if (assetsize) {
         if (!assnode) {
@@ -977,25 +964,17 @@ static S32 PKR_FRIEND_assetIsGameDup(U32 aid, const st_PACKER_READ_DATA* skippr,
     if (aid == HASH_simple_shadow_table) return is_dup;
 
     for (i = 0; i < PKR_MAX_INSTANCES; i++) {
-        if (!(g_loadlock & (1 << i))) {
-            continue;
-        }
+        if (!(g_loadlock & (1 << i))) continue;
         tmp_pr = &g_readdatainst[i];
-        if (tmp_pr == skippr) {
-            continue;
-        }
+        if (tmp_pr == skippr) continue;
 
         idx = XOrdLookup(&tmp_pr->asstoc, (void*)aid, OrdTest_R_AssetID);
-        if (idx < 0) {
-            continue;
-        }
+        if (idx < 0) continue;
 
         tmp_ass = (st_PACKER_ATOC_NODE*)tmp_pr->asstoc.list[idx];
 
         if (!(tmp_ass->loadflag & PKR_LDASS_READY)) {
-            if (tmp_ass->asstype != 'SND ' && tmp_ass->asstype != 'SNDS') {
-                continue;
-            }
+            if (tmp_ass->asstype != 'SND ' && tmp_ass->asstype != 'SNDS') continue;
         }
 
         xOutWarn("PACKER", "PKR: Dupe Game Asset 0x%08X '%s' (%s)\n\t(Orig: '%s' Dupe: '%s')\n",
@@ -1221,9 +1200,8 @@ static S32 LOD_r_PCRT(st_HIPLOADDATA* pkg, st_PACKER_READ_DATA* pr)
     g_hiprf->readLongs(pkg, &ival, 1);
     pr->time_made = ival;
 
-    if (pr->subver > 1) {
+    if (pr->subver > 1)
         g_hiprf->readString(pkg, tymbuf);
-    }
 
     return result;
 }
@@ -1596,9 +1574,7 @@ static void PKR_bld_typecnt(st_PACKER_READ_DATA* pr)
         for (i = 0; i < laynode->assref.cnt; i++) {
             assnode = (st_PACKER_ATOC_NODE*)laynode->assref.list[i];
 
-            if (assnode->loadflag & PKR_LDASS_ISNIL) {
-                continue;
-            }
+            if (assnode->loadflag & PKR_LDASS_ISNIL) continue;
 
             if (assnode->loadflag & PKR_LDASS_ISDUP) {
                 continue;
@@ -1623,9 +1599,7 @@ static void PKR_bld_typecnt(st_PACKER_READ_DATA* pr)
     }
 
     for (i = 0; i < PKR_MAX_TYPES+1; i++) {
-        if (typcnt[i] < 1) {
-            continue;
-        }
+        if (typcnt[i] < 1) continue;
 
         tmplist = &pr->typelist[i];
         XOrdInit(tmplist, (typcnt[i] > 1) ? typcnt[i] : 2, PKR_lookupMemtag((en_LAYER_TYPE)i));
@@ -1638,9 +1612,7 @@ static void PKR_bld_typecnt(st_PACKER_READ_DATA* pr)
             assnode = (st_PACKER_ATOC_NODE*)laynode->assref.list[i];
 
             if (assnode->loadflag & PKR_LDASS_ISDUP) continue;
-            if (assnode->loadflag & PKR_LDASS_ISNIL) {
-                continue;
-            }
+            if (assnode->loadflag & PKR_LDASS_ISNIL) continue;
 
             if (lasttype && assnode->asstype == lasttype) {
                 idx = lasttidx;

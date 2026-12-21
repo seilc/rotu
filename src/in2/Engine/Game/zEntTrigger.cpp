@@ -522,15 +522,15 @@ void zSpecialTriggersTree::SceneEnter()
 
 S32 zSpecialTriggersTree::IntersectingSphere(const xVec3& pos, F32 radius, U16 triggerFilter, U16 entFilter, S32 maxTriggers, zEntTrigger** triggerList)
 {
-    S32 i;
-    xSpacePartitionTree2D::entry_data* nearByTriggers[MAX_NEARBY_TRIGGERS];
-    S32 numNearByTriggers, numFoundTriggers;
     maxTriggers = MIN(maxTriggers, MAX_NEARBY_TRIGGERS);
 
     if (!(triggerFilter & eSpecialVolumesMask)) {
         return 0;
     }
 
+    S32 i;
+    xSpacePartitionTree2D::entry_data* nearByTriggers[MAX_NEARBY_TRIGGERS];
+    S32 numNearByTriggers, numFoundTriggers;
     numNearByTriggers = SpecialTriggersTree.intersect_circle(nearByTriggers, MAX_NEARBY_TRIGGERS,
                                                              pos.x, pos.z, radius);
     numNearByTriggers = MIN(MAX_NEARBY_TRIGGERS, numNearByTriggers);

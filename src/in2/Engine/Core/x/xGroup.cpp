@@ -46,9 +46,8 @@ void xGroupSetup(xGroup* g)
             g->flg_group |= XGRP_FLG_HASWIDGET;
         } else {
             g->item[i] = (xBase*)xSTFindAsset(itemID);
-            if (g->item[i]) {
+            if (g->item[i])
                 g->flg_group |= XGRP_FLG_HASASSET;
-            }
         }
     }
 
@@ -88,9 +87,8 @@ void xGroupEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBas
     }
 
     S32 rand = -1;
-    if (g->asset->groupFlags & 0x1) {
+    if (g->asset->groupFlags & 0x1)
         rand = xrand_RandomChoice(g->asset->itemCount);
-    }
 
     switch (toEvent) {
     case eEventNPCRetreatToCover:

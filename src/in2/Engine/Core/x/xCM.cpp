@@ -130,9 +130,8 @@ static void Decrypt(void* buffer_, U32 size, const void* key_, U32 keySize)
 static void xCMprep(xCreditsData* data)
 {
     xCMheader* hdr = (xCMheader*)data;
-    if (hdr->magic != 0xBEEEEEEF) {
+    if (hdr->magic != 0xBEEEEEEF)
         return;
-    }
     xCMhunk* hp; // FAKEMATCH: declaration order
     char* dp;
     xCMcredits* cp;
@@ -164,12 +163,10 @@ static void xCMprep(xCreditsData* data)
             case CM_ALIGN_TEXTURE:
                 if (hp->hunk_size > sizeof(xCMhunk)) {
                     hp->text2 = (const char*)(hp + 1);
-                    if (preset->box[1].char_spacing.x > 1.01f) {
+                    if (preset->box[1].char_spacing.x > 1.01f)
                         preset->box[1].char_spacing.x = NSCREENX(preset->box[1].char_spacing.x);
-                    }
-                    if (preset->box[1].char_spacing.y > 1.01f) {
+                    if (preset->box[1].char_spacing.y > 1.01f)
                         preset->box[1].char_spacing.y = NSCREENY(preset->box[1].char_spacing.y);
-                    }
                 }
                 break;
             }
@@ -229,15 +226,13 @@ static U32 xCMrender(F32 time, xCreditsData* data)
 {
     xCMhunk* hp; // FAKEMATCH: declaration order
     xCMheader* hdr = (xCMheader*)data;
-    if (!hdr || hdr->magic != 0xBEEEEEEF) {
+    if (!hdr || hdr->magic != 0xBEEEEEEF)
         return FALSE;
-    }
     char* dp;
     xCMcredits* cp;
     xCMpreset* pp;
-    if ((hdr->state & 0x1) == 1) {
+    if ((hdr->state & 0x1) == 1)
         xCMprep(data);
-    }
     xprintf("credits time %6.2f\n", time);
     dp = (char*)(hdr + 1);
     while (dp - (char*)data < hdr->total_size) {
@@ -394,9 +389,8 @@ static xCreditsData* credits_data = NULL;
 
 void xCMupdate(F32 dt)
 {
-    if (!credits_data) {
+    if (!credits_data)
         return;
-    }
     F32 scale = dtscale;
 
     for (S32 i = 0; i < k_XPAD_MAX; i++)
@@ -404,9 +398,8 @@ void xCMupdate(F32 dt)
             return;
 
     S32 port = -1;
-    if (globals.sceneCur->sceneID != IDTAG('M','N','U','S')) {
+    if (globals.sceneCur->sceneID != IDTAG('M','N','U','S'))
         port = zUIGetPadPortInitiatedPause();
-    }
     if (port == -1) {
         S32 startidx = 0;
         while (xTRCPadFindFirst(startidx, TRC_PadActive)) {
@@ -423,9 +416,8 @@ void xCMupdate(F32 dt)
     credits_time += dt * scale;
 
     xCMheader* hdr = (xCMheader*)credits_data;
-    if (credits_time >= hdr->total_time) {
+    if (credits_time >= hdr->total_time)
         xCMstop();
-    }
 }
 
 void xCMrender()
@@ -438,9 +430,8 @@ static U32 credits_parentID = 0;
 void xCMstart(xCreditsData* data, F32, xBase* parent)
 {
     credits_data = data;
-    if (!credits_data) {
+    if (!credits_data)
         return;
-    }
 
     xCMheader* hdr = (xCMheader*)credits_data;
     if (hdr->state & 0x2) {

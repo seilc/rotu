@@ -17,9 +17,8 @@ void zPlayerUpdate(xEnt* ent, xScene* sc, F32 dt)
 {
     zPlayer* player = (zPlayer*)ent;
     if (globals.cmgr && globals.cmgr->csn->Ready) {
-        if (player->Get_cutsceneReady()) {
+        if (player->Get_cutsceneReady())
             return;
-        }
         player->Set_cutsceneReady();
     } else {
         player->Clear_cutsceneReady();
@@ -62,9 +61,8 @@ void zPlayerLoadHIP()
 void zPlayer_StoreCheckPoint(const zPlayerCheckPoint* checkPoints, U32 initialCameraID)
 {
     globals.checkPoint.initCamID = initialCameraID;
-    if (!globals.checkPoint.jsp_active) {
+    if (!globals.checkPoint.jsp_active)
         globals.checkPoint.jsp_active = (bool*)xMEMALLOC(globals.sceneCur->env->geom->jsp_count, 0);
-    }
 
     globals.checkPoint.currentEffect = xSndMgrGetEffect();
 

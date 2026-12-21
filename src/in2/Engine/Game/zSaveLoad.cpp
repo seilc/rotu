@@ -246,9 +246,8 @@ void WaitAndSpin(F32 sec)
     while (iTimeDiffSec(startTime, now) < sec) {
         if (globals.autoSaveFeature) {
             XSGAutoData* autodata = xSGAutoSave_GetCache();
-            if (autodata) {
+            if (autodata)
                 autodata->Refresh();
-            }
         }
         zSaveLoad_Tick();
         now = iTimeGet();
@@ -356,9 +355,8 @@ U32 zSaveLoad_poll(S32 retValue)
             saveLoadPromptSel = retValue;
             currentGame = 0;
             XSGAutoData* autodata = xSGAutoSave_GetCache();
-            if (autodata) {
+            if (autodata)
                 autodata->Discard();
-            }
         }
         return 1;
     }
@@ -454,9 +452,8 @@ S32 format(S32 num, S32 mode)
         if (rc == 0) {
             zSaveLoad_ErrorFormatPrompt(mode);
         }
-        if (rc) {
+        if (rc)
             rc = 1;
-        }
         break;
     case 1:
     {
@@ -514,9 +511,8 @@ S32 zSaveLoad_CardCount()
     S32 tgtcnt, tgtmax;
     tgtcnt = xSGTgtCount(ldinst, &tgtmax);
     xSGDone(ldinst);
-    if (tgtcnt) {
+    if (tgtcnt)
         return 1;
-    }
     return 0;
 }
 
@@ -528,12 +524,10 @@ S32 zSaveLoad_Loop(bool freeInv, S32 returnEvent, S32 pollEvent)
         if (pollEvent > -1)
             zSaveLoad_poll(pollEvent);
     }
-    if (freeInv) {
+    if (freeInv)
         zSaveLoad_UIEvent(SL_UI_SAVE_DISKFREE_2, eEventInvisible);
-    }
-    if (returnEvent > -1) {
+    if (returnEvent > -1)
         return returnEvent;
-    }
     return saveLoadPromptSel;
 }
 
@@ -580,9 +574,8 @@ S32 zSaveLoad_CardPromptOverwrite()
 S32 zSaveLoad_ErrorPrompt(S32 mode)
 {
     zUI_SysMessage(mode == 1 ? 3 : 4, mode == 1 ? SL_UI_LOAD_BADLOAD : SL_UI_SAVE_BADSAVE, false);
-    if (mode == 0) {
+    if (mode == 0)
         zSaveLoad_UIEvent(SL_UI_SAVE_DISKFREE_2, eEventInvisible);
-    }
     saveLoadPromptSel = -1;
     while (saveLoadPromptSel == -1)
         zSaveLoad_Tick();
@@ -647,13 +640,11 @@ S32 zSaveLoad_CardCheckSingle(S32 num)
         xSGDone(ldinst);
         card = iSGCheckForWrongDevice();
         if (card >= 0) {
-            if (card == num) {
+            if (card == num)
                 return 9;
-            }
         }
-        if (tgtslot == num) {
+        if (tgtslot == num)
             return 1;
-        }
         return 0;
     case 0:
         card = iSGCheckForWrongDevice();
@@ -722,9 +713,8 @@ S32 zSaveLoad_CardCheckSpaceSingle_doCheck(st_XSAVEGAME_DATA* xsgdata, S32 num)
 {
     S32 rc = 0;
     rc = xSGTgtIsFormat(xsgdata, num);
-    if (rc <= 0) {
+    if (rc <= 0)
         return 6;
-    }
     rc = xSGTgtSelect(xsgdata, num);
     rc = xSGTgtHasGameDir(xsgdata, num);
     if (rc == 1) {
@@ -745,16 +735,14 @@ S32 zSaveLoad_CardCheckSpaceSingle(S32 num)
     switch (tgtcnt) {
     case 2:
         rc = zSaveLoad_CardCheckSpaceSingle_doCheck(ldinst, num);
-        if (rc) {
+        if (rc)
             rc = 1;
-        }
         break;
     case 1:
     {
         S32 tgtslot = xSGTgtPhysSlotIdx(ldinst, 0);
-        if (tgtslot != num) {
+        if (tgtslot != num)
             rc = 5;
-        }
         if (tgtslot ^ num) break;
         rc = zSaveLoad_CardCheckSpaceSingle_doCheck(ldinst, 0);
         break;
@@ -771,18 +759,15 @@ S32 zSaveLoad_CardCheckGamesSingle_doCheck(st_XSAVEGAME_DATA* xsgdata, S32 num)
 {
     S32 rc = 0;
     rc = xSGTgtIsFormat(xsgdata, num);
-    if (rc <= 0) {
+    if (rc <= 0)
         return 6;
-    }
     rc = xSGTgtSelect(xsgdata, num);
     rc = xSGTgtHasGameDir(xsgdata, num);
-    if (rc == 0) {
+    if (rc == 0)
         return 0;
-    }
     rc = xSGTgtHaveRoom(xsgdata, num, 0xCC00, -1, &sNeeded, &sAvailable);
-    if (rc == 0) {
+    if (rc == 0)
         rc = 0;
-    }
     return rc;
 }
 
@@ -795,16 +780,14 @@ S32 zSaveLoad_CardCheckGamesSingle(S32 num)
     switch (tgtcnt) {
     case 2:
         rc = zSaveLoad_CardCheckGamesSingle_doCheck(ldinst, num);
-        if (rc) {
+        if (rc)
             rc = 1;
-        }
         break;
     case 1:
     {
         S32 tgtslot = xSGTgtPhysSlotIdx(ldinst, 0);
-        if (tgtslot != num) {
+        if (tgtslot != num)
             rc = 5;
-        }
         if (tgtslot ^ num) break;
         rc = zSaveLoad_CardCheckGamesSingle_doCheck(ldinst, 0);
         break;
@@ -821,9 +804,8 @@ S32 zSaveLoad_CardCheckSlotEmpty_hasGame_doCheck(st_XSAVEGAME_DATA* xsgdata, S32
 {
     S32 rc = 0;
     rc = xSGTgtIsFormat(xsgdata, num);
-    if (rc <= 0) {
+    if (rc <= 0)
         return -1;
-    }
     rc = xSGTgtSelect(xsgdata, num);
     rc = xSGGameIsEmpty(xsgdata, game);
     if (rc) {
@@ -844,18 +826,17 @@ S32 zSaveLoad_CardCheckSlotEmpty_hasGame(S32 num, S32 game)
     switch (tgtcnt) {
     case 2:
         rc = zSaveLoad_CardCheckSlotEmpty_hasGame_doCheck(ldinst, num, game);
-        if (rc == 10) {
+        if (rc == 10)
             break;
-        }
-        if (rc == 0) break;
+        if (rc == 0)
+            break;
         rc = 1;
         break;
     case 1:
     {
         S32 tgtslot = xSGTgtPhysSlotIdx(ldinst, 0);
-        if (tgtslot != num) {
+        if (tgtslot != num)
             rc = -1;
-        }
         if (tgtslot ^ num) break;
         rc = zSaveLoad_CardCheckSlotEmpty_hasGame_doCheck(ldinst, 0, game);
         break;
@@ -899,9 +880,8 @@ S32 zSaveLoad_CardCheck(S32 cardNumber, S32 mode)
     while (cardResult == 0) {
         badCard = TRUE;
         result = zSaveLoad_CardPrompt(mode);
-        if (result == 2 || result == 4 || result == 3 || result == 14) {
+        if (result == 2 || result == 4 || result == 3 || result == 14)
             return result;
-        }
         cardResult = zSaveLoad_CardCheckSingle(cardNumber);
         if (zSaveLoad_CardCount() == 0)
             currentCard = -1;
@@ -915,13 +895,11 @@ S32 zSaveLoad_CardCheck(S32 cardNumber, S32 mode)
             currentCard = cardNumber;
 #endif
     }
-    if (cardResult == 9) {
+    if (cardResult == 9)
         return 9;
-    }
     if (result == 13) {
-        if (cardResult == 1) {
+        if (cardResult == 1)
             return 1;
-        }
         return result;
     }
     return 1;
@@ -932,18 +910,15 @@ S32 zSaveLoad_CardCheckFormatted(S32 cardNumber, S32 mode)
     S32 result;
     while ((result = zSaveLoad_CardCheckFormattedSingle(cardNumber)) != 1) {
         badCard = TRUE;
-        if (result == -1 || result == 7) {
+        if (result == -1 || result == 7)
             return result;
-        }
         result = zSaveLoad_CardPromptFormat(mode);
-        if (result == 2 || result == 4 || result == 14 || result == 13) {
+        if (result == 2 || result == 4 || result == 14 || result == 13)
             return result;
-        }
         sAccessType = 3;
         result = format(cardNumber, mode);
-        if (result != 1) {
+        if (result != 1)
             return result;
-        }
         return 11;
     }
     return 1;
@@ -951,9 +926,8 @@ S32 zSaveLoad_CardCheckFormatted(S32 cardNumber, S32 mode)
 
 S32 zSaveLoad_CardCheckValid(S32 cardNumber, S32 mode)
 {
-    if (mode == 1) {
+    if (mode == 1)
         return zSaveLoad_CardCheckGames(cardNumber, mode);
-    }
     return zSaveLoad_CardCheckSpace(cardNumber, mode);
 }
 
@@ -963,16 +937,13 @@ S32 zSaveLoad_CardCheckSpace(S32 cardNumber, S32 mode)
     while (result != 1 && result != 3) {
         badCard = TRUE;
         S32 tmp = zSaveLoad_CardCheckSpaceSingle(cardNumber);
-        if (tmp == -1 || tmp == 6 || tmp == 5) {
+        if (tmp == -1 || tmp == 6 || tmp == 5)
             return tmp;
-        }
         result = zSaveLoad_CardPromptSpace(mode);
-        if (result == 13) {
+        if (result == 13)
             result = zSaveLoad_CardCheckSpaceSingle(cardNumber);
-        }
-        if (result == 2 || result == 4 || result == 14) {
+        if (result == 2 || result == 4 || result == 14)
             return result;
-        }
     }
     return result;
 }
@@ -983,25 +954,21 @@ S32 zSaveLoad_CardCheckGames(S32 cardNumber, S32 mode)
     while (result != 1 && result != 3) {
         badCard = TRUE;
         S32 tmp = zSaveLoad_CardCheckGamesSingle(cardNumber);
-        if (tmp == -1 || tmp == 6 || tmp == 5) {
+        if (tmp == -1 || tmp == 6 || tmp == 5)
             return tmp;
-        }
         result = zSaveLoad_CardPromptGames(mode);
-        if (result == 13) {
+        if (result == 13)
             result = zSaveLoad_CardCheckGamesSingle(cardNumber);
-        }
-        if (result == 2 || result == 4 || result == 14) {
+        if (result == 2 || result == 4 || result == 14)
             return result;
-        }
     }
     return result;
 }
 
 S32 zSaveLoad_CardCheckGameSlot(S32 cardNumber, S32 gameNumber, S32 mode)
 {
-    if (mode == 1) {
+    if (mode == 1)
         return zSaveLoad_CardCheckSlotEmpty(cardNumber, gameNumber, mode);
-    }
     return zSaveLoad_CardCheckSlotOverwrite(cardNumber, gameNumber);
 }
 
@@ -1010,13 +977,11 @@ S32 zSaveLoad_CardCheckSlotEmpty(S32 cardNumber, S32 gameNumber, S32 mode)
     S32 result = zSaveLoad_CardCheckSlotEmpty_hasGame(cardNumber, gameNumber);
     while (result != 1 && result != 3) {
         result = zSaveLoad_CardCheckSlotEmpty_hasGame(cardNumber, gameNumber);
-        if (result == -1 || result == 6) {
+        if (result == -1 || result == 6)
             return result;
-        }
         result = zSaveLoad_CardPromptGameSlotEmpty(mode);
-        if (result == 2 || result == 4 || result == 14) {
+        if (result == 2 || result == 4 || result == 14)
             return result;
-        }
     }
     return result;
 }
@@ -1025,9 +990,8 @@ S32 zSaveLoad_CardCheckSlotOverwrite(S32 cardNumber, S32 gameNumber)
 {
     S32 result = zSaveLoad_CardCheckSlotOverwrite_Free(cardNumber, gameNumber);
     while (result != 1 || result == 10) {
-        if (result == -1 || result == 10) {
+        if (result == -1 || result == 10)
             return result;
-        }
         result = zSaveLoad_CardPromptOverwrite();
         if (result == 5)
             return result;
@@ -1081,12 +1045,10 @@ S32 zSaveLoad_CardPick(S32 mode)
                 else
                     zSaveLoad_UIEvent(SL_UI_SV_MC_1, eEventUIFocusOn_Select);
                 saveLoadPromptSel = -1;
-                if (done != 13) {
+                if (done != 13)
                     currentCard = -1;
-                }
-                if (done != 14 && done != 4) {
+                if (done != 14 && done != 4)
                     done = SL_FALSE;
-                }
                 continue;
             case 0:
                 break;
@@ -1113,9 +1075,8 @@ S32 zSaveLoad_CardPick(S32 mode)
                     continue;
                 case 7:
                     done = zSaveLoad_CardDamagedErrorPrompt(mode);
-                    if (done == 13) {
+                    if (done == 13)
                         done = SL_FALSE;
-                    }
                     saveLoadPromptSel = -1;
                     continue;
                 case 2:
@@ -1175,26 +1136,21 @@ S32 zSaveLoad_CardPick(S32 mode)
         zSaveLoad_UIEvent(SL_UI_LD_MC_2, eEventUIResetMotion);
     }
 
-    if (formatDone && done == 1) {
+    if (formatDone && done == 1)
         return 11;
-    }
-    if (done == 1) {
+    if (done == 1)
         return done;
-    }
-    if (saveLoadPromptSel != -1) {
+    if (saveLoadPromptSel != -1)
         return saveLoadPromptSel;
-    }
     return done;
 }
 
 static bool IsValidName(char* name)
 {
-    if (strcmp(name, "") == 0) {
+    if (strcmp(name, "") == 0)
         return false;
-    }
-    if (strcmp(name, xTextFindString(xStrHash("UI TXT SAVE DAMAGED SAVE NAME"))) == 0) {
+    if (strcmp(name, xTextFindString(xStrHash("UI TXT SAVE DAMAGED SAVE NAME"))) == 0)
         return false;
-    }
     return true;
 }
 
@@ -1352,9 +1308,8 @@ S32 zSaveLoad_GameSelect(S32 mode, bool waitInput)
         st_XSAVEGAME_DATA* svinst;
 
         S32 use_tgt = CardtoTgt(currentCard);
-        if (use_tgt == -1) {
+        if (use_tgt == -1)
             return 5;
-        }
 
         S32 emptyCount = 0;
 
@@ -1397,9 +1352,8 @@ S32 zSaveLoad_GameSelect(S32 mode, bool waitInput)
                 zSaveLoadGameTable[i].size += 3;
 
                 zSaveLoadGameTable[i].thumbIconIndex = xSGGameThumbIndex(svinst, i);
-                if (strcmpi(zSaveLoadGameTable[i].label, "") == 0) {
+                if (strcmpi(zSaveLoadGameTable[i].label, "") == 0)
                     zSaveLoadGameTable[i].thumbIconIndex = -1;
-                }
             }
 
             rc = xSGDone(svinst);
@@ -1411,22 +1365,19 @@ S32 zSaveLoad_GameSelect(S32 mode, bool waitInput)
             prevSelectGame = -1;
         } else
             zSaveLoad_UIEvent(SL_UI_SV_SLOT0, eEventUIFocusOn_Select);
-        if (mode == 0) {
+        if (mode == 0)
             zSaveLoad_UIEvent(SL_UI_SAVE_DISKFREE, eEventVisible);
-        }
         badCard = FALSE;
 
-        if (!waitInput) {
+        if (!waitInput)
             return 1;
-        }
 
         while (done == 0 && saveLoadPromptSel == -1) {
             zSaveLoad_Tick();
             zSaveLoad_poll(3);
 
-            if (saveLoadPromptSel == 4) {
+            if (saveLoadPromptSel == 4)
                 done = saveLoadPromptSel;
-            }
 
             if (currentGame != -1) {
                 prevSelectGame = currentGame;
@@ -1514,9 +1465,8 @@ S32 zSaveLoad_GameSelect(S32 mode, bool waitInput)
         }
     }
 
-    if (mode == 1) {
+    if (mode == 1)
         zSaveLoad_UIEvent(SL_UI_LD_GAMESLOT_GROUP, eEventEnable);
-    }
     zSaveLoad_UIEvent(mode == 1 ? SL_UI_LD_GAMESLOT_GROUP : SL_UI_SV_GAMESLOT_GROUP, eEventUIFocusOff);
     UnselectGameSlot(true);
 
@@ -1533,9 +1483,8 @@ bool zSaveLoadGetPreAutoSave()
 
 void zSaveLoadPreAutoSave(bool onOff)
 {
-    if (!preAutoSaving && onOff) {
+    if (!preAutoSaving && onOff)
         autosaveErrorHack = false;
-    }
 
     if (preAutoSaving = onOff) {
         ResetButton::DisableReset();
@@ -1598,13 +1547,11 @@ S32 zSaveLoad_DoAutoSave()
     startSceneID = zUIIncrediblesGetAutoSaveStage();
 
     XSGAutoData* autodata = xSGAutoSave_GetCache();
-    if (!autodata) {
+    if (!autodata)
         return -1;
-    }
 
-    if (!autodata->IsValid()) {
+    if (!autodata->IsValid())
         return -1;
-    }
 
     S32 use_tgt = CardtoTgt(autodata->LastTarget());
 
@@ -1638,9 +1585,8 @@ S32 zSaveLoad_DoAutoSave()
     strncpy(label, area, sizeof(label));
 
     rc = xSGSetup(svinst, use_game, label, progress, 0, zSceneGetLevelIndex());
-    if (!rc) {
+    if (!rc)
         teststat = FALSE;
-    }
 
     if (teststat) {
         rc = xSGProcess(svinst);
@@ -1688,9 +1634,8 @@ S32 zSaveLoad_DoAutoSave()
         return 1;
     }
 
-    if (autodata) {
+    if (autodata)
         autodata->Discard();
-    }
 
     globals.autoSaveFeature = false;
     return -1;
@@ -1721,9 +1666,8 @@ S32 zSaveLoad_SaveGame()
     xSGTgtSelect(svinst, use_tgt);
     xSGGameSet(svinst, use_game);
 
-    if (!svinst) {
+    if (!svinst)
         teststat = FALSE;
-    }
 
     zSceneSave(globals.sceneCur);
 
@@ -1743,17 +1687,15 @@ S32 zSaveLoad_SaveGame()
     strncpy(label, area, sizeof(label));
 
     rc = xSGSetup(svinst, use_game, label, progress, 0, zSceneGetLevelIndex());
-    if (!rc) {
+    if (!rc)
         teststat = FALSE;
-    }
 
     en_XSG_WHYFAIL whyFail = XSG_WHYERR_NONE;
 
     if (teststat) {
         rc = xSGProcess(svinst);
-        if (rc) {
+        if (rc)
             asstat = xSGAsyncStatus(svinst, 1, &whyFail);
-        }
 
         S32 testing = xSGGameIsEmpty(svinst, use_game);
 
@@ -1815,9 +1757,8 @@ S32 zSaveLoad_SaveGame()
 S32 zSaveLoad_LoadGame()
 {
     const char* damaged_save_name = xTextFindString(xStrHash("UI TXT SAVE DAMAGED SAVE NAME"));
-    if (!IsValidName(zSaveLoadGameTable[currentGame].label)) {
+    if (!IsValidName(zSaveLoadGameTable[currentGame].label))
         return 7;
-    }
 
     S32 success = FALSE, teststat = TRUE, rc;
     en_XSGASYNC_STATUS asstat = XSG_ASTAT_NOOP;
@@ -1831,9 +1772,8 @@ S32 zSaveLoad_LoadGame()
 
     xSGGameSet(ldinst, currentGame);
 
-    if (!ldinst) {
+    if (!ldinst)
         teststat = FALSE;
-    }
 
     rc = xSGAddLoadClient(ldinst, IDTAG('R','O','O','M'), NULL, xSGT_LoadLoadCB);
     rc = xSGAddLoadClient(ldinst, IDTAG('P','R','E','F'), NULL, xSGT_LoadPrefsCB);
@@ -1841,17 +1781,15 @@ S32 zSaveLoad_LoadGame()
     rc = xSerial_svgame_register(ldinst, XSG_MODE_LOAD);
 
     rc = xSGSetup(ldinst);
-    if (!rc) {
+    if (!rc)
         teststat = FALSE;
-    }
 
     en_XSG_WHYFAIL whyFail = XSG_WHYERR_NONE;
 
     if (teststat) {
         rc = xSGProcess(ldinst);
-        if (rc) {
+        if (rc)
             asstat = xSGAsyncStatus(ldinst, 1, &whyFail);
-        }
         if (!rc)
             teststat = FALSE;
         else {
@@ -1944,9 +1882,8 @@ U32 zSaveLoad_LoadLoop()
                     else {
                         if (result == 3 || result == 13)
                             loadState = 0;
-                        if (result == 14) {
+                        if (result == 14)
                             loadState = 12;
-                        }
                     }
                     break;
                 }
@@ -1998,9 +1935,8 @@ U32 zSaveLoad_LoadLoop()
                 zSaveLoad_UIEvent(SL_UI_LD_GAMESLOT_GROUP, eEventUIFocusOff);
                 zSaveLoad_UIEvent(SL_UI_LD_GAMESLOT_GROUP, eEventInvisible);
                 UnselectGameSlot(false);
-                if (zSaveLoad_CardCount() == 0 && (tmp == 4 || tmp == 14 || tmp == 13)) {
+                if (zSaveLoad_CardCount() == 0 && (tmp == 4 || tmp == 14 || tmp == 13))
                     loadState = 8;
-                }
                 break;
             case 1:
                 loadState = 9;
@@ -2060,9 +1996,8 @@ U32 zSaveLoad_LoadLoop()
 
     if (globals.autoSaveFeature) {
         XSGAutoData* autodata = xSGAutoSave_GetCache();
-        if (autodata) {
+        if (autodata)
             autodata->Refresh();
-        }
     }
 
     sAccessType = 0;
@@ -2177,9 +2112,8 @@ U32 zSaveLoad_SaveLoop()
                 zSaveLoad_UIEvent(SL_UI_SV_GAMESLOT_GROUP, eEventInvisible);
                 UnselectGameSlot(false);
                 zSaveLoad_UIEvent(SL_UI_SAVE_DISKFREE_2, eEventInvisible);
-                if (zSaveLoad_CardCount() == 0 && (tmp == 4 || tmp == 13)) {
+                if (zSaveLoad_CardCount() == 0 && (tmp == 4 || tmp == 13))
                     saveState = 11;
-                }
                 if (tmp == 14)
                     saveState = 12;
                 break;
@@ -2240,6 +2174,7 @@ U32 zSaveLoad_SaveLoop()
                 zSaveLoad_UIEvent(SL_UI_SV_SLOT0, eEventUIFocusOff_Unselect);
                 zSaveLoad_UIEvent(SL_UI_SV_SLOT1, eEventUIFocusOff_Unselect);
                 zSaveLoad_UIEvent(SL_UI_SV_SLOT2, eEventUIFocusOff_Unselect);
+
                 zUIText* uiTxtSavedGame1 = (zUIText*)zSceneFindObject(xStrHash("UI SAVE SLOT0 TEXT"));
                 zUIText* uiTxtSavedGame2 = (zUIText*)zSceneFindObject(xStrHash("UI SAVE SLOT1 TEXT"));
                 zUIText* uiTxtSavedGame3 = (zUIText*)zSceneFindObject(xStrHash("UI SAVE SLOT2 TEXT"));
@@ -2306,9 +2241,8 @@ U32 zSaveLoad_SaveLoop()
 refresh:
     if (globals.autoSaveFeature) {
         XSGAutoData* autodata = xSGAutoSave_GetCache();
-        if (autodata) {
+        if (autodata)
             autodata->Refresh();
-        }
     }
 
     return saveSuccess;
@@ -2428,12 +2362,10 @@ S32 xSGT_LoadLoadCB(void*, st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_READCONTEXT*
     amy = xSGReadData(xsgdata, rctxt, bigbuf, 1, strlen(currSceneStr));
     sum += amy;
 
-    if (strlen(currSceneStr) != strlen(bigbuf)) {
+    if (strlen(currSceneStr) != strlen(bigbuf))
         compdiff++;
-    }
-    if (!compdiff) {
+    if (!compdiff)
         strcpy(sceneRead, bigbuf);
-    }
 
     return !compdiff;
 }
@@ -2445,9 +2377,8 @@ S32 xSGT_LoadPrefsCB(void*, st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_READCONTEXT
     F32 fMusicVol, f3DVol;
 
     amy = xSGReadData(xsgdata, rctxt, (S32*)&tempSndMode);
-    if (gSnd.sndMode && tempSndMode) {
+    if (gSnd.sndMode && tempSndMode)
         gSnd.sndMode = tempSndMode;
-    }
 
     sum += amy;
 
@@ -2474,21 +2405,18 @@ S32 xSGT_LoadPrefsCB(void*, st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_READCONTEXT
     }
     if (globals.option_vibration_p2) {
         S32 padPort = xTRCPadGetPort_Player2();
-        if (padPort != -1 && xTRCPadIsPort(padPort, TRC_PadActive)) {
+        if (padPort != -1 && xTRCPadIsPort(padPort, TRC_PadActive))
             xPadRumbleEnable(padPort, 1);
-        }
     }
     return !compdiff;
 }
 
 void zSaveLoad_TriggerAutoSave()
 {
-    if (!zSaveLoadGetPreAutoSave()) {
+    if (!zSaveLoadGetPreAutoSave())
         return;
-    }
     S32 result = zSaveLoad_DoAutoSave();
-    if (result < 0) {
+    if (result < 0)
         zUI_SysMessageID(7, xStrHash("AUTO SAVE FAILED TXT"), false);
-    }
     zSaveLoadPreAutoSave(false);
 }

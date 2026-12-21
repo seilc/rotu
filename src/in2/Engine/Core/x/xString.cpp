@@ -72,9 +72,8 @@ char* xStrTok(char* string, const char* control, char** nextoken)
 
     *nextoken = (char*)str;
 
-    if (string == (char*)str) {
+    if (string == (char*)str)
         return NULL;
-    }
     return string;
 }
 
@@ -153,9 +152,8 @@ const char* xStrTokBuffer(const char* string, const char* control, void* buffer)
     *dest = '\0';
     *nextoken = (char*)str;
 
-    if (string == (const char*)str) {
+    if (string == (const char*)str)
         return NULL;
-    }
     return (const char*)(nextoken + 1);
 }
 
@@ -175,9 +173,8 @@ S32 xStricmp(const char* string1, const char* string2)
     result = 0;
     if (*string1 != *string2) {
         result = 1;
-        if (xToUpper(*string1) < xToUpper(*string2)) {
+        if (xToUpper(*string1) < xToUpper(*string2))
             result = -1;
-        }
     }
 
     return result;
@@ -228,9 +225,7 @@ S32 xStrParseFloatList(F32* dest, const char* strbuf, S32 max)
                *str == ';') {
             ++str;
         }
-        if (*str == '\0') {
-            return index;
-        }
+        if (*str == '\0') return index;
         S32 digits, negate;
         char tmpc;
         char* numstart;
@@ -255,9 +250,8 @@ S32 xStrParseFloatList(F32* dest, const char* strbuf, S32 max)
             ++str;
         }
 
-        if (digits == 0) {
+        if (digits == 0)
             return index;
-        }
 
         tmpc = *str;
         *str = '\0';
