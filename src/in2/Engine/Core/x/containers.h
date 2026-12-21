@@ -358,7 +358,7 @@ public:
 
     node_type* get_iterator(const T* value)
     {
-        U8* p = ((U8*)value - sizeof(node_base));
+        U8* p = ((U8*)value - offsetof(node_type, value));
         return (node_type*)p;
     }
 
