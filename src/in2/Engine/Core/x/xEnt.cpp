@@ -788,8 +788,8 @@ void xEntSetupPipeline(xSurface* surf, RpAtomic* model)
         return;
     if (!surf->moprops)
         return;
-    zSurfaceProps* pp = (zSurfaceProps*)surf->moprops;
 
+    zSurfaceProps* pp = (zSurfaceProps*)surf->moprops;
     if (pp->texanim_flags & SURF_TEXANIM_ON) {
         S32 tdx = 0;
         RwTexture* texptr = LocateSurfTexture_TexAnim(pp, tdx);
@@ -1431,8 +1431,8 @@ void xEntCollideFloor(xEnt* p, xScene* sc, F32 dt)
 
         if (!(mf->flags & k_HIT_IT))
             continue;
-        xEnt* fent = (xEnt*)mf->optr;
 
+        xEnt* fent = (xEnt*)mf->optr;
         if (fent) {
             if (!(fent->collType == k_XENT_COLLTYPE_DYN || fent->collType == k_XENT_COLLTYPE_STAT || ((fent->pflags & 0x20) && 0.0f == mf->hdng.x && 0.0f == mf->hdng.z)))
                 continue;

@@ -44,7 +44,6 @@ S32 zParticleSystemBurrowKickup::update_particles(U8* mem, S32 count, ptank_pool
     particle_instance* p = (particle_instance*)mem, *end = p + count;
 
     zParticleGeneratorBurrowKickup& g = *(zParticleGeneratorBurrowKickup*)context;
-
     asset_data& a = *(asset_data*)(g.asset + 1);
     F32 size = a.size;
     F32 lifetime = a.lifetime;

@@ -11,8 +11,8 @@ class EnergyPulseSystem : public RegisterOnFirstEmitSystem<zParticleUVStaticTile
     void Register()
     {
         U32 texture_name_hash = HASH_electricity;
-        RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
+        RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
         zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, ptank_pool::FLAG_BRIGHT, NULL, texture);
     }
 };
@@ -28,8 +28,8 @@ class RubbleSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeSurfac
     void Register()
     {
         U32 texture_name_hash = HASH_Rubble_Sprite;
-        RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
+        RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
         zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, 0, NULL, texture);
     }
 };
@@ -43,8 +43,8 @@ class FlameConeSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeVol
     void Register()
     {
         U32 texture_name_hash = HASH_procedural_flame;
-        RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
+        RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
         zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, ptank_pool::FLAG_BRIGHT, NULL, texture);
     }
 };
@@ -57,8 +57,8 @@ class SmokePuffSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeVol
     {
         // BUG: hash of "procedural_flame", not "Particle_cloud"
         U32 texture_name_hash = HASH_procedural_flame;
-        RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
+        RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
         zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, 0, NULL, texture);
     }
 };
@@ -70,8 +70,8 @@ class LavaDripSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeVolu
     void Register()
     {
         U32 texture_name_hash = HASH_spark_single_muzzle;
-        RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
+        RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
         zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, ptank_pool::FLAG_BRIGHT, NULL, texture);
     }
 };
@@ -83,8 +83,8 @@ class SparkSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeVolume<
     void Register()
     {
         U32 texture_name_hash = HASH_spark_single_muzzle;
-        RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
+        RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
         zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, 0, NULL, texture);
     }
 };

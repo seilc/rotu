@@ -219,9 +219,9 @@ bool zNPCProjectileTrackingGrub::Setup(void* configData)
         xModelInstanceSetIDSafe(bugModel, TGRUB_BUG_MODEL_ID);
         if (!bugModel)
             return false;
+
         zEnv* zen = globals.sceneCur->zen;
         xEnvAsset* easset = zen->easset;
-
         xModelSetLightKit(bugModel, (xLightKit*)xSTFindAsset(easset->objectLightKit), 0.0f);
     }
 
@@ -233,9 +233,9 @@ bool zNPCProjectileTrackingGrub::Setup(void* configData)
         xModelInstanceSetIDSafe(wingModel, TGRUB_WING_MODEL_ID);
         if (!wingModel)
             return false;
+
         zEnv* zen = globals.sceneCur->zen;
         xEnvAsset* easset = zen->easset;
-
         xModelSetLightKit(wingModel, (xLightKit*)xSTFindAsset(easset->objectLightKit), 0.0f);
     }
 
