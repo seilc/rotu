@@ -347,7 +347,6 @@ struct functor_disable
     bool destroy_widgets;
 
     functor_disable(bool destroy_widgets) : destroy_widgets(destroy_widgets) {}
-
     void operator()(widget& w)
     {
         w.disable();

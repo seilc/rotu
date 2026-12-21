@@ -288,7 +288,6 @@ class zPlayerHit : public zPlayerAction
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
     virtual U32 GetID() { return ezCommonPlayerActions_Hit; }
-
     PLAYER_ACTION_DEST_CHECK(zPlayerHit, HitFrontCheck)
     PLAYER_ACTION_DEST_CHECK(zPlayerHit, HitBackCheck)
 
@@ -304,7 +303,6 @@ public:
     virtual void AddStandardTransitionsFrom(xAnimTable* table, const char* fromStates);
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
     virtual U32 GetID() { return ezCommonPlayerActions_Launch; }
-
     PLAYER_ACTION_DEST_CHECK(zPlayerLaunch, LaunchFrontCheck)
     PLAYER_ACTION_DEST_CHECK(zPlayerLaunch, LaunchBackCheck)
     PLAYER_ACTION_CHECK(zPlayerLaunch, HitLandCB)
@@ -358,9 +356,7 @@ public:
     virtual U32 GetID() { return ezCommonPlayerActions_Cheat; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
-
     PLAYER_ACTION_DEST_CHECK(zPlayerCheat, CheatBeginCheck)
-
     PLAYER_ACTION_STATE_CHECK(zPlayerCheat, CheatEndCheck)
 };
 

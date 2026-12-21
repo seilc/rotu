@@ -80,7 +80,6 @@ public:
     }
 
     zNPCBase* get_data() { return npc_data; }
-
     zNPCBase* surrender_data()
     {
         zNPCBase* old_data = npc_data;
@@ -97,7 +96,6 @@ public:
     void squelch_spawning(bool toSquelch) { noMoreSpawning = toSquelch; }
     void set_visibility_cull(bool vbcull) { flags.visibilityCull = vbcull; }
     U32 get_type() const { return type; }
-
     zNPCAsset* get_npc_asset() const
     {
         return npc_asset;
@@ -195,7 +193,6 @@ public:
 
     U32 get_type() const { return inst->get_type(); }
     zNPCInstance* get_instance() const { return inst; }
-
     virtual void set_instance(zNPCInstance* inPtr) { inst = inPtr; }
     virtual bool CanBeTargeted() { return true; }
     virtual void ExitingSpawnState() {}

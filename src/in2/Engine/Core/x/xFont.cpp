@@ -2096,7 +2096,6 @@ void update_tag_color(const xtextbox::jot& j, xtextbox& tb, const xtextbox&)
 }
 
 void update_tag_reset_color(const xtextbox::jot&, xtextbox& tb, const xtextbox& ctb) { tb.font.color = ctb.font.color; }
-
 void parse_tag_color(xtextbox::jot& a, const xtextbox& tb, const xtextbox&, const xtextbox::split_tag& ti)
 {
     static const xtextbox::callback cb = { NULL, update_tag_color, update_tag_color };
@@ -2142,7 +2141,6 @@ void reset_tag_color(xtextbox::jot& a, const xtextbox&, const xtextbox&, const x
 void update_tag_font(const xtextbox::jot& j, xtextbox& tb, const xtextbox&) { tb.font.id = (U32)j.context; }
 
 void update_tag_reset_font(const xtextbox::jot&, xtextbox& tb, const xtextbox& ctb) { tb.font.id = ctb.font.id; }
-
 void parse_tag_font(xtextbox::jot& a, const xtextbox&, const xtextbox&, const xtextbox::split_tag& ti)
 {
     static const xtextbox::callback cb = { NULL, update_tag_font, update_tag_font };
@@ -2162,7 +2160,6 @@ void reset_tag_font(xtextbox::jot& a, const xtextbox&, const xtextbox&, const xt
 void update_tag_wrap(const xtextbox::jot& j, xtextbox& tb, const xtextbox&) { tb.flags = (tb.flags & ~0x30) | ((U32)j.context & 0x30); }
 
 void update_tag_reset_wrap(const xtextbox::jot&, xtextbox& tb, const xtextbox& ctb) { tb.flags = (tb.flags & ~0x30) | (ctb.flags & 0x30); }
-
 void parse_tag_wrap(xtextbox::jot& a, const xtextbox&, const xtextbox&, const xtextbox::split_tag& ti)
 {
     static const xtextbox::callback cb = { NULL, update_tag_wrap, NULL };
@@ -2184,7 +2181,6 @@ void reset_tag_wrap(xtextbox::jot& a, const xtextbox&, const xtextbox&, const xt
 void update_tag_xjustify(const xtextbox::jot& j, xtextbox& tb, const xtextbox&) { tb.flags = (tb.flags & ~0x3) | ((U32)j.context & 0x3); }
 
 void update_tag_reset_xjustify(const xtextbox::jot&, xtextbox& tb, const xtextbox& ctb) { tb.flags = (tb.flags & ~0x3) | (ctb.flags & 0x3); }
-
 void parse_tag_xjustify(xtextbox::jot& a, const xtextbox&, const xtextbox&, const xtextbox::split_tag& ti)
 {
     static const xtextbox::callback cb = { NULL, NULL, update_tag_xjustify };
@@ -2208,7 +2204,6 @@ void reset_tag_xjustify(xtextbox::jot& a, const xtextbox&, const xtextbox&, cons
 void update_tag_yjustify(const xtextbox::jot& j, xtextbox& tb, const xtextbox&) { tb.flags = (tb.flags & ~0xC) | ((U32)j.context & 0xC); }
 
 void update_tag_reset_yjustify(const xtextbox::jot&, xtextbox& tb, const xtextbox& ctb) { tb.flags = (tb.flags & ~0xC) | (ctb.flags & 0xC); }
-
 void parse_tag_yjustify(xtextbox::jot& a, const xtextbox&, const xtextbox&, const xtextbox::split_tag& ti)
 {
     static const xtextbox::callback cb = { NULL, NULL, update_tag_yjustify };

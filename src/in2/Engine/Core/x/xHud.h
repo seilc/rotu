@@ -137,7 +137,6 @@ struct motive
         , inverse(_inverse)
     {
     }
-
     motive(const motive& c)
         : value(c.value)
         , delta(c.delta)

@@ -251,7 +251,6 @@ namespace {
     inline void debug_init()
     {
     }
-
     inline void debug_update(F32)
     {
     }

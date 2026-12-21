@@ -30,7 +30,6 @@ struct xCamTransitionAsset : xDynAsset
     void Validate() const
     {
     }
-
     xLinkAsset* Links() const { return linkCount ? (xLinkAsset*)(this + 1) : NULL; }
 };
 

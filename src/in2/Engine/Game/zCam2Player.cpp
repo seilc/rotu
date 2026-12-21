@@ -132,7 +132,6 @@ void zCam2Player::clamp_secondary(F32)
     if (!mHaveSecondary) {
         return;
     }
-
     const xEnt* ent = mSecondary.ent;
     xVec3* center = &mSecondary.position;
     F32 radius = mSecondary.radius;
@@ -450,7 +449,6 @@ void zCam2Player::create()
     flags |= 0x80;
     coord_type = XCAM_COORD_CART;
     orient_type = XCAM_ORIENT_QUAT;
-
     mHaveSecondary = false;
     mPivotYOffset = 2.0f;
 }

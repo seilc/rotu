@@ -129,6 +129,7 @@ void iCameraBegin(RwCamera* cam, S32 clear)
             RwCameraClear(cam, NULL, rwCAMERACLEARZ);
         }
     }
+
     RwCameraSetNearClipPlane(cam, sCameraNearClip);
     RwCameraBeginUpdateWrapper(cam);
 }
