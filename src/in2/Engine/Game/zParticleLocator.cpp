@@ -138,6 +138,7 @@ namespace {
     zParticleLocator::activity_data* activities;
     S32 activities_used;
     popper_data* poppers;
+
     zParticleLocator::activity_data* alloc_activity()
     {
         zParticleLocator::activity_data* activity = activities + activities_used;
