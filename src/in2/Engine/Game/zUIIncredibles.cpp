@@ -52,14 +52,12 @@ const char* zUIStringAdvanceToChar(const char* str, char c);
 
 U32 GetSceneNumber(const char* str, U32 size, bool* isBM01)
 {
-    if (isBM01) {
+    if (isBM01)
         *isBM01 = false;
-    }
     U32 sceneCurrent = zUIIncrediblesGetSceneCurrent();
 
-    if (size == 7 && imemcmp(str, "current", 7) == 0) {
+    if (size == 7 && imemcmp(str, "current", 7) == 0)
         return sceneCurrent == 0 ? 1 : sceneCurrent;
-    }
 
     bool isNumber = true;
     for (U32 i = 0; i < size; i++)
@@ -77,14 +75,12 @@ U32 GetSceneNumber(const char* str, U32 size, bool* isBM01)
     } else {
         U32 id = xStrHash(str, size);
         xBase* base = zSceneFindObject(id);
-        if (!base) {
+        if (!base)
             return 0;
-        }
         if (base->baseType == eBaseTypeUIController) {
             zUIController* controller = (zUIController*)base;
-            if (!controller->custom) {
+            if (!controller->custom)
                 return 0;
-            }
         }
 
         if (base->baseType != eBaseTypeCounter)
@@ -101,9 +97,8 @@ void ParseTagSceneName(xtextbox::jot& j, const xtextbox&, const xtextbox&, const
 {
     j.reset_flags();
     j.flag.invisible = j.flag.ethereal = true;
-    if (ti.action.size != 1 || ti.action.text[0] != ':' || !ti.value.size) {
+    if (ti.action.size != 1 || ti.action.text[0] != ':' || !ti.value.size)
         return;
-    }
 
     U32 sceneNumber = GetSceneNumber(ti.value.text, ti.value.size, NULL);
 
@@ -129,9 +124,8 @@ void ParseTagSceneDescription(xtextbox::jot& j, const xtextbox&, const xtextbox&
 {
     j.reset_flags();
     j.flag.invisible = j.flag.ethereal = true;
-    if (ti.action.size != 1 || ti.action.text[0] != ':' || !ti.value.size) {
+    if (ti.action.size != 1 || ti.action.text[0] != ':' || !ti.value.size)
         return;
-    }
 
     U32 sceneNumber = GetSceneNumber(ti.value.text, ti.value.size, NULL);
     Scene* sceneCur = zUIIncrediblesGetScene(sceneNumber);
@@ -144,9 +138,8 @@ void ParseTagSceneStatus(xtextbox::jot& j, const xtextbox&, const xtextbox&, con
 {
     j.reset_flags();
     j.flag.invisible = j.flag.ethereal = true;
-    if (ti.action.size != 1 || ti.action.text[0] != ':' || !ti.value.size) {
+    if (ti.action.size != 1 || ti.action.text[0] != ':' || !ti.value.size)
         return;
-    }
 
     bool isBM01 = false;
     U32 sceneNumber = GetSceneNumber(ti.value.text, ti.value.size, &isBM01);
@@ -288,9 +281,8 @@ S32 zUIIncrediblesGoalsCompletedInPercent()
         S32 j;
         for (j = 0; j <= 2; j += 2) {
             totalGoals++;
-            if (scene->flags & (SCENEFLAGS_GOAL1 << j)) {
+            if (scene->flags & (SCENEFLAGS_GOAL1 << j))
                 totalPoints += pointsPerGoal;
-            }
         }
 
         for (j = 1; j < 4; j += 2) {
@@ -657,19 +649,16 @@ void zUIIncrediblesSave(xSerial* serial)
     const U32 TOTAL_BONUS_CONST = zUIIncrediblesGet_TOTAL_BONUS();
     const U32 INDEX_COUNT = (TOTAL_BONUS_CONST + 31) / 32;
     U32 index[1024];
-    for (S32 i = 0; i < (S32)INDEX_COUNT; i++) {
+    for (S32 i = 0; i < (S32)INDEX_COUNT; i++)
         index[i] = 0;
-    }
 
     for (S32 i = 0; i < (S32)zUIIncrediblesGet_TOTAL_BONUS(); i++) {
-        if (zUIIncrediblesGetUnlockedBonus(i)) {
+        if (zUIIncrediblesGetUnlockedBonus(i))
             index[i >> 5] |= 1 << (i & 31);
-        }
     }
 
-    for (S32 i = 0; i < (S32)INDEX_COUNT; i++) {
+    for (S32 i = 0; i < (S32)INDEX_COUNT; i++)
         serial->Write(index[i]);
-    }
 
     serial->Write_b1((U32)globals.invertJoystick);
 }
@@ -700,13 +689,11 @@ void zUIIncrediblesLoad(xSerial* serial)
     const U32 TOTAL_BONUS_CONST = zUIIncrediblesGet_TOTAL_BONUS();
     const U32 INDEX_COUNT = (TOTAL_BONUS_CONST + 31) / 32;
     U32 index[1024];
-    for (S32 i = 0; i < (S32)INDEX_COUNT; i++) {
+    for (S32 i = 0; i < (S32)INDEX_COUNT; i++)
         serial->Read(&index[i]);
-    }
 
-    for (S32 i = 0; i < (S32)zUIIncrediblesGet_TOTAL_BONUS(); i++) {
+    for (S32 i = 0; i < (S32)zUIIncrediblesGet_TOTAL_BONUS(); i++)
         zUIIncrediblesSetUnlockedBonus(i, index[i >> 5] & (1 << (i & 31)) ? true : false);
-    }
 
     S32 val = 0;
     serial->Read_b1(&val);
@@ -721,8 +708,7 @@ U32 zUIIncrediblesGetGameProgress()
 
 U32 zUIIncrediblesGetAutoSaveStage()
 {
-    if (globals.sceneCur->pendingPortal) {
+    if (globals.sceneCur->pendingPortal)
         return globals.sceneCur->pendingPortal->passet->sceneID;
-    }
     return globals.sceneCur->sceneID;
 }

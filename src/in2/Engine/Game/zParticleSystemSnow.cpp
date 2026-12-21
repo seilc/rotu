@@ -63,9 +63,8 @@ S32 zParticleSystemSnow::update_particles(U8* mem, S32 count, ptank_pool& apool,
 
     zParticleGeneratorSnow& g = *(zParticleGeneratorSnow*)context;
 
-    if (g.killParticles) {
+    if (g.killParticles)
         return 0;
-    }
     asset_data& a = *(asset_data*)(g.asset + 1);
     F32 gravity = a.gravity;
     F32 height = g.locator.get_height();
@@ -213,9 +212,8 @@ void zParticleGeneratorSnow::update(F32 dt)
 
     S32 partAllocate = (S32)(newBoxes * (1.0f + subBoxHeight * (asset->rate * (subBoxRowSize * subBoxColSize) * 0.01f) / a.gravity));
     partAllocate += (S32)(activeBoxes * (1.0f + dt * (asset->rate * (subBoxRowSize * subBoxColSize) * 0.01f)));
-    if (!partAllocate) {
+    if (!partAllocate)
         return;
-    }
 
     particleLocation* locList = (particleLocation*)xMEMPUSHTEMP(partAllocate * sizeof(particleLocation));
     if (!locList) {
@@ -247,9 +245,8 @@ void zParticleGeneratorSnow::update(F32 dt)
             p->rotSpeed = maxRotSpeed * xrand_RandomBipolarUnitFloatWithGap(0.5f);
             p->rotation = 0.0f;
 
-            if (firstEmit) {
+            if (firstEmit)
                 p->loc.y -= subBoxHeight * xrand_GenRandFloat();
-            }
             p->flags = xrand_RandomInt32() & 0xF;
         }
 
@@ -258,9 +255,8 @@ void zParticleGeneratorSnow::update(F32 dt)
 
     xMEMPOPTEMP(locList);
 
-    if (firstEmit) {
+    if (firstEmit)
         firstEmit = false;
-    }
 }
 
 void zParticleGeneratorSnow::create(zParticleSystemSnow& system, zParticleAsset& asset)
@@ -321,9 +317,8 @@ void zParticleGeneratorSnow::create(zParticleSystemSnow& system, zParticleAsset&
 
 void zParticleGeneratorSnow::reset()
 {
-    if (flags & FLAG_RUNNING) {
+    if (flags & FLAG_RUNNING)
         pause();
-    }
     zParticleGenerator::reset();
     emitted = 0.0f;
     locator.restart();

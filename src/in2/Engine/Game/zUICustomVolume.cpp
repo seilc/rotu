@@ -18,9 +18,8 @@ zUICustomVolume::zUICustomVolume(zUI* ui, xSndMixerFaderName sndMixerFader) : zU
 void zUICustomVolume::Setup()
 {
     xGroup* group = (xGroup*)zSceneFindObject(ui->asset->customWidget);
-    if (group == NULL) {
+    if (group == NULL)
         return;
-    }
 
     numItems = 0;
     for (U32 i = 0; i < xGroupGetCount(group); i++) {
@@ -29,9 +28,8 @@ void zUICustomVolume::Setup()
             numItems++;
     }
 
-    if (numItems == 0) {
+    if (numItems == 0)
         return;
-    }
     bars = (zUIImage**)zUIAllocStaticMemory(numItems * sizeof(zUIImage*));
 
     S32 itemIterator = 0;
@@ -49,9 +47,8 @@ bool zUICustomVolume::PreRender()
 
 void zUICustomVolume::RefreshBars()
 {
-    if (bars == NULL) {
+    if (bars == NULL)
         return;
-    }
     S32 volume = GetVolume() * 11.0f + 0.25f;
 
     for (S32 i = 0; i < numItems; i++) {
@@ -61,9 +58,8 @@ void zUICustomVolume::RefreshBars()
 
 void zUICustomVolume::HideBars()
 {
-    if (bars == NULL) {
+    if (bars == NULL)
         return;
-    }
     for (S32 i = 0; i < numItems; i++) {
         bars[i]->HandleEvent(NULL, eEventInvisible);
     }

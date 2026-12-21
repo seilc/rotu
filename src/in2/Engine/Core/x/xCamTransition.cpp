@@ -94,13 +94,11 @@ void xCamTransition::Start()
     case 1: {
         xBase* cameraA = zSceneFindObject(mTransitionVolume->Asset().camTransition.cameraAID);
         xBase* cameraB = zSceneFindObject(mTransitionVolume->Asset().camTransition.cameraBID);
-        if (!cameraA || !cameraB) {
+        if (!cameraA || !cameraB)
             return;
-        }
 
-        if (!mTransitionVolume->PointIntersects(zCamTransitionTarget())) {
+        if (!mTransitionVolume->PointIntersects(zCamTransitionTarget()))
             return;
-        }
         bool forward = (((xCamPathBias*)mCamBlendBias)->GetInitialRawBias() < 0.5f);
         ((xCamPathBias*)mCamBlendBias)->SetDirection(forward);
         destCamera = forward ? cameraB : cameraA;
@@ -175,9 +173,8 @@ xCamPathBias::xCamPathBias(zEntTrigger* triggerEnt)
 void xCamPathBias::ResetCurve()
 {
     mCurve = (const xNurbs*)xSTFindAsset(mTrigger->Asset().camTransition.curveID);
-    if (!mCurve) {
+    if (!mCurve)
         return;
-    }
     mCurve->evaluate(0.0f, mCurveEnd0);
     mCurve->evaluate(1.0f, mCurveEnd1);
 
@@ -194,9 +191,8 @@ void xCamPathBias::ResetCurve()
             mMappingPlaneNormal.negate();
     } else {
         mMappingPlaneNormal = mTrigger->frame->mat.right;
-        if (dotRight < 0.0f) {
+        if (dotRight < 0.0f)
             mMappingPlaneNormal.negate();
-        }
     }
 
     F32 curveLength = mCurve->approximate_length(mCurve->numKnots() * 4);

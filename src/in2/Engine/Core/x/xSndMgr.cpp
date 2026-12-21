@@ -116,15 +116,13 @@ namespace
 
         S32 iVoiceRef = iHandle->GetVoiceRef();
 
-        if (gSnd.voiceRefs[iVoiceRef].GetID() != iHandle->GetID()) {
+        if (gSnd.voiceRefs[iVoiceRef].GetID() != iHandle->GetID())
             return NULL;
-        }
         S32 iVoiceIndex = gSnd.voiceRefs[iVoiceRef].GetVoiceIndex();
         xSndVoiceInfo* pVoice = &gSnd.voice[iVoiceIndex];
 
-        if (!(pVoice->flags & xSnd_ACTIVE)) {
+        if (!(pVoice->flags & xSnd_ACTIVE))
             return NULL;
-        }
         return pVoice;
     }
 
@@ -353,9 +351,8 @@ xSndVoiceInfo* xSndMgr_GetFreeVirtualVoiceInfo(U32 priority, S32 flags, bool vir
         if (gSnd.voice[i].flags == 0)
             return &gSnd.voice[i];
     }
-    if (!virtualOnly) {
+    if (!virtualOnly)
         return iSndGetFreeVoiceInfo(priority, flags);
-    }
     return NULL;
 }
 
@@ -372,9 +369,8 @@ void xSndMgr_Stop(xSndVoiceInfo* pVoice, bool bFreeRef)
 void xSndMgr_Pause(xSndVoiceInfo* pVoice, bool bPaused)
 {
     S32 voiceId = pVoice - gSnd.voice;
-    if (voiceId < XSND_MAX_VOICES) {
+    if (voiceId < XSND_MAX_VOICES)
         iSndPause(pVoice, bPaused);
-    }
     if (bPaused)
         pVoice->flags |= xSnd_PAUSED;
     else
@@ -394,12 +390,10 @@ void xSndMgr_CutscenePause(xSndVoiceInfo* pVoice, bool bPaused)
 
 bool xSndMgr_SetInaudible(xSndVoiceInfo* pVoice)
 {
-    if (pVoice->pSndFileInfo->isStreamed()) {
+    if (pVoice->pSndFileInfo->isStreamed())
         return true;
-    }
-    if (!pVoice->pSndFileInfo->isLooping()) {
+    if (!pVoice->pSndFileInfo->isLooping())
         return true;
-    }
     xSndVoiceInfo* pVoiceStorage = xSndMgr_GetFreeVirtualVoiceInfo(pVoice->priority, pVoice->flags, false);
     if (!pVoiceStorage || pVoiceStorage - gSnd.voice < XSND_MAX_VOICES)
         return true;
@@ -660,30 +654,26 @@ F32 xSndMixerGetOutputVolume(S16 eSoundCategory)
 // UNUSED (reconstruction)
 U32 xSndMgrGetGroupId(xSndGroupHandle hSound)
 {
-    if (hSound == ISND_INVALID_SND_GROUP_HANDLE) {
+    if (hSound == ISND_INVALID_SND_GROUP_HANDLE)
         return 0;
-    }
     xSndGroup* pSndGroup = xSndMgr_GetGroup(hSound);
     return pSndGroup->header.id;
 }
 
 U8 xSndMgrGetSoundCount(xSndGroupHandle hSound)
 {
-    if (hSound == ISND_INVALID_SND_GROUP_HANDLE) {
+    if (hSound == ISND_INVALID_SND_GROUP_HANDLE)
         return 0;
-    }
     xSndGroup* pSndGroup = xSndMgr_GetGroup(hSound);
     return pSndGroup->header.uInfoCount;
 }
 U32 xSndMgrGetSoundId(xSndGroupHandle hSound, U32 uIndexOfSound)
 {
-    if (hSound == ISND_INVALID_SND_GROUP_HANDLE) {
+    if (hSound == ISND_INVALID_SND_GROUP_HANDLE)
         return 0;
-    }
     xSndGroup* pSndGroup = xSndMgr_GetGroup(hSound);
-    if (uIndexOfSound < pSndGroup->header.uInfoCount) {
+    if (uIndexOfSound < pSndGroup->header.uInfoCount)
         return pSndGroup->aSndGroupInfo[uIndexOfSound].uSoundNameHash;
-    }
     return 0;
 }
 
@@ -715,21 +705,17 @@ bool xSndMgrIsPlaying(xSndGroupHandle hSoundGroup)
 
 U8 xSndMgrGetPriority(xSndGroupHandle hSound, bool bStreaming, bool bLooping)
 {
-    if (hSound == ISND_INVALID_SND_GROUP_HANDLE) {
+    if (hSound == ISND_INVALID_SND_GROUP_HANDLE)
         return 0;
-    }
     xSndGroupHeader* pSnd = &xSndMgr_GetGroup(hSound)->header;
     U32 uPriority = pSnd->uPriority;
-    if (bStreaming) {
+    if (bStreaming)
         uPriority = 224;
-    }
     uPriority += pSnd->eSoundCategory;
-    if (bLooping) {
+    if (bLooping)
         uPriority += 10;
-    }
-    if (uPriority > 255) {
+    if (uPriority > 255)
         uPriority = 255;
-    }
     return uPriority;
 }
 
@@ -741,9 +727,8 @@ xSndVoiceInfo* xSndGetFreeVoiceInfo(const xSndGroupHeader* pSnd, S32 iFlags)
     S32 idxOldest = 0;
 
     if (iFlags & xSnd_STREAMED) {
-        if (!iSndGetFreeStreamInfo(0)) {
+        if (!iSndGetFreeStreamInfo(0))
             return NULL;
-        }
     }
 
     if (pSnd->nMaxPlays > 0) {
@@ -777,9 +762,8 @@ xSndVoiceInfo* xSndGetFreeVoiceInfo(const xSndGroupHeader* pSnd, S32 iFlags)
     }
 
     xSndVoiceInfo* vp = iSndGetFreeVoiceInfo(pSnd->uPriority, iFlags);
-    if (!vp) {
+    if (!vp)
         return NULL;
-    }
     return vp;
 }
 
@@ -790,9 +774,8 @@ xSndHandle xSndMgrPlay(xSndGroupHandle hSoundToPlay, S32 uFlags, const xVec3* pP
     }
 
     if (uFlags & xSnd_UNIQUE) {
-        if (xSndMgrIsPlaying(hSoundToPlay)) {
+        if (xSndMgrIsPlaying(hSoundToPlay))
             return XSNDMGR_INVALID_SND_HANDLE;
-        }
     }
 
     S32 iFlags = uFlags & ~0x3FF;
@@ -807,28 +790,24 @@ xSndHandle xSndMgrPlay(xSndGroupHandle hSoundToPlay, S32 uFlags, const xVec3* pP
     if (uFlags & xSnd_CUTSCENE) {
         iFlags |= xSnd_STREAMED;
     } else {
-        if (!ip) {
+        if (!ip)
             return XSNDMGR_INVALID_SND_HANDLE;
-        }
 
         if (!ip->isStreamed())
             iFlags |= xSnd_SAMPLE;
         else
             iFlags |= xSnd_STREAMED;
 
-        if (xSndMgrDoesEffects(pSnd->eSoundCategory) && !(uFlags & xSnd_NOEFFECTS)) {
+        if (xSndMgrDoesEffects(pSnd->eSoundCategory) && !(uFlags & xSnd_NOEFFECTS))
             iFlags |= xSnd_EFFECTS;
-        }
     }
     if (iFlags & xSnd_STREAMED) {
-        if ((pSnd->uFlags & 0x1) || (uFlags & xSnd_LOOP)) {
+        if ((pSnd->uFlags & 0x1) || (uFlags & xSnd_LOOP))
             iFlags |= xSnd_LOOP;
-        }
     }
 
-    if (globals.cmgr && ip && !ip->isLooping() && globals.cmgr->csn && globals.cmgr->csn->Ready && pSnd->eSoundCategory != xSndCat_CUTSCENE) {
+    if (globals.cmgr && ip && !ip->isLooping() && globals.cmgr->csn && globals.cmgr->csn->Ready && pSnd->eSoundCategory != xSndCat_CUTSCENE)
         return XSNDMGR_INVALID_SND_HANDLE;
-    }
 
     if (pSnd->eSoundCategory == xSndCat_CUTSCENE) {
         xSndMgrStopSounds(xSndCat_DIALOG, false);
@@ -868,17 +847,15 @@ xSndHandle xSndMgrPlay(xSndGroupHandle hSoundToPlay, S32 uFlags, const xVec3* pP
         vp->xpitch = xrand_RandomFloatRange(pSndInfo->fMinPitchMult, pSndInfo->fMaxPitchMult);
     } else {
         vp->xpitch = *pfOverridePitch;
-        if (iFlags & xSnd_RELATIVEPITCH) {
+        if (iFlags & xSnd_RELATIVEPITCH)
             vp->xpitch += xrand_RandomFloatRange(pSndInfo->fMinPitchMult, pSndInfo->fMaxPitchMult);
-        }
     }
     if (!pfOverrideVolume) {
         vp->vol = pSndInfo->fVolume;
     } else {
         vp->vol = *pfOverrideVolume;
-        if (iFlags & xSnd_RELATIVEVOLUME) {
+        if (iFlags & xSnd_RELATIVEVOLUME)
             vp->vol *= pSndInfo->fVolume;
-        }
     }
 
     if (vp->category == xSndCat_GAME_3D || vp->category == xSndCat_DIALOG_3D) {
@@ -952,9 +929,8 @@ xSndHandle xSndMgrPlay(xSndGroupHandle hSoundToPlay, S32 uFlags, const xVec3* pP
     }
 
     bool bOKtoPlay = true;
-    if (vp->flags & xSnd_CALC3D) {
+    if (vp->flags & xSnd_CALC3D)
         bOKtoPlay = xSndMgr_UpdateVoicePosition(vp);
-    }
 
     bool bPlaying = vp->pSndFileInfo && vp->pSndFileInfo->isLooping();
 
@@ -980,9 +956,8 @@ U32 xSndMgrGetSoundId(xSndHandle& hSound)
         return 0;
     }
     xSndVoiceInfo* voice = xSndMgrGetVoice(hSound);
-    if (voice) {
+    if (voice)
         return voice->assetID;
-    }
     return 0;
 }
 
@@ -992,9 +967,8 @@ bool xSndMgrIsPlaying(xSndHandle& hSound)
         return false;
     }
     xSndVoiceInfo* voice = xSndMgrGetVoice(hSound);
-    if (voice) {
+    if (voice)
         return true;
-    }
     return false;
 }
 
@@ -1044,9 +1018,8 @@ void xSndMgrStop(xSndHandle& hSound)
         return;
     }
     xSndVoiceInfo* voice = xSndMgrGetVoice(hSound);
-    if (voice) {
+    if (voice)
         xSndMgr_Stop(voice);
-    }
     hSound = XSNDMGR_INVALID_SND_HANDLE;
 }
 
@@ -1059,13 +1032,11 @@ void xSndMgrSetVolume(xSndHandle& hSound, F32 fVolume, bool assetRelative)
     xSndVoiceInfo* voice = xSndMgrGetVoice(hSound);
     if (voice) {
         F32 vol = fVolume;
-        if (assetRelative) {
+        if (assetRelative)
             vol *= voice->assetVol;
-        }
         S32 voiceId = voice - gSnd.voice;
-        if (voiceId < XSND_MAX_VOICES) {
+        if (voiceId < XSND_MAX_VOICES)
             iSndSetVol(voice, vol);
-        }
         voice->vol = vol;
     }
 }
@@ -1079,9 +1050,8 @@ void xSndMgrSetPitch(xSndHandle& hSound, F32 fPitch)
     xSndVoiceInfo* voice = xSndMgrGetVoice(hSound);
     if (voice) {
         S32 voiceId = voice - gSnd.voice;
-        if (voiceId < XSND_MAX_VOICES) {
+        if (voiceId < XSND_MAX_VOICES)
             iSndSetPitch(voice, fPitch);
-        }
         voice->xpitch = fPitch;
     }
 }
@@ -1110,15 +1080,13 @@ void xSndMgrStopChildren(xEnt* pParentEnt)
 // UNUSED (code from Incredibles GC)
 xSndHandle xSndMgrFadeOn(xSndGroupHandle hSoundToPlay, F32 fadeTime, S32 uFlags, const xVec3* pPos_WS, const xVec3* pVel, xEnt* pParentEnt, const F32* pfOverrideVolume, const F32* pfOverridePitch)
 {
-    if (fadeTime <= 0.0f) {
+    if (fadeTime <= 0.0f)
         return xSndMgrPlay(hSoundToPlay, uFlags, pPos_WS, pVel, pParentEnt, pfOverrideVolume, pfOverridePitch);
-    }
 
     F32 zero = 0.0f;
     xSndHandle sndUniqueID = xSndMgrPlay(hSoundToPlay, uFlags, pPos_WS, pVel, pParentEnt, &zero, pfOverridePitch);
-    if (sndUniqueID == XSNDMGR_INVALID_SND_HANDLE) {
+    if (sndUniqueID == XSNDMGR_INVALID_SND_HANDLE)
         return XSNDMGR_INVALID_SND_HANDLE;
-    }
 
     faders.push_back();
     sound_fader* fader = &faders.back();
@@ -1132,9 +1100,8 @@ xSndHandle xSndMgrFadeOn(xSndGroupHandle hSoundToPlay, F32 fadeTime, S32 uFlags,
 
 void xSndMgrFade(xSndHandle& hSound, F32 fadeTime, F32 startVolume, F32 destVolume)
 {
-    if (hSound == XSNDMGR_INVALID_SND_HANDLE) {
+    if (hSound == XSNDMGR_INVALID_SND_HANDLE)
         return;
-    }
     if (fadeTime <= 0.0f) {
         xSndMgrSetVolume(hSound, destVolume, false);
         return;
@@ -1154,9 +1121,8 @@ void xSndMgrFade(xSndHandle& hSound, F32 fadeTime, F32 startVolume, F32 destVolu
 
 void xSndMgrFade(xSndHandle& hSound, F32 fadeTime, F32 destVolume)
 {
-    if (hSound == XSNDMGR_INVALID_SND_HANDLE) {
+    if (hSound == XSNDMGR_INVALID_SND_HANDLE)
         return;
-    }
     if (fadeTime <= 0.0f) {
         xSndMgrSetVolume(hSound, destVolume, false);
         return;

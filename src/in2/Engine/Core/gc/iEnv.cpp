@@ -136,9 +136,8 @@ void iEnvJSPVisibilityInc(iEnv* env, xJSPHeader* jsp)
 {
     for (S32 i = 0; i < env->jsp_count; i++) {
         if (env->jsp_list[i] == jsp) {
-            if (env->jsp_visibilityCount[i] == 0) {
+            if (env->jsp_visibilityCount[i] == 0)
                 zJSPExtraData::ShowAssociatedGroup(env->jsp_aid[i], true);
-            }
             env->jsp_visibilityCount[i]++;
             return;
         }
@@ -149,9 +148,8 @@ void iEnvJSPVisibilityDec(iEnv* env, xJSPHeader* jsp)
 {
     for (S32 i = 0; i < env->jsp_count; i++) {
         if (env->jsp_list[i] == jsp) {
-            if (env->jsp_visibilityCount[i] == 1) {
+            if (env->jsp_visibilityCount[i] == 1)
                 zJSPExtraData::ShowAssociatedGroup(env->jsp_aid[i], false);
-            }
             env->jsp_visibilityCount[i]--;
             return;
         }
@@ -162,9 +160,8 @@ void iEnvJSPOn(iEnv* env, xJSPHeader* jsp)
 {
     for (S32 i = 0; i < env->jsp_count; i++) {
         if (env->jsp_list[i] == jsp) {
-            if (env->jsp_visibilityCount[i] == 0) {
+            if (env->jsp_visibilityCount[i] == 0)
                 zJSPExtraData::ShowAssociatedGroup(env->jsp_aid[i], true);
-            }
             env->jsp_visibilityCount[i] = 1;
             return;
         }
@@ -175,9 +172,8 @@ void iEnvJSPOff(iEnv* env, xJSPHeader* jsp)
 {
     for (S32 i = 0; i < env->jsp_count; i++) {
         if (env->jsp_list[i] == jsp) {
-            if (env->jsp_visibilityCount[i] == 1) {
+            if (env->jsp_visibilityCount[i] == 1)
                 zJSPExtraData::ShowAssociatedGroup(env->jsp_aid[i], false);
-            }
             env->jsp_visibilityCount[i] = 0;
             return;
         }
@@ -272,20 +268,18 @@ static S32 CmpMatOrder(const void* a, const void* b)
 
     xJSPNodeInfo* anod = ael->nodeInfo;
     xJSPNodeInfo* bnod = bel->nodeInfo;
-    if (anod->sortOrder > bnod->sortOrder) {
+    if (anod->sortOrder > bnod->sortOrder)
         return 1;
-    } else if (anod->sortOrder < bnod->sortOrder) {
+    else if (anod->sortOrder < bnod->sortOrder)
         return -1;
-    }
 
     S32 decalcmp = (anod->nodeFlags & 0x2) - (bnod->nodeFlags & 0x2);
 
     if (decalcmp) {
-        if (decalcmp > 0) {
+        if (decalcmp > 0)
             return 1;
-        } else {
+        else
             return -1;
-        }
     }
 
     RpMaterial* amat = ael->atomic->geometry->matList.materials[0];
@@ -293,20 +287,18 @@ static S32 CmpMatOrder(const void* a, const void* b)
 
     RpMatFXMaterialFlags matfx1 = RpMatFXMaterialGetEffects(amat);
     RpMatFXMaterialFlags matfx2 = RpMatFXMaterialGetEffects(bmat);
-    if (matfx1 > matfx2) {
+    if (matfx1 > matfx2)
         return 1;
-    } else if (matfx1 < matfx2) {
+    else if (matfx1 < matfx2)
         return -1;
-    }
 
     S32 sidecmp = (anod->nodeFlags & 0x4) - (bnod->nodeFlags & 0x4);
 
     if (sidecmp) {
-        if (sidecmp > 0) {
+        if (sidecmp > 0)
             return 1;
-        } else {
+        else
             return -1;
-        }
     }
 
     char *atex, *btex;
@@ -319,9 +311,8 @@ static S32 CmpMatOrder(const void* a, const void* b)
     else
         btex = "";
     S32 namecmp = xStricmp(atex, btex);
-    if (namecmp) {
+    if (namecmp)
         return namecmp;
-    }
 
     if (matfx1 == rpMATFXEFFECTDUAL || matfx1 == rpMATFXEFFECTDUALUVTRANSFORM) {
         RwTexture *dual1, *dual2;
@@ -338,9 +329,8 @@ static S32 CmpMatOrder(const void* a, const void* b)
         else
             tname2 = "";
         namecmp = stricmp(tname1, tname2);
-        if (namecmp) {
+        if (namecmp)
             return namecmp;
-        }
     }
 
     if (amat->surfaceProps.ambient > bmat->surfaceProps.ambient)
@@ -351,19 +341,17 @@ static S32 CmpMatOrder(const void* a, const void* b)
         return 1;
     else if (amat->surfaceProps.specular < bmat->surfaceProps.specular)
         return -1;
-    if (amat->surfaceProps.diffuse > bmat->surfaceProps.diffuse) {
+    if (amat->surfaceProps.diffuse > bmat->surfaceProps.diffuse)
         return 1;
-    } else if (amat->surfaceProps.diffuse < bmat->surfaceProps.diffuse) {
+    else if (amat->surfaceProps.diffuse < bmat->surfaceProps.diffuse)
         return -1;
-    }
     if (sColorCompare) {
         U32 acol = *(U32*)&amat->color;
         U32 bcol = *(U32*)&bmat->color;
-        if (acol > bcol) {
+        if (acol > bcol)
             return 1;
-        } else if (acol < bcol) {
+        else if (acol < bcol)
             return -1;
-        }
     }
 
     return 0;
@@ -403,9 +391,8 @@ static void iEnvMatOrderSetup(iEnv* env)
     qsort(env->jspMatOrderList, env->jspMatOrderCount, sizeof(iEnvMatOrder), CmpMatOrder);
 
     for (i = 0; i < env->jspMatOrderCount; i++) {
-        if (i == 0 || CmpMatOrder(&env->jspMatOrderList[i - 1], &env->jspMatOrderList[i]) != 0) {
+        if (i == 0 || CmpMatOrder(&env->jspMatOrderList[i - 1], &env->jspMatOrderList[i]) != 0)
             currMatGroup++;
-        }
         env->jspMatOrderList[i].matGroup = currMatGroup;
     }
 
@@ -506,16 +493,14 @@ static void iEnvMatOrderRenderGC(iEnv* env, bool alpha)
                         }
                     }
 
-                    if (alphaDiscard) {
+                    if (alphaDiscard)
                         xRenderStateSetAlphaDiscard(alphaDiscard);
-                    }
 
                     currMatGroup = currMatOrder->matGroup;
                     RpAtomicRender(apAtom);
 
-                    if (alphaDiscard) {
+                    if (alphaDiscard)
                         xRenderStateResetAlphaDiscard();
-                    }
                 }
             }
         }
@@ -523,9 +508,8 @@ static void iEnvMatOrderRenderGC(iEnv* env, bool alpha)
 
     if (!backcullon)
         RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLBACK);
-    if (!zbufferon) {
+    if (!zbufferon)
         xRenderStateZModesSet(TRUE, TRUE);
-    }
 }
 
 void iEnvLightPreRender(iEnv* env, RpLight* light)

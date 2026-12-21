@@ -105,20 +105,16 @@ namespace {
         }
         S32 operator()(const system_bucket& b1, const system_bucket& b2) const
         {
-            if (b1.texture != b2.texture) {
+            if (b1.texture != b2.texture)
                 return b1.texture - b2.texture;
-            }
             S32 ordered1 = b1.flags & ptank_pool::FLAG_ORDERED;
             S32 ordered2 = b1.flags & ptank_pool::FLAG_ORDERED;
-            if (ordered1 != ordered2) {
+            if (ordered1 != ordered2)
                 return ordered1 - ordered2;
-            }
-            if (b1.order_group != b2.order_group) {
+            if (b1.order_group != b2.order_group)
                 return b1.order_group - b2.order_group;
-            }
-            if (b1.order_index != b2.order_index) {
+            if (b1.order_index != b2.order_index)
                 return b1.order_index - b2.order_index;
-            }
             return b1.rskey - b2.rskey;
         }
     };
@@ -208,9 +204,8 @@ namespace {
                 most_used = b->used;
             }
         }
-        if (isys.best_block) {
+        if (isys.best_block)
             return isys.best_block;
-        }
 
         if (!head_free_block)
             return 0;
@@ -278,9 +273,8 @@ namespace {
             internal_system* system = bucket->systems;
             bool started = false;
             for (; system; system = system->next) {
-                if (system->units_used <= 0) {
+                if (system->units_used <= 0)
                     continue;
-                }
 
                 if (!started) {
                     pool.rs = system->rs;
@@ -418,13 +412,11 @@ F32 xParticleBatchRequest(S32 system_id, F32 amount, S32 max_blocks)
         }
     }
 
-    if (amount < 1.0f || newBlockUsage <= 0.75f) {
+    if (amount < 1.0f || newBlockUsage <= 0.75f)
         return throttledAmount;
-    }
     F32 free_percent = free_block_count / (F32)MAX_BLOCKS;
-    if (free_block_count == 0 || free_percent >= SCALE_FREE_PERCENT) {
+    if (free_block_count == 0 || free_percent >= SCALE_FREE_PERCENT)
         return throttledAmount;
-    }
 
     F32 newAmount = amount * free_percent / SCALE_FREE_PERCENT;
     return MIN(newAmount, throttledAmount);
@@ -434,9 +426,8 @@ S32 xParticleBatchEmit(S32 system_id, S32 amount, U8** mem)
 {
     internal_system& isys = systems[system_id];
     block_info* block = grab_best_block(isys);
-    if (!block) {
+    if (!block)
         return 0;
-    }
 
     S32 remain = isys.units_per_block - block->used;
     *mem = block->mem + block->used * isys.stride;

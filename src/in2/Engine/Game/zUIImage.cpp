@@ -100,9 +100,8 @@ void zUIImage::PlayMovie(U32 id, bool loop, bool stopFrame, U32 startFrame, U32 
 void zUIImage::DoRender() const
 {
     RwTexture* pTexture = texture.GetTexture();
-    if (!pTexture) {
+    if (!pTexture)
         return;
-    }
 
     RwRaster* raster = RwTextureGetRaster(pTexture);
     bool bBlendROP = !texture.IsMoviePlaying() && (GetAsset()->iflags & 0x2);
@@ -197,9 +196,8 @@ void zUIImage::DoRender() const
     const xColor* color = &current.color;
 
     RwReal z = RwIm2DGetNearScreenZ();
-    if (xabs(z) <= EPSILON) {
+    if (xabs(z) <= EPSILON)
         z = (z >= 0.0f) ? EPSILON : -EPSILON;
-    }
 
     F32 u1, v1, u2, v2, u3, v3, u4, v4;
     if ((asset->iflags & 0x1) && raster) {

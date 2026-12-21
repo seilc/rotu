@@ -64,9 +64,8 @@ void zSurfaceInit()
             surf->moprops = moprops;
 
             asset = (zSurfAssetIN*)xSTFindAssetByType('SURF', i, &size);
-            if (asset == defaultAsset) {
+            if (asset == defaultAsset)
                 pDefaultSurface = surf;
-            }
             moprops->asset = asset;
 
             xBaseInit(surf, asset);
@@ -89,12 +88,10 @@ void zSurfaceInit()
 
                 moprops->uvfx[j].mode = asset->uvfx[j].mode;
                 // BUG: inverted clamps, before rot is copied
-                if (moprops->uvfx[j].rot <= 360.0f) {
+                if (moprops->uvfx[j].rot <= 360.0f)
                     moprops->uvfx[j].rot = 360.0f;
-                }
-                if (moprops->uvfx[j].rot >= 0.0f) {
+                if (moprops->uvfx[j].rot >= 0.0f)
                     moprops->uvfx[j].rot = 0.0f;
-                }
                 moprops->uvfx[j].rot = asset->uvfx[j].rot;
                 moprops->uvfx[j].rot_spd = asset->uvfx[j].rot_spd;
                 moprops->uvfx[j].trans = asset->uvfx[j].trans;
@@ -141,9 +138,8 @@ void zSurfaceRegisterMapper(U32 assetId)
     if (sMapperCount < MAX_MAPPER && assetId) {
         sMapper[sMapperCount] = (zMaterialMapAsset*)xSTFindAsset(assetId);
 
-        if (sMapper[sMapperCount]) {
+        if (sMapper[sMapperCount])
             sMapperCount++;
-        }
     }
 }
 
@@ -174,9 +170,8 @@ xSurface* zSurfaceGetSurface(U32 mat_id)
 
                     for (U16 j = 0; j < nsurfs; j++) {
                         xSurface* surf = xSurfaceGetByIdx(j);
-                        if (surf->id == entry->surfaceAssetID) {
+                        if (surf->id == entry->surfaceAssetID)
                             return surf;
-                        }
                     }
                 }
             }
@@ -190,15 +185,13 @@ xSurface* zSurfaceGetSurface(U32 oid, void* optr, xModelInstance* mptr)
 {
     xSurface* surf = NULL;
     if (optr) {
-        if (mptr) {
+        if (mptr)
             surf = mptr->Surf;
-        }
     } else {
         surf = zSurfaceGetSurface(oid);
     }
-    if (surf) {
+    if (surf)
         return surf;
-    }
 
     return pDefaultSurface;
 }
@@ -208,15 +201,13 @@ xSurface* zSurfaceGetSurface(const xSweptSphere* sphere)
     if (sphere->hitIt || sphere->init_collide) {
         xSurface* surf = NULL;
         if (sphere->optr) {
-            if (sphere->mptr) {
+            if (sphere->mptr)
                 surf = sphere->mptr->Surf;
-            }
         } else {
             surf = zSurfaceGetSurface(sphere->oid);
         }
-        if (surf) {
+        if (surf)
             return surf;
-        }
     }
 
     return pDefaultSurface;
@@ -228,17 +219,15 @@ xSurface* zSurfaceGetSurface(const xCollis* coll)
 
     if (coll->flags & k_HIT_IT) {
         if (coll->optr) {
-            if (coll->mptr) {
+            if (coll->mptr)
                 surf = coll->mptr->Surf;
-            }
         } else {
             surf = zSurfaceGetSurface(coll->oid);
         }
     }
 
-    if (surf) {
+    if (surf)
         return surf;
-    }
 
     return pDefaultSurface;
 }
@@ -300,14 +289,12 @@ inline void CacheTextureRefs(zSurfacePropTexAnim* texanim)
     texanim->txtr_animList = NULL;
 
     xGroup* grp = (xGroup*)texanim->group_ptr;
-    if (!grp) {
+    if (!grp)
         return;
-    }
 
     U32 num_items = xGroupGetCount(grp);
-    if (num_items < 1) {
+    if (num_items < 1)
         return;
-    }
 
     U32 amt = num_items * sizeof(RwTexture*);
     void* mem = xMEMALLOC(amt, 0);
@@ -319,9 +306,8 @@ inline void CacheTextureRefs(zSurfacePropTexAnim* texanim)
         if (!aid_item)
             continue;
         void* memptr = xSTFindAsset(aid_item);
-        if (!memptr) {
+        if (!memptr)
             continue;
-        }
         RwTexture* txtr = (RwTexture*)memptr;
         texanim->txtr_animList[i] = txtr;
     }
@@ -335,14 +321,12 @@ void zSurfaceSetup(xSurface* s)
         for (S32 i = 0; i < 2; i++) {
             pp->texanim[i].group_ptr = NULL;
 
-            if (!pp->texanim[i].group) {
+            if (!pp->texanim[i].group)
                 continue;
-            }
             pp->texanim[i].group_ptr = zSceneFindObject(pp->texanim[i].group);
 
-            if (!pp->texanim[i].group_ptr) {
+            if (!pp->texanim[i].group_ptr)
                 continue;
-            }
 
             CacheTextureRefs(&pp->texanim[i]);
         }
@@ -479,10 +463,10 @@ inline void zSurfaceUpdateTextureAnim(F32 dt, xSurface*, zSurfaceProps* moprops)
     xVec3 d;
 
     for (j = 0; j < 2; j++) {
-        if (j == 0 && !(moprops->uvfx_flags & UVANIM_FLAG_ON)) continue;
-        if (j == 1 && !(moprops->uvfx_flags & UVANIM_FLAG_ON2)) {
+        if (j == 0 && !(moprops->uvfx_flags & UVANIM_FLAG_ON))
             continue;
-        }
+        if (j == 1 && !(moprops->uvfx_flags & UVANIM_FLAG_ON2))
+            continue;
 
         switch (moprops->uvfx[j].mode) {
         case 0:
@@ -568,19 +552,17 @@ inline void zSurfaceUpdateTextureAnim(F32 dt, xSurface*, zSurfaceProps* moprops)
     }
 
     for (j = 0; j < 2; j++) {
-        if (j == 0 && !(moprops->texanim_flags & SURF_TEXANIM_ON)) continue;
-        if (j == 1 && !(moprops->texanim_flags & SURF_TEXANIM_ON2)) {
+        if (j == 0 && !(moprops->texanim_flags & SURF_TEXANIM_ON))
             continue;
-        }
+        if (j == 1 && !(moprops->texanim_flags & SURF_TEXANIM_ON2))
+            continue;
 
         xGroup* g = (xGroup*)moprops->texanim[j].group_ptr;
-        if (!g) {
+        if (!g)
             continue;
-        }
         U32 max = xGroupGetCount(g);
-        if (max < 1) {
+        if (max < 1)
             continue;
-        }
 
         if (moprops->texanim[j].mode == 0) {
             moprops->texanim[j].frame += moprops->texanim[j].speed * dt;
@@ -604,8 +586,7 @@ inline void zSurfaceUpdateTextureAnim(F32 dt, xSurface*, zSurfaceProps* moprops)
             }
         }
 
-        if (moprops->texanim[j].group_idx >= max) {
+        if (moprops->texanim[j].group_idx >= max)
             moprops->texanim[j].group_idx = 0;
-        }
     }
 }

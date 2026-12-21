@@ -141,9 +141,8 @@ zPad* zPad::GetTriggeredPad(U32 key1, U32 key2)
 
 zPad* zPad::GetDebugPad()
 {
-    if (!debugPad) {
+    if (!debugPad)
         debugPad = GetTriggeredPad(k_XPAD_E, k_XPAD_START);
-    }
 
     return debugPad;
 }
@@ -156,9 +155,8 @@ bool zPad::KeyCheck()
 
 bool zPad::Toggle(S32& newPort)
 {
-    if (!triggered || !globals.enableDebugControls) {
+    if (!triggered || !globals.enableDebugControls)
         return false;
-    }
 
     S32 oldPort = padPort;
 
@@ -297,9 +295,8 @@ bool zPad::Enabled()
 
 F32 zPadAnalogControl::GetX()
 {
-    if (!owner || owner->padPort == -1) {
+    if (!owner || owner->padPort == -1)
         return 0.0f;
-    }
 
     F32 v = 0.0f;
 
@@ -314,20 +311,17 @@ F32 zPadAnalogControl::GetX()
     if (v > -32.0f && v < 32.0f) {
         return 0.0f;
     }
-    if (v > ANALOG_MAX) {
+    if (v > ANALOG_MAX)
         return 1.0f;
-    }
-    if (v < ANALOG_MIN) {
+    if (v < ANALOG_MIN)
         return -1.0f;
-    }
     return v / ANALOG_MAX;
 }
 
 F32 zPadAnalogControl::GetY()
 {
-    if (!owner || owner->padPort == -1) {
+    if (!owner || owner->padPort == -1)
         return 0.0f;
-    }
 
     F32 v = 0.0f;
 
@@ -342,12 +336,10 @@ F32 zPadAnalogControl::GetY()
     if (v > -32.0f && v < 32.0f) {
         return 0.0f;
     }
-    if (v > ANALOG_MAX) {
+    if (v > ANALOG_MAX)
         return 1.0f;
-    }
-    if (v < ANALOG_MIN) {
+    if (v < ANALOG_MIN)
         return -1.0f;
-    }
     return v / ANALOG_MAX;
 }
 

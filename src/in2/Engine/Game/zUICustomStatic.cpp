@@ -28,7 +28,7 @@ void zUICustomStatic::Reset()
 void zUICustomStatic::PreUpdate(F32 dt)
 {
     timer -= dt;
-    if (timer <= 0.0f)
+    if (timer <= 0.0f) {
         switch (stage) {
         case Stage_Off:
             stage = Stage_FadeIn;
@@ -50,6 +50,7 @@ void zUICustomStatic::PreUpdate(F32 dt)
             timer = xrand_RandomFloatRange(STATIC_MIN_OFF_TIME, STATIC_MAX_OFF_TIME);
             break;
         }
+    }
 }
 
 void zUICustomStatic::PreApplyMotionFrame(zUIMotionFrame* frame)

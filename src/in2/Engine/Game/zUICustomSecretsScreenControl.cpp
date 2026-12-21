@@ -36,9 +36,8 @@ void zUICustomSecretsScreenControl::PostUpdate(F32 dt)
 
 bool zUICustomSecretsScreenControl::PreRender()
 {
-    if (!ui->hdrPass) {
+    if (!ui->hdrPass)
         return true;
-    }
 
     F32 offsetX = ui->current.x;
     F32 offsetY = ui->current.y;
@@ -75,9 +74,8 @@ bool zUICustomSecretsScreenControl::PreRender()
         { 140.5f, 198.5f, 64.0f },
     };
     RwReal z = RwIm2DGetNearScreenZ();
-    if (xabs(z) <= EPSILON) {
+    if (xabs(z) <= EPSILON)
         z = (z >= 0.0f) ? EPSILON : -EPSILON;
-    }
     RwReal zRecip = 1.0f / z;
     RwIm2DVertex vertices[4];
 
@@ -185,9 +183,8 @@ void zUICustomSecretsScreenControl::changeFocusY(S32 dir)
     S32 oldRow = currRow;
     S32 oldCol = currCol;
 
-    if (oldRow == 5) {
+    if (oldRow == 5)
         isSpecialCase = true;
-    }
     currRow += (S8)dir;
 
     if (currRow < 0)
@@ -195,9 +192,8 @@ void zUICustomSecretsScreenControl::changeFocusY(S32 dir)
     else if (currRow > 5)
         currRow = 0;
 
-    if (currRow == 5) {
+    if (currRow == 5)
         isSpecialCase = true;
-    }
     if (isSpecialCase) {
         if (currRow == 5)
             (currCol < rows[oldRow] / 2) ? (currCol = 0) : (currCol = 1);

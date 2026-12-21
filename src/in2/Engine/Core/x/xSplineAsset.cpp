@@ -20,9 +20,8 @@ F32 xNurbs::approximate_length(S32 divisions) const
 }
 S32 xNurbs::find_span(F32 u) const
 {
-    if (u == knot[controlMaxIndex + 1]) {
+    if (u == knot[controlMaxIndex + 1])
         return controlMaxIndex;
-    }
     S32 low = degree;
     S32 high = controlMaxIndex + 1;
     S32 mid = (low + high) / 2;
@@ -171,9 +170,8 @@ void xNurbs::evaluate(F32 u, S32 d, xVec3& point) const
     u = CLAMP(u, start(), end());
     point = xVec3::m_Null;
 
-    if (d > degree) {
+    if (d > degree)
         return;
-    }
 
     S32 span = find_span(u);
     F32 ders[5][5];
@@ -212,9 +210,8 @@ xVec3 xNurbs::project_point(const xVec3& point, F32* u, F32* distance, F32 guess
         if (length2 < 0.01f) {
             if (u)
                 *u = guess;
-            if (distance) {
+            if (distance)
                 *distance = xsqrt(length2);
-            }
             return curve_point;
         }
 
@@ -231,9 +228,8 @@ xVec3 xNurbs::project_point(const xVec3& point, F32* u, F32* distance, F32 guess
             0.015707318f * xabs(point_to_curve.length() * curve_tangent.length())) {
             if (u)
                 *u = guess;
-            if (distance) {
+            if (distance)
                 *distance = xsqrt(length2);
-            }
             return curve_point;
         }
 
@@ -256,18 +252,16 @@ xVec3 xNurbs::project_point(const xVec3& point, F32* u, F32* distance, F32 guess
         if (xabs(last_guess - guess) < 0.05f) {
             if (u)
                 *u = guess;
-            if (distance) {
+            if (distance)
                 *distance = xsqrt(length2);
-            }
             return curve_point;
         }
     }
 
     if (u)
         *u = guess;
-    if (distance) {
+    if (distance)
         *distance = xsqrt(length2);
-    }
     return curve_point;
 }
 
@@ -284,9 +278,8 @@ bool xNurbs::advance_u(F32 start_u, F32 distance, bool forward, F32& new_u) cons
     evaluate(start_u, 1, velocity_vec);
 
     F32 vel_mag = xVec3NormalizeSafe(velocity_vec);
-    if (vel_mag == 0.0f) {
+    if (vel_mag == 0.0f)
         return false;
-    }
 
     if (forward == true) {
         new_u = start_u + distance / vel_mag;

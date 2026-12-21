@@ -106,9 +106,8 @@ void xCamGroup::destroy()
 
 void xCamGroup::reset()
 {
-    if (primary) {
+    if (primary)
         stop(*primary);
-    }
     primary = NULL;
     flags = 0;
     fov = fov_default;
@@ -146,8 +145,7 @@ void xCamGroup::update(xScene& scene, F32 dt)
 
 void xCamGroup::transition_to(xCam& cam, const xCamTransitionParams* params, bool force_cut, bool force_restart)
 {
-    if (!force_restart && primary && primary->owner == cam.owner)
-        return;
+    if (!force_restart && primary && primary->owner == cam.owner) return;
 
     if (force_cut || !params) {
         set_primary(&cam, force_restart);
@@ -181,9 +179,7 @@ xCamBlend* xCamGroup::grab_blend_cam()
 
 void xCamGroup::set_primary(xCam* toCamera, bool force_restart)
 {
-    if (!force_restart && primary && primary == toCamera) {
-        return;
-    }
+    if (!force_restart && primary && primary == toCamera) return;
 
     if (primary && !(primary->group_flags & 0x10)) {
         stop(*primary);
@@ -194,9 +190,7 @@ void xCamGroup::set_primary(xCam* toCamera, bool force_restart)
         coll_atXZ.y = 0.0f;
     }
 
-    if (!toCamera) {
-        return;
-    }
+    if (!toCamera) return;
     primary = toCamera;
     primary->group = this;
     primary->mat = mat;
@@ -211,7 +205,8 @@ xCam* xCamGroup::get_blend(xCamTransition* transition, xCam& to)
         F32 blend_time = to.cfg_common.blend_time;
 
         if (transition) {
-            if (transition->IsCut()) goto no_blend;
+            if (transition->IsCut())
+                goto no_blend;
         }
         else if (blend_time <= 0.0f) goto no_blend;
 
@@ -243,9 +238,8 @@ xCam* xCamGroup::get_blend(xCamTransition* transition, xCam& to)
         return blend;
     }
 no_blend:
-    if (transition) {
+    if (transition)
         transition->Completed(false);
-    }
     return &to;
 }
 
@@ -265,9 +259,8 @@ static void do_transient_replacement(xCam*& curCam)
 {
     xCam* next;
     while (curCam && (curCam->flags & 0x4) && (next = curCam->get_next()) != curCam) {
-        if (curCam->started()) {
+        if (curCam->started())
             curCam->stop();
-        }
         curCam->group = NULL;
         curCam = next;
     }
@@ -392,9 +385,8 @@ void xCamTimeBias::CalcBias()
 
 xCamBias* xCamBias::GetBiasObject(xCamTransition* transition, xCamTimeBias& timeBias)
 {
-    if (transition->BlendBias()) {
+    if (transition->BlendBias())
         return transition->BlendBias();
-    }
     timeBias.Init(transition->BlendTime());
     return &timeBias;
 }

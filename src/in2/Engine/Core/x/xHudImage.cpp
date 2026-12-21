@@ -74,9 +74,8 @@ bool image_widget::is(U32 id) const
 void image_widget::update(F32 dt)
 {
     updater(dt);
-    if (!visible() || rc.a <= 0.5f / 255.0f) {
+    if (!visible() || rc.a <= 0.5f / 255.0f)
         return;
-    }
     for (U32 uLayer = 0; uLayer < m_uLayerCount; uLayer++) {
         if (m_pLayers[uLayer].eType == STROBE_EFFECT)
             update_strobe_effect(uLayer, dt);
@@ -91,26 +90,23 @@ void image_widget::update_strobe_effect(U32 uLayer, F32 dt)
     m_pLayers[uLayer].fStrobe += fUpdateAmount;
 
     if (m_pLayers[uLayer].fStrobe > 1.0f) {
-        if (m_pLayers[uLayer].nStrobeCount > 0) {
+        if (m_pLayers[uLayer].nStrobeCount > 0)
             m_pLayers[uLayer].nStrobeCount--;
-        }
         m_pLayers[uLayer].fStrobe = 0.0f;
     }
 }
 void image_widget::render()
 {
-    if (xfeq0(rc.a)) {
+    if (xfeq0(rc.a))
         return;
-    }
 
     m_paVertices = gRenderBuffer.m_vertex_2d;
     m_paIndices = (U16*)xMEMPUSHTEMP(m_IndexMax * sizeof(U16));
 
     static RwReal fNearZ = RwIm2DGetNearScreenZ();
     m_fRecipZ = 5.0f;
-    if (RwCameraGetCurrentCamera()) {
+    if (RwCameraGetCurrentCamera())
         m_fRecipZ = 1.0f / RwCameraGetNearClipPlane(RwCameraGetCurrentCamera());
-    }
 
     xRenderStateZModesSet(FALSE, FALSE);
     RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLBACK);
@@ -122,12 +118,10 @@ void image_widget::render()
 
     LAYER_FLAGS eLayerMode = (LAYER_FLAGS)-1;
     for (U32 uLayer = 0; uLayer < m_uRenderLayerCount; uLayer++) {
-        if (m_uVertexCount + 12 >= m_VertexMax) {
+        if (m_uVertexCount + 12 >= m_VertexMax)
             flush();
-        }
-        if (m_uIndexCount + 24 >= m_IndexMax) {
+        if (m_uIndexCount + 24 >= m_IndexMax)
             flush();
-        }
         U32 uNewMode = m_pLayers[uLayer].uFlags & BLEND_MASK;
         if (eLayerMode != uNewMode) {
             gQuadBuffer->Flush();
@@ -204,9 +198,8 @@ void image_widget::render()
             break;
         }
 
-        if (bRendered) {
+        if (bRendered)
             set_buffer_to_layer(m_pLayers[uLayer].eType);
-        }
     }
     flush();
 
@@ -223,9 +216,8 @@ bool image_widget::render_one_to_one(U32 uLayer, RENDERTYPE eType)
 {
     if (!m_pLayers || uLayer >= m_uLayerCount)
         return false;
-    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA) {
+    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA)
         return false;
-    }
     i2dRect uv_rect;
     uv_rect.tlu = m_pLayers[uLayer].upperLeft.u;
     uv_rect.tlv = m_pLayers[uLayer].upperLeft.v;
@@ -272,9 +264,8 @@ bool image_widget::render_variable_top(U32 uLayer)
 {
     if (!m_pLayers || uLayer >= m_uLayerCount)
         return false;
-    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA) {
+    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA)
         return false;
-    }
 
     F32 fPercent = m_pLayers[uLayer].fCurPercent;
     i2dRect uv_rect;
@@ -301,9 +292,8 @@ bool image_widget::render_variable_right(U32 uLayer)
 {
     if (!m_pLayers || uLayer >= m_uLayerCount)
         return false;
-    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA) {
+    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA)
         return false;
-    }
     F32 fPercent = m_pLayers[uLayer].fCurPercent;
 
     i2dRect uv_rect;
@@ -328,9 +318,8 @@ bool image_widget::render_counter_clockwise(U32 uLayer)
 {
     if (!m_pLayers || uLayer >= m_uLayerCount)
         return false;
-    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA) {
+    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA)
         return false;
-    }
     F32 fPercent = m_pLayers[uLayer].fCurPercent;
     F32 u0 = m_pLayers[uLayer].upperLeft.u;
     F32 v0 = m_pLayers[uLayer].upperLeft.v;
@@ -404,9 +393,8 @@ bool image_widget::render_half_ccw(U32 uLayer)
 {
     if (!m_pLayers || uLayer >= m_uLayerCount)
         return false;
-    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA) {
+    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA)
         return false;
-    }
 
     F32 fPercent = m_pLayers[uLayer].fCurPercent;
 
@@ -489,9 +477,8 @@ bool image_widget::render_rotate_ccw(U32 uLayer)
 {
     if (!m_pLayers || uLayer >= m_uLayerCount)
         return false;
-    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA) {
+    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA)
         return false;
-    }
 
     F32 fRadians = 2.0f * M_PI * -m_pLayers[uLayer].fCurPercent;
 
@@ -547,9 +534,8 @@ bool image_widget::render_offset_rotate_ccw(U32 uLayer)
 {
     if (!m_pLayers || uLayer >= m_uLayerCount)
         return false;
-    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA) {
+    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA)
         return false;
-    }
 
     F32 fRadians = 2.0f * M_PI * -m_pLayers[uLayer].fCurPercent;
 
@@ -605,9 +591,8 @@ bool image_widget::render_offset_pie(U32 uLayer)
 {
     if (!m_pLayers || uLayer >= m_uLayerCount)
         return false;
-    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA) {
+    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA)
         return false;
-    }
     F32 u0 = m_pLayers[uLayer].upperLeft.u;
     F32 v0 = m_pLayers[uLayer].upperLeft.v;
     F32 u1 = m_pLayers[uLayer].lowerRight.u;
@@ -693,9 +678,8 @@ bool image_widget::render_strobe_effect(U32 uLayer)
         return false;
     if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA)
         return false;
-    if (m_pLayers[uLayer].nStrobeCount == 0) {
+    if (m_pLayers[uLayer].nStrobeCount == 0)
         return false;
-    }
     i2dRect location_rect;
 
     F32 fRealBottomY = INSCREENY(rc.size.y);
@@ -703,9 +687,8 @@ bool image_widget::render_strobe_effect(U32 uLayer)
     F32 fStrobeRangePixels = (m_pLayers[uLayer].fMaxPercent - m_pLayers[uLayer].fMinPercent) * INSCREENY(rc.size.y) + m_pLayers[uLayer].fStrobeHeight;
     location_rect.bry = fVirtualBottomY - fStrobeRangePixels * m_pLayers[uLayer].fStrobe;
     location_rect.tly = location_rect.bry - m_pLayers[uLayer].fStrobeHeight;
-    if (location_rect.bry > fRealBottomY) {
+    if (location_rect.bry > fRealBottomY)
         location_rect.bry = fRealBottomY;
-    }
     F32 fRealTopY = (1.0f - m_pLayers[uLayer].fCurPercent) * INSCREENY(rc.size.y);
     if (fRealTopY >= location_rect.bry) {
         location_rect.tly = location_rect.bry;
@@ -740,9 +723,8 @@ bool image_widget::render_special_strobe(U32 uLayer)
 {
     if (!m_pLayers || uLayer >= m_uLayerCount)
         return false;
-    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA) {
+    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA)
         return false;
-    }
     i2dRect location_rect;
 
     F32 fRealBottomY = INSCREENY(rc.size.y);
@@ -750,13 +732,11 @@ bool image_widget::render_special_strobe(U32 uLayer)
     F32 fStrobeRangePixels = (m_pLayers[uLayer].fMaxPercent - m_pLayers[uLayer].fMinPercent) * INSCREENY(rc.size.y) + m_pLayers[uLayer].fStrobeHeight;
     location_rect.bry = fVirtualBottomY - fStrobeRangePixels * m_pLayers[uLayer].fStrobe;
     location_rect.tly = location_rect.bry - m_pLayers[uLayer].fStrobeHeight;
-    if (location_rect.bry > fRealBottomY) {
+    if (location_rect.bry > fRealBottomY)
         location_rect.bry = fRealBottomY;
-    }
     F32 fRealTopY = 0.0f;
-    if (location_rect.tly < fRealTopY) {
+    if (location_rect.tly < fRealTopY)
         location_rect.tly = fRealTopY;
-    }
 
     F32 fTopYPercent = location_rect.tly / INSCREENY(rc.size.y);
     F32 fBottomYPercent = location_rect.bry / INSCREENY(rc.size.y);
@@ -783,9 +763,8 @@ bool image_widget::render_random_v(U32 uLayer)
 {
     if (!m_pLayers || uLayer >= m_uLayerCount)
         return false;
-    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA) {
+    if (0.0f == m_pLayers[uLayer].fAlpha && (m_pLayers[uLayer].uFlags & BLEND_MASK) != SET_DEST_ALPHA)
         return false;
-    }
 
     i2dRect location_rect;
     location_rect.tlx = rc.loc.x * FB_XRES;
@@ -812,9 +791,8 @@ bool image_widget::render_random_v(U32 uLayer)
 // UNUSED (code from Incredibles GC)
 bool image_widget::set_layer_uvs(U32 whichLayer, RwTexCoords& upperLeft, RwTexCoords& lowerRight)
 {
-    if (!m_pLayers || whichLayer >= m_uLayerCount) {
+    if (!m_pLayers || whichLayer >= m_uLayerCount)
         return false;
-    }
 
     m_pLayers[whichLayer].upperLeft = upperLeft;
     m_pLayers[whichLayer].lowerRight = lowerRight;

@@ -272,19 +272,17 @@ void zEconomics::GiveLevelCompletionBonus()
     S32 expBonus = missionCompleteBonus[level];
     S32 expBonusToGive;
     S32 currentExp = ((zCommonPlayer*)CURPLAYERS.GetMrI())->GetExperiencePoints();
-    if (currentExp + expBonus > lastUpgradeValue) {
+    if (currentExp + expBonus > lastUpgradeValue)
         expBonusToGive = lastUpgradeValue - currentExp;
-    } else {
+    else
         expBonusToGive = expBonus;
-    }
     ((zCommonPlayer*)CURPLAYERS.GetMrI())->GiveExperiencePoints(expBonusToGive);
 
     currentExp = ((zCommonPlayer*)CURPLAYERS.GetFrozone())->GetExperiencePoints();
-    if (currentExp + expBonus > lastUpgradeValue) {
+    if (currentExp + expBonus > lastUpgradeValue)
         expBonusToGive = lastUpgradeValue - currentExp;
-    } else {
+    else
         expBonusToGive = expBonus;
-    }
     ((zCommonPlayer*)CURPLAYERS.GetFrozone())->GiveExperiencePoints(expBonusToGive);
 }
 

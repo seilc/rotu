@@ -26,9 +26,8 @@
 void zUIModel::DoInit()
 {
     zUI::DoInit();
-    if (linkCount) {
+    if (linkCount)
         link = (const xLinkAsset*)(GetAsset() + 1);
-    }
     InitModel();
 }
 
@@ -36,9 +35,8 @@ void zUIModel::InitModel()
 {
     const zUIModelAsset* asset = GetAsset();
 
-    if (model) {
+    if (model)
         return;
-    }
 
     atbl = NULL;
 
@@ -60,9 +58,8 @@ void zUIModel::InitModel()
             xAnimPoolAlloc(&globals.sceneCur->mempool, this, atbl, model);
 
             xAnimState* state = xAnimTableGetState(atbl, "idle");
-            if (state) {
+            if (state)
                 xAnimPlaySetState(model->Anim->Single, state);
-            }
         }
 
         if (asset->surface) {
@@ -95,9 +92,8 @@ void zUIModel::DoReset()
 
 void zUIModel::DoRender() const
 {
-    if (!model) {
+    if (!model)
         return;
-    }
 
     static xVec3 from = { 0.0f, 0.0f, 1.0f };
     static xVec3 to = { 0.0f, 0.0f, 0.0f };
@@ -127,17 +123,15 @@ void zUIModel::DoRender() const
 
     model->Scale.assign(1.0f, 1.0f, 1.0f);
 
-    if (!zGameIsPaused()) {
+    if (!zGameIsPaused())
         xRenderStateZModesSet(FALSE, FALSE);
-    }
     xLightKit_Enable(*model, xglobals->currWorld);
     xModelRender2D(*model, r, from, to);
 
     xEntRestorePipeline(model);
 
-    if ((model->Pipe.Flags & eZBUFFER_MASK) == ePIPEZBUFFER_DISABLE) {
+    if ((model->Pipe.Flags & eZBUFFER_MASK) == ePIPEZBUFFER_DISABLE)
         xRenderStateZModesSet(TRUE, TRUE);
-    }
 
     xModelSetMaterialAlpha(model, 255);
 }

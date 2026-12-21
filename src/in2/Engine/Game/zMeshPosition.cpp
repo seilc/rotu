@@ -21,34 +21,28 @@ void zMeshPosition::Invalidate()
 
 bool zMeshPosition::CheckIntegrity() const
 {
-    if (mesh == NULL) {
+    if (mesh == NULL)
         return false;
-    }
 
-    if (currentSubMesh < 0 || currentSubMesh >= mesh->numSubMeshes) {
+    if (currentSubMesh < 0 || currentSubMesh >= mesh->numSubMeshes)
         return false;
-    }
 
-    if (currentTriangle < 0 || currentTriangle >= mesh->subMeshes[currentSubMesh].numTriangles) {
+    if (currentTriangle < 0 || currentTriangle >= mesh->subMeshes[currentSubMesh].numTriangles)
         return false;
-    }
 
     return true;
 }
 
 bool zMeshPosition::Valid() const
 {
-    if (mesh == NULL) {
+    if (mesh == NULL)
         return false;
-    }
 
-    if (currentSubMesh < 0 || currentSubMesh >= mesh->numSubMeshes) {
+    if (currentSubMesh < 0 || currentSubMesh >= mesh->numSubMeshes)
         return false;
-    }
 
-    if (currentTriangle < 0 || currentTriangle >= mesh->subMeshes[currentSubMesh].numTriangles) {
+    if (currentTriangle < 0 || currentTriangle >= mesh->subMeshes[currentSubMesh].numTriangles)
         return false;
-    }
 
     return true;
 }
@@ -57,9 +51,8 @@ bool zMeshPosition::IsMeshEnabled() const
 {
     if (mesh == NULL)
         return false;
-    if (mesh != zNavigationMesh::GetActiveNavMeshAsset()) {
+    if (mesh != zNavigationMesh::GetActiveNavMeshAsset())
         return false;
-    }
     return true;
 }
 
@@ -176,9 +169,8 @@ void zMeshPosition::GetClosestPosition(zMeshPosition& result) const
             const U8* b = a + 1;
             const U8* end = a + 3;
             for (; a != end; ++b, ++a, ++portal) {
-                if (b == end) {
+                if (b == end)
                     b = &sub_mesh->triangles[i].a;
-                }
 
                 S32 triangle_index = *portal;
 
@@ -255,9 +247,8 @@ bool zMeshPosition::UpdatePositionAutoY(const xVec3& newPos, const xEnt& ent)
         return false;
     }
 
-    if (ent.baseType == eBaseTypePlayer) {
+    if (ent.baseType == eBaseTypePlayer)
         return UpdatePositionAutoY(newPos, ePlayerJumpVolume);
-    }
     return UpdatePositionAutoY(newPos);
 }
 
@@ -281,9 +272,8 @@ bool zMeshPosition::SwitchNavMesh(F32 triggerSearchRadius, U16 triggerEntFilter,
 
 bool zMeshPosition::UpdatePosition(const xVec3& newPos, const F32* overrideYLow, const F32* overrideYHigh)
 {
-    if (!IsMeshEnabled() || !Valid()) {
+    if (!IsMeshEnabled() || !Valid())
         return FindAnyValid(newPos, overrideYLow, overrideYHigh);
-    }
 
     if (CheckInTriangle(newPos, currentSubMesh, currentTriangle, overrideYLow, overrideYHigh) == true) {
         currentPosition = newPos;
@@ -295,9 +285,8 @@ bool zMeshPosition::UpdatePosition(const xVec3& newPos, const F32* overrideYLow,
     S32 testTriangle = currentTriangle;
 
     for (;;) {
-        if (!FindNeighborOnPath(currentPosition, newPos, testSubMesh, testTriangle, testTriangle)) {
+        if (!FindNeighborOnPath(currentPosition, newPos, testSubMesh, testTriangle, testTriangle))
             break;
-        }
 
         mesh->CheckSubMeshExits(testSubMesh, testTriangle);
 
@@ -325,9 +314,8 @@ bool zMeshPosition::CheckInTriangle(const xVec3& position, S32 subMesh, S32 tria
         return false;
     }
 
-    if (!mesh->subMeshes[subMesh].inTriangle(triangle, position)) {
+    if (!mesh->subMeshes[subMesh].inTriangle(triangle, position))
         return false;
-    }
 
     F32 triangleHeight = mesh->subMeshes[subMesh].getHeight(triangle, position.x, position.z);
 
@@ -335,20 +323,17 @@ bool zMeshPosition::CheckInTriangle(const xVec3& position, S32 subMesh, S32 tria
         F32 yLow = triangleHeight - 2.0f;
         F32 yHigh = 6.0f + triangleHeight;
 
-        if (position.y < yLow || position.y > yHigh) {
+        if (position.y < yLow || position.y > yHigh)
             return false;
-        }
     } else {
         F32 yLow = *overrideYLow;
         F32 yHigh = *overrideYHigh;
 
-        if (triangleHeight < yLow || triangleHeight > yHigh) {
+        if (triangleHeight < yLow || triangleHeight > yHigh)
             return false;
-        }
 
-        if (position.y < yLow || position.y > yHigh) {
+        if (position.y < yLow || position.y > yHigh)
             return false;
-        }
     }
 
     return true;
@@ -425,17 +410,15 @@ bool zMeshPosition::CheckCrossEdge(const xVec3* v0, const xVec3* v1, const xVec3
 
     F32 startDistAbove = Nx * (startPos.x - v0->x) + Nz * (startPos.z - v0->z);
 
-    if (startDistAbove > 0.01f) {
+    if (startDistAbove > 0.01f)
         return false;
-    }
 
     if (startDistAbove > -0.01f) startDistAbove = -0.01f;
 
     F32 endDistAbove = Nx * (endPos.x - v0->x) + Nz * (endPos.z - v0->z);
 
-    if (endDistAbove <= 0.01f) {
+    if (endDistAbove <= 0.01f)
         return false;
-    }
 
     if (endDistAbove < 0.01f) endDistAbove = 0.01f;
 

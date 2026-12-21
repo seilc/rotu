@@ -175,9 +175,7 @@ class RockParticleSystem : public zCombatEffects::ParticleSystem
     {
         texture = (RwTexture*)xSTFindAsset(xStrHash("combat_hit_rocks"));
 
-        if (!texture) {
-            return;
-        }
+        if (!texture) return;
         batch_system.context = this;
         batch_system.update = update;
         batch_system.order_group = 'HOBO';
@@ -192,9 +190,7 @@ class RockParticleSystem : public zCombatEffects::ParticleSystem
     }
     virtual void reset(const xVec3& loc, const xVec3& dir)
     {
-        if (!texture) {
-            return;
-        }
+        if (!texture) return;
         ParticleSystem::reset(loc, dir);
         emit_remaining = 0.0f;
         time = rock_system_emit_time;
@@ -209,9 +205,7 @@ class RockParticleSystem : public zCombatEffects::ParticleSystem
     }
     virtual void emit(F32 dt)
     {
-        if (!texture) {
-            return;
-        }
+        if (!texture) return;
         F32 time_passed = (1.0f - emit_remaining) / rock_emit_rate;
         emit_remaining = emit_remaining + rock_emit_rate * dt;
 
@@ -229,9 +223,7 @@ class RockParticleSystem : public zCombatEffects::ParticleSystem
             RockParticle* end = p + count;
 
             while (p != end) {
-                if (p == end) {
-                    break;
-                }
+                if (p == end) break;
 
                 p->a = rock_alpha;
                 p->c = rock_color;
@@ -319,9 +311,7 @@ void zCombatEffects::SparkParticleSystem::setup()
 {
     texture = (RwTexture*)xSTFindAsset(xStrHash("spark_single"));
 
-    if (!texture) {
-        return;
-    }
+    if (!texture) return;
     batch_system.context = this;
     batch_system.update = update;
     batch_system.order_group = 'HOBO';
@@ -346,9 +336,7 @@ void zCombatEffects::SparkParticleSystem::add_tweaks(const char* prefix)
 }
 void zCombatEffects::SparkParticleSystem::emit(F32 dt)
 {
-    if (!texture) {
-        return;
-    }
+    if (!texture) return;
     F32 time_passed = (1.0f - emit_remaining) / cfg.spark_emit_rate;
     emit_remaining = emit_remaining + cfg.spark_emit_rate * dt;
 
@@ -366,9 +354,7 @@ void zCombatEffects::SparkParticleSystem::emit(F32 dt)
         SparkParticle* end = p + count;
 
         while (p != end) {
-            if (p == end) {
-                break;
-            }
+            if (p == end) break;
 
             p->cfg = &cfg;
             p->life = (cfg.spark_max_life - cfg.spark_min_life) * xurand() + cfg.spark_min_life - time_passed;
@@ -378,9 +364,8 @@ void zCombatEffects::SparkParticleSystem::emit(F32 dt)
             p->vel.z = cfg.spark_velocity * (xurand() - 0.5f);
 
             F32 dir_dot = p->vel.dot(dir);
-            if (dir_dot < 0.0f) {
+            if (dir_dot < 0.0f)
                 p->vel.AddScale(dir, 2.0f * -dir_dot);
-            }
 
             F32 vel_length = p->vel.length();
             p->vel.Scale(MAX(vel_length - cfg.spark_slow * dt, 0.0f) / vel_length);
@@ -487,9 +472,7 @@ class BitsParticleSystem : public zCombatEffects::ParticleSystem
     {
         texture = (RwTexture*)xSTFindAsset(xStrHash("combat_hit_bits"));
 
-        if (!texture) {
-            return;
-        }
+        if (!texture) return;
         batch_system.context = this;
         batch_system.update = update;
         batch_system.order_group = 'HOBO';
@@ -504,9 +487,7 @@ class BitsParticleSystem : public zCombatEffects::ParticleSystem
     }
     virtual void reset(const xVec3& loc, const xVec3& dir)
     {
-        if (!texture) {
-            return;
-        }
+        if (!texture) return;
         ParticleSystem::reset(loc, dir);
         emit_remaining = 0.0f;
         time = bits_system_emit_time;
@@ -521,9 +502,7 @@ class BitsParticleSystem : public zCombatEffects::ParticleSystem
     }
     virtual void emit(F32 dt)
     {
-        if (!texture) {
-            return;
-        }
+        if (!texture) return;
         F32 time_passed = (1.0f - emit_remaining) / bits_emit_rate;
         emit_remaining = emit_remaining + bits_emit_rate * dt;
 
@@ -541,9 +520,7 @@ class BitsParticleSystem : public zCombatEffects::ParticleSystem
             BitParticle* end = p + count;
 
             while (p != end) {
-                if (p == end) {
-                    break;
-                }
+                if (p == end) break;
 
                 p->rot_change = (bits_rot_max - bits_rot_min) * xurand() + bits_rot_min;
                 p->rot = 2.0f * M_PI * xurand() - M_PI;
@@ -560,9 +537,8 @@ class BitsParticleSystem : public zCombatEffects::ParticleSystem
                 p->vel.z = bits_velocity * (xurand() - 0.5f);
 
                 F32 dir_dot = p->vel.dot(dir);
-                if (dir_dot < 0.0f) {
+                if (dir_dot < 0.0f)
                     p->vel.AddScale(dir, 2.0f * -dir_dot);
-                }
 
                 p->pos = loc;
 
@@ -757,14 +733,12 @@ void zCombatEffects::hit_effect(const zCombatAttack* runningAttack, xSurface* su
 
         if (sp && sp->asset) {
             const zHitDecalData& decalData = sp->asset->hit_decal_data[hit_effect.decal_mark.type];
-            if (decalData.texture) {
+            if (decalData.texture)
                 emit_surface_decal(*hit_loc, *hit_norm, decalData);
-            }
         }
 
-        if (connect) {
+        if (connect)
             emit_decal(hit_effect.decal_splash, *hit_loc, *hit_norm);
-        }
         if (!no_hit_effect && hit_effect.par_splash.emitter < MAX_PAR_EMITTERS)
             par_emitters[hit_effect.par_splash.emitter]->reset(*hit_loc, *hit_norm);
     }
@@ -866,9 +840,7 @@ void spiral_ribbon_emit(xFXRibbon& ribbon, spiral_config& cfg, spiral_data& data
 
 void update_spiral_ribbon(xFXRibbon& ribbon, spiral_config& cfg, spiral_data& data, const xVec3& center, F32 dt)
 {
-    if (!(cfg.flags & 0x2) && data.time + dt > cfg.duration) {
-        return;
-    }
+    if (!(cfg.flags & 0x2) && data.time + dt > cfg.duration) return;
 
     const F32 oldtime = data.time; data.time += dt;
 
@@ -979,9 +951,8 @@ void fix_punch_streak_ribbon(xFXRibbon* effect, const xVec3* volatile diff)
             dir.safe_normalize(xVec3::m_Null);
             it->norm.cross(dir, globals.cam->mat.at);
         }
-        if (diff) {
+        if (diff)
             it->loc += *diff;
-        }
     }
 }
 
@@ -1041,9 +1012,8 @@ void zCombatEffects::PunchEffect::updateRibbon(U32 index, const xVec3* cacheElem
         xVec3 center;
         F32 percent = 1.0f;
         xVec3 pos;
-        if (addCount > 1) {
+        if (addCount > 1)
             percent = (F32)i / (addCount - 1);
-        }
         pos.Lerp(frame->oldmat.pos, frame->mat.pos, percent);
         xQuat orient;
         xMat3x3 orientMat;
@@ -1062,15 +1032,11 @@ void zCombatEffects::PunchEffect::updateRibbon(U32 index, const xVec3* cacheElem
 
             xVec3* prevWidth = &up[index]->begin()->norm;
 
-            if (xfeq0(dir.length2())) {
-                continue;
-            }
+            if (xfeq0(dir.length2())) continue;
             xVec3 widthDir, negWidthDir;
             dir.normalize();
             widthDir.cross(dir, globals.cam->mat.at);
-            if (xfeq0(widthDir.length2())) {
-                continue;
-            }
+            if (xfeq0(widthDir.length2())) continue;
             widthDir.normalize();
             averageWidth[index] += widthDir;
             if (distance[index] >= segmentLayDist) {
@@ -1103,9 +1069,7 @@ void zCombatEffects::PunchEffect::Update(const zCombatAttack* runningAttack, xEn
 
     U32 addCount = (time - lastTime) / (1.0f / 240.0f);
     for (U32 i = 0; i < MAXIMUM_BONE_FX; i++) {
-        if (!up[i]) {
-            continue;
-        }
+        if (!up[i]) continue;
         xVec3 diff;
         if (runningAttack->flags & zASF_STREAK_FOLLOWS_ATTACKER) {
             diff.Sub(attacker->frame->mat.pos, attacker->frame->oldmat.pos);
@@ -1128,9 +1092,8 @@ void zCombatEffects::PunchEffect::RenderEffects()
     for (U32 i = 0; i < MAXIMUM_BONE_FX; i++) {
         if (up[i]) {
             if (up[i]->size() == 0) {
-                if (IsFinished()) {
+                if (IsFinished())
                     zFXRibbonPoolDelete(up[i]);
-                }
             } else {
                 ribbons[effectCount] = up[i];
                 effectCount++;

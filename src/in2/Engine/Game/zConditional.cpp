@@ -24,11 +24,12 @@ void zConditionalInit(xBase* b, zCondAsset* asset)
     else
         c->link = NULL;
 
-    for (S32 i = 0; i < eVarEntryCount; i++)
+    for (S32 i = 0; i < eVarEntryCount; i++) {
         if (c->asset->expr1 == zVarEntryTable[i].varNameID) {
             c->varEntry = &zVarEntryTable[i];
             break;
         }
+    }
 }
 
 void zConditionalReset(zConditional* ent)
@@ -52,7 +53,7 @@ U32 zConditional_GetCount(zConditional* c)
 
     void* context = NULL;
 
-    for (S32 i = 0; i < eVarEntryCount; i++)
+    for (S32 i = 0; i < eVarEntryCount; i++) {
         if (c->asset->expr1 == zVarEntryTable[i].varNameID) {
             v = &zVarEntryTable[i];
             if (i == eVarEntryCounterValue || i == eVarEntryIsEnabled || i == eVarEntryIsVisible ||
@@ -61,17 +62,18 @@ U32 zConditional_GetCount(zConditional* c)
                 if (id) context = zSceneFindObject(id);
             }
         }
+    }
 
     if (!v)
         return 0;
 
     U32 temp = v->varCB(context);
 
-    if (temp >= 1 && temp <= 20)
+    if (temp >= 1 && temp <= 20) {
         return eEventCount1 + temp - 1;
-    else if (temp == 0)
+    } else if (temp == 0) {
         return eEventCount0;
-    else {
+    } else {
         return 0;
     }
 }

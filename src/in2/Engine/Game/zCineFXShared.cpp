@@ -73,8 +73,9 @@ void zCinFX_EntityBonePar_AR(const zCutsceneMgr*, NCINEntry* fxrec, RpAtomic* mo
         add_vel.Sub(loc, oldloc);
 
         if (add_vel.length2() > xsqr(5.0f)) add_vel = 0.0f;
-    } else
+    } else {
         add_vel = 0.0f;
+    }
 
     for (S32 i = 0; i < count; i++) {
         xPar* p = xParGroupAddPar(ps->group);

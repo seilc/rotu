@@ -85,9 +85,7 @@ struct zCamWidget : xCam
 
     virtual void update(xScene&, F32 dt)
     {
-        if (end_time <= 0.0f) {
-            return;
-        }
+        if (end_time <= 0.0f) return;
         time += dt;
 
         refresh_end_mat();
@@ -216,9 +214,8 @@ void zCamMarkerInit(xBase* b, xCamAsset* asset)
 {
     xBaseInit(b, asset);
 
-    if (b->linkCount) {
+    if (b->linkCount)
         b->link = (xLinkAsset*)(asset + 1);
-    }
 
     b->eventFunc = zCamMarkerEventCB;
     ((zCamMarker*)b)->asset = asset;
@@ -302,9 +299,7 @@ struct zCamPlayerPOI : zCam2Player
 
     void ApplyAssetSettings(const xCamBinaryAsset& asset)
     {
-        if (!mTarget) {
-            return;
-        }
+        if (!mTarget) return;
 
         if (((pointer_asset*)mTarget)->valid()) {
             set_secondary_target(((pointer_asset*)mTarget)->loc, asset.mTargetRadiusScale, DEG2RAD(asset.mTargetMarginAngle));

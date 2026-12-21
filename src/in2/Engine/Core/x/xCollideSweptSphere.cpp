@@ -34,11 +34,10 @@ namespace {
     {
         F32 len = v.length();
 
-        if (len < 0.0001f) {
+        if (len < 0.0001f)
             return 0.0f;
-        } else {
+        else
             xVec3ScaleC(v, 1.0f / len);
-        }
 
         return len;
     }
@@ -58,19 +57,16 @@ namespace {
     {
         F32 minX = MIN(v0->x, v1->x), maxX = MAX(v0->x, v1->x);
         minX = MIN(minX, v2->x), maxX = MAX(maxX, v2->x);
-        if (sws->box.upper.x <= minX || sws->box.lower.x >= maxX) {
+        if (sws->box.upper.x <= minX || sws->box.lower.x >= maxX)
             return true;
-        }
         F32 minY = MIN(v0->y, v1->y), maxY = MAX(v0->y, v1->y);
         minY = MIN(minY, v2->y), maxY = MAX(maxY, v2->y);
-        if (sws->box.upper.y <= minY || sws->box.lower.y >= maxY) {
+        if (sws->box.upper.y <= minY || sws->box.lower.y >= maxY)
             return true;
-        }
         F32 minZ = MIN(v0->z, v1->z), maxZ = MAX(v0->z, v1->z);
         minZ = MIN(minZ, v2->z), maxZ = MAX(maxZ, v2->z);
-        if (sws->box.upper.z <= minZ || sws->box.lower.z >= maxZ) {
+        if (sws->box.upper.z <= minZ || sws->box.lower.z >= maxZ)
             return true;
-        }
         return false;
     }
 }
@@ -163,13 +159,11 @@ void xSweptSphereResetCollision(xSweptSphere* sws)
 void xSweptSphereGetResults(xSweptSphere* sws)
 {
     sws->hitIt = FALSE;
-    if (sws->init_collide) {
+    if (sws->init_collide)
         return;
-    }
 
-    if (!sws->dist) {
+    if (!sws->dist)
         return;
-    }
     if (sws->curdist == sws->dist) return;
     F32 tandot;
     xVec3 tanplane;
@@ -199,9 +193,8 @@ void xSweptSphereGetResults(xSweptSphere* sws)
 
 inline bool TestSingleEnvTri(xSweptSphere* sws, xClumpCollBSPTriangle* triangle, xCollideSphereToPolygonResults& tri_collide, xPlane& surface)
 {
-    if (!xClumpColl_IsCollidableTriangle(triangle->flags)) {
+    if (!xClumpColl_IsCollidableTriangle(triangle->flags))
         return false;
-    }
 
     xVec3* p0, *p1, *p2;
 
@@ -218,9 +211,8 @@ inline bool TestSingleEnvTri(xSweptSphere* sws, xClumpCollBSPTriangle* triangle,
     xBox tri_box;
     xBoxForTriangle(tri_box, *p0, *p1, *p2);
 
-    if (!xBoxHitsBox(tri_box, sws->box)) {
+    if (!xBoxHitsBox(tri_box, sws->box))
         return false;
-    }
 
     return xSweptSphereToTriangleUnprocessed(*sws, *p0, *p1, *p2, tri_collide, surface);
 }
@@ -244,9 +236,8 @@ static S32 SweptSphereLeafNodeCB(xClumpCollBSPTriangle* triangles, void* data)
             sSwsGlobal.hitFound = TRUE;
         }
 
-        if (!(triangles->flags & 0x1)) {
+        if (!(triangles->flags & 0x1))
             break;
-        }
     }
 
     return TRUE;
@@ -254,9 +245,8 @@ static S32 SweptSphereLeafNodeCB(xClumpCollBSPTriangle* triangles, void* data)
 
 S32 xSweptSphereToEnv(xSweptSphere* sws, xEnv* env)
 {
-    if (!sws->curdist) {
+    if (!sws->curdist)
         return FALSE;
-    }
 
     if (sws->detect_initial_penetration) {
         xCollis coll; xSphere s;
@@ -285,13 +275,11 @@ S32 xSweptSphereToEnv(xSweptSphere* sws, xEnv* env)
     xClumpCollV3dGradientMacro(&grad, &delta);
 
     for (S32 i = 0; i < env->geom->jsp_count; i++) {
-        if (!xEnvIsJSPActive(env, i)) {
+        if (!xEnvIsJSPActive(env, i))
             continue;
-        }
 
-        if (!xBoxHitsBox(sws->box, env->ienv.jsp_bound[i])) {
+        if (!xBoxHitsBox(sws->box, env->ienv.jsp_bound[i]))
             continue;
-        }
 
         F32 testdist = sws->curdist;
 
@@ -300,22 +288,19 @@ S32 xSweptSphereToEnv(xSweptSphere* sws, xEnv* env)
         xClumpColl_ForAllCapsuleLeafNodeIntersections(env->geom->jsp_list[i]->colltree, &line,
                                                       sws->radius, &grad, SweptSphereLeafNodeCB, sws);
 
-        if (sws->curdist >= testdist) {
+        if (sws->curdist >= testdist)
             continue;
-        }
 
         sws->oid = get_matid(env->geom->jsp_list[i], sws->oid, 0);
 
         xSweptSphere newsws = *sws;
 
         for (i++; i < env->geom->jsp_count; i++) {
-            if (!xEnvIsJSPActive(env, i)) {
+            if (!xEnvIsJSPActive(env, i))
                 continue;
-            }
 
-            if (!xBoxHitsBox(newsws.box, env->ienv.jsp_bound[i])) {
+            if (!xBoxHitsBox(newsws.box, env->ienv.jsp_bound[i]))
                 continue;
-            }
 
             F32 testdist = newsws.curdist;
 
@@ -324,9 +309,8 @@ S32 xSweptSphereToEnv(xSweptSphere* sws, xEnv* env)
             xClumpColl_ForAllCapsuleLeafNodeIntersections(env->geom->jsp_list[i]->colltree, &line,
                                                           newsws.radius, &grad, SweptSphereLeafNodeCB, &newsws);
 
-            if (newsws.curdist >= testdist) {
+            if (newsws.curdist >= testdist)
                 continue;
-            }
 
             *sws = newsws;
         }
@@ -379,9 +363,8 @@ static RwBool SweptSphereModelCB(RwInt32 numTriangles, RwInt32 triOffset, void* 
         xBox tri_box;
         xBoxForTriangle(tri_box, *(xVec3*)v0, *(xVec3*)v1, *(xVec3*)v2);
 
-        if (!xBoxHitsBox(tri_box, sws->box)) {
+        if (!xBoxHitsBox(tri_box, sws->box))
             continue;
-        }
 
         xCollideSphereToPolygonResults tri_collide;
 
@@ -571,9 +554,8 @@ void RpCollTreeForAllCapsuleIntsec(RpCollTree* tree, RwLine* line, RwReal radius
 
 S32 xSweptSphereToModel(xSweptSphere* sws, RpAtomic* model, const RwMatrix* mat, bool singleSided)
 {
-    if (sws->dist <= 0.0f || sws->curdist <= 0.0f) {
+    if (sws->dist <= 0.0f || sws->curdist <= 0.0f)
         return FALSE;
-    }
 
     sSwsGlobal.hitFound = FALSE;
     sSwsGlobal.modelMat = (xMat4x3*)mat;
@@ -667,18 +649,16 @@ S32 xSweptSphereToModel(xSweptSphere* sws, RpAtomic* model, const RwMatrix* mat,
 
 S32 xSweptSphereToSphere(xSweptSphere& sws, const xVec3& center, F32 radius)
 {
-    if (sws.curdist <= 0.0f) {
+    if (sws.curdist <= 0.0f)
         return FALSE;
-    }
 
     xVec3 center_to_center;
     xVec3Sub(center_to_center, center, sws.start);
 
     F32 dist_along = center_to_center.dot(sws.dir);
 
-    if (dist_along < 0.001f) {
+    if (dist_along < 0.001f)
         return FALSE;
-    }
 
     xVec3 along;
     xVec3SMul(along, sws.dir, dist_along);
@@ -691,9 +671,8 @@ S32 xSweptSphereToSphere(xSweptSphere& sws, const xVec3& center, F32 radius)
     F32 combined_raidus = sws.radius + radius;
     F32 combined_radius_squ = xsqr(combined_raidus);
 
-    if (0.0001f + out_dist_squ >= combined_radius_squ) {
+    if (0.0001f + out_dist_squ >= combined_radius_squ)
         return FALSE;
-    }
 
     F32 stop_dist = xsqrt(combined_radius_squ - out_dist_squ);
     F32 dist_to_collide = dist_along - stop_dist;
@@ -709,9 +688,8 @@ S32 xSweptSphereToSphere(xSweptSphere& sws, const xVec3& center, F32 radius)
         return TRUE;
     }
 
-    if (sws.curdist <= dist_to_collide) {
+    if (sws.curdist <= dist_to_collide)
         return FALSE;
-    }
 
     sws.curdist = dist_to_collide;
 
@@ -747,26 +725,20 @@ static void SweptSphereHitsEntCB(xScene*, xRay3* ray, xQCData* qcd, xEnt* ent, v
 {
     xSweptSphere* sws = (xSweptSphere*)data;
 
-    if ((ent->flags | (U8)sws->xEntFilterFlags) != ent->flags) {
+    if ((ent->flags | (U8)sws->xEntFilterFlags) != ent->flags)
         return;
-    }
-    if (!xQuickCullIsects(qcd, &ent->bound.qcd)) {
+    if (!xQuickCullIsects(qcd, &ent->bound.qcd))
         return;
-    }
-    if (ent == sSweptSphereMover) {
+    if (ent == sSweptSphereMover)
         return;
-    }
-    if (!(sSweptSphereCollType & ent->chkby)) {
+    if (!(sSweptSphereCollType & ent->chkby))
         return;
-    }
-    if (sSweptSpherePenby && !(sSweptSpherePenby & ent->penby)) {
+    if (sSweptSpherePenby && !(sSweptSpherePenby & ent->penby))
         return;
-    }
     if (sSweptSphereIgnoreMovers) {
         xModelInstance* collmod = ent->collModel ? ent->collModel : ent->model;
-        if (collmod->Flags & ModelInstance_AnimColl) {
+        if (collmod->Flags & ModelInstance_AnimColl)
             return;
-        }
 
         if (ent->frame) {
             xMat4x3* m1 = &ent->frame->oldmat;
@@ -786,31 +758,25 @@ static void NPCSweptSphereHitsEntCB(xScene*, xRay3* ray, xQCData* qcd, xEnt* ent
     xSweptSphere* sws = (xSweptSphere*)data;
     S32 goo = zGooIs(ent);
 
-    if (goo && sSweptSphereNPCIgnoreGoo) {
+    if (goo && sSweptSphereNPCIgnoreGoo)
         return;
-    }
 
     if (!goo) {
-        if ((ent->flags | (U8)sws->xEntFilterFlags) != ent->flags) return;
+        if ((ent->flags | (U8)sws->xEntFilterFlags) != ent->flags)
+            return;
     }
-
-    if (!xQuickCullIsects(qcd, &ent->bound.qcd)) {
+    if (!xQuickCullIsects(qcd, &ent->bound.qcd))
         return;
-    }
-    if (ent == sSweptSphereMover) {
+    if (ent == sSweptSphereMover)
         return;
-    }
-    if (!(sSweptSphereCollType & ent->chkby)) {
+    if (!(sSweptSphereCollType & ent->chkby))
         return;
-    }
-    if (sSweptSpherePenby && !(sSweptSpherePenby & ent->penby)) {
+    if (sSweptSpherePenby && !(sSweptSpherePenby & ent->penby))
         return;
-    }
     if (sSweptSphereIgnoreMovers) {
         xModelInstance* collmod = ent->collModel ? ent->collModel : ent->model;
-        if (collmod->Flags & ModelInstance_AnimColl) {
+        if (collmod->Flags & ModelInstance_AnimColl)
             return;
-        }
 
         if (ent->frame) {
             xMat4x3* m1 = &ent->frame->oldmat;
@@ -843,9 +809,8 @@ S32 xSweptSphereToEnt(xSweptSphere* sws, xEnt* ent, xRay3* ray)
 {
     F32 testdist = sws->curdist;
 
-    if ((ent->flags | (U8)sws->xEntFilterFlags) != ent->flags) {
+    if ((ent->flags | (U8)sws->xEntFilterFlags) != ent->flags)
         return FALSE;
-    }
 
     bool react = sSweptSphereCollType == k_XENT_COLLTYPE_NPC && zReactiveIsReactive(*ent);
     xSweptSphere sweptSphere;
@@ -897,45 +862,38 @@ S32 xSweptSphereToEnt(xSweptSphere* sws, xEnt* ent, xRay3* ray)
         }
             break;
         }
-        if (result == FALSE) {
+        if (result == FALSE)
             return FALSE;
-        }
 
         xModelInstance* collmod = ent->collModel ? ent->collModel : ent->model;
 
-        if (collmod->Flags & ModelInstance_AnimColl) {
+        if (collmod->Flags & ModelInstance_AnimColl)
             xModelAnimCollApply(*collmod);
-        }
 
         result = FALSE;
         if (xModelIsPreinstanced(collmod)) {
             return FALSE;
         }
 
-        if (xSweptSphereToModel(sws, collmod->Data, collmod->Mat, ent->collType == k_XENT_COLLTYPE_INHIBIT)) {
+        if (xSweptSphereToModel(sws, collmod->Data, collmod->Mat, ent->collType == k_XENT_COLLTYPE_INHIBIT))
             result = sphereToEntResults(sws, ent, react);
-        }
 
-        if (collmod->Flags & ModelInstance_AnimColl) {
+        if (collmod->Flags & ModelInstance_AnimColl)
             xModelAnimCollRestore(*collmod);
-        }
         return result;
     } else {
         switch (ent->bound.type) {
         case k_XBOUNDTYPE_SPHERE:
-            if (xSweptSphereToSphere(sws, &ent->bound.sph)) {
+            if (xSweptSphereToSphere(sws, &ent->bound.sph))
                 return sphereToEntResults(sws, ent, react);
-            }
             break;
         case k_XBOUNDTYPE_BOX:
-            if (xSweptSphereToBox(sws, &ent->bound.box.box)) {
+            if (xSweptSphereToBox(sws, &ent->bound.box.box))
                 return sphereToEntResults(sws, ent, react);
-            }
             break;
         case k_XBOUNDTYPE_OBB:
-            if (xSweptSphereToOBB(sws, &ent->bound.box.box, ent->bound.mat)) {
+            if (xSweptSphereToOBB(sws, &ent->bound.box.box, ent->bound.mat))
                 return sphereToEntResults(sws, ent, react);
-            }
             break;
         }
     }
@@ -946,14 +904,12 @@ S32 xNPCSweptSphereToEnt(xSweptSphere* sws, xEnt* ent, xRay3* ray)
     F32 testdist = sws->curdist;
     S32 goo = zGooIs(ent);
 
-    if (sSweptSphereNPCIgnoreGoo && goo) {
+    if (sSweptSphereNPCIgnoreGoo && goo)
         return FALSE;
-    }
 
     if (!goo) {
-        if ((ent->flags | (U8)sws->xEntFilterFlags) != ent->flags) {
+        if ((ent->flags | (U8)sws->xEntFilterFlags) != ent->flags)
             return FALSE;
-        }
     }
 
     bool react = sSweptSphereCollType == k_XENT_COLLTYPE_NPC && zReactiveIsReactive(*ent);
@@ -1006,45 +962,38 @@ S32 xNPCSweptSphereToEnt(xSweptSphere* sws, xEnt* ent, xRay3* ray)
         }
             break;
         }
-        if (result == FALSE) {
+        if (result == FALSE)
             return FALSE;
-        }
 
         xModelInstance* collmod = ent->collModel ? ent->collModel : ent->model;
 
-        if (collmod->Flags & ModelInstance_AnimColl) {
+        if (collmod->Flags & ModelInstance_AnimColl)
             xModelAnimCollApply(*collmod);
-        }
 
         result = FALSE;
         if (xModelIsPreinstanced(collmod)) {
             return FALSE;
         }
 
-        if (xSweptSphereToModel(sws, collmod->Data, collmod->Mat, ent->collType == k_XENT_COLLTYPE_INHIBIT)) {
+        if (xSweptSphereToModel(sws, collmod->Data, collmod->Mat, ent->collType == k_XENT_COLLTYPE_INHIBIT))
             result = sphereToEntResults(sws, ent, react);
-        }
 
-        if (collmod->Flags & ModelInstance_AnimColl) {
+        if (collmod->Flags & ModelInstance_AnimColl)
             xModelAnimCollRestore(*collmod);
-        }
         return result;
     } else {
         switch (ent->bound.type) {
         case k_XBOUNDTYPE_SPHERE:
-            if (xSweptSphereToSphere(sws, &ent->bound.sph)) {
+            if (xSweptSphereToSphere(sws, &ent->bound.sph))
                 return sphereToEntResults(sws, ent, react);
-            }
             break;
         case k_XBOUNDTYPE_BOX:
-            if (xSweptSphereToBox(sws, &ent->bound.box.box)) {
+            if (xSweptSphereToBox(sws, &ent->bound.box.box))
                 return sphereToEntResults(sws, ent, react);
-            }
             break;
         case k_XBOUNDTYPE_OBB:
-            if (xSweptSphereToOBB(sws, &ent->bound.box.box, ent->bound.mat)) {
+            if (xSweptSphereToOBB(sws, &ent->bound.box.box, ent->bound.mat))
                 return sphereToEntResults(sws, ent, react);
-            }
             break;
         }
     }
@@ -1064,9 +1013,8 @@ MACRO_START                                                                     
 MACRO_STOP
 S32 xSweptSphereToScene(xSweptSphere* sws, xScene* sc, const xEnt* mover, U8 collType, S32 penby)
 {
-    if (sws->curdist < 0.0001f) {
+    if (sws->curdist < 0.0001f)
         return FALSE;
-    }
 
     sSweptSphereEntFound = FALSE;
     sSweptSphereMover = mover;
@@ -1095,9 +1043,8 @@ S32 xSweptSphereToStatDyn(xSweptSphere* sws, xScene* sc, xEnt* mover, U8 collTyp
     sSweptSphereCollType = collType;
     sSweptSpherePenby = penby;
 
-    if (!(sws->start.x - sws->end.x) && !(sws->start.y - sws->end.y) && !(sws->start.z - sws->end.z)) {
+    if (!(sws->start.x - sws->end.x) && !(sws->start.y - sws->end.y) && !(sws->start.z - sws->end.z))
         return sSweptSphereEntFound;
-    }
 
     xRay3 ray;
     xSweptSphereInitRay(ray, sws);
@@ -1119,9 +1066,8 @@ S32 xNPCSweptSphereToStatDyn(xSweptSphere* sws, xScene* sc, xEnt* mover, U8 coll
     sSweptSphereNPCIgnoreGoo = ignoreGoo;
     sSweptSpherePenby = penby;
 
-    if (!(sws->start.x - sws->end.x) && !(sws->start.y - sws->end.y) && !(sws->start.z - sws->end.z)) {
+    if (!(sws->start.x - sws->end.x) && !(sws->start.y - sws->end.y) && !(sws->start.z - sws->end.z))
         return sSweptSphereEntFound;
-    }
 
     xRay3 ray;
     xSweptSphereInitRay(ray, sws);
@@ -1143,9 +1089,8 @@ S32 xSweptSphereToPlayer(xSweptSphere* sws, xScene*, xEnt* mover, U8 collType, S
     sSweptSpherePenby = penby;
 
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
-        if (CURPLAYERS[i] == mover) {
+        if (CURPLAYERS[i] == mover)
             continue;
-        }
 
         xSphere* extra_spheres[10];
         S32 numSpheres = CURPLAYERS[i]->GetCollisionSpheres((const xSphere**)extra_spheres);
@@ -1170,9 +1115,8 @@ S32 xSweptSphereToPlayer(xSweptSphere* sws, xScene*, xEnt* mover, zPlayer** play
     sSweptSpherePenby = penby;
 
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
-        if (CURPLAYERS[i] == mover) {
+        if (CURPLAYERS[i] == mover)
             continue;
-        }
 
         xSphere* extra_spheres[10];
         S32 numSpheres = CURPLAYERS[i]->GetCollisionSpheres((const xSphere**)extra_spheres);
@@ -1198,9 +1142,8 @@ S32 xSweptSphereToNPC(xSweptSphere* sws, xScene* sc, xEnt* mover, U8 collType, S
     sSweptSphereCollType = collType;
     sSweptSpherePenby = penby;
 
-    if (!(sws->start.x - sws->end.x) && !(sws->start.y - sws->end.y) && !(sws->start.z - sws->end.z)) {
+    if (!(sws->start.x - sws->end.x) && !(sws->start.y - sws->end.y) && !(sws->start.z - sws->end.z))
         return sSweptSphereEntFound;
-    }
 
     xRay3 ray;
     xSweptSphereInitRay(ray, sws);

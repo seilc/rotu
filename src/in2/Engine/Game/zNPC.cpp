@@ -119,9 +119,8 @@ bool zNPCInstance::StoreSpawnInfo(xBase* from, xBase* to, U32 toEvent, const F32
                       storedSpawn.toParamWidgetID == storedSpawn.toParamWidgetID &&
                       storedSpawn.toParam[0] == toParam[0] && storedSpawn.toParam[1] == toParam[1] &&
                       storedSpawn.toParam[3] == toParam[3] && storedSpawn.toParam[3] == toParam[3];
-        if (!result) {
+        if (!result)
             return false;
-        }
     }
 
     if (npc_asset->ent_asset.baseFlags & k_XBASE_IS_ENABLED) {
@@ -159,9 +158,8 @@ static void sNPCInstanceSetMatchingEntityVisibilityCullFlag(zNPCBase* npc, U32 v
 
 bool zNPCInstance::ShouldHaveData()
 {
-    if (!get_data()) {
+    if (!get_data())
         return flags.living && !flags.visibilityCull;
-    }
 
     switch (get_data()->get_type()) {
     default:
@@ -176,9 +174,8 @@ bool zNPCInstance::ShouldHaveData()
         zNPCCommon* npc = (zNPCCommon*)get_data();
         F32 distToArea2 = npc->frame->mat.pos.Distance2(moveRadiusCenter);
         if (distToArea2 > moveRadius2) {
-            if (npc->flags & k_XENT_IS_VISIBILITY_CULLED) {
+            if (npc->flags & k_XENT_IS_VISIBILITY_CULLED)
                 xEntVisibilityCullOff(npc);
-            }
             return flags.living;
         }
         sNPCInstanceSetMatchingEntityVisibilityCullFlag(get_data(), flags.visibilityCull);

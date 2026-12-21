@@ -153,15 +153,17 @@ void zUIMgrUpdate(F32 dt)
     }
 
     uiAnyActive = false;
-    for (U32 i = 0; i < uiElementCount; i++)
+    for (U32 i = 0; i < uiElementCount; i++) {
         if (xBaseIsEnabled(uiElements[i]) && (uiElements[i]->focus || uiElements[i]->visible)) {
             uiElements[i]->Update(dt);
             uiAnyActive = true;
         } else {
-            if (uiElements[i]->IsForcePreUpdate())
+            if (uiElements[i]->IsForcePreUpdate()) {
                 if (uiElements[i]->custom)
                     uiElements[i]->custom->PreUpdate(dt);
+            }
         }
+    }
 }
 
 void zUIMgrSetScreenLetterBox(bool value)
@@ -191,11 +193,12 @@ void zUIMgrRender()
 
     for (S32 i = uiElementCount - 1; i >= 0; i--) {
         zUI* ui = uiElements[i];
-        if (ui->visible && uiElements[i]->current.color.a)
+        if (ui->visible && uiElements[i]->current.color.a) {
             if (uiHDREnabled || ui->IsForceHDR())
                 zUIMgrRenderElementHDR(context, ui);
             else
                 ui->Render();
+        }
     }
 
     if (uiHDREnabled)

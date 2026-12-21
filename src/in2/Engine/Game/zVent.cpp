@@ -132,7 +132,7 @@ void zVent::update(F32 dt)
 
     if (asset->flags & k_ZVENT_USE_TIMERS) {
         timeRemaining -= dt;
-        if (timeRemaining < 0.0f)
+        if (timeRemaining < 0.0f) {
             switch (state) {
             case eVentStateIdle:
                 zEntEvent(this, this, eEventVentSetStateWarn);
@@ -147,6 +147,7 @@ void zVent::update(F32 dt)
                 timeRemaining = asset->idleTime;
                 break;
             }
+        }
     }
 
     xParEmitter* pEmit;

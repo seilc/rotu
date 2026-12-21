@@ -48,9 +48,8 @@ S32 zParticleSystemRain::update_particles(U8* mem, S32 count, ptank_pool& apool,
 
     zParticleGeneratorRain& g = *(zParticleGeneratorRain*)context;
 
-    if (g.killParticles) {
+    if (g.killParticles)
         return 0;
-    }
     asset_data& a = *(asset_data*)(g.asset + 1);
     F32 gravity = a.gravity;
     F32 height = g.locator.get_height();
@@ -144,9 +143,8 @@ void zParticleGeneratorRain::update(F32 dt)
         emit -= have;
     }
 
-    if (firstEmit) {
+    if (firstEmit)
         firstEmit = false;
-    }
 }
 
 void zParticleGeneratorRain::create(zParticleSystemRain& system, zParticleAsset& asset)
@@ -176,9 +174,8 @@ void zParticleGeneratorRain::create(zParticleSystemRain& system, zParticleAsset&
 
 void zParticleGeneratorRain::reset()
 {
-    if (flags & FLAG_RUNNING) {
+    if (flags & FLAG_RUNNING)
         pause();
-    }
     zParticleGenerator::reset();
     emitted = 0.0f;
     locator.restart();

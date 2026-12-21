@@ -212,9 +212,8 @@ void zAssetShutdown()
 
 static void* Model_Read(void*, U32 assetid, void* indata, U32 insize, U32* outsize)
 {
-    if (!indata) {
+    if (!indata)
         return NULL;
-    }
 
     RpAtomic* model = iModelFileNew(indata, insize);
     *outsize = sizeof(RpAtomic);
@@ -246,9 +245,8 @@ inline void advance_to_type_size(void*& packed_mem_addr)
 template <class T, int align>
 inline T* get_next_packed_mem(void*& packed_mem_addr, S32 array_len)
 {
-    if (array_len == 0) {
+    if (array_len == 0)
         return NULL;
-    }
 
     advance_to_type_size<align>(packed_mem_addr);
     T* ret = (T*)packed_mem_addr;
@@ -323,9 +321,8 @@ static void* BSP_Read(void*, U32 assetid, void* indata, U32 insize, U32* outsize
     rwmem.length = insize;
 
     stream = RwStreamOpen(rwSTREAMMEMORY, rwSTREAMREAD, &rwmem);
-    if (!stream) {
+    if (!stream)
         printf("BSP_Read RwStreamOpen failed\n");
-    }
 
     if (!RwStreamFindChunk(stream, rwID_WORLD, NULL, NULL)) {
         printf("BSP_Read RwStreamFindChunk failed\n");
@@ -336,9 +333,8 @@ static void* BSP_Read(void*, U32 assetid, void* indata, U32 insize, U32* outsize
     }
 
     RpWorld* bsp = RpWorldStreamRead(stream);
-    if (!bsp) {
+    if (!bsp)
         printf("BSP_Read RpWorldStreamRead failed\n");
-    }
 
     RwStreamClose(stream, NULL);
     *outsize = sizeof(RpWorld*);
@@ -379,9 +375,8 @@ static void JSP_Unload(void* userdata, U32)
 static RwTexture* TexCB(RwTexture* texture, void* data)
 {
     RwTexture** texFound = (RwTexture**)data;
-    if (!*texFound) {
+    if (!*texFound)
         *texFound = texture;
-    }
     return texture;
 }
 
@@ -467,9 +462,8 @@ static U32 soundEffectCB(U32 cbenum, xAnimActiveEffect* acteffect, xAnimSingle*,
             }
         }
     }
-    if (cbenum == AnimEffectCB_End) {
+    if (cbenum == AnimEffectCB_End)
         xSndMgrStop(acteffect->SndHandle);
-    }
 
     return sndhandle;
 }

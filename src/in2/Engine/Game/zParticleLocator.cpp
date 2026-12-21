@@ -181,9 +181,8 @@ namespace {
     bool setup_attach_entity(zParticleLocator::activity_data& activity, const zParticleAsset& asset)
     {
         xEnt* attach_to = activity.attach_to;
-        if (!attach_to || !attach_to->model) {
+        if (!attach_to || !attach_to->model)
             return setup_attach_fixed(activity, asset);
-        }
 
         activity.attach_mat = (xMat4x3*)attach_to->model->Mat;
 
@@ -431,22 +430,19 @@ namespace {
         if (model.flags & model.FLAG_SURFACE) {
             activity.get_offset = get_offset_model_surface;
 
-            if (!attach_to) {
+            if (!attach_to)
                 return false;
-            }
             activity.volume.model_surface.popper = grab_popper(attach_to);
-            if (!activity.volume.model_surface.popper) {
+            if (!activity.volume.model_surface.popper)
                 return false;
-            }
             activity.volume.model_surface.popper->state = popper_data::STATE_ON;
             activity.volume.model_surface.popper->ent = attach_to;
             setup_popper_emitter(*activity.volume.model_surface.popper);
         } else {
             activity.get_offset = model.expand <= 0.0f ? get_offset_model_vert : get_offset_model_vert_expand;
 
-            if (!attach_to) {
+            if (!attach_to)
                 return false;
-            }
             S32 model_index = 0, models_size = 0, total_vertices = 0;
             for (xModelInstance* m = attach_to->model; m; m = m->Next, model_index++) {
                 if (model.exclude & (1 << model_index))
@@ -559,9 +555,8 @@ bool zParticleLocator::activate(const zParticleAsset& asset, xEnt* attach_to)
         setup_volume_box
     };
 
-    if (activity) {
+    if (activity)
         return true;
-    }
 
     if (activities_used >= MAX_ACTIVE)
         return false;
@@ -572,9 +567,8 @@ bool zParticleLocator::activate(const zParticleAsset& asset, xEnt* attach_to)
     ent = attach_to;
 
     if (setup_attach_table[asset.attach_type](*activity, asset)) {
-        if (setup_volume_table[asset.volume_type](*activity, asset)) {
+        if (setup_volume_table[asset.volume_type](*activity, asset))
             return true;
-        }
     }
     free_activity(activity);
     activity = NULL;
@@ -583,14 +577,12 @@ bool zParticleLocator::activate(const zParticleAsset& asset, xEnt* attach_to)
 
 void zParticleLocator::deactivate()
 {
-    if (!activity) {
+    if (!activity)
         return;
-    }
     if (activity->asset->volume_type == zParticleAsset::VOLUME_MODEL) {
         const zParticleAsset::volume_model_data& model = activity->asset->volume.model;
-        if (model.flags & model.FLAG_SURFACE) {
+        if (model.flags & model.FLAG_SURFACE)
             activity->volume.model_surface.popper->state = popper_data::STATE_NONE;
-        }
     }
 
     free_activity(activity);
@@ -614,9 +606,8 @@ void zParticleLocator::setEmitFromEdge(bool edgeEmit)
 
 void zParticleLocator::update(F32 dt)
 {
-    if (activity->update_attach) {
+    if (activity->update_attach)
         activity->update_attach(*activity, dt);
-    }
 }
 
 void zParticleLocator::make_locations(void* data, S32 stride, S32 elements, S32 loc_offset)
@@ -734,25 +725,22 @@ F32 zParticleLocator::get_area() const
     case zParticleAsset::VOLUME_BOX:
     {
         F32 area = activity->volume.box.dim.x * activity->volume.box.dim.y;
-        if (activity->edge_only) {
+        if (activity->edge_only)
             return area;
-        }
         return area * activity->volume.box.dim.z;
     }
     case zParticleAsset::VOLUME_CIRCLE:
     {
         F32 area = activity->volume.circle.ang_delta * activity->volume.circle.height;
-        if (activity->edge_only) {
+        if (activity->edge_only)
             return 2.0f * M_PI * activity->volume.radius;
-        }
         return M_PI * activity->volume.radius * activity->volume.radius;
     }
     case zParticleAsset::VOLUME_MODEL:
     {
         const zParticleAsset::volume_model_data& model = activity->asset->volume.model;
-        if (model.flags & model.FLAG_SURFACE) {
+        if (model.flags & model.FLAG_SURFACE)
             return activity->volume.model_surface.popper->area;
-        }
     }
     case zParticleAsset::VOLUME_SPHERE:
         return 4.0f * M_PI * activity->volume.radius * activity->volume.radius;
@@ -891,13 +879,11 @@ bool setup_popper_emitter(popper_data& popper)
 {
     popper.faces = count_faces(popper.ent->model);
 
-    if (popper.faces <= 0) {
+    if (popper.faces <= 0)
         return false;
-    }
 
-    if (popper.faces > popper.max_faces) {
+    if (popper.faces > popper.max_faces)
         return false;
-    }
 
     popper.area = 0.0f;
     F32* weight = popper.weight;
@@ -952,9 +938,8 @@ popper_data* grab_popper(xEnt* ent)
 {
     popper_data* popper = find_popper(ent);
     if (popper) {
-        if (popper->faces == count_faces(ent->model)) {
+        if (popper->faces == count_faces(ent->model))
             return popper;
-        }
     } else {
         S32 numFaces = count_faces(ent->model);
         popper = find_free_popper(numFaces);

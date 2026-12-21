@@ -72,9 +72,8 @@ void zUI_Init(zUI* text, zUIAsset* asset)
     text->asset = asset;
     text->eventFunc = UIEventHandler;
 
-    if (asset->custom) {
+    if (asset->custom)
         text->custom = zUICustomAllocate(asset->custom, text);
-    }
     text->Init();
     text->Reset();
 }
@@ -92,9 +91,8 @@ void zUI::Signal(xBase* from, U32 event)
         return;
     }
 
-    if (custom && (!custom->IsSignalAllowed(event) || !custom->HandleEvent(from, event, NULL, NULL, 0))) {
+    if (custom && (!custom->IsSignalAllowed(event) || !custom->HandleEvent(from, event, NULL, NULL, 0)))
         return;
-    }
     if (!signalHandler) {
         for (S32 i = 0; i < linkCount; i++)
             if (link[i].srcEvent == (U16)event) {
@@ -276,9 +274,8 @@ void zUI::DoUpdate(F32 dt)
                             xTRCReset();
                             iPadEnable(pad, pad->port);
                             xPadRumbleEnable(pad->port, globals.option_vibration_p1);
-                            if (xTRCMemCardCheck()) {
+                            if (xTRCMemCardCheck())
                                 pad->pressed |= k_XPAD_START;
-                            }
                             Signal(eEventPadPressStart);
                         }
                         break;
@@ -338,14 +335,12 @@ void zUI::DoUpdate(F32 dt)
 
                 if (!pressedDirection) {
                     if (pad->pressed & k_XPAD_START) {
-                        if (zUIGetTimer() || pausetype == PAUSE_UPGRADE) {
+                        if (zUIGetTimer() || pausetype == PAUSE_UPGRADE)
                             break;
-                        }
 
                         if (globals.sceneCur->sceneID == IDTAG('M','N','U','S')) {
-                            if (pUICustomControllerManager) {
+                            if (pUICustomControllerManager)
                                 pUICustomControllerManager->portPressedStart = pad->port;
-                            }
                         }
 
                         if (!gSysMessageManager_active && zUICustomUpgradeScreenSwapEventsHack()) {
@@ -358,9 +353,8 @@ void zUI::DoUpdate(F32 dt)
                         break;
                     } else if (pad->pressed & k_XPAD_A) {
                         ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->SetPortInititatedSystemMessage(pad->port);
-                        if (zUIGetTimer()) {
+                        if (zUIGetTimer())
                             break;
-                        }
 
                         Signal(eEventPadPressX);
                         break;
@@ -368,9 +362,8 @@ void zUI::DoUpdate(F32 dt)
                         Signal(eEventPadPressO); break;
                     } else if (pad->pressed & k_XPAD_D) {
                         ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->SetPortInititatedSystemMessage(pad->port);
-                        if (zUIGetTimer()) {
+                        if (zUIGetTimer())
                             break;
-                        }
 
                         if (!gSysMessageManager_active && zUICustomUpgradeScreenSwapEventsHack()) {
                             Signal(eEventPadPressSelect);
@@ -383,9 +376,8 @@ void zUI::DoUpdate(F32 dt)
                     } else if (pad->pressed & k_XPAD_E) {
                         Signal(eEventPadPressE); break;
                     } else if (pad->pressed & k_XPAD_SELECT) {
-                        if (bAllowSelectInput) {
+                        if (bAllowSelectInput)
                             Signal(eEventPadPressSelect);
-                        }
                         break;
                     } else if (pad->pressed & k_XPAD_L1) {
                         Signal(eEventPadPressL1); break;
@@ -483,9 +475,8 @@ F32 zUI::CalcAcceleratedDistance(F32, F32 totalDistance, F32 startTime, F32 endT
 
 void zUI::ApplyMotion()
 {
-    if (locked) {
+    if (locked)
         return;
-    }
 
     zUIMotionFrame frame;
     xMemorySetV32A32(&frame, 0, sizeof(frame));
@@ -728,9 +719,8 @@ void zUI::ApplyMotion()
             zUIMotionAsset* oldMotion = motion;
             Signal(eEventUIMotionLoop);
 
-            if (oldMotion != motion) {
+            if (oldMotion != motion)
                 timeCompensation = 0.0f;
-            }
         }
     }
 
@@ -774,21 +764,18 @@ void zUI::AutoMenu(U32 zUIAsset::*item, U32 event)
         ui = (zUI*)zSceneFindObject(id);
         if (!ui)
             return;
-        if (ui == this) {
+        if (ui == this)
             return;
-        }
         bool bAllowAutoMenu = ui->visible;
-        if (ui->custom) {
+        if (ui->custom)
             bAllowAutoMenu &= ui->custom->PreAutoMenu();
-        }
         if (bAllowAutoMenu)
             break;
         id = ui->GetAsset()->*item;
     }
 
-    if (gSysMessageManager_active && (!pSysMessageManager_Custom->IsSystem(this) || gDontAutoMenu)) {
+    if (gSysMessageManager_active && (!pSysMessageManager_Custom->IsSystem(this) || gDontAutoMenu))
         return;
-    }
     if (ui && ui->locked) {
         switch (event) {
         case eEventUIAutoMenuRunUp:

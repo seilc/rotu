@@ -54,16 +54,13 @@ namespace {
             const xModelAlphaBucket* a = (const xModelAlphaBucket*)_a;
             const xModelAlphaBucket* b = (const xModelAlphaBucket*)_b;
 
-            if (a->Layer != b->Layer) {
+            if (a->Layer != b->Layer)
                 return a->Layer - b->Layer;
-            }
 
-            if (a->SortValue < b->SortValue) {
+            if (a->SortValue < b->SortValue)
                 return 1;
-            }
-            if (a->SortValue > b->SortValue) {
+            if (a->SortValue > b->SortValue)
                 return -1;
-            }
             return 0;
         }
     };
@@ -81,9 +78,8 @@ namespace {
             return b1.Pipe.Flags - b2.Pipe.Flags;
         if (b1.Pipe.AlphaDiscard != b2.Pipe.AlphaDiscard)
             return b1.Pipe.AlphaDiscard - b2.Pipe.AlphaDiscard;
-        if (b1.OriginalData != b2.OriginalData) {
+        if (b1.OriginalData != b2.OriginalData)
             return (U32)b1.OriginalData - (U32)b2.OriginalData;
-        }
         return b2.ClipFlags - b1.ClipFlags;
     }
 }
@@ -368,9 +364,8 @@ void xModelBucket_Init()
 xModelBucket** xModelBucket_GetBuckets(RpAtomic* data)
 {
     for (S32 i = 0; i < sBucketClipCullCount; i += 2) {
-        if (sBucketClipCullList[i]->OriginalData == data) {
+        if (sBucketClipCullList[i]->OriginalData == data)
             return &sBucketClipCullList[i];
-        }
     }
     return NULL;
 }
@@ -386,22 +381,19 @@ void xModelBucket_Begin()
 
 void xModelBucket_Add(xModelInstance* minst, bool)
 {
-    if ((minst->Flags & (ModelInstance_Render | ModelInstance_NoRender)) != ModelInstance_Render) {
+    if ((minst->Flags & (ModelInstance_Render | ModelInstance_NoRender)) != ModelInstance_Render)
         return;
-    }
 
     RpAtomic* model = minst->Data;
-    if (xModelCullSingle(minst)) {
+    if (xModelCullSingle(minst))
         return;
-    }
 
     xMat4x3* cammat = &xglobals->cam->mat;
     F32 camdist2 = xsqr(model->worldBoundingSphere.center.x - cammat->pos.x) +
                    xsqr(model->worldBoundingSphere.center.y - cammat->pos.y) +
                    xsqr(model->worldBoundingSphere.center.z - cammat->pos.z);
-    if (camdist2 >= xsqr(minst->FadeEnd)) {
+    if (camdist2 >= xsqr(minst->FadeEnd))
         return;
-    }
 
     xModelBucket* bucket;
     F32 camdot = cammat->at.x * (model->worldBoundingSphere.center.x - cammat->pos.x) +
@@ -416,9 +408,8 @@ void xModelBucket_Add(xModelInstance* minst, bool)
     F32 alphaFade = 1.0f;
     if (camdist2 > xsqr(minst->FadeStart)) {
         alphaFade = (minst->FadeEnd - xsqrt(camdist2)) / (minst->FadeEnd - minst->FadeStart);
-        if (alphaFade <= 0.0f) {
+        if (alphaFade <= 0.0f)
             return;
-        }
         alphaFade = MIN(alphaFade, 1.0f);
     }
 
@@ -455,26 +446,22 @@ void xModelBucket_Add(xModelInstance* minst, bool)
 
 void xModelBucket_AddAlphaFade(xModelInstance* minst, F32 alphaFade, bool)
 {
-    if (alphaFade <= 0.0f) {
+    if (alphaFade <= 0.0f)
         return;
-    }
 
-    if ((minst->Flags & (ModelInstance_Render | ModelInstance_NoRender)) != ModelInstance_Render) {
+    if ((minst->Flags & (ModelInstance_Render | ModelInstance_NoRender)) != ModelInstance_Render)
         return;
-    }
 
     RpAtomic* model = minst->Data;
-    if (xModelCullSingle(minst)) {
+    if (xModelCullSingle(minst))
         return;
-    }
 
     xMat4x3* cammat = &xglobals->cam->mat;
     F32 camdist2 = xsqr(model->worldBoundingSphere.center.x - cammat->pos.x) +
                    xsqr(model->worldBoundingSphere.center.y - cammat->pos.y) +
                    xsqr(model->worldBoundingSphere.center.z - cammat->pos.z);
-    if (camdist2 >= xsqr(minst->FadeEnd)) {
+    if (camdist2 >= xsqr(minst->FadeEnd))
         return;
-    }
 
     xModelBucket* bucket;
     F32 camdot = cammat->at.x * (model->worldBoundingSphere.center.x - cammat->pos.x) +
@@ -533,9 +520,8 @@ void xModelBucket_RenderOpaque(S32 maxLayer)
         RpAtomic* data = bucket->Data;
         xModelInstance* minst = bucket->List;
 
-        if ((bucket->Pipe.Flags & eALPHASORTDISABLE) && bucket->Pipe.Layer > maxLayer) {
+        if ((bucket->Pipe.Flags & eALPHASORTDISABLE) && bucket->Pipe.Layer > maxLayer)
             break;
-        }
 
         while (minst) {
             if (minst->Surf) {
@@ -630,9 +616,8 @@ static void xModelBucket_RenderAlphaLayerInternal(S32 maxLayer)
 
     while (sAlphaStart < sAlphaCurr) {
         layer = sAlphaList[sAlphaStart].Layer;
-        if (layer > maxLayer) {
+        if (layer > maxLayer)
             break;
-        }
         minst = sAlphaList[sAlphaStart].MInst;
 
         RpAtomic* oldmodel = minst->Data;

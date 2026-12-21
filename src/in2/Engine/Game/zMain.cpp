@@ -167,9 +167,8 @@ void render_rect(const basic_rect<F32>& bounds)
 {
     if (bounds.empty()) return;
     RwReal z = RwIm2DGetNearScreenZ();
-    if (xabs(z) <= EPSILON) {
+    if (xabs(z) <= EPSILON)
         z = (z >= 0.0f) ? EPSILON : -EPSILON;
-    }
     F32 cooz = 1.0f / z;
     RwIm2DVertex vert[4];
     set_rect_verts(vert, bounds.x, bounds.y, bounds.w, bounds.h, z, cooz);
@@ -202,8 +201,8 @@ void zMainLanguageSelection()
     F32 flagStartY = FB_YRES / 2.0f - (flagHeight + flagSpacingY);
     bool pressedXAfterRemove = true;
     bool ignoreNextRelease = false;
-    if (gCountryCodeCount == 0) return;
-
+    if (gCountryCodeCount == 0)
+        return;
     if (gCountryCodeCount == 1) {
         xSTSetLocalizationCode(gCountryCodes[0]);
         return;
@@ -222,16 +221,14 @@ void zMainLanguageSelection()
         U32 countryHash = xStrHash(gCountryCodes[i]);
         textures[i][0] = (RwTexture*)xSTFindAsset(countryHash);
         textures[i][1] = (RwTexture*)xSTFindAsset(xStrHashCat(countryHash, "_active"));
-        if (stricmp(defaultRegion, gCountryCodes[i]) == 0) {
+        if (stricmp(defaultRegion, gCountryCodes[i]) == 0)
             highlighted = i;
-        }
     }
     RwTexture* texture;
     RwRaster* background = NULL;
     texture = (RwTexture*)xSTFindAsset(xStrHash("background"));
-    if (texture) {
+    if (texture)
         background = RwTextureGetRaster(texture);
-    }
 
     RwRaster* noController = NULL;
 
@@ -279,9 +276,8 @@ void zMainLanguageSelection()
         while (xTRCPadFindFirst(startidx, TRC_PadInserted)) {
             port = xTRCPadGetPadPort(startidx);
             if (exitingFMV) {
-                if (mPad[port].on) {
+                if (mPad[port].on)
                     FMVinput = true;
-                }
             } else {
                 if (mPad[port].pressed & k_XPAD_A)
                     pressedA = true;
@@ -295,27 +291,25 @@ void zMainLanguageSelection()
                     pressedLeft = true;
                 else if (mPad[port].pressed & k_XPAD_RIGHT)
                     pressedRight = true;
-                if (pressedA || pressedStart || pressedUp || pressedDown || pressedLeft || pressedRight) break;
+                if (pressedA || pressedStart || pressedUp || pressedDown || pressedLeft || pressedRight)
+                    break;
             }
             startidx++;
         }
 
         bool noPad = false;
-        if (startidx == -1 && port == -1) {
+        if (startidx == -1 && port == -1)
             noPad = true;
-        }
-        if (!FMVinput) {
+        if (!FMVinput)
             exitingFMV = false;
-        }
 
         if (pressedLeft || pressedRight) {
             if ((highlighted ^ 1) < gCountryCodeCount)
                 highlighted ^= 1;
         }
         else if (pressedUp || pressedDown) {
-            if ((highlighted ^ 2) < gCountryCodeCount) {
+            if ((highlighted ^ 2) < gCountryCodeCount)
                 highlighted ^= 2;
-            }
         }
         for (S32 i = 0; i < gCountryCodeCount; i++) {
             RwRaster* raster = RwTextureGetRaster(textures[i][i == highlighted]);
@@ -454,17 +448,15 @@ void main(S32 argc, char** argv)
 
     zCameraTweakGlobal_Init();
 
-    if (!IsPS2Demo()) {
+    if (!IsPS2Demo())
         xSGStartup();
-    }
 
     xDebugTimestampScreen();
 
     zHud::hud_system::instance().Startup();
 
-    if (!IsPS2Demo() && sShowMenuOnBoot) {
+    if (!IsPS2Demo() && sShowMenuOnBoot)
         zMainMemCardSpaceQuery();
-    }
 
     zShrapnel_GameInit();
     zCineFXStartup();
@@ -517,9 +509,8 @@ shutdown:
 
     zDispatcher_Shutdown();
 
-    if (!IsPS2Demo()) {
+    if (!IsPS2Demo())
         xSGShutdown();
-    }
 
     xSerialShutdown();
     xUtilShutdown();
@@ -606,9 +597,8 @@ static void zMainParseINIGlobals(xIniFile* ini)
 
     xtextbox::set_japanese_word_breaking(xSTGetLocalizationEnum() == eRegionJP);
 
-    if (xSTGetLocalizationEnum() == eRegionKR || xSTGetLocalizationEnum() == eRegionNL || xSTGetLocalizationEnum() == eRegionJP) {
+    if (xSTGetLocalizationEnum() == eRegionKR || xSTGetLocalizationEnum() == eRegionNL || xSTGetLocalizationEnum() == eRegionJP)
         globals.option_subtitles = 1;
-    }
     SECS_PER_VBLANK = 1.0f / VBLANKS_PER_SEC;
 
     const char* iniString = "";
@@ -618,7 +608,8 @@ static void zMainParseINIGlobals(xIniFile* ini)
     while (idx > 0) {
         S32 playerCount;
 
-        while (isspace(*iniString)) iniString++;
+        while (isspace(*iniString))
+            iniString++;
         U32 sceneTag = IDTAG(toupper(iniString[0]), toupper(iniString[1]), toupper(iniString[2]), toupper(iniString[3]));
         iniString += 4;
 
@@ -646,9 +637,8 @@ static void zMainParseINIGlobals(xIniFile* ini)
     globals.skipAnimViewer = xIniGetInt(ini, "SkipAnimViewer", 1) != 0;
 
     globals.skipAsserts = xIniGetInt(ini, "SkipAsserts", 1) != 0;
-    if (globals.fromLauncher) {
+    if (globals.fromLauncher)
         globals.skipAsserts = false;
-    }
     globals.demoType = (zGlobalDemoType)xIniGetInt(ini, "DemoType", 0);
 
     globals.bAllowMasterCheats = xIniGetInt(ini, "AllowMasterCheats", 0) != 0;
@@ -680,9 +670,8 @@ static void zMainLoop()
 
     zSceneLoadPackFile(IDTAG('P','L','A','T'), XST_OPTS_HIP, true);
 
-    if (IsPS2Demo()) {
+    if (IsPS2Demo())
         zSceneLoadPackFile("DEMO", XST_OPTS_HIP, true);
-    }
 
     xShadowSimple_Init();
 
@@ -772,9 +761,8 @@ static void zMainLoop()
             iTimeSetGame(0.0f);
         }
 
-        if (IsPS2Demo() && xglobals->PS2demo->quit) {
+        if (IsPS2Demo() && xglobals->PS2demo->quit)
             break;
-        }
 
         zScenePipeForAllNonSceneModels();
 
@@ -789,9 +777,8 @@ static void zMainLoop()
         zGameLoop();
         zGameExit();
 
-        if (IsPS2Demo() && xglobals->PS2demo->quit) {
+        if (IsPS2Demo() && xglobals->PS2demo->quit)
             break;
-        }
     }
 
     xMemPopBase(-1);
@@ -808,9 +795,8 @@ static void zMainReadINI(const char* iniName)
         xIniFile* ini = xIniParse((char*)buf, size);
         zUIIncrediblesInitINI(ini);
 
-        if ((str = xIniGetString(ini, "PATH", NULL))) {
+        if ((str = xIniGetString(ini, "PATH", NULL)))
             iFileSetPath(str);
-        }
         if ((str = xIniGetString(ini, "BOOT", NULL))) {
             if (xStricmp(str, "soak") == 0) {
                 gSoak = TRUE;
@@ -842,9 +828,8 @@ static void zMainReadINI(const char* iniName)
                 strupr(soaklevels[0]);
 
                 strcpy(globals.sceneStart, soaklevels[0]);
-                if (level_count != 1) {
+                if (level_count != 1)
                     gSoak = TRUE;
-                }
             }
         }
 
@@ -912,10 +897,10 @@ void zMainFirstScreen(S32 mode)
 
         if (mode) {
             const char* str = NULL;
-            if (globals.demoType) str = xTextFindString("LEGAL TEXT DEMO");
-            if (!str) {
+            if (globals.demoType)
+                str = xTextFindString("LEGAL TEXT DEMO");
+            if (!str)
                 str = xTextFindString("LEGAL TEXT");
-            }
 
             xColor yellow = { 0xFF, 0xE6, 0x00, 0xC8 };
             xtextbox tb = xtextbox::create(xfont::create(1, NSCREENX(19.0f), NSCREENY(22.0f), 0.0f, yellow));
@@ -1205,13 +1190,11 @@ static void zMainLoadFontHIP()
 const char* zStealthDebugGetAssertionInfo()
 {
     const char* sceneStr = globals.sceneCur ? (const char*)&globals.sceneCur->sceneID : NULL;
-    if (!sceneStr) {
+    if (!sceneStr)
         sceneStr = "????";
-    }
     xVec3 pos = { 0.0f, 0.0f, 0.0f };
-    if (CURPLAYERS.size() > 0 && CURPLAYERS[0] && CURPLAYERS[0]->frame) {
+    if (CURPLAYERS.size() > 0 && CURPLAYERS[0] && CURPLAYERS[0]->frame)
         pos = CURPLAYERS[0]->frame->mat.pos;
-    }
 
     char playerstring[16];
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
@@ -1240,28 +1223,23 @@ void zMainShowProgressBar(S32 percentage)
 {
     extern S32 sFirstBoot;
 
-    if (!sFirstBoot && globals.asyncLoadingScreen) {
+    if (!sFirstBoot && globals.asyncLoadingScreen)
         return;
-    }
 
-    if (percentage >= 0) {
+    if (percentage >= 0)
         percentageDone = percentage;
-    }
-    if (percentageDone > 100) {
+    if (percentageDone > 100)
         percentageDone = 100;
-    }
 
     const char* loadingText = xTextFindString("UI TXT LOADING");
-    if (!loadingText || !*loadingText) {
+    if (!loadingText || !*loadingText)
         loadingText = "Loading";
-    }
     S32 spotToInsertColor = textstrlen(loadingText) * percentageDone / 100;
 
     if (spotToInsertColor < 0)
         spotToInsertColor = 0;
-    if (spotToInsertColor > textstrlen(loadingText)) {
+    if (spotToInsertColor > textstrlen(loadingText))
         spotToInsertColor = textstrlen(loadingText);
-    }
     char textBuffer[128];
     char* working;
     const char* restOfString;

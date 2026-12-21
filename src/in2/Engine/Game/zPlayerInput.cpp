@@ -73,9 +73,9 @@ void zPlayerInput::Update(F32 dt)
 
 void zPlayerInput::HumanPlayerUpdate(F32 dt)
 {
-    if (!mPad)
+    if (!mPad) {
         return;
-
+    }
     mPad->GetAnalog1()->Get(stick1.x, stick1.y);
     mPad->GetAnalog2()->Get(stick2.x, stick2.y);
 

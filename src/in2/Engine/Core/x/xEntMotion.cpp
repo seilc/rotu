@@ -47,8 +47,10 @@ void xEntMotionInit(xEntMotion* motion, xEnt* owner, xEntMotionAsset* asset)
         motion->orb.w = 2.0f * M_PI / asset->orb.period;
     }
     else if (motion->type == k_XENTMOTIONTYPE_MP) {
-    } else if (motion->type == k_XENTMOTIONTYPE_SPLINE) {
-    } else if (motion->type == k_XENTMOTIONTYPE_PEN) {
+    }
+    else if (motion->type == k_XENTMOTIONTYPE_SPLINE) {
+    }
+    else if (motion->type == k_XENTMOTIONTYPE_PEN) {
         if (asset->pen.period <= EPSILON) {
             asset->pen.period = 1.0f;
         }
@@ -106,13 +108,16 @@ void xEntMotionSetup(xEntMotion* motion, xScene*)
         motion->er.p = motion->er.ert + motion->er.wrt;
     }
     else if (motion->type == k_XENTMOTIONTYPE_ORBIT) {
-    } else if (motion->type == k_XENTMOTIONTYPE_MP) {
-    } else if (motion->type == k_XENTMOTIONTYPE_SPLINE) {
+    }
+    else if (motion->type == k_XENTMOTIONTYPE_MP) {
+    }
+    else if (motion->type == k_XENTMOTIONTYPE_SPLINE) {
         motion->spl.spline = (xNurbs*)xSTFindAsset(motion->asset->spl.spline_id);
         motion->spl.u = motion->spl.spline->start();
     }
     else if (motion->type == k_XENTMOTIONTYPE_PEN) {
-    } else if (motion->type == k_XENTMOTIONTYPE_MECH) {
+    }
+    else if (motion->type == k_XENTMOTIONTYPE_MECH) {
         if (motion->asset->mech.type == k_XENTMOTIONMECH_SLIDE_SCALE || motion->asset->mech.type == k_XENTMOTIONMECH_SCALE) {
             xModelInstance* model = motion->owner->model;
             if (model->Scale.x == 0.0f) {
@@ -988,9 +993,12 @@ void xEntMechForward(xEntMotion* motion)
     xEntMotionRun(motion);
 
     if (mech->state == k_XENTMECHSTATE_SLIDE_FORTH) {
-    } else if (mech->state == k_XENTMECHSTATE_ROT_FORTH) {
-    } else if (mech->state == k_XENTMECHSTATE_WAIT_RETURN) {
-    } else if (mech->state == k_XENTMECHSTATE_SLIDE_BACK) {
+    }
+    else if (mech->state == k_XENTMECHSTATE_ROT_FORTH) {
+    }
+    else if (mech->state == k_XENTMECHSTATE_WAIT_RETURN) {
+    }
+    else if (mech->state == k_XENTMECHSTATE_SLIDE_BACK) {
         mech->sliding_speed = -mech->sliding_speed;
         mech->rotation_speed = -mech->rotation_speed;
         motion->tmr = mkasst->sld_tm - motion->tmr;
@@ -1003,8 +1011,10 @@ void xEntMechForward(xEntMotion* motion)
         mech->state = k_XENTMECHSTATE_ROT_FORTH;
     }
     else if (mech->state == k_XENTMECHSTATE_WAIT_AGAIN) {
-    } else if (mech->state == k_XENTMECHSTATE_DONE) {
-    } else if (mech->state == k_XENTMECHSTATE_UNDONE) {
+    }
+    else if (mech->state == k_XENTMECHSTATE_DONE) {
+    }
+    else if (mech->state == k_XENTMECHSTATE_UNDONE) {
         mech->sliding_speed = -mech->sliding_speed;
         mech->rotation_speed = -mech->rotation_speed;
         motion->tmr = 0.0f;
@@ -1042,11 +1052,16 @@ void xEntMechReverse(xEntMotion* motion)
         mech->state = k_XENTMECHSTATE_SCALE_BACK;
     }
     else if (mech->state == k_XENTMECHSTATE_WAIT_RETURN) {
-    } else if (mech->state == k_XENTMECHSTATE_SLIDE_BACK) {
-    } else if (mech->state == k_XENTMECHSTATE_ROT_BACK) {
-    } else if (mech->state == k_XENTMECHSTATE_SCALE_BACK) {
-    } else if (mech->state == k_XENTMECHSTATE_WAIT_AGAIN) {
-    } else if (mech->state == k_XENTMECHSTATE_DONE) {
+    }
+    else if (mech->state == k_XENTMECHSTATE_SLIDE_BACK) {
+    }
+    else if (mech->state == k_XENTMECHSTATE_ROT_BACK) {
+    }
+    else if (mech->state == k_XENTMECHSTATE_SCALE_BACK) {
+    }
+    else if (mech->state == k_XENTMECHSTATE_WAIT_AGAIN) {
+    }
+    else if (mech->state == k_XENTMECHSTATE_DONE) {
         mech->sliding_speed = -mech->sliding_speed;
         mech->rotation_speed = -mech->rotation_speed;
         motion->tmr = 0.0f;
@@ -1073,8 +1088,10 @@ void xEntMotionTranslate(xEntMotion* motion, const xVec3* dpos, xMat4x3* dmat)
             xMat4x3ToWorld(&motion->orb.c, dmat, &motion->orb.c);
         }
         else if (motion->type == k_XENTMOTIONTYPE_MP) {
-        } else if (motion->type == k_XENTMOTIONTYPE_SPLINE) {
-        } else if (motion->type == k_XENTMOTIONTYPE_PEN) {
+        }
+        else if (motion->type == k_XENTMOTIONTYPE_SPLINE) {
+        }
+        else if (motion->type == k_XENTMOTIONTYPE_PEN) {
             xMat4x3ToWorld(&motion->pen.top, dmat, &motion->pen.top);
             xMat4x3Mul(&motion->pen.omat, &motion->pen.omat, dmat);
         }
@@ -1094,8 +1111,10 @@ void xEntMotionTranslate(xEntMotion* motion, const xVec3* dpos, xMat4x3* dmat)
             xVec3AddTo(&motion->orb.c, dpos);
         }
         else if (motion->type == k_XENTMOTIONTYPE_MP) {
-        } else if (motion->type == k_XENTMOTIONTYPE_SPLINE) {
-        } else if (motion->type == k_XENTMOTIONTYPE_PEN) {
+        }
+        else if (motion->type == k_XENTMOTIONTYPE_SPLINE) {
+        }
+        else if (motion->type == k_XENTMOTIONTYPE_PEN) {
             xVec3AddTo(&motion->pen.top, dpos);
             xVec3AddTo(&motion->pen.omat.pos, dpos);
         }

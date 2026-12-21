@@ -180,24 +180,20 @@ void end_render()
 
 bool entity_moves(xEnt& ent)
 {
-    if (ent.baseType != eBaseTypeStatic) {
+    if (ent.baseType != eBaseTypeStatic)
         return true;
-    }
     zEntSimpleObj& simp = (zEntSimpleObj&)ent;
-    if (simp.pflags & (k_XENT_IS_MOVING | k_XENT_HAS_VELOCITY | k_XENT_HAS_GRAVITY)) {
+    if (simp.pflags & (k_XENT_IS_MOVING | k_XENT_HAS_VELOCITY | k_XENT_HAS_GRAVITY))
         return true;
-    }
 
     if (simp.driver)
         return true;
-    if (simp.anim_coll) {
+    if (simp.anim_coll)
         return true;
-    }
     if (simp.sflags & 0x1C)
         return true;
-    if (simp.destructible) {
+    if (simp.destructible)
         return true;
-    }
     return false;
 }
 
@@ -335,9 +331,8 @@ void zLaserBeam::reset()
 
 void zLaserBeam::update_motionless(F32)
 {
-    if (subdiv) {
+    if (subdiv)
         all_motion[0] = motion[subdiv - 1];
-    }
     motion[0].start = get_start_loc();
     motion[0].end = path.target_loc;
 
@@ -353,9 +348,8 @@ void zLaserBeam::update_motion(F32 dt)
 
     update_target(dt);
 
-    if (subdiv) {
+    if (subdiv)
         all_motion[0] = motion[subdiv - 1];
-    }
 
     ddist = path.target_dist; motion_flags = 0;
     const F32 old_segment_dist = path.segment_dist; path.segment_dist += ddist; // FAKEMATCH: const, declaration order
@@ -408,9 +402,8 @@ void zLaserBeam::update_effects(F32 dt)
 {
     update_color_anim(dt);
     update_fade(dt);
-    if (flag.active) {
+    if (flag.active)
         refresh_color();
-    }
 }
 
 void zLaserBeam::activate(F32 time)
@@ -449,9 +442,7 @@ void zLaserBeam::activate(F32 time)
         return;
     }
 
-    if (fade_state == FADE_IN) {
-        return;
-    }
+    if (fade_state == FADE_IN) return;
 
     fade_state = FADE_IN;
     fade.in.age = 0.0f;
@@ -460,9 +451,7 @@ void zLaserBeam::activate(F32 time)
 
 void zLaserBeam::deactivate(F32 time)
 {
-    if (!flag.active) {
-        return;
-    }
+    if (!flag.active) return;
     if (time == 0.0f) time = asset->fade_out_time;
     if (time <= 0.0f) {
         flag.active = false;
@@ -504,9 +493,8 @@ void zLaserBeam::reload_asset()
     origin.Add(attach_loc, asset->origin);
     attach_bone = -1;
     if (attach_ent && attach_ent->model) {
-        if (flag.use_tag) {
+        if (flag.use_tag)
             xModelTagSetup(&origin_tag, attach_ent->model, &asset->origin);
-        }
         attach_bone = asset->attach_bone;
         if (attach_bone != 0) attach_bone++;
         if (attach_bone > attach_ent->model->BoneCount) attach_bone = 0;
@@ -547,9 +535,7 @@ void zLaserBeam::load_attach_to(U32 id)
 {
     attach_ent = NULL;
     attach_loc = 0.0f;
-    if (!id) {
-        return;
-    }
+    if (!id) return;
     U32 size;
     location_asset* location = (location_asset*)xSTFindAsset(id, &size);
     if (location && location->valid()) { attach_loc = location->loc; return; }
@@ -856,9 +842,8 @@ void zLaserBeam::update_fade(F32 dt)
             fade.out.intensity = 0.0f;
         if (fade.out.glow <= 0.0f)
             fade.out.glow = 0.0f;
-        if (fade.out.intensity == 0.0f && fade.out.glow == 0.0f) {
+        if (fade.out.intensity == 0.0f && fade.out.glow == 0.0f)
             deactivate(-1.0f);
-        }
     }
 }
 
@@ -911,9 +896,8 @@ void zLaserBeam::update_ribbon()
         tan.cross(norm, motion[0].heading);
         tan.safe_normalize(safety);
 
-        if ((motion[0].flags & 1) && (prev_ribbon_flags & 1)) {
+        if ((motion[0].flags & 1) && (prev_ribbon_flags & 1))
             ribbon->insert(motion[0].end, tan, asset->ribbon.scale, 1.0f, ribbon_flags);
-        }
         if (!(ribbon_flags & 1) && (all_motion[0].flags & 1) && !ribbon->empty()) {
             xFXRibbon::joint_data& joint = *ribbon->begin();
             joint.loc = motion[0].end;
@@ -1064,9 +1048,8 @@ void zLaserBeam::collide(motion_data& m)
     chkby |= k_XENT_COLLTYPE_NPC;
     if (asset->flags & asset_type::FLAG_COLLIDE_OTHER)
         chkby |= k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN;
-    if (asset->damage.other > 0.0f) {
+    if (asset->damage.other > 0.0f)
         chkby |= k_XENT_COLLTYPE_DYN;
-    }
     if (chkby) {
         cb_beam_hits_ent cb(ray, coll, asset->attach_to, chkby);
 
@@ -1074,9 +1057,8 @@ void zLaserBeam::collide(motion_data& m)
             xGridCheckBound(colls_grid, bound, bound.qcd, cb);
             xGridCheckBound(colls_oso_grid, bound, bound.qcd, cb);
         }
-        if (chkby & k_XENT_COLLTYPE_NPC) {
+        if (chkby & k_XENT_COLLTYPE_NPC)
             xGridCheckBound(npcs_grid, bound, bound.qcd, cb);
-        }
     }
 
     if (asset->flags & asset_type::FLAG_COLLIDE_ENV) {
@@ -1106,9 +1088,7 @@ void zLaserBeam::apply_damage(const motion_data& m, xEnt* ent)
     knockback_vel.safe_normalize(xVec3::m_Null);
     xVec3SMul(knockback_vel, knockback_vel, asset->knockback);
 
-    if (!ent) {
-        return;
-    }
+    if (!ent) return;
 
     if (CURPLAYERS.GetMrI()->GetCarriedEntity() == ent) {
         ent = CURPLAYERS.GetMrI();
@@ -1127,9 +1107,8 @@ void zLaserBeam::apply_damage(const motion_data& m, xEnt* ent)
                     xVec3Sub(&perpDisp, (xVec3*)&ent->model->Mat->pos, &m.start);
                     F32 parallelComp = xVec3Dot(&m.dir, &perpDisp);
                     perpDisp.AddScale(m.dir, -parallelComp);
-                    if (xVec3Dot(&perpDisp, &knockback_perp) < 0.0f || (asset->flags & asset_type::FLAG_DAMAGE_DIR_RIGHT)) {
+                    if (xVec3Dot(&perpDisp, &knockback_perp) < 0.0f || (asset->flags & asset_type::FLAG_DAMAGE_DIR_RIGHT))
                         xVec3Inv(&knockback_perp, &knockback_perp);
-                    }
                 }
                 if (xfeq0(knockback_perp.x) && xfeq0(knockback_perp.z)) {
                     knockback_perp.Sub(ent->frame->mat.pos, ent->frame->oldmat.pos);
@@ -1175,9 +1154,8 @@ void zLaserBeam::render_beam_card(const motion_data& beam, xColor color)
     xVec3 half_right;
     half_right.Scale(right, 0.5f * asset->beam.thickness);
 
-    if (vert_buffer == end_vert_buffer) {
+    if (vert_buffer == end_vert_buffer)
         flush_vert_buffer();
-    }
 
     xVec3 beamVert;
     beamVert.Sub(beam.start, half_right);
@@ -1210,9 +1188,8 @@ void zLaserBeam::render()
     }
 
     if (subdiv) {
-        for (size_t i = 0, end = subdiv; i < end; i++) {
+        for (size_t i = 0, end = subdiv; i < end; i++)
             break;
-        }
     }
 
     F32 isubdiv = 1.0f / subdiv;

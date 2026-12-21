@@ -39,18 +39,16 @@ void xSoundFXInit(xSoundFX* t, xSoundFXAsset* asset)
 
     if (!xSoundFXIsHandleSet(asset)) {
         t->asset->soundAsset = xSndMgrGetSoundGroup(t->asset->soundAssetID);
-        if (asset->soundAsset != ISND_INVALID_SND_GROUP_HANDLE) {
+        if (asset->soundAsset != ISND_INVALID_SND_GROUP_HANDLE)
             xSoundFXSetHandleSet(asset, true);
-        }
     }
     if (t->linkCount > 0)
         t->link = (xLinkAsset*)((U8*)t->asset + sizeof(xSoundFXAsset));
     else
         t->link = NULL;
 
-    if (xSoundFXWillSendDone(t)) {
+    if (xSoundFXWillSendDone(t))
         xSoundFXSetSendsDone(asset, true);
-    }
 
     t->sndHandle = XSNDMGR_INVALID_SND_HANDLE;
     xSoundFXSetSoundFXPlaying(t->asset, false);
@@ -119,18 +117,15 @@ static bool xSoundFXEnsureFreeAudioStream(bool willingToStopMainGameMusic)
 {
     bool haveFreeStreamedVoice;
 
-    if (haveFreeStreamedVoice = iSndGetFreeStreamInfo(0)) {
+    if (haveFreeStreamedVoice = iSndGetFreeStreamInfo(0))
         return true;
-    }
 
     xSndMgrStopPausedSounds(xSndCat_DIALOG);
-    if (haveFreeStreamedVoice = iSndGetFreeStreamInfo(0)) {
+    if (haveFreeStreamedVoice = iSndGetFreeStreamInfo(0))
         return true;
-    }
 
-    if (willingToStopMainGameMusic) {
+    if (willingToStopMainGameMusic)
         zMusicKill();
-    }
     haveFreeStreamedVoice = iSndGetFreeStreamInfo(0);
     if (haveFreeStreamedVoice) {
         return true;
@@ -147,9 +142,8 @@ static bool xSoundFXEnsureFreeAudioStream(bool willingToStopMainGameMusic)
 static void xSoundFXPlay(xSoundFX* t)
 {
     if (t->sndHandle != XSNDMGR_INVALID_SND_HANDLE) {
-        if (!zGameIsPaused() || !xSndMgrIsDialogPlaying() || xSndMgr_GetGroup(t->asset->soundAsset)->header.eSoundCategory != xSndCat_DIALOG) {
+        if (!zGameIsPaused() || !xSndMgrIsDialogPlaying() || xSndMgr_GetGroup(t->asset->soundAsset)->header.eSoundCategory != xSndCat_DIALOG)
             xSndMgrStop(t->sndHandle);
-        }
     }
 
     S32 sndFlags = 0;
@@ -162,9 +156,8 @@ static void xSoundFXPlay(xSoundFX* t)
         }
     } else {
         if (!zGameIsPaused() || !xSndMgrIsDialogPlaying() || xSndMgr_GetGroup(t->asset->soundAsset)->header.eSoundCategory != xSndCat_DIALOG) {
-            if (!zGameIsPaused() || !xSndMgrIsStream(t->asset->soundAsset) || xSoundFXEnsureFreeAudioStream(true)) {
+            if (!zGameIsPaused() || !xSndMgrIsStream(t->asset->soundAsset) || xSoundFXEnsureFreeAudioStream(true))
                 t->sndHandle = xSndMgrPlay(t->asset->soundAsset, sndFlags, &t->asset->pos);
-            }
         }
     }
 }

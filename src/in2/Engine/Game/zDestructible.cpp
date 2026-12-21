@@ -58,9 +58,8 @@ void UpdateModelBound(xEnt* ent, xModelInstance* model, bool gridUpdate)
     ent->bound.mat = (xMat4x3*)model->Mat;
     xQuickCullForBound(&ent->bound.qcd, &ent->bound);
     xBoundUpdate(&ent->bound);
-    if (gridUpdate) {
+    if (gridUpdate)
         zGridUpdateEnt(ent);
-    }
 }
 
 void LoadModel(xEnt* ent, zDestructible* dest, bool gridUpdate)
@@ -69,9 +68,8 @@ void LoadModel(xEnt* ent, zDestructible* dest, bool gridUpdate)
     RpAtomic* imodel = (RpAtomic*)xSTFindAsset(modelID);
     if (imodel) {
         RwV3d temp_pos = ent->model->Mat->pos;
-        if (ent->model) {
+        if (ent->model)
             ent->model = NULL;
-        }
         ent->model = xEntLoadModel(NULL, imodel, dest->base_model);
         if (ent->model) {
             ent->model->Mat->pos = temp_pos;
@@ -150,9 +148,8 @@ void DOBJ_alwaysUseSphere(xEnt* ent, xVec3*)
     xVec3Copy(&dobj->bound.sph.center, &bndcent);
     dobj->bound.sph.center.y += DOBJ_STD_BOUND_VAR;
     dobj->bound.sph.r = DOBJ_STD_BOUND_VAR;
-    if (dobj->bound.type) {
+    if (dobj->bound.type)
         xQuickCullForBound(&dobj->bound.qcd, &dobj->bound);
-    }
     xBoundUpdate(&dobj->bound);
     zGridUpdateEnt(ent);
 }
@@ -177,9 +174,8 @@ void zDestructible_AffectAll(xEnt* ent, zDestructible* dest, xScene* sc, F32 dt)
         for (S32 i = 0; i < CURPLAYERS.size(); i++) {
             xVec3 dist;
             dist.Sub(ent->frame->mat.pos, CURPLAYERS[i]->frame->mat.pos);
-            if (xsqr(dist.x) + xsqr(dist.y) + xsqr(dist.z) < xsqr(DAMAGE_RADIUS)) {
+            if (xsqr(dist.x) + xsqr(dist.y) + xsqr(dist.z) < xsqr(DAMAGE_RADIUS))
                 zDestructible_SendEvent(ent, CURPLAYERS[i]);
-            }
         }
     }
 
@@ -248,12 +244,10 @@ void zDestructibleAsset_Reset_HACK()
 
 void zDestructibleAsset_Reset(zDestructible*& dest, xEnt* ent)
 {
-    if (!dest) {
+    if (!dest)
         return;
-    }
-    if (!dest->asset) {
+    if (!dest->asset)
         return;
-    }
 
     if (dest->dstates[dest->curstateidx].model && dest->dstates[dest->curstateidx].model->LightKit) {
         ent->model->LightKit = dest->dstates[dest->curstateidx].model->LightKit;
@@ -318,9 +312,8 @@ void zDestructibleAsset_Reset(zDestructible*& dest, xEnt* ent)
             fx_count++;
         if (d_states->fx_flags & 0x4)
             fx_count++;
-        if (d_states->fx_flags & 0x8) {
+        if (d_states->fx_flags & 0x8)
             fx_count++;
-        }
 
         if (dest->dstates[i].fxList.nfx) {
             for (U32 j = 0; j < dest->dstates[i].fxList.nfx; j++) {
@@ -371,9 +364,8 @@ void zDestructibleAsset_ReReset(zDestructible*& dest, xEnt*)
         xDestructibleAssetAttachedAnimList* ds_state_anim_list = (xDestructibleAssetAttachedAnimList*)&d_states->animlist;
         if (d_states->rumbleIDhit)
             dest->dstates[i].rumbleHit = (xRumble::sphericalEmitter*)zSceneFindObject(d_states->rumbleIDhit);
-        if (d_states->rumbleIDswitch) {
+        if (d_states->rumbleIDswitch)
             dest->dstates[i].rumbleSwitch = (xRumble::sphericalEmitter*)zSceneFindObject(d_states->rumbleIDswitch);
-        }
 
         xDestructibleAssetNextState(d_states, ds_state_anim_list);
     }
@@ -410,9 +402,8 @@ void zDestructibleAsset_Init(U32 assetID, zDestructible*& dest, xEnt* ent, U32)
             fx_count++;
         if (d_states->fx_flags & 0x4)
             fx_count++;
-        if (d_states->fx_flags & 0x8) {
+        if (d_states->fx_flags & 0x8)
             fx_count++;
-        }
         if (fx_count) {
             dest->dstates[i].fxList.nfx = fx_count;
             dest->dstates[i].fxList.fxParams = (zDestructibleStateFXParams*)xMEMALLOC(fx_count * sizeof(zDestructibleStateFXParams), 0);
@@ -485,9 +476,8 @@ static void zDestructible_Swap(xEnt* ent, zDestructible* dest, xVec3& initial_ve
 {
     zDestructibleState* state = &dest->dstates[dest->curstateidx];
     SwapModelThroughState(ent, state, dest);
-    if (dest->has_animation) {
+    if (dest->has_animation)
         zDestructible_SwapAnimations(ent, dest);
-    }
     if (state->rumbleHit && state->rumbleHit->pAsset) {
         state->rumbleHit->pAsset->position = ent->frame->mat.pos;
         zEntEvent(state->rumbleHit, eEventStartRumbleEffect, (S8)pad_port);
@@ -542,9 +532,8 @@ static void zDestructible_StopSounds(xEnt* ent, zDestructible* dest)
 
 static void zDestructible_StopAllIdleSounds(xEnt* ent, zDestructible* dest)
 {
-    if (dest->sh_handle_idle != XSNDMGR_INVALID_SND_HANDLE) {
+    if (dest->sh_handle_idle != XSNDMGR_INVALID_SND_HANDLE)
         xSndMgrStop(dest->sh_handle_idle);
-    }
     for (U32 i = 0; i < dest->nstates; i++) {
         if (dest->dstates[i].sh_handle_idle != XSNDMGR_INVALID_SND_HANDLE)
             xSndMgrStop(dest->dstates[i].sh_handle_idle);
@@ -553,12 +542,10 @@ static void zDestructible_StopAllIdleSounds(xEnt* ent, zDestructible* dest)
 
 static void zDestructible_StartSounds(xEnt* ent, zDestructible* dest)
 {
-    if (dest->dstates[dest->curstateidx].sh_handle_idle == XSNDMGR_INVALID_SND_HANDLE) {
+    if (dest->dstates[dest->curstateidx].sh_handle_idle == XSNDMGR_INVALID_SND_HANDLE)
         dest->dstates[dest->curstateidx].sh_handle_idle = xSndMgrPlay(dest->dstates[dest->curstateidx].sg_handle_idle, xSnd_FOLLOW, &ent->frame->mat.pos, NULL, ent);
-    }
-    if (dest->dstates[dest->curstateidx].sh_handle_hit == XSNDMGR_INVALID_SND_HANDLE) {
+    if (dest->dstates[dest->curstateidx].sh_handle_hit == XSNDMGR_INVALID_SND_HANDLE)
         dest->dstates[dest->curstateidx].sh_handle_hit = xSndMgrPlay(dest->dstates[dest->curstateidx].sg_handle_hit, xSnd_FOLLOW, &ent->frame->mat.pos, NULL, ent);
-    }
     if (dest->dstates[dest->curstateidx].sg_fx_id) {
         xSoundFX* soundfx = xSoundFXGet(dest->dstates[dest->curstateidx].sg_fx_id);
         xSoundFXEventCB(ent, soundfx, eEventPlay);
@@ -616,9 +603,8 @@ static void zDestructible_StateProcess(xEnt* ent, zDestructible* dest, U32 damag
 
 static void zDestructible_PlayAnim(xEnt* ent, zDestructible* dest, zDestructibleState* state, S32 idx)
 {
-    if (dest->has_animation) {
+    if (dest->has_animation)
         zDestructible_SetAnimation(ent, dest, state, idx);
-    }
 }
 
 void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to, U32 toEvent, const F32* toParam,
@@ -637,9 +623,8 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
         break;
     case eEventAnimPlayRandom:
     {
-        if (!cstate->animList) {
+        if (!cstate->animList)
             break;
-        }
         S32 low = 1;
         S32 up = cstate->animList->nanimations;
         S32 idx = low + (S32)xrand_RandomInt32() % (up - low + 1);
@@ -649,9 +634,8 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
     case eEventAnimPlay:
     case eEventAnimPlayLoop:
     {
-        if (!cstate->animList) {
+        if (!cstate->animList)
             break;
-        }
         S32 idx = (S32)toParam[0];
         zDestructible_PlayAnim(ent, dest, cstate, idx - 1);
         break;
@@ -675,9 +659,8 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
     }
     case eEventDestroy:
     {
-        if (dest->destroy_notify) {
+        if (dest->destroy_notify)
             dest->destroy_notify(dest, dest->notify_context);
-        }
         zDestructible_StopSounds(ent, dest);
         zDestructible_StopAllIdleSounds(ent, dest);
 
@@ -727,12 +710,10 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
         zEntEvent(from, from, eEventDestroy);
         dest->timer = RESPAWN_THRESHOLD;
 
-        if (dest->flags & 0x2) {
+        if (dest->flags & 0x2)
             zCombo_Add(1.0f, eComboType_NonDecreasing);
-        }
-        if (dest->dstates[dest->curstateidx].percent != 100) {
+        if (dest->dstates[dest->curstateidx].percent != 100)
             zEntEvent(ent, ent, eEventDisable);
-        }
         break;
     }
     case eEventHit:
@@ -807,9 +788,8 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
         }
 
         if ((dest->hit_filter & 0x2) || (dest->hit_filter & hit_source_flag)) {
-            if (dest->hit_filter_excluded & hit_source_flag) {
+            if (dest->hit_filter_excluded & hit_source_flag)
                 break;
-            }
 
             xVec3 kickback = { toParam[2], 3.0f, toParam[3] };
 
@@ -837,9 +817,8 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
             }
 
             bool isEnabled = xBaseIsEnabled(from);
-            if (!isEnabled) {
+            if (!isEnabled)
                 xBaseEnable(from);
-            }
             zEntEvent(from, from, eEventHit);
 
             if (!isEnabled)
@@ -850,9 +829,8 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
     case eEventVisible:
     case eEventCollision_Visible_On:
     case eEventFastVisible:
-        if (dest->sh_handle_idle == XSNDMGR_INVALID_SND_HANDLE) {
+        if (dest->sh_handle_idle == XSNDMGR_INVALID_SND_HANDLE)
             dest->sh_handle_idle = xSndMgrPlay(dest->sg_handle_idle, 0, &ent->frame->mat.pos, NULL, ent);
-        }
         zDestructible_StartSounds(ent, dest);
         break;
     case eEventInvisible:
@@ -867,9 +845,8 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
 void zDestructibleAsset_Update(xEnt* ent, zDestructible* dest, xScene* sc, F32 dt)
 {
     if (((dest->behaviour & 0x1) || (dest->behaviour & 0x8)) && dest->hit_to_destroy_timer) {
-        if ((dest->behaviour & 0x8) && dest->hit_to_destroy_timer > 0.3f) {
+        if ((dest->behaviour & 0x8) && dest->hit_to_destroy_timer > 0.3f)
             dest->behaviour = dest->behaviour & ~0x8;
-        }
         dest->hit_to_destroy_timer += dt;
 
         if (dest->behaviour & 0x2) {
@@ -887,9 +864,8 @@ void zDestructibleAsset_Update(xEnt* ent, zDestructible* dest, xScene* sc, F32 d
         dest->timer += dt;
         if (dest->timer > dest->respawn_time) {
             dest->timer = 0.0f;
-            if (!xBaseIsEnabled(ent)) {
+            if (!xBaseIsEnabled(ent))
                 xBaseEnable(ent);
-            }
             zEntEvent(ent, ent, eEventCollisionOn);
             zEntEvent(ent, ent, eEventVisible);
             zEntEvent(ent, ent, eEventReset);

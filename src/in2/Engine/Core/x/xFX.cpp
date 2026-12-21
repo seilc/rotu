@@ -101,9 +101,8 @@ xFXRing* xFXRingCreate(const xVec3* pos, const xFXRing* params)
 {
     xFXRing* ring = &ringlist[0];
 
-    if (!pos || !params) {
+    if (!pos || !params)
         return NULL;
-    }
 
     for (S32 i = 0; i < MAX_RINGS; i++, ring++) {
         if (ring->time <= 0.0f) {
@@ -123,21 +122,16 @@ xFXRing* xFXRingCreate(const xVec3* pos, const xFXRing* params)
 static void xFXRingUpdate(F32 dt)
 {
     xFXRing* ring = &ringlist[0];
-    if (xabs(dt) < 0.001f) {
-        return;
-    }
+    if (xabs(dt) < 0.001f) return;
     for (S32 i = 0; i < MAX_RINGS; i++, ring++) {
-        if (ring->time <= 0.0f) {
-            continue;
-        }
+        if (ring->time <= 0.0f) continue;
         F32 lifetime = (ring->lifetime < dt) ? dt : ring->lifetime;
         ring->time += dt;
         F32 t = ring->time / lifetime;
         if (t > 1.0f) {
             ring->time = 0.0f;
-            if (ring->parent) {
+            if (ring->parent)
                 *ring->parent = NULL;
-            }
             ring->parent = NULL;
         }
     }
@@ -152,15 +146,12 @@ void xFX_SceneEnter(RpWorld* world)
     for (i = 0; i < num; i++) {
         const xSurface* sp = zSurfaceGetSurface(i);
         zSurfaceProps* pp = (zSurfaceProps*)sp->moprops;
-        if (!pp || !pp->asset) {
-            continue;
-        }
+        if (!pp || !pp->asset) continue;
         zSurfMatFX* fxp = &pp->asset->matfx;
 
         if (fxp->flags) {
-            if (fxp->flags == 0x10) {
+            if (fxp->flags == 0x10)
                 fxp->flags |= 0x1;
-            }
             RpMaterial* mp = RpWorldGetMaterial(world, i);
             RwTexture* mptex = RpMaterialGetTexture(mp);
             if (!mptex) {
@@ -247,9 +238,8 @@ RpAtomic* AtomicDisableMatFX(RpAtomic* atomic)
     RpMatFXAtomicEnableEffects(atomic);
 
     RpGeometry* geometry = RpAtomicGetGeometry(atomic);
-    if (geometry) {
+    if (geometry)
         RpGeometryForAllMaterials(geometry, MaterialDisableMatFX, NULL);
-    }
 
     return atomic;
 }
@@ -462,9 +452,8 @@ RpAtomic* xFXanimUVAtomicSetup(RpAtomic* atomic, bool dualPass)
 
 S32 xFXanimUVCreate()
 {
-    if (!xFXanimUVPipeline) {
+    if (!xFXanimUVPipeline)
         xFXanimUVPipeline = iFXanimUVCreatePipe();
-    }
     return xFXanimUVPipeline ? TRUE : FALSE;
 }
 
@@ -536,9 +525,8 @@ void xFXRibbon::set_config(const config_type* cfg)
 void xFXRibbon::insert(const xVec3& loc, const xVec3& norm, F32 scale, F32 alpha, S32 flags)
 {
     activate();
-    if (!act) {
+    if (!act)
         return;
-    }
     while (act->joints.front_full() && !act->joints.empty()) act->joints.pop_back();
     if (act->joints.front_full()) return;
     act->joints.push_front(eMemMgrTag_FXRibbon);
@@ -555,9 +543,7 @@ void xFXRibbon::activate()
 {
     if (act) return;
 
-    if (activities_used >= MAX_ACTIVITIES) {
-        return;
-    }
+    if (activities_used >= MAX_ACTIVITIES) return;
     act = activities[activities_used];
     activities_used++;
 
@@ -568,9 +554,7 @@ void xFXRibbon::activate()
 
 void xFXRibbon::deactivate()
 {
-    if (!act) {
-        return;
-    }
+    if (!act) return;
     activities_used--;
 
     activity_data** move_act_position = act->position;
@@ -588,9 +572,7 @@ void xFXRibbon::deactivate()
 
 void xFXRibbon::update(F32 dt)
 {
-    if (!act) {
-        return;
-    }
+    if (!act) return;
     debug_update(dt);
 
     act->mtime += (U32)(1000.0f * dt);
@@ -612,9 +594,7 @@ void xFXRibbon::update(F32 dt)
 
 void xFXRibbon::render()
 {
-    if (!act) {
-        return;
-    }
+    if (!act) return;
 
     RwIm3DVertex* verts = gRenderBuffer.m_vertex;
     xFXHighDynamicRangeBrighten((cfg->flags >> 2) & 1);
@@ -725,13 +705,10 @@ void xFXRibbon::refresh_joint(joint_data& joint, const joint_iterator& it)
 
 void xFXRibbon::eval_joint(const joint_data& joint, xColor& color, F32& width)
 {
-    if (!act) {
-        return;
-    }
+    if (!act) return;
     F32 frac = act->ilife * get_age(joint);
-    if (frac > 1.0f) {
+    if (frac > 1.0f)
         frac = 1.0f;
-    }
 
     const curve_node* curve = cfg->curve;
 
@@ -756,9 +733,7 @@ void xFXRibbon::eval_joint(const joint_data& joint, xColor& color, F32& width)
 
 void xFXRibbon::render_strip(RwIm3DVertex* verts, joint_iterator first, size_t size)
 {
-    if (!act) {
-        return;
-    }
+    if (!act) return;
 
     RwIm3DVertex* v = verts;
     for (joint_iterator it = first, last = first - size; it != last; ) {
@@ -901,9 +876,8 @@ void xFXRibbon::render_all()
         ribbon->render();
     }
 
-    if (blend_src != rwBLENDSRCALPHA || blend_dst != rwBLENDINVSRCALPHA) {
+    if (blend_src != rwBLENDSRCALPHA || blend_dst != rwBLENDINVSRCALPHA)
         xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
-    }
 
     xFXHighDynamicRangeBrighten(false);
 }

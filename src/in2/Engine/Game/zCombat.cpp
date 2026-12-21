@@ -125,9 +125,8 @@ void zCombat::PostUpdate(xEnt* ent, F32 dt)
         }
         if (runningAttack->shrapnelEffect.id && runningAttackTimer < runningAttack->shrapnelEffect.startTime &&
             runningAttackTimer + dt >= runningAttack->shrapnelEffect.startTime) {
-            if (!runningAttack->shrapnelEffect.asset) {
+            if (!runningAttack->shrapnelEffect.asset)
                 ((zCombatAttack*)runningAttack)->shrapnelEffect.asset = (zShrapnelAsset*)xSTFindAsset(runningAttack->shrapnelEffect.id);
-            }
 
             if (runningAttack->shrapnelEffect.asset && runningAttack->shrapnelEffect.asset->initCB) {
                 runningAttack->shrapnelEffect.asset->initCB(runningAttack->shrapnelEffect.asset,
@@ -141,9 +140,8 @@ void zCombat::PostUpdate(xEnt* ent, F32 dt)
     if (animationState != curState || forceReset) {
         animationState = curState;
         if (animationState->UserFlags & 0x08000000) {
-            if (!runningAttack) {
+            if (!runningAttack)
                 resetSphere = true;
-            }
 
             const zCombatAttack* temp = FindAttackState(animationState->ID);
             if (!runningAttack || temp) {
@@ -156,9 +154,8 @@ void zCombat::PostUpdate(xEnt* ent, F32 dt)
         } else {
             if (runningEffect)
                 StopEffect(ent);
-            if (runningBlur) {
+            if (runningBlur)
                 StopBlur(ent);
-            }
             runningAttackTimer = 0.0f;
             hitObjectCount = 0;
             hitEnv = false;
@@ -188,16 +185,14 @@ void zCombat::PostUpdate(xEnt* ent, F32 dt)
             runningAttackTimer += dt;
         } else {
             F32 newTime = ent->model->Anim->Single->Time;
-            if (runningAttackTimer > newTime) {
+            if (runningAttackTimer > newTime)
                 needToContinue = true;
-            }
             runningAttackTimer = ent->model->Anim->Single->Time;
         }
     }
 
-    if (!runningAttack) {
+    if (!runningAttack)
         return;
-    }
 
     for (S32 i = 0; i < MAX_HIT_BONES; i++) {
         if (runningAttack->hitBones[i].bone == 0xffff)
@@ -214,13 +209,11 @@ void zCombat::PostUpdate(xEnt* ent, F32 dt)
 
     if (runningAttackTimer >= runningAttack->attackStart &&
         (runningAttack->attackEnd <= runningAttack->attackStart || runningAttackTimer <= runningAttack->attackEnd)) {
-        if (ent->baseType == eBaseTypePlayer && !hasAddedToCount && ((zCommonPlayer*)ent)->Get_usingPower()) {
+        if (ent->baseType == eBaseTypePlayer && !hasAddedToCount && ((zCommonPlayer*)ent)->Get_usingPower())
             hasAddedToCount = true;
-        }
 
-        if (runningAttack->damage >= 0) {
+        if (runningAttack->damage >= 0)
             CheckForHit(ent);
-        }
     }
 
     if (ShouldRunEffect()) {
@@ -282,9 +275,8 @@ void zCombatDamage(xEnt* ent, const zCombatDamageInfo& damageInfo)
 
     switch (ent->baseType) {
     case eBaseTypePlayer:
-        if (damageInfo.from) {
+        if (damageInfo.from)
             zEntEvent(damageInfo.from, eEventPlayerHit);
-        }
         ((zPlayer*)ent)->Damage(damageInfo);
         break;
     case eBaseTypeNPC:
@@ -309,9 +301,8 @@ void zCombatDamage(xEnt* ent, const zCombatDamageInfo& damageInfo)
         zEntButton_Press((zEntButton*)ent, damageInfo.source == zHS_MELEE_BACK ? 2 : 1);
         break;
     case eBaseTypeStatic:
-        if (zReactiveIsReactive(*ent)) {
+        if (zReactiveIsReactive(*ent))
             zReactiveDamage(*(zEntSimpleObj*)ent, damageInfo.source, 0.0f);
-        }
     default:
         if (damageInfo.from && damageInfo.from->baseType == eBaseTypePlayer) {
             zDestructible* destructible = zDestructibleGetFromEntity(ent);
@@ -340,9 +331,8 @@ void zCombatDamage(xEnt* ent, const zCombatDamageInfo& damageInfo)
 U32 zCombatGetHitTarget(xEnt* attacker, xEnt* target)
 {
     zHitTarget hitTarget = zHT_GENERAL;
-    if (attacker) {
+    if (attacker)
         hitTarget = (zHitTarget)zCombatGetHitTarget(&attacker->frame->mat.pos, target);
-    }
     return hitTarget;
 }
 
@@ -403,9 +393,8 @@ void zCombat::UpdateBounds(xEnt* ent)
 void zCombat::SendObjectHit(xEnt* attacker, xEnt* target, xSurface* surface, zHitTarget hitTarget, const xVec3* direction,
                             const xVec3* hit_loc, const xVec3* hit_norm, const xVec3* move_dir, bool hitEffect)
 {
-    if (hitObjectCount >= MAX_HIT_OBJECTS) {
+    if (hitObjectCount >= MAX_HIT_OBJECTS)
         return;
-    }
 
     if (target && !(runningAttack->flags & zASF_MULTI_HIT)) {
         for (S32 i = 0; i < hitObjectCount; i++) {
@@ -420,9 +409,8 @@ void zCombat::SendObjectHit(xEnt* attacker, xEnt* target, xSurface* surface, zHi
     if (hitEffect) {
         zCombatEffects::hit_effect(runningAttack, surface, hit_loc, hit_norm, move_dir, target,
                                    connect);
-        if (runningAttack->hitCB) {
+        if (runningAttack->hitCB)
             runningAttack->hitCB(attacker, runningAttack, target, hit_loc, hit_norm);
-        }
     }
 
     if (target) {
@@ -460,9 +448,8 @@ void zCombat::SendObjectHit(xEnt* attacker, xEnt* target, xSurface* surface, zHi
 
         zCombatDamage(target, params);
 
-        if (runningAttack->flags & zASF_DAMAGE_FALLOFF) {
+        if (runningAttack->flags & zASF_DAMAGE_FALLOFF)
             currentDamage -= (S16)(currentDamage / 3);
-        }
     }
     hitting = true;
 }
@@ -471,15 +458,12 @@ void zCombat::CheckForCollision(xEnt* attacker, xEnt* target, xSweptSphere* sphe
 {
     bool isPlayer = attacker->baseType == eBaseTypePlayer;
 
-    if (!xEntIsVisible(target)) {
+    if (!xEntIsVisible(target))
         return;
-    }
-    if (isPlayer && !(target->chkby & k_XENT_COLLTYPE_PC) && !zReactiveIsReactive(*target)) {
+    if (isPlayer && !(target->chkby & k_XENT_COLLTYPE_PC) && !zReactiveIsReactive(*target))
         return;
-    }
-    if (target->baseType == eBaseTypeNPC && target == lastNPCDamaged) {
+    if (target->baseType == eBaseTypeNPC && target == lastNPCDamaged)
         return;
-    }
 
     bool hitIt = false;
     zHitTarget hitTarget;
@@ -496,9 +480,8 @@ void zCombat::CheckForCollision(xEnt* attacker, xEnt* target, xSweptSphere* sphe
         S8 subsphere;
         U16 hitTargetU16;
 
-        if (globals.boundUpdateTime != targetCombat->lastBoundUpdateTime) {
+        if (globals.boundUpdateTime != targetCombat->lastBoundUpdateTime)
             targetCombat->UpdateBounds(target);
-        }
         hitIt = xHierarchyBoundTest(&targetCombat->bounds, sphere, &hitTargetU16, &subsphere,
                                     target->baseType == eBaseTypeNPC && (runningAttack->flags & zASF_NPC_SKIP_MASTER_CHECK));
         hitTarget = (zHitTarget)hitTargetU16;
@@ -511,13 +494,11 @@ void zCombat::CheckForCollision(xEnt* attacker, xEnt* target, xSweptSphere* sphe
         if (xSweptSphereToBound(sphere, &target->bound)) {
             hitIt = true;
             if (target->moreFlags & k_MORE_FLAGS_MODEL_COLL) {
-                if (!target->collModel) {
+                if (!target->collModel)
                     target->collModel = target->model;
-                }
                 xSweptSphereResetCollision(sphere);
-                if (!xSweptSphereToModel(sphere, target->collModel->Data, target->model->Mat, false)) {
+                if (!xSweptSphereToModel(sphere, target->collModel->Data, target->model->Mat, false))
                     hitIt = false;
-                }
             }
         }
     }
@@ -538,9 +519,8 @@ void zCombat::CheckForCollision(xEnt* attacker, xEnt* target, xSweptSphere* sphe
         } else if (!zDestructibleGetFromEntity(target)) {
             hitEnv = true;
         }
-        if (hitEffect && isPlayer) {
+        if (hitEffect && isPlayer)
             ((zPlayer*)attacker)->AttackHit(false);
-        }
 
         hitObject = true;
 
@@ -556,13 +536,11 @@ void zCombat::CheckForCollisionEnv(xEnt* attacker, xEnv* env, xSweptSphere* sphe
         xVec3 hdng;
         xVec3Sub(hdng, sphere->worldContact, sphere->worldPos);
         xVec3Normalize(&hdng, &hdng);
-        if (attacker->baseType == eBaseTypePlayer) {
+        if (attacker->baseType == eBaseTypePlayer)
             ((zPlayer*)attacker)->AttackHit(true);
-        }
         bool oldHitEnv = hitEnv;
-        if (!(runningAttack->flags & zASF_USE_ENV_COLLISION_CB) || envCollisionCB(attacker, sphere, env)) {
+        if (!(runningAttack->flags & zASF_USE_ENV_COLLISION_CB) || envCollisionCB(attacker, sphere, env))
             hitEnv = true;
-        }
         bool firstContact = !oldHitEnv && hitEnv;
         if (firstContact) {
             xSurface* pXSurface = zSurfaceGetSurface(sphere);
@@ -631,9 +609,8 @@ void zCombat::CheckForHit(xEnt* attacker)
     for (S32 i = 0; i < MAX_HIT_BONES; i++) {
         if (runningAttack->hitBones[i].bone != 0xffff) {
             F32 radius = location[i].previousSphere.r;
-            if (location[i].sphere.r > radius) {
+            if (location[i].sphere.r > radius)
                 radius = location[i].sphere.r;
-            }
             SweepSphere(attacker, &location[i].previousSphere.center, &location[i].sphere.center,
                         radius);
         }
@@ -655,25 +632,21 @@ void zCombat::StartEffect(xEnt* attacker)
         zCombatEffects::start_slam_drop_ribbon();
         effectParam = 1;
     }
-    if (runningAttack->effect & zAE_BODY_SLAM_DROP) {
+    if (runningAttack->effect & zAE_BODY_SLAM_DROP)
         zCombatEffects::start_slam_drop_ribbon();
-    }
-    if (runningAttack->effect & zAE_BODY_SLAM_LAND) {
+    if (runningAttack->effect & zAE_BODY_SLAM_LAND)
         zCombatEffects::start_slam_land_ribbon();
-    }
 }
 
 void zCombat::StopEffect(xEnt*)
 {
-    if ((runningAttack->effect & zAE_SIMPLE_STREAK) || (runningAttack->effect & zAE_TWO_BONE_STREAK)) {
+    if ((runningAttack->effect & zAE_SIMPLE_STREAK) || (runningAttack->effect & zAE_TWO_BONE_STREAK))
         punchEffect.Stop();
-    }
 }
 void zCombat::RenderEffectModel(xEnt*)
 {
-    if (runningAttack && ShouldRunEffect()) {
+    if (runningAttack && ShouldRunEffect())
         punchEffect.RenderModels();
-    }
 }
 void zCombat::RenderAfterEffect(xEnt*)
 {
@@ -710,19 +683,16 @@ void zCombat::UpdateEffect(xEnt* attacker, F32 dt)
         }
     }
 
-    if (runningAttack->effect & zAE_BODY_SLAM_DROP) {
+    if (runningAttack->effect & zAE_BODY_SLAM_DROP)
         zCombatEffects::update_slam_drop_ribbon(*xEntGetPos(attacker), dt);
-    }
-    if (runningAttack->effect & zAE_BODY_SLAM_LAND) {
+    if (runningAttack->effect & zAE_BODY_SLAM_LAND)
         zCombatEffects::update_slam_land_ribbon(*xEntGetPos(attacker), dt);
-    }
 }
 
 void zCombat::ContinueEffect()
 {
-    if (runningAttack->effect & zAE_SIMPLE_STREAK) {
+    if (runningAttack->effect & zAE_SIMPLE_STREAK)
         punchEffect.Continue(runningAttack);
-    }
 }
 
 void zCombat::StartBlur(xEnt* attacker)
@@ -749,9 +719,8 @@ void zCombat::StopBlur(xEnt* attacker)
 
 void zCombat::UpdateBlur(xEnt* attacker, F32)
 {
-    if (attacker->baseType != eBaseTypePlayer) {
+    if (attacker->baseType != eBaseTypePlayer)
         return;
-    }
     bool run = runningAttack->blurEffect.life > 0.0f && runningAttack->blurEffect.start != runningAttack->blurEffect.end &&
                runningAttackTimer >= runningAttack->blurEffect.start &&
                (runningAttack->blurEffect.end <= runningAttack->blurEffect.start || runningAttackTimer <= runningAttack->blurEffect.end);

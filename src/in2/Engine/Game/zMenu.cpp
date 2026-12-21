@@ -152,9 +152,8 @@ void zMenuSetup()
 
     zEntEventAll(NULL, 0, eEventRoomBegin);
 
-    if (globals.updateMgr) {
+    if (globals.updateMgr)
         xUpdateCull_Update(globals.updateMgr);
-    }
 
     for (i = 0; i < CURPLAYERS.size(); i++) {
         zEntEvent(CURPLAYERS[i], eEventControlOff);
@@ -311,9 +310,8 @@ U32 zMenuLoop(S32 force_draw_black)
 
         iTRC_CHECK();
 
-        if (!isPaused) {
+        if (!isPaused)
             zCamUpdate(time_elapsed);
-        }
 
         zCamPrepareRender();
         zCamBeginRender();
@@ -365,14 +363,12 @@ U32 zMenuLoop(S32 force_draw_black)
 
     if (nextSceneID == IDTAG('U','T','0','1')) {
         F32 fmvTime = 0.0f;
-        if (IsPS2Demo()) {
+        if (IsPS2Demo())
             fmvTime = 0.1f;
-        }
 
         U32 retval = zFMVPlay(zFMVFileGetName(eFMVFile_IntroText), k_XPAD_A | k_XPAD_START, fmvTime);
-        if (!retval) {
+        if (!retval)
             zFMVPlay(zFMVFileGetName(eFMVFile_Intro), k_XPAD_A | k_XPAD_START, fmvTime);
-        }
     }
 
     return nextSceneID;
@@ -538,9 +534,8 @@ U32 zMenuGetBadCard()
 U32 zMenuFMVPlay(const char* filename, U32 buttons, F32 time, U32 uSubtitlesAID, bool skippable,
                  bool lockController, bool displayDemoBlink)
 {
-    if (!filename) {
+    if (!filename)
         return 1;
-    }
     U32 rval = zFMVPlay(filename, buttons, time, uSubtitlesAID, skippable, lockController, displayDemoBlink);
     time_last = iTimeGet();
     time_current = time_last;

@@ -103,9 +103,8 @@ S32 xSGDone(st_XSAVEGAME_DATA* xsgdata)
         result = FALSE;
     }
 
-    if (xsgdata->isgsess) {
+    if (xsgdata->isgsess)
         iSGSessionEnd(xsgdata->isgsess);
-    }
 
     if (xsgdata->mode == XSG_MODE_SAVE) {
         if (xsgdata->membuf) {
@@ -172,9 +171,8 @@ S32 xSGTgtIsFormat(st_XSAVEGAME_DATA* xsgdata, S32 tidx, S32* badEncode)
         result = TRUE;
     }
 
-    if (rc & 0x1000000) {
+    if (rc & 0x1000000)
         return -1;
-    }
     return result;
 }
 
@@ -202,9 +200,8 @@ S32 xSGTgtHasGameDir(st_XSAVEGAME_DATA* xsgdata, S32 tidx)
 {
     S32 rc = FALSE;
     rc = iSGTgtSetActive(xsgdata->isgsess, tidx);
-    if (rc) {
+    if (rc)
         rc = xSG_chdir_gamedir(xsgdata);
-    }
     return rc;
 }
 
@@ -481,9 +478,8 @@ S32 xSGProcess(st_XSAVEGAME_DATA* xsgdata)
             if (!rc) result = FALSE;
         }
 
-        if (result) {
+        if (result)
             xSG_sv_commit(xsgdata);
-        }
     }
     else if (result && xsgdata->mode == XSG_MODE_LOAD) {
         rc = xSG_ld_readgame(xsgdata);
@@ -512,31 +508,27 @@ S32 xSGWrapup(st_XSAVEGAME_DATA* xsgdata)
     if (xsgdata->mode != XSG_MODE_LOAD) return result;
     if (!result) return result;
 
-    if (result) {
+    if (result)
         rc = xSG_ld_readhead(xsgdata);
-    }
 
     if (rc < 0) {
         xsgdata->stage |= XSG_STG_ABORT;
         return rc;
     }
 
-    if (rc == 0) {
+    if (rc == 0)
         result = FALSE;
-    }
 
-    if (result) {
+    if (result)
         rc = xSG_ld_validate(xsgdata);
-    }
 
     if (rc < 0) {
         xsgdata->stage |= XSG_STG_ABORT;
         return rc;
     }
 
-    if (rc == 0) {
+    if (rc == 0)
         result = FALSE;
-    }
 
     if (result) rc = xSG_ld_findcltblk(xsgdata);
     if (!rc) result = FALSE;
@@ -822,9 +814,8 @@ S32 xSG_chdir_gamedir(st_XSAVEGAME_DATA* xsgdata)
 
     namestr = iSGMakeName(ISG_NGTYP_GAMEDIR, NULL, 0);
     rc = iSGSelectGameDir(xsgdata->isgsess, namestr);
-    if (!rc) {
+    if (!rc)
         result = FALSE;
-    }
     return result;
 }
 
@@ -1161,9 +1152,8 @@ S32 xSG_ld_readhead(st_XSAVEGAME_DATA* xsgdata)
     xSGReadData(xsgdata, NULL, &ival);
     xsgdata->file_chksum = ival;
 
-    if (damagedSave) {
+    if (damagedSave)
         return -1;
-    }
 
     return result;
 }
@@ -1318,9 +1308,8 @@ void xSGAutoSave_Startup()
 S32 XSGAutoData::IsValid()
 {
     if (this->flg_autodata & 1) {
-        if (!this->HWCheckConnect(this->lastTarg)) {
+        if (!this->HWCheckConnect(this->lastTarg))
             this->flg_autodata &= ~1;
-        }
     }
     return this->flg_autodata & 1;
 }
@@ -1335,9 +1324,8 @@ S32 XSGAutoData::SetCache(S32 targ, S32 game, S32 physicalSlot)
     this->Discard();
 
     this->isg_monitor = this->HWConnect(targ);
-    if (!this->isg_monitor) {
+    if (!this->isg_monitor)
         return FALSE;
-    }
     this->lastTarg = targ;
     this->lastGame = game;
     this->lastPhysicalSlot = physicalSlot;
@@ -1373,14 +1361,11 @@ S32 XSGAutoData::HWCheckConnect(S32)
 
 void XSGAutoData::Refresh()
 {
-    if (this->lastTarg == -1 || this->lastGame == -1 || this->lastPhysicalSlot == -1 || !(this->flg_autodata & 1)) {
+    if (this->lastTarg == -1 || this->lastGame == -1 || this->lastPhysicalSlot == -1 || !(this->flg_autodata & 1))
         return;
-    }
 
     this->isg_monitor = this->HWConnect(this->lastTarg);
-    if (this->isg_monitor) {
-        return;
-    }
+    if (this->isg_monitor) return;
 }
 
 static void ASG_ISG_changed(void* cltdata, en_CHGCODE what)

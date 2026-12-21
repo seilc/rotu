@@ -56,9 +56,8 @@ U32* iFileLoad(const char* name, U32* buffer, U32* size, S32 flags)
     }
     fsize += 31;
     fsize &= ~31;
-    if (!buffer) {
+    if (!buffer)
         buffer = (U32*)RwMalloc(fsize, rwMEMHINTDUR_NADURATION);
-    }
     iFileRead(&file, buffer, fsize);
     if (size) *size = fsize;
     iFileClose(&file);
@@ -99,9 +98,8 @@ S32 iFileSeek(xFile* file, S32 offset, S32 whence)
         real_offset = offset;
         break;
     case SEEK_CUR:
-        if (DVDGetCommandBlockStatus(&ps->file.cb) == DVD_STATE_BUSY) {
+        if (DVDGetCommandBlockStatus(&ps->file.cb) == DVD_STATE_BUSY)
             return -1;
-        }
         real_offset = offset + ps->real_pos;
         break;
     case SEEK_END:
@@ -130,9 +128,8 @@ U32 iFileRead(xFile* file, void* buf, U32 size)
 
     for (;;) {
         S32 result = iFileReadAsync(file, buf, size, ifilereadCB);
-        if (result != -1) {
+        if (result != -1)
             break;
-        }
 
         xPadUpdateAllPads(SECS_PER_VBLANK);
         iTRC_CHECK();
@@ -249,12 +246,10 @@ S32 iFileReadAsync(xFile* file, void* buf, U32 asize, iFileReadAsyncCallback dcb
 IFILE_READSECTOR_STATUS iFileReadAsyncStatus(S32 key, S32* bytes_read)
 {
     u32 i = (u32)key & 3;
-    if (key != file_queue[i].key) {
+    if (key != file_queue[i].key)
         return IFILE_RDSTAT_EXPIRED;
-    }
-    if (bytes_read) {
+    if (bytes_read)
         *bytes_read = file_queue[i].cur_read;
-    }
     return file_queue[i].status;
 }
 
@@ -263,9 +258,8 @@ U32 iFileClose(xFile* file)
     iFile* ps = &file->ps;
 
     S32 ret = DVDClose(&ps->file);
-    if (!ret) {
+    if (!ret)
         return 1;
-    }
 
     ps->flags = 0;
     return 0;
@@ -330,12 +324,10 @@ void iFileGetInfo(xFile* file, U32* starting_sector, U32* size_in_bytes)
 {
     iFile* ps = &file->ps;
 
-    if (starting_sector) {
+    if (starting_sector)
         *starting_sector = ps->file.startAddr;
-    }
-    if (size_in_bytes) {
+    if (size_in_bytes)
         *size_in_bytes = ps->file.length;
-    }
 }
 
 U32 iFileGetSectorSize(xFileDriveType drive)

@@ -78,9 +78,10 @@ void zFXGooEnable(xModelInstance* gooModel, S32 freezeGroup)
     g_txtr_gooFrozen = NULL;
 
     for (i = 0; i < MAX_GOO_INSTANCES; i++, goo++) {
-        if (goo->state == zFXGooStateInactive) break;
-
-        if (goo->atomic == atomic) return;
+        if (goo->state == zFXGooStateInactive)
+            break;
+        if (goo->atomic == atomic)
+            return;
     }
     if (i == MAX_GOO_INSTANCES) {
         return;
@@ -191,9 +192,8 @@ void zFXGoo_SceneReset()
     S32 i;
     zFXGooInstance* goo = zFXGooInstances;
     for (i = 0; i < MAX_GOO_INSTANCES; i++, goo++) {
-        if (goo->state != zFXGooStateInactive) {
+        if (goo->state != zFXGooStateInactive)
             goo->state = zFXGooStateNormal;
-        }
     }
 }
 
@@ -204,9 +204,8 @@ void zFXGoo_SceneExit()
 
     for (i = 0; i < MAX_GOO_INSTANCES; i++, goo++) {
         if (goo->state != zFXGooStateInactive) {
-            if (goo->geom2) {
+            if (goo->geom2)
                 RpGeometryDestroy(goo->geom2);
-            }
         }
         memset(goo, 0, sizeof(zFXGooInstance));
         goo->state = zFXGooStateInactive;
@@ -230,17 +229,15 @@ void zFXGooUpdateInstance(zFXGooInstance* goo, F32 dt)
     }
 
     // BUG: Should be xabs(goo->state_time[goo->state]) < EPSILON
-    if (xabs(goo->state_time[goo->state] < EPSILON)) {
+    if (xabs(goo->state_time[goo->state] < EPSILON))
         goo->state_time[goo->state] = EPSILON;
-    }
     goo->alpha = 1.0f - (goo->timer - goo->time) / goo->state_time[goo->state];
     goo->alpha = CLAMP(goo->alpha, 0.0f, 1.0f);
 
     switch (goo->state) {
     case zFXGooStateNormal:
-        if (old_state == zFXGooStateMelting) {
+        if (old_state == zFXGooStateMelting)
             zGooMeltFinished(goo->atomic);
-        }
         goo->alpha = 0.0f;
         break;
     case zFXGooStateFreezing:
@@ -311,7 +308,8 @@ RpAtomic* zFXGooRenderAtomic(RpAtomic* atomic)
 
     goo = zFXGooInstances;
     for (i = 0; i < MAX_GOO_INSTANCES; i++, goo++) {
-        if (goo->state != zFXGooStateInactive && goo->atomic == atomic) break;
+        if (goo->state != zFXGooStateInactive && goo->atomic == atomic)
+            break;
     }
 
     xDrawSetColor(255, 128, 0);
@@ -425,21 +423,19 @@ S32 zFXGooIs(xEnt* obj, F32& depth, U32 playerCheck)
     zFXGooInstance* goo = zFXGooInstances;
 
     for (i = 0; i < MAX_GOO_INSTANCES; i++, goo++) {
-        if (goo->state != zFXGooStateInactive && goo->atomic == obj->model->Data) break;
+        if (goo->state != zFXGooStateInactive && goo->atomic == obj->model->Data)
+            break;
     }
-    if (i == MAX_GOO_INSTANCES) {
+    if (i == MAX_GOO_INSTANCES)
         return TRUE;
-    }
-    if (goo->state == zFXGooStateNormal) {
+    if (goo->state == zFXGooStateNormal)
         return TRUE;
-    }
     xVec3* pos = (xVec3*)&CURPLAYERS[0]->model->Mat->pos;
     xVec3 delta;
     xVec3Sub(&delta, pos, &goo->center);
     F32 dist2 = xVec3Dot(&delta, &delta);
-    if (dist2 > goo->max) {
+    if (dist2 > goo->max)
         return TRUE;
-    }
 
     depth = 0.0f;
 
@@ -455,7 +451,8 @@ void zFXGooEventSetWarb(xEnt* ent, const F32* warb)
     zFXGooInstance* goo = zFXGooInstances;
 
     for (i = 0; i < MAX_GOO_INSTANCES; i++, goo++) {
-        if (goo->state != zFXGooStateInactive && goo->atomic == ent->model->Data) break;
+        if (goo->state != zFXGooStateInactive && goo->atomic == ent->model->Data)
+            break;
     }
     if (i != MAX_GOO_INSTANCES) {
         memcpy(goo->warbc, warb, sizeof(goo->warbc));
@@ -477,15 +474,13 @@ void zFXGooEventSetFreezeDuration(xEnt* ent, F32 duration)
             break;
         }
     }
-    if (freezeGroup == -1) {
+    if (freezeGroup == -1)
         return;
-    }
 
     goo = zFXGooInstances;
     for (i = 0; i < MAX_GOO_INSTANCES; i++, goo++) {
-        if (goo->freezeGroup == freezeGroup) {
+        if (goo->freezeGroup == freezeGroup)
             goo->state_time[zFXGooStateFrozen] = duration;
-        }
     }
 }
 
@@ -501,13 +496,11 @@ void zFXGooEventMelt(xEnt* ent)
             break;
         }
     }
-    if (freezeGroup == -1) {
+    if (freezeGroup == -1)
         return;
-    }
     goo = zFXGooInstances;
     for (i = 0; i < MAX_GOO_INSTANCES; i++, goo++) {
-        if (goo->freezeGroup == freezeGroup) {
+        if (goo->freezeGroup == freezeGroup)
             goo->timer = 0.0f;
-        }
     }
 }

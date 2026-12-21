@@ -128,9 +128,8 @@ PLAYER_ENUM zConfig_getPlayerEnum(U32 sceneID, S32 playerIdx)
     for (S32 i = 0; i < scene_player_map_max; i++) {
         if (sceneID == scene_player_map[i].scene_tag) {
             // BUG: always false, && instead of ||
-            if (playerIdx < 0 && playerIdx >= scene_player_map[i].playerCount) {
+            if (playerIdx < 0 && playerIdx >= scene_player_map[i].playerCount)
                 break;
-            }
 
             return scene_player_map[i].player_enum[playerIdx];
         }

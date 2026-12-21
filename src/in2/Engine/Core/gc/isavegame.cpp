@@ -318,11 +318,10 @@ S32 iSGTgtFormat(st_ISGSESSION* isgdata, S32 tgtidx, S32, S32* canRecover)
 
     rc = iSG_mc_format(mcdata, 0, canRecover);
 
-    if (rc == -1) {
+    if (rc == -1)
         return -1;
-    } else if (rc == 0) {
+    else if (rc == 0)
         return 0;
-    }
 
     return 1;
 }
@@ -365,12 +364,10 @@ U32 iSGTgtState(st_ISGSESSION* isgdata, S32 tgtidx, const char*)
     }
 
     rc = iSG_mc_isGCcard(mcdata, &prob_encode, &prob_wornout);
-    if (prob_encode) {
+    if (prob_encode)
         state |= 0x4000000;
-    }
-    if (prob_wornout) {
+    if (prob_wornout)
         state |= 0x2000000;
-    }
     if (rc) {
         state |= 0x4;
     } else {
@@ -447,9 +444,8 @@ S32 iSGTgtHaveRoom(st_ISGSESSION* isgdata, S32, S32 fsize, const char*, const ch
             iTRC_CHECK();
 
             fname = iSGMakeName(ISG_NGTYP_GAMEFILE, NULL, i);
-            if (iSG_get_finfo(mcdata, fname)) {
+            if (iSG_get_finfo(mcdata, fname))
                 gameFileCount++;
-            }
         }
     }
 
@@ -475,17 +471,15 @@ S32 iSGTgtHaveRoom(st_ISGSESSION* isgdata, S32, S32 fsize, const char*, const ch
 
     if (fileCount >= CARD_MAX_FILE) {
         if (gameFileCount > 0) {
-            if (needFile) {
+            if (needFile)
                 *needFile = 0;
-            }
             return 1;
         }
         return 0;
     }
 
-    if (*needbyte > *availbyte) {
+    if (*needbyte > *availbyte)
         return 0;
-    }
 
     return result;
 }
@@ -509,9 +503,8 @@ S32 iSGTgtHaveRoomStartup(st_ISGSESSION* isgdata, S32, S32 fsize, const char*, c
             iTRC_CHECK();
 
             fname = iSGMakeName(ISG_NGTYP_GAMEFILE, NULL, i);
-            if (iSG_get_finfo(mcdata, fname)) {
+            if (iSG_get_finfo(mcdata, fname))
                 gameFileCount++;
-            }
         }
     }
 
@@ -537,18 +530,16 @@ S32 iSGTgtHaveRoomStartup(st_ISGSESSION* isgdata, S32, S32 fsize, const char*, c
 
     if (fileCount >= CARD_MAX_FILE) {
         if (gameFileCount > 0) {
-            if (needFile) {
+            if (needFile)
                 *needFile = 0;
-            }
             return 0;
         }
         *needFile = -1;
         return 0;
     }
 
-    if (*needbyte > *availbyte) {
+    if (*needbyte > *availbyte)
         return 0;
-    }
 
     if (gameFileCount >= ISG_MAX_SAVEGAME) {
         return 0;
@@ -625,9 +616,10 @@ void iSGMakeTimeStamp(char* str)
     if (zMainIsPAL())
         sprintf(str, "%02d.%02d.%04d %02d:%02d:%02d", caltym.mday, caltym.mon + 1, caltym.year,
                 caltym.hour, caltym.min, caltym.sec);
-    else
+    else {
         sprintf(str, "%02d/%02d/%04d %02d:%02d:%02d", caltym.mon + 1, caltym.mday, caltym.year,
                 caltym.hour, caltym.min, caltym.sec);
+    }
 }
 
 S32 iSGSelectGameDir(st_ISGSESSION* isgdata, const char*)
@@ -650,13 +642,11 @@ S32 iSGSelectGameDir(st_ISGSESSION* isgdata, const char*)
 
     for (S32 i = 0; i < ISG_MAX_SAVEGAME; i++) {
         const char* fname = iSGMakeName(ISG_NGTYP_GAMEFILE, NULL, i);
-        if (iSG_get_finfo(mcdata, fname)) {
+        if (iSG_get_finfo(mcdata, fname))
             fileCount++;
-        }
     }
-    if (!fileCount) {
+    if (!fileCount)
         return 0;
-    }
     return 1;
 }
 
@@ -750,9 +740,8 @@ S32 iSGSaveFile(st_ISGSESSION* isgdata, const char* fname, char* data, S32 n, S3
 
     xMEMPOPTEMP(fulbuf);
 
-    if (!result && !mcdata->cardIsIll) {
+    if (!result && !mcdata->cardIsIll)
         iSG_mc_fdel(mcdata, fname);
-    }
 
     ResetButton::EnableReset();
 
@@ -836,9 +825,8 @@ S32 iSGReadLeader(st_ISGSESSION* isgdata, const char* fname, char* databuf, S32 
     }
 
     if (result) {
-        if (fulbuf) {
+        if (fulbuf)
             memcpy(databuf, bufptr, numbytes);
-        }
     }
 
     if (fulbuf) {
@@ -1083,9 +1071,8 @@ static S32 iSG_mc_isGCcard(st_ISG_MEMCARD_DATA* mcdata, S32* badencode, S32* wor
         } while (rc == CARD_RESULT_BUSY);
         if (rc == CARD_RESULT_READY) {
             u16 target_enc = CARD_ENCODE_ANSI;
-            if (xSTGetLocalizationEnum() == eRegionJP) {
+            if (xSTGetLocalizationEnum() == eRegionJP)
                 target_enc = CARD_ENCODE_SJIS;
-            }
             if (typ_enc != target_enc) {
                 if (badencode) *badencode = 1;
             }
@@ -1104,9 +1091,8 @@ static S32 iSG_isSpaceForFile(st_ISG_MEMCARD_DATA* mcdata, S32 fsize, const char
     s32 freebyte = 0;
     s32 freefile = 0;
 
-    if (!mcdata->ismounted) {
+    if (!mcdata->ismounted)
         return haveroom;
-    }
 
     needamt = iSG_cubeicon_size(mcdata->myphys, mcdata->sectsize);
     needamt += fsize;
@@ -1117,12 +1103,10 @@ static S32 iSG_isSpaceForFile(st_ISG_MEMCARD_DATA* mcdata, S32 fsize, const char
     } while (rc == CARD_RESULT_BUSY);
 
     if (rc == CARD_RESULT_READY) {
-        if (amtfree) {
+        if (amtfree)
             *amtfree = freebyte / mcdata->sectsize;
-        }
-        if (amtneed) {
+        if (amtneed)
             *amtneed = needamt / mcdata->sectsize;
-        }
     } else {
         return haveroom;
     }
@@ -1133,13 +1117,11 @@ static S32 iSG_isSpaceForFile(st_ISG_MEMCARD_DATA* mcdata, S32 fsize, const char
     if (rc) {
         if (needFiles) *needFiles = MAX(0, *needFiles - 1);
 
-        if (needamt <= mcdata->statcache.length + freebyte) {
+        if (needamt <= mcdata->statcache.length + freebyte)
             haveroom = 1;
-        }
     } else {
-        if (needamt <= freebyte && freefile > 0) {
+        if (needamt <= freebyte && freefile > 0)
             haveroom = 1;
-        }
     }
 
     return haveroom;
@@ -1212,9 +1194,8 @@ static S32 iSG_curKosher(CARDStat* stat, CARDFileInfo* finf)
         if (ik == CARD_RESULT_READY) {
             blkmap = (st_ISG_CARD_ICONBLOCK*)ba;
             ak = memcmp(blkmap->integchk, tb, strlen(tb) - 1);
-            if (ak) {
+            if (ak)
                 isok = 0;
-            }
 
             U8 game_name[32] = { 0 };
             if (xSTGetLocalizationEnum() == eRegionFR)
@@ -1255,9 +1236,8 @@ static S32 iSG_curKosher(CARDStat* stat, CARDFileInfo* finf)
             ak = memcmp(blkmap->Title, game_name, strlen((char*)game_name) - 1);
 #endif
 
-            if (ak) {
+            if (ak)
                 isok = 0;
-            }
         }
 
         xMEMPOPTEMP(b);
@@ -1547,9 +1527,8 @@ static void iSG_cb_unmount(s32 chan, s32 retcode)
 
     if (chan == isgdata->idx_actvcard) {
         isgdata->idx_actvcard = -1;
-        if (isgdata->chgfunc) {
+        if (isgdata->chgfunc)
             isgdata->chgfunc(isgdata->cltdata, ISG_CHG_TARGET);
-        }
         memset(&isgdata->physcard[chan], 0, sizeof(st_ISG_MEMCARD_DATA));
     }
 }
@@ -1575,15 +1554,13 @@ static S32 iSG_mc_format(st_ISG_MEMCARD_DATA* mcdata, S32 force, S32* canRecover
         switch (rc) {
         case CARD_RESULT_IOERROR:
             mcdata->cardIsIll = 1;
-            if (canRecover) {
+            if (canRecover)
                 *canRecover = 0;
-            }
             break;
 
         case CARD_RESULT_NOCARD:
-            if (canRecover) {
+            if (canRecover)
                 *canRecover = -1;
-            }
             result = -1;
             break;
         case CARD_RESULT_NOFILE:
@@ -1769,14 +1746,12 @@ static S32 iSG_mc_fdel(st_ISG_MEMCARD_DATA* mcdata, const char* fname)
     S32 rc = 0;
     st_ISGSESSION* isgdata;
 
-    if (mcdata->myphys < 0 || mcdata->myphys > 1) {
+    if (mcdata->myphys < 0 || mcdata->myphys > 1)
         return 0;
-    }
 
     isgdata = &g_isgdata_MAIN;
-    if (!isMounted) {
+    if (!isMounted)
         return 0;
-    }
 
     do {
         rc = iSG_CARDDelete(mcdata->myphys, fname);
@@ -2022,18 +1997,16 @@ bool iSGIsGameCorrupt(st_ISGSESSION* sess, S32 gidx)
     const char* fname = NULL;
     st_ISG_MEMCARD_DATA* mcdata = NULL;
 
-    if (sess->idx_actvcard < 0) {
+    if (sess->idx_actvcard < 0)
         return 0;
-    }
 
     mcdata = &sess->physcard[sess->idx_actvcard];
 
     fname = iSGMakeName(ISG_NGTYP_GAMEFILE, NULL, gidx);
 
     rc = iSG_fileKosher(mcdata, fname, 0, NULL);
-    if (rc == 0) {
+    if (rc == 0)
         return true;
-    }
     return false;
 }
 
@@ -2058,9 +2031,8 @@ void iSGAutoSave_Startup()
 st_ISGSESSION* iSGAutoSave_Connect(S32 idx_target, void* cltdata, ISGChangeCallback chg)
 {
     st_ISGSESSION* isg = iSGSessionBegin(cltdata, chg, 1);
-    if (!isg) {
+    if (!isg)
         return isg;
-    }
     S32 rc = iSGTgtSetActive(isg, idx_target);
     if (!rc) {
         iSGSessionEnd(isg);

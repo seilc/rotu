@@ -47,9 +47,8 @@ void create_handler_sets()
         total_size += size;
     }
 
-    if (total_size <= 0) {
+    if (total_size <= 0)
         return;
-    }
 
     zParticleSystem** handler_buffer = new (eMemStaticType_0, eMemMgrTag_Particle) zParticleSystem*[total_size];
 
@@ -303,13 +302,11 @@ xEnt* zParticleGenerator::get_attach_entity(const zParticleAsset& asset)
 
     xBase* ent = zSceneFindObject(id);
 
-    if (!ent || !xEntValidType(ent->baseType)) {
+    if (!ent || !xEntValidType(ent->baseType))
         return NULL;
-    }
     xEnt* pEnt = (xEnt*)ent;
-    if (pEnt->model == NULL) {
+    if (pEnt->model == NULL)
         return NULL;
-    }
     return pEnt;
 }
 

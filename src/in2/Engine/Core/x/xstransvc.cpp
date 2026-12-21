@@ -84,9 +84,8 @@ S32 xSTPreLoadScene(U32 sid, void* userdata, S32 flg_hiphop, S32 fileflags, cons
     const char* sfile = NULL;
     S32 cltver;
 
-    if (fileflags & 0x10) {
+    if (fileflags & 0x10)
         sfile = filename;
-    }
 
     cltver = 0;
 
@@ -97,23 +96,20 @@ S32 xSTPreLoadScene(U32 sid, void* userdata, S32 flg_hiphop, S32 fileflags, cons
         sdata->userdata = userdata;
         sdata->flgHipHop = flg_hiphop;
 
-        if (!sfile) {
+        if (!sfile)
             sfile = XST_translate_sid_path(sid, ".HOP", false);
-        }
         if (sfile) {
             strcpy(sdata->fnam, sfile);
 
-            if (iFileExists(sfile, fileflags)) {
+            if (iFileExists(sfile, fileflags))
                 cltver = XST_PreLoadScene(sdata, sfile, fileflags);
-            }
         }
         if (cltver == 0) {
             sfile = XST_translate_sid(sid, ".HOP", false);
             if (sfile) {
                 strcpy(sdata->fnam, sfile);
-                if (iFileExists(sfile, fileflags)) {
+                if (iFileExists(sfile, fileflags))
                     cltver = XST_PreLoadScene(sdata, sfile, fileflags);
-                }
             }
         }
 
@@ -132,24 +128,21 @@ S32 xSTPreLoadScene(U32 sid, void* userdata, S32 flg_hiphop, S32 fileflags, cons
         sdata->flgHipHop = flg_hiphop;
 
         if (sid != IDTAG('B','O','O','T') && sid != IDTAG('P','L','A','T') && sid != IDTAG('D','E','M','O') && sid != IDTAG('F','O','N','T')) {
-            if (!sfile) {
+            if (!sfile)
                 sfile = XST_translate_sid_path(sid, ".HIP", (flg_hiphop & XST_OPTS_MASKHH) == XST_OPTS_LOCAL);
-            }
             if (sfile) {
                 strcpy(sdata->fnam, sfile);
 
-                if (iFileExists(sfile, fileflags)) {
+                if (iFileExists(sfile, fileflags))
                     cltver = XST_PreLoadScene(sdata, sfile, fileflags);
-                }
             }
         }
         if (cltver == 0) {
             sfile = XST_translate_sid(sid, ".HIP", (flg_hiphop & flg_hiphop & XST_OPTS_MASKHH) == XST_OPTS_LOCAL);
             if (sfile) {
                 strcpy(sdata->fnam, sfile);
-                if (iFileExists(sfile, fileflags)) {
+                if (iFileExists(sfile, fileflags))
                     cltver = XST_PreLoadScene(sdata, sfile, fileflags);
-                }
             }
         }
 
@@ -236,9 +229,8 @@ void xSTDisconnect(U32 sid, S32 flg_hiphop)
 
     sdata = XST_find_bySID(sid, flg_hiphop);
 
-    if (sdata) {
+    if (sdata)
         g_pkrf->PkgDisconnect(sdata->spkg);
-    }
 }
 
 S32 xSTSwitchScene(U32 sid, void* userdata, S32(*progmon)(void*, F32))
@@ -274,7 +266,8 @@ const char* xSTAssetName(U32 aid)
         sdata = XST_nth_locked(i);
         if (sdata->spkg) {
             aname = g_pkrf->AssetName(sdata->spkg, aid);
-            if (aname) break;
+            if (aname)
+                break;
         }
     }
 
@@ -299,9 +292,8 @@ en_pkrfindmyass xSTRandMemToAsset(PKRAssetTOCInfo* ainfo, const void* addr)
         sdata = XST_nth_locked(i);
 
         rc_cur = PKRFindMyAsset(sdata->spkg, ainfo, addr);
-        if (rc_cur != PKR_FIND_FAILED) {
+        if (rc_cur != PKR_FIND_FAILED)
             return rc_cur;
-        }
     }
 
     return PKR_FIND_FAILED;
@@ -309,9 +301,8 @@ en_pkrfindmyass xSTRandMemToAsset(PKRAssetTOCInfo* ainfo, const void* addr)
 
 void* xSTFindAsset(U32 aid, U32* size)
 {
-    if (!aid) {
+    if (!aid)
         return NULL;
-    }
     void* memloc = NULL;
     S32 scncnt, i;
     st_STRAN_SCENE* sdata;
@@ -321,14 +312,12 @@ void* xSTFindAsset(U32 aid, U32* size)
         sdata = XST_nth_locked(i);
 
         asssize = 0;
-        if (!sdata->spkg) {
+        if (!sdata->spkg)
             return NULL;
-        }
         memloc = g_pkrf->LoadAsset(sdata->spkg, aid, NULL, NULL, &asssize);
         if (memloc) {
-            if (size) {
+            if (size)
                 *size = asssize;
-            }
             break;
         }
     }
@@ -457,11 +446,10 @@ static S32 XST_PreLoadScene(st_STRAN_SCENE* sdata, const char* sfile, S32 filefl
 
     sdata->spkg = g_pkrf->Init(sdata->userdata, sfile, 0x2E, &cltver, g_typeHandlers, fileflags);
 
-    if (!sdata->spkg) {
+    if (!sdata->spkg)
         return 0;
-    } else {
+    else
         return cltver;
-    }
 }
 
 static char* XST_translate_sid(U32 sid, char* exten, bool local)
@@ -528,9 +516,8 @@ static st_STRAN_SCENE* XST_lock_next()
         }
     }
 
-    if (sdata) {
+    if (sdata)
         sdata->lockid = uselock;
-    }
     return sdata;
 }
 

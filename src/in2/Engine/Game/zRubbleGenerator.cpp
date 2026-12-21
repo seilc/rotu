@@ -132,24 +132,20 @@ bool zRubble::CalculateSimulationParameters(const xVec3* source, const xVec3* ta
 
     F32 launchAngleCheck = tanLaunchAngle * simDistance0 + simHeight;
 
-    if (cosLaunchAngle * cosLaunchAngle <= EPSILON) {
+    if (cosLaunchAngle * cosLaunchAngle <= EPSILON)
         return false;
-    }
-    if (gravity <= EPSILON) {
+    if (gravity <= EPSILON)
         return false;
-    }
-    if (launchAngleCheck <= EPSILON) {
+    if (launchAngleCheck <= EPSILON)
         return false;
-    }
 
     F32 initVelocity = xsqrt(gravity * simDistance0 * simDistance0 / (launchAngleCheck * (2.0f * cosLaunchAngle * cosLaunchAngle)));
     initVelY = initVelocity * sinLaunchAngle;
     initVelXZ *= initVelocity * cosLaunchAngle;
 
     F32 hMax = simHeight + initVelY * initVelY / (2.0f * gravity);
-    if (hMax < 0.0f) {
+    if (hMax < 0.0f)
         return false;
-    }
     inFlightTime = initVelY / gravity + xsqrt(2.0f * hMax / gravity);
 
     F32 V0x = initVelocity * cosLaunchAngle;
@@ -158,26 +154,22 @@ bool zRubble::CalculateSimulationParameters(const xVec3* source, const xVec3* ta
     F32 V0Endy = xsqrt(energyLeftForBounces);
 
     if (V0x < EPSILON) {
-        if (energyLeftForBounces <= EPSILON) {
+        if (energyLeftForBounces <= EPSILON)
             return false;
-        }
         bounceCoef = 0.2f;
     }
     else if (simDistance1 < EPSILON) {
         bounceCoef = 0.0f;
     } else {
-        if (energyLeftForBounces <= EPSILON) {
+        if (energyLeftForBounces <= EPSILON)
             return false;
-        }
 
         F32 c = gravity * simDistance1 / (2.0f * V0Endy * V0x);
-        if (c < 0.0f) {
+        if (c < 0.0f)
             return false;
-        }
         bounceCoef = c / (1.0f + c);
-        if (bounceCoef >= 0.8f) {
+        if (bounceCoef >= 0.8f)
             return false;
-        }
     }
 
     totalBounceTime = 2.0f * V0Endy / gravity * (bounceCoef / (1.0f - bounceCoef));
@@ -205,9 +197,8 @@ bool zRubble::CalculateSimulationParameters(const xVec3* source, const xVec3* ta
     }
 
     F32 totalRotations = 2.0f * M_PI * rotations;
-    if (sphericalRubbleRotation) {
+    if (sphericalRubbleRotation)
         totalRotations += 0.5f * (rotationalVelocity * totalBounceTime);
-    }
 
     mInitialAngle = -totalRotations;
     mCurAngle = mInitialAngle;
@@ -256,9 +247,8 @@ void EventHandler(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase
     zRubble* rubble = (zRubble*)to;
     switch (toEvent) {
     case eEventPickup:
-        if (rubble->GetParent() && rubble->GetParent()->IsFrozenObjectFountain()) {
+        if (rubble->GetParent() && rubble->GetParent()->IsFrozenObjectFountain())
             rubble->GetParent()->SignalDeactivated(rubble);
-        }
         rubble->SetTimeToDestroy(7.0f);
         rubble->SetPickedup(true);
         rubble->ReleaseCircle();
@@ -343,9 +333,8 @@ void zRubble::DeallocateDestructible()
 
 bool zRubble::DestructibleInit(xDestructibleAsset* d_asset)
 {
-    if (destructible) {
+    if (destructible)
         DeallocateDestructible();
-    }
     destructible = &destructData.destructible;
     destructible->asset = d_asset;
     xDestructibleAssetState* d_states = (xDestructibleAssetState*)&d_asset->states;
@@ -510,9 +499,8 @@ void zRubble::UpdateRubbleModel()
 void zRubble::SetupMeshCircle()
 {
     circle = xNavigationMeshAsset::GetFreeCircle();
-    if (!circle) {
+    if (!circle)
         return;
-    }
 
     xSphere sphere;
     xBoundGetSphere(sphere, bound);
@@ -557,12 +545,10 @@ void zRubble::SetSmashMePlease(bool smashMe)
 
 void zRubble::ReleaseCircle()
 {
-    if (!circle) {
+    if (!circle)
         return;
-    }
-    if (circle->mesh) {
+    if (circle->mesh)
         circle->mesh->RemoveCircle(circle);
-    }
     xNavigationMeshAsset::ReleaseCircle(circle);
     circle = NULL;
 }
@@ -677,9 +663,8 @@ void zRubble::Update(F32 dt)
         motionState = MS_SETTLED;
         moreFlags |= k_MORE_FLAGS_THROWABLE;
         HandleGroundHit(dt, 0, true);
-        if (NPCCollision) {
+        if (NPCCollision)
             SetupMeshCircle();
-        }
         break;
     case MS_SETTLED:
         break;
@@ -697,9 +682,8 @@ void zRubble::Reset()
     xGridRemove(&gridb);
     active = false;
     pickedup = false;
-    if (parent) {
+    if (parent)
         parent->SignalDeactivated(this);
-    }
     ReleaseCircle();
     NPCCollision = false;
     meltingTime = -1.0f;
@@ -721,9 +705,8 @@ void zRubbleGeneratorSceneSetup(zScene* scene)
     numActiveGenerators = 0;
     rubblePoolCount = 0;
 
-    if (scene->baseCount[eBaseTypeRubbleGenerator] == 0) {
+    if (scene->baseCount[eBaseTypeRubbleGenerator] == 0)
         return;
-    }
 
     U32 randomModelID = 0;
     zRubbleGenerator* current = (zRubbleGenerator*)scene->baseList[eBaseTypeRubbleGenerator];
@@ -737,9 +720,8 @@ void zRubbleGeneratorSceneSetup(zScene* scene)
         current++;
     }
 
-    if (rubblePoolCount > zRubble_MAX_RUBBLES) {
+    if (rubblePoolCount > zRubble_MAX_RUBBLES)
         rubblePoolCount = zRubble_MAX_RUBBLES;
-    }
 
     rubblePool = new (eMemStaticType_0, eMemMgrTag_Rubble) zRubble[rubblePoolCount];
     for (U32 i = 0; i < rubblePoolCount; i++) {
@@ -927,9 +909,8 @@ void zRubbleGenerator::Reset()
 {
     on = asset->flags & k_ZRUBBLEGENERATORASSET_START_ON;
     frozenObjectFountain = asset->flags & k_ZRUBBLEGENERATORASSET_FROZEN_OBJECT_FOUNTAIN;
-    if (frozenObjectFountain) {
+    if (frozenObjectFountain)
         on = true;
-    }
     if (on)
         numActiveGenerators++;
     nextSpawnTime = asset->spawnRate;
@@ -948,9 +929,8 @@ void zRubbleGenerator::Spawn()
 
 void zRubbleGenerator::Spawn(const zRubbleMarker& from)
 {
-    if (spawnToCount == 0 || (frozenObjectFountain && !hitByFreezeRay)) {
+    if (spawnToCount == 0 || (frozenObjectFountain && !hitByFreezeRay))
         return;
-    }
 
     U32 spawnStatus[32], spawnStatusCount = 0;
     for (U32 i = 0; i < spawnToCount; i++) {
@@ -962,9 +942,8 @@ void zRubbleGenerator::Spawn(const zRubbleMarker& from)
         }
     }
 
-    if (spawnStatusCount == 0) {
+    if (spawnStatusCount == 0)
         return;
-    }
 
     U32 modelIndex = xrand_RandomChoice(modelUsedMask, modelUsedSetBits, asset->modelCount, (xRandomChoiceRule)asset->repeatType);
 
@@ -1068,9 +1047,8 @@ void zRubbleGenerator::SetupMarkers(U32 baseID, zRubbleMarker*& marker, U32& cou
 
 bool zRubbleGenerator::CheckSpawnStatus(RpAtomic* file, U32 which) const
 {
-    if (!file) {
+    if (!file)
         return false;
-    }
 
     xSphere sphere;
     sphere.center = spawnTo[which].pos;
@@ -1083,17 +1061,14 @@ bool zRubbleGenerator::CheckSpawnStatus(RpAtomic* file, U32 which) const
     bool hit = false;
     zRubbleHitCallback cb(&sphere, &hit);
     xGridCheckBound(colls_grid, bound, bound.qcd, cb);
-    if (hit) {
+    if (hit)
         return false;
-    }
     xGridCheckBound(colls_oso_grid, bound, bound.qcd, cb);
-    if (hit) {
+    if (hit)
         return false;
-    }
     xGridCheckBound(npcs_grid, bound, bound.qcd, cb);
-    if (hit) {
+    if (hit)
         return false;
-    }
 
     return true;
 }
