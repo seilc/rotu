@@ -399,8 +399,8 @@ F32 xParticleBatchRequest(S32 system_id, F32 amount, S32 max_blocks)
 {
     F32 throttledAmount = amount;
     internal_system& s = systems[system_id];
-    F32 newBlockUsage = (s.units_used + amount) / s.units_per_block;
 
+    F32 newBlockUsage = (s.units_used + amount) / s.units_per_block;
     if (max_blocks != 0) {
         F32 systemFreePercent = 1.0f - newBlockUsage / max_blocks;
         if (systemFreePercent < SCALE_SYSTEM_FREE_PERCENT) {
