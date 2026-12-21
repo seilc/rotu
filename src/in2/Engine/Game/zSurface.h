@@ -69,7 +69,6 @@ bool zSurfaceOutOfBounds(const xSurface& s);
 F32 zSurfaceGetSlideStartAngle(const xSurface* surf); // UNUSED
 S32 zSurfaceGetDamageType(const xSurface* surf);
 U32 zSurfaceGetStandOn(const xSurface* surf);
-void zSurfaceSlicken(xSurface* surf, S32 dslick); // UNUSED
 void zSurfaceSave(xSurface* ent, xSerial* s);
 void zSurfaceLoad(xSurface* ent, xSerial* s);
 void zSurfaceSetup(xSurface* s);

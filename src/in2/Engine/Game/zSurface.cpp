@@ -17,6 +17,8 @@
 #include "zPlayer.h"
 #include "zScene.h"
 
+#include "decomp.h"
+
 #include <string.h>
 
 #define MAX_MAPPER 20
@@ -285,16 +287,9 @@ U32 zSurfaceGetStandOn(const xSurface* surf)
     return 1;
 }
 
-// UNUSED: needed to match (speculative code)
-void zSurfaceSlicken(xSurface* surf, S32 dslick)
-{
-    S32 slickness = (S32)(1.0f / surf->friction) + dslick;
-    if (slickness < 1) {
-        slickness = 1;
-    }
-
-    surf->friction = 1.0f / slickness;
-}
+DECOMP_FORCEBLOCK((S32 s) {
+    *(F32*)0 = s;
+})
 
 void zSurfaceSave(xSurface* ent, xSerial* s)
 {

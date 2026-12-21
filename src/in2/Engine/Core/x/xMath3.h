@@ -228,7 +228,6 @@ void xQuatFromMat(xQuat* q, const xMat3x3* m);
 void xQuatFromAxisAngle(xQuat* q, const xVec3* a, F32 t);
 void xQuatToMat(const xQuat* q, xMat3x3* m);
 F32 xQuatNormalize(xQuat* o, const xQuat* q);
-void xQuatInv(xQuat* o, const xQuat* q); // UNUSED
 void xQuatSlerp(xQuat* o, const xQuat* a, const xQuat* b, F32 t);
 void xQuatMul(xQuat* o, const xQuat* a, const xQuat* b);
 bool xVec3Rotate(xMat3x3* o, const xVec3* a, const xVec3* b, F32 l);

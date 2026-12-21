@@ -758,22 +758,10 @@ void xEntReset(xEnt* ent, const xVec3& pos, const xVec3& ang)
     }
 }
 
-// UNUSED: needed to match (speculative code)
-void xEntLoadModelFromDisk(xEnt* ent, const char* filename, xMemPool*)
-{
-    char fullfilename[80];
-    sprintf(fullfilename, "%s.DFF", filename);
-
-    RpAtomic* imodel;
-    U32 modelID = xStrHash(fullfilename);
-    imodel = (RpAtomic*)xSTFindAsset(modelID);
-
-    ent->model = xModelInstanceAlloc(imodel, ent, 0);
-
-    while (imodel = iModelFile_RWMultiAtomic(imodel)) {
-        xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, ModelInstance_ShareSkeleton), ent->model);
-    }
-}
+DECOMP_FORCEBLOCK((xEnt* ent, RpAtomic* imodel, char* buf, const char* filename) {
+    sprintf(buf, "%s.DFF", filename);
+    xModelInstanceAlloc(imodel, ent, 0);
+})
 
 xModelInstance* xEntLoadModel(xEnt* ent, RpAtomic* imodel, xModelInstance* reuseInstance)
 {
