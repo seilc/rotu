@@ -3048,7 +3048,7 @@ S32 zPlayer::GetCameraFocus()
     return (Get_cameraFocus() || (!Get_humanPlayer() && globals.cameraAIFocus)) && !Get_cameraOverrideFocus();
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zJump::InitBlur()
 {
     char buffer[112];

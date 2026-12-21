@@ -2199,7 +2199,7 @@ void zMrIPlayerPunch::AddActionTransitions(xAnimTable* table)
     whif->AddPunchTransitionsFrom(table, GetTransitionString());
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zMrIPlayerDodge::AddActionTransitions(xAnimTable* table)
 {
     zPlayerDodge::AddActionTransitions(table);

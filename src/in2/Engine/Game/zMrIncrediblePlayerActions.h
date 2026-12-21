@@ -261,7 +261,7 @@ public:
     void AddAttacks(zCombatAttack* attackStates, zCombatAttack::hitCallback hitCB);
 };
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 class zMrIPlayerDodge : public zPlayerDodge
 {
 public:
