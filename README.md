@@ -121,6 +121,22 @@ its layout, so some of it looks inconsistent on purpose.
 Please don't run an auto-formatter over the C/C++ source. New code uses 4-space indents, puts function braces on their
 own line, and keeps control-statement braces on the same line.
 
+## Source markers
+
+Each disc ships an ELF with the game's symbols, which names every function the game links. A function missing from it
+was deadstripped. The source gives such a function a body only where the body changes the built game, like a string
+kept in its original place.
+
+Comments in the source mark what the original binaries don't fully show:
+
+| Comment | Meaning |
+|---|---|
+| `// UNUSED` after a declaration | The function isn't in the game's symbols, so it was deadstripped. |
+| `// UNUSED (code from Rat GC)` above a body | A deadstripped function whose code another Heavy Iron game kept. The comment names those games, newest first. |
+| `// UNUSED (reconstruction)` above a body | Our own body for deadstripped code. Where Ratatouille's map files and debug info describe the function, it is Ratatouille's exact reconstruction, without the debug code. |
+| `// GUESSED NAME` | A name we chose, because no binary or debug info gives it. `// GUESSED NAMES` on a line of its own covers the lines below it. |
+| `// FAKEMATCH: <kinds>` | Code written only to make the build match, which Heavy Iron most likely didn't write. The kinds say which part. |
+
 ## Diffing
 
 Once the initial build succeeds, an `objdiff.json` should exist in the project root.
