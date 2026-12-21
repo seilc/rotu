@@ -4574,8 +4574,8 @@ bool zNPCMelee::systemEvent(xBase* from, xBase* to, U32 to_event, const F32* to_
         activate();
         xEntShow(this);
         perception.ForceCompleteUpdate();
-        perception.UpdateBasics(0.033333335f);
-        perception.UpdateComplete(0.033333335f, false);
+        perception.UpdateBasics(1.0f / 30.0f);
+        perception.UpdateComplete(1.0f / 30.0f, false);
         manager.setBehavior(chooseAttackState);
         ((zNPCCustomAV*)to_param_widget)->SetSpawnCustomAV(id);
 
@@ -4595,8 +4595,8 @@ bool zNPCMelee::systemEvent(xBase* from, xBase* to, U32 to_event, const F32* to_
         activate();
         xEntShow(this);
         perception.ForceCompleteUpdate();
-        perception.UpdateBasics(0.033333335f);
-        perception.UpdateComplete(0.033333335f, false);
+        perception.UpdateBasics(1.0f / 30.0f);
+        perception.UpdateComplete(1.0f / 30.0f, false);
         manager.setBehavior(chaseState);
         ExitingSpawnState();
         ForceAnimSystemUpdate();

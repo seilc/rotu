@@ -236,7 +236,7 @@ void zNPCPerception::DamagedBy(xEnt* damagedByEnt)
         for (S32 i = 0; i < totalTargets; i++) {
             if (target[i].GetEnt() == damagedByEnt) {
                 target[i].DamagedBy();
-                UpdateCompleteDoWork(0.016666668f);
+                UpdateCompleteDoWork(1.0f / 60.0f);
                 ResetCompleteUpdateTimers();
                 break;
             }
@@ -398,7 +398,7 @@ void zNPCPerception::SetSmashMeWidgetTarget(xEnt* inWidget)
 {
     smashMeWidgetTargetEnt = inWidget;
     ForceCompleteUpdate();
-    UpdateComplete(0.016666668f, false);
+    UpdateComplete(1.0f / 60.0f, false);
 }
 
 void zNPCPerception::SetWidgetTarget(xEnt* inWidget, bool attackForever)
@@ -406,7 +406,7 @@ void zNPCPerception::SetWidgetTarget(xEnt* inWidget, bool attackForever)
     widgetTargetEnt = inWidget;
     widgetAttackForever = attackForever;
     ForceCompleteUpdate();
-    UpdateComplete(0.016666668f, false);
+    UpdateComplete(1.0f / 60.0f, false);
 }
 
 void zNPCPerception::ResetWidgetTarget()
@@ -421,7 +421,7 @@ void zNPCPerception::PlayerDefeated(zCommonPlayer* player)
         xEnt* targetEnt = GetPriorityTarget();
         if (targetEnt == player) {
             ForceCompleteUpdate();
-            UpdateComplete(0.016666668f, true);
+            UpdateComplete(1.0f / 60.0f, true);
         }
     }
 }
