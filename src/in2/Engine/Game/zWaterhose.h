@@ -89,7 +89,6 @@ public:
     static bool CollisionCB(xEnt& ent);
     void BeginRender();
     void EndRender();
-    void RenderCard(xVec3 pos, F32 w, F32 h); // UNUSED
 
     static RwRaster* textureRaster;
     static RwTexture* particleTex;
