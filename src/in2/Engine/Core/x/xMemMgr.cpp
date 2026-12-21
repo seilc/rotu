@@ -82,7 +82,6 @@ void xMemInitHeap(xMemHeap* heap, U32 base, U32 size, U32 flags)
     heap->size = size;
     heap->flags = flags;
     heap->lastblk = NULL;
-
     xHeapState* sp = &heap->state[heap->state_idx];
     sp->curr = base;
     sp->blk_ct = 0;
@@ -125,7 +124,6 @@ static U32 xMemGetBlockInfo(xMemHeap* heap, U32 size, S32 align, xMemBlkInfo* in
         post = block + size;
         total = post;
     }
-
     total = (total + 3) & ~3;
 
     if (heap->flags & eMemHeapBlockList) {
@@ -133,7 +131,6 @@ static U32 xMemGetBlockInfo(xMemHeap* heap, U32 size, S32 align, xMemBlkInfo* in
     } else {
         info->header = (xMemBlock*)(sp->curr + hdr);
     }
-
     info->pre = sp->curr + pre;
     info->block = sp->curr + block;
     info->post = sp->curr + post;
@@ -173,7 +170,6 @@ void* xMemGrowAlloc(U32 heapID, U32 size)
         memptr = (void*)(hdr->addr + hdr->size);
         sp->curr += newalignsize - oldalignsize;
     }
-
     sp->used += newalignsize - oldalignsize;
     hdr->size += size;
     memset(memptr, 0, size);
@@ -242,7 +238,6 @@ S32 xMemPushBase(U32 heapID)
     if (sMemBaseNotifyFunc) {
         sMemBaseNotifyFunc();
     }
-
     return heap->state_idx - 1;
 }
 
@@ -292,7 +287,6 @@ S32 xMemPopBase(U32 heapID, S32 depth)
     if (sMemBaseNotifyFunc) {
         sMemBaseNotifyFunc();
     }
-
     return heap->state_idx;
 }
 
@@ -331,7 +325,6 @@ static void xMemPoolAddElements(xMemPool* pool, void* buffer, U32 count)
     }
     *(void**)((U8*)curr + next) = pool->FreeList;
     if (initCB) initCB(pool, curr);
-
     pool->FreeList = buffer;
     pool->Total += count;
 }
@@ -419,7 +412,6 @@ void* xMemScratchPush(U32 size, U32 align)
     U32 used = size + (mem - scratch);
     if (used > sizeof(scratch_buffer))
         return NULL;
-
     scratch_stack[scratch_allocations] = used - scratch_mem_used;
     scratch_mem_used = used;
     scratch_allocations++;

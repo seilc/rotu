@@ -22,7 +22,6 @@ static bool xSoundFXWillSendDone(xSoundFX* pSoundFX)
                 return true;
         }
     }
-
     return false;
 }
 
@@ -44,7 +43,6 @@ void xSoundFXInit(xSoundFX* t, xSoundFXAsset* asset)
             xSoundFXSetHandleSet(asset, true);
         }
     }
-
     if (t->linkCount > 0)
         t->link = (xLinkAsset*)((U8*)t->asset + sizeof(xSoundFXAsset));
     else
@@ -55,7 +53,6 @@ void xSoundFXInit(xSoundFX* t, xSoundFXAsset* asset)
     }
 
     t->sndHandle = XSNDMGR_INVALID_SND_HANDLE;
-
     xSoundFXSetSoundFXPlaying(t->asset, false);
 }
 

@@ -83,7 +83,6 @@ namespace
 
         for (S32 row = 0; row < rows; row++, v += dv) {
             F32 u = 0.0f;
-
             for (S32 col = 0; col < columns; col++, u += du) {
                 uv->assign(u, v);
                 uv++;

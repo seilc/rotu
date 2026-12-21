@@ -48,22 +48,18 @@ U32 iARAMTmpBegin(U32 type, U32 max, bool doTRCCheck)
     if (!xSTIsLoaded() || zSceneIsLoadingPackFile()) {
         return 0;
     }
-
     S32 which;
     for (which = 0; which < MAX_TEMP_TRANSFERS; which++) {
         if (activeTransfers[which].type == type) {
             return 0;
         }
-
         if (activeTransfers[which].type == 0) {
             break;
         }
     }
-
     if (which == MAX_TEMP_TRANSFERS) {
         return 0;
     }
-
     activeTransfers[which].type = type;
 
     iTime t0 = iTimeGet();
@@ -117,7 +113,6 @@ U32 iARAMTmpBegin(U32 type, U32 max, bool doTRCCheck)
                 break;
             }
         }
-
         if (j < 0) {
             if (numBlocks < MAX_MEMBLOCKS) {
                 bp = &blockList[numBlocks];
@@ -167,11 +162,9 @@ void* iARAMTmpMalloc(U32 type, U32 size)
             break;
         }
     }
-
     if (which == MAX_TEMP_TRANSFERS) {
         return (void*)0xBEEEEEEF;
     }
-
     size = OSRoundUp32B(size);
     memBlock* bestBlockPtr = NULL;
     S32 bestBlockIndex = -1;
@@ -206,17 +199,14 @@ S32 iARAMTmpInARAMTemp(U32 type, void* ptr)
             break;
         }
     }
-
     if (which == MAX_TEMP_TRANSFERS) {
         return FALSE;
     }
-
     memBlock* bp = activeTransfers[which].blockList;
     for (S32 i = 0; i < activeTransfers[which].numBlocks; i++, bp++) {
         if ((U32)ptr >= bp->base && (U32)ptr < bp->base + bp->size)
             return TRUE;
     }
-
     return FALSE;
 }
 
@@ -228,7 +218,6 @@ void iARAMTmpEnd(U32 type, bool doTRCCheck)
             break;
         }
     }
-
     if (which == MAX_TEMP_TRANSFERS) {
         return;
     }

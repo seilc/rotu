@@ -409,14 +409,12 @@ void zSpotlight::setup_all()
         cone->slope = spot->slope;
         cone->spot = spot;
     }
-
     qsort(cone_buffer, spots_size, sizeof(cone_attrib), compare_cones);
 
     RpAtomic** lights = new (eMemStaticType_0, eMemMgrTag_SpotLight) RpAtomic*[spots_size];
     RpAtomic** auras = new (eMemStaticType_0, eMemMgrTag_SpotLight) RpAtomic*[spots_size];
     S32 lights_size = 0, auras_size = 0;
     cone_attrib* last_light_cone = NULL, * last_aura_cone = NULL;
-
     for (cone = cone_buffer; cone != end_cone; cone++) {
         if (!last_light_cone || !xeq(cone->radius, last_light_cone->radius, 0.1f) ||
             !xeq(cone->max_dist, last_light_cone->max_dist, 0.5f) || !xeq(cone->slope, last_light_cone->slope, 0.1f)) {
@@ -439,7 +437,6 @@ void zSpotlight::setup_all()
 
         cone->spot->light_volume = new (eMemStaticType_0, eMemMgrTag_SpotLight) light_volume_type(lights[lights_size - 1], cone->spot->volumeMat);
     }
-
     light_cone_atomics = lights;
     aura_cone_atomics = auras;
     light_cone_atomics_size = lights_size;
@@ -487,13 +484,11 @@ void zSpotlight::refresh_light_volume()
         move_atomic(light_volume->atomic, volumeMat, volumeScale);
         if (!xModelSphereCull((xSphere*)&light_volume->atomic->worldBoundingSphere)) {
             flags &= ~k_ZSPOTLIGHT_CULLED;
-
             if (!light_volume->active()) {
                 if (!light_volume->activate()) {
                     return;
                 }
             }
-
             if (warnTimer <= 0.0f) {
                 warnTimer = 0.0f;
                 light_volume->color = asset->light.color;
@@ -538,7 +533,6 @@ void zSpotlight::refresh_light_volume()
                         expand_mat = mat;
                     }
                 }
-
                 volumeMat = expand_mat;
                 volumeScale = scale;
                 move_atomic(light_volume->atomic, volumeMat, volumeScale);
@@ -553,7 +547,6 @@ void zSpotlight::refresh_light_volume()
             return;
         }
     }
-
     flags |= k_ZSPOTLIGHT_CULLED;
     if (light_volume->active())
         light_volume->deactivate();
@@ -565,7 +558,6 @@ void zSpotlight::render_all()
     if (s.baseCount[eBaseTypeSpotlight] <= 0) {
         return;
     }
-
     zRenderState(eRenderStateSpotlight);
 
     flares_used = cones_used = 0;
@@ -590,7 +582,6 @@ void zSpotlight::render_all()
         if (tweak::debug::render_flares) {
             render_flares();
         }
-
         if (!tweak::debug::disable_glow) {
             xFXHighDynamicRangeResetGlowClamp();
             xFXHighDynamicRangeBrighten(false);
@@ -628,20 +619,17 @@ void zSpotlight::setup()
 void zSpotlight::reset()
 {
     load_target(asset->target);
-
     if (asset->flags & asset_type::FLAG_ON) {
         flags |= asset_type::FLAG_ON;
     } else {
         flags &= ~asset_type::FLAG_ON;
     }
-
     flags &= ~k_ZSPOTLIGHT_INSIDE_PLAYER;
     if ((asset->flags & asset_type::FLAG_ROTATE_ATTACH_TO) && attach_ent && attach_ent->model && target_ent)
         flags |= asset_type::FLAG_ROTATE_ATTACH_TO;
     if (flags & asset_type::FLAG_ON) {
         update_position(0.0f);
     }
-
     enableRender = true;
     justActivated = false;
 }
@@ -668,8 +656,7 @@ void zSpotlight::update(F32 dt)
                     break;
                 }
 
-                bool hit = !CURPLAYERS[i]->Get_defeated() &&
-                           xSphereHitsCone(CURPLAYERS[i]->bound.sph.center, tweak::player_detect_radius, mat.pos, asset->radius, end_loc, end_radius);
+                bool hit = !CURPLAYERS[i]->Get_defeated() && xSphereHitsCone(CURPLAYERS[i]->bound.sph.center, tweak::player_detect_radius, mat.pos, asset->radius, end_loc, end_radius);
                 if (hit) {
                     if ((playerMask & k_ZSPOTLIGHT_INSIDE_MRI) && (!(flags & k_ZSPOTLIGHT_INSIDE_MRI) || justActivated)) {
                         zOneLinerSystemPlay(CURPLAYERS[i], (zOneLinerTypes)0xF);
@@ -739,7 +726,6 @@ void zSpotlight::activate()
 {
     if (flags & asset_type::FLAG_ON)
         return;
-
     reset();
     if (!(flags & asset_type::FLAG_ON))
         update_position(0.0f);
@@ -754,7 +740,6 @@ void zSpotlight::deactivate()
 {
     if (!(flags & asset_type::FLAG_ON))
         return;
-
     flags &= ~asset_type::FLAG_ON;
     if (light_volume->active())
         light_volume->deactivate();
@@ -812,7 +797,6 @@ void zSpotlight::update_position(F32)
     if (!attach_ent) {
         return;
     }
-
     S32 attach_bone = asset->attach_bone;
     if (attach_bone < 0 || attach_bone > attach_ent->model->BoneCount)
         attach_bone = 0;
@@ -897,7 +881,6 @@ void zSpotlight::render_aura()
     xColor color = asset->aura.color;
     xColor warnColor = warnAuraColor;
     iDrawSetFBMSK(0xFF000000);
-
     RwBlendFunction old_src_blend, old_dst_blend;
     xRenderStateBlendModesGet(&old_src_blend, &old_dst_blend);
     xRenderStateBlendModesSet(rwBLENDONE, rwBLENDONE);
@@ -955,7 +938,6 @@ void zSpotlight::render_flares()
     if (flares_used <= 0) {
         return;
     }
-
     RwIm3DVertex* vert_buffer = gRenderArr.m_vertex;
     RwIm3DVertex* vert = vert_buffer;
     RwIm3DVertex* end_vert = vert + IRENDER_NUM_VERTEX - 6;
@@ -985,7 +967,6 @@ void zSpotlight::render_flares()
         } else {
             set_vert(*vert++, x, y, z, 0.0f, 0.0f, color);
         }
-
         set_vert(*vert++, x + ux, y + uy, z + uz, 0.0f, 1.0f, color);
         set_vert(*vert++, x + rx, y + ry, z + rz, 1.0f, 0.0f, color);
         set_vert(*vert++, x + rx + ux, y + ry + uy, z + rz + uz, 1.0f, 1.0f, color);

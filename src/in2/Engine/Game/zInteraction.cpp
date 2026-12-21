@@ -927,7 +927,6 @@ zSwitchLever::zSwitchLever(zSwitchLeverAsset* theAsset) : zInteraction(theAsset)
     if (GetAsset()->sparkOffID) {
         sparksOff = zSceneFindObject(GetAsset()->sparkOffID);
     }
-
     if (GetAsset()->sparkOnID) {
         sparksOn = zSceneFindObject(GetAsset()->sparkOnID);
     }
@@ -1169,12 +1168,10 @@ void zSwitchLever::Stop()
 
 void zSwitchLever::Update(F32 dt)
 {
-    logoAlpha = zIcon_GetNewAlpha(logoAlpha, dt, trigger->frame->mat.pos,
-                                  activated && !Switching() && !interactingPlayer && !lockedEntity, 40.0f);
+    logoAlpha = zIcon_GetNewAlpha(logoAlpha, dt, trigger->frame->mat.pos, activated && !Switching() && !interactingPlayer && !lockedEntity, 40.0f);
     if (!available) {
         logoAlpha *= 0.8f;
     }
-
     if (Available()) {
         for (S32 i = 0; i < CURPLAYERS.size() && !interactingPlayer; i++) {
             StartInteracting((zCommonPlayer*)CURPLAYERS[i]);

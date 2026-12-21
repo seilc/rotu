@@ -117,7 +117,6 @@ xFXRing* xFXRingCreate(const xVec3* pos, const xFXRing* params)
             return ring;
         }
     }
-
     return NULL;
 }
 
@@ -127,12 +126,10 @@ static void xFXRingUpdate(F32 dt)
     if (xabs(dt) < 0.001f) {
         return;
     }
-
     for (S32 i = 0; i < MAX_RINGS; i++, ring++) {
         if (ring->time <= 0.0f) {
             continue;
         }
-
         F32 lifetime = (ring->lifetime < dt) ? dt : ring->lifetime;
         ring->time += dt;
         F32 t = ring->time / lifetime;
@@ -152,21 +149,18 @@ void xFX_SceneEnter(RpWorld* world)
 {
     S32 i;
     RwInt32 num = RpWorldGetNumMaterials(world);
-
     for (i = 0; i < num; i++) {
         const xSurface* sp = zSurfaceGetSurface(i);
         zSurfaceProps* pp = (zSurfaceProps*)sp->moprops;
         if (!pp || !pp->asset) {
             continue;
         }
-
         zSurfMatFX* fxp = &pp->asset->matfx;
 
         if (fxp->flags) {
             if (fxp->flags == 0x10) {
                 fxp->flags |= 0x1;
             }
-
             RpMaterial* mp = RpWorldGetMaterial(world, i);
             RwTexture* mptex = RpMaterialGetTexture(mp);
             if (!mptex) {
@@ -273,7 +267,6 @@ static RpMaterial* MaterialSetEnvMap(RpMaterial* material, void* data)
         RwTexture* texture = (RwTexture*)data;
         textureName = RwTextureGetName(texture);
         RwFrame* frame;
-
         if (texture) {
             if (gFXSurfaceFlags & 0x10) {
                 if (xglobals->screen->icam)
@@ -283,7 +276,6 @@ static RpMaterial* MaterialSetEnvMap(RpMaterial* material, void* data)
             } else {
                 frame = RpLightGetFrame(MainLight);
             }
-
             RpMatFXMaterialSetEffects(material, rpMATFXEFFECTENVMAP);
             RpMatFXMaterialSetupEnvMap(material, texture, frame, FALSE, 1.0f);
         } else {
@@ -307,7 +299,6 @@ static RpMaterial* MaterialSetBumpMap(RpMaterial* material, void* data)
     }
 
     RwTexture* matTexture = RpMaterialGetTexture(material);
-
     if (matTexture) {
         RwTexture* texture = (RwTexture*)data;
 
@@ -331,14 +322,12 @@ static RpMaterial* MaterialSetBumpEnvMap(RpMaterial* material, RwTexture* env, F
     }
 
     RpMatFXMaterialSetEffects(material, rpMATFXEFFECTBUMPENVMAP);
-
     RwFrame* frame;
     if (gFXSurfaceFlags & 0x10) {
         frame = RwCameraGetFrame(xglobals->screen->icam);
     } else {
         frame = RpLightGetFrame(MainLight);
     }
-
     RpMatFXMaterialSetupEnvMap(material, env, frame, TRUE, env_coeff);
 
     frame = RpLightGetFrame(MainLight);
@@ -437,9 +426,7 @@ RpAtomic* xFXanimUVAtomicSetup(RpAtomic* atomic, bool dualPass)
                         if (RpMatFXMaterialGetEffects(material) != rpMATFXEFFECTDUALUVTRANSFORM) {
                             return NULL;
                         }
-
                         RwMatrixSetIdentity(&gFXUVs[1]);
-
                         rx = xFXanimUV2PRotMat0[0] * xFXanimUV2PScale[0];
                         ry = xFXanimUV2PRotMat0[1] * xFXanimUV2PScale[1];
                         ux = xFXanimUV2PRotMat1[0] * xFXanimUV2PScale[0];
@@ -470,7 +457,6 @@ RpAtomic* xFXanimUVAtomicSetup(RpAtomic* atomic, bool dualPass)
             }
         }
     }
-
     return atomic;
 }
 
@@ -479,7 +465,6 @@ S32 xFXanimUVCreate()
     if (!xFXanimUVPipeline) {
         xFXanimUVPipeline = iFXanimUVCreatePipe();
     }
-
     return xFXanimUVPipeline ? TRUE : FALSE;
 }
 
@@ -505,7 +490,6 @@ void xFXRibbon::create(S32 disableAutomaticDebugTweaks)
 {
     texture_offset = 0.0f;
     texture_increment_scale = 1.0f;
-
     act = NULL;
     cfg = NULL;
 }
@@ -532,7 +516,6 @@ void xFXRibbon::load_default_config(config_type& cfg)
         { 0.0f, { 0xFF, 0xFF, 0xFF, 0xFF }, 1.0f },
         { 1.0f, { 0xFF, 0xFF, 0xFF, 0xFF }, 1.0f }
     };
-
     cfg.curve = default_curve;
     cfg.curve_size = 2;
 }
@@ -556,7 +539,6 @@ void xFXRibbon::insert(const xVec3& loc, const xVec3& norm, F32 scale, F32 alpha
     if (!act) {
         return;
     }
-
     while (act->joints.front_full() && !act->joints.empty()) act->joints.pop_back();
     if (act->joints.front_full()) return;
     act->joints.push_front(eMemMgrTag_FXRibbon);
@@ -576,7 +558,6 @@ void xFXRibbon::activate()
     if (activities_used >= MAX_ACTIVITIES) {
         return;
     }
-
     act = activities[activities_used];
     activities_used++;
 
@@ -590,7 +571,6 @@ void xFXRibbon::deactivate()
     if (!act) {
         return;
     }
-
     activities_used--;
 
     activity_data** move_act_position = act->position;
@@ -602,7 +582,6 @@ void xFXRibbon::deactivate()
     (*move_act_position)->position = move_act_position;
     *tail_act_position = move_act;
     (*tail_act_position)->position = tail_act_position;
-
     act = NULL;
     need_sort = true;
 }
@@ -612,7 +591,6 @@ void xFXRibbon::update(F32 dt)
     if (!act) {
         return;
     }
-
     debug_update(dt);
 
     act->mtime += (U32)(1000.0f * dt);
@@ -659,7 +637,6 @@ void xFXRibbon::render()
 
         if (subsize > 1)
             render_strip(verts, act->joints.begin() + it, subsize);
-
         it = next_it;
     }
 }
@@ -732,7 +709,6 @@ void xFXRibbon::refresh_joint(joint_data& joint, const joint_iterator& it)
     } else {
         p[1] = &(it + 1)->loc;
     }
-
     xVec3 offset;
     offset.Sub(*p[0], *p[1]);
     F32 mag2 = offset.length2();
@@ -752,7 +728,6 @@ void xFXRibbon::eval_joint(const joint_data& joint, xColor& color, F32& width)
     if (!act) {
         return;
     }
-
     F32 frac = act->ilife * get_age(joint);
     if (frac > 1.0f) {
         frac = 1.0f;
@@ -790,7 +765,6 @@ void xFXRibbon::render_strip(RwIm3DVertex* verts, joint_iterator first, size_t s
         --it;
         joint_data& joint = *it;
         refresh_joint(joint, it);
-
         xColor color;
         color.a = color.b = color.g = color.r = 0;
         F32 width = 0.0f;
@@ -909,7 +883,6 @@ void xFXRibbon::render_all()
     sort_active_ribbons();
 
     zRenderState(eRenderStateRibbon);
-
     RwRaster* raster = (RwRaster*)-1;
     U32 blend_src = rwBLENDSRCALPHA, blend_dst = rwBLENDINVSRCALPHA;
     activity_data** act = activities;
@@ -925,7 +898,6 @@ void xFXRibbon::render_all()
             raster = ribbon->cfg->raster;
             RwRenderStateSet(rwRENDERSTATETEXTURERASTER, raster);
         }
-
         ribbon->render();
     }
 

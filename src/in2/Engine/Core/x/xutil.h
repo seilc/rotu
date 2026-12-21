@@ -31,7 +31,6 @@ static inline T xUtil_choose(const T* list, S32 cnt, const F32* wts)
     if (cnt < 1) {
         return 0;
     }
-
     S32 idx = 0;
     F32 pt = xurand();
 
@@ -70,7 +69,6 @@ static inline T* xUtil_select(T** list, S32 cnt, const F32* wts)
     if (cnt < 1) {
         return NULL;
     }
-
     pt = xurand();
 
     if (!wts) idx = pt * cnt;

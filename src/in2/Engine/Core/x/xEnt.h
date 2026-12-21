@@ -305,12 +305,10 @@ inline void xEntEnable(xEnt* ent)
 {
     xBaseEnable(ent);
 }
-
 inline void xEntDisable(xEnt* ent)
 {
     xBaseDisable(ent);
 }
-
 inline U32 xEntIsEnabled(const xEnt* ent)
 {
     return xBaseIsEnabled(ent);
@@ -331,7 +329,6 @@ inline void xEntVisibilityCullOff(xEnt* ent)
         ent->visUpdate(ent);
     }
 }
-
 inline void xEntShow(xEnt* ent)
 {
     ent->flags |= k_XENT_IS_VISIBLE;
@@ -339,7 +336,6 @@ inline void xEntShow(xEnt* ent)
         ent->visUpdate(ent);
     }
 }
-
 inline void xEntHide(xEnt* ent)
 {
     ent->flags &= (U8)~k_XENT_IS_VISIBLE;

@@ -14,7 +14,6 @@ void xFFXPoolInit(U32 num_ffx)
     for (U32 i = 1; i < psize; i++) {
         pool[i].next = &pool[i-1];
     }
-
     alist = pool + (psize-1);
 }
 
@@ -39,9 +38,7 @@ S16 xFFXAddEffect(xEnt* ent, xFFX* f)
 {
     f->next = ent->ffx;
     f->flags |= 0x1;
-
     ent->ffx = f;
-
     return ent->num_ffx++;
 }
 
@@ -58,7 +55,6 @@ U32 xFFXRemoveEffectByFData(xEnt* ent, void* fdata)
         }
         ffxh = &(*ffxh)->next;
     }
-
     return FALSE;
 }
 
@@ -113,7 +109,6 @@ void xFFXShakePoolInit(U32 num)
     for (U32 i = 1; i < shake_psize; i++) {
         shake_pool[i].next = &shake_pool[i-1];
     }
-
     shake_alist = shake_pool + (shake_psize-1);
 }
 
@@ -147,6 +142,5 @@ void xFFXRotMatchPoolInit(U32 num)
     for (U32 i = 1; i < rot_match_psize; i++) {
         rot_match_pool[i].next = &rot_match_pool[i-1];
     }
-
     rot_match_alist = rot_match_pool + (rot_match_psize-1);
 }

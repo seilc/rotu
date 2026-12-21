@@ -606,7 +606,6 @@ void zNPCMgr::FindRumbleFx()
 {
     char txt[128];
     U32 rumbleEmitID;
-
     for (S32 i = 0; i < k_MAX_RUMBLE_PER_TYPE; i++) {
         sprintf(txt, "NME_RUMBLE_EMIT_TINY_0%d", i + 1);
         rumbleEmitID = xStrHash(txt);
@@ -795,11 +794,8 @@ void zNPCMgr::SceneReset()
         }
     }
 }
-
 namespace {
-
 xVec3 sNPCMgrSortCamPosition;
-
 bool instanceCloser(const zNPCInstance* elem1, const zNPCInstance* elem2, const xVec3& pos)
 {
     if (elem1->get_flags().living) {
@@ -1162,7 +1158,6 @@ bool zNPCMgr::GetFreePoolData(zNPCInstance* inst, S32 freeIndex)
             zNPCBase* data = inst->get_data();
         }
     }
-
     if (freeArray) {
         xMEMPOPTEMP(freeArray);
     }

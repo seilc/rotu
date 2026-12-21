@@ -188,7 +188,6 @@ void zUICustomSecretsScreenControl::changeFocusY(S32 dir)
     if (oldRow == 5) {
         isSpecialCase = true;
     }
-
     currRow += (S8)dir;
 
     if (currRow < 0)
@@ -199,7 +198,6 @@ void zUICustomSecretsScreenControl::changeFocusY(S32 dir)
     if (currRow == 5) {
         isSpecialCase = true;
     }
-
     if (isSpecialCase) {
         if (currRow == 5)
             (currCol < rows[oldRow] / 2) ? (currCol = 0) : (currCol = 1);

@@ -58,7 +58,6 @@ void smoke_trail::scene_setup()
 
     need_setup = false;
 }
-
 S32 smoke_trail::update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*)
 {
     ptank_pool__pos_color_size_rot& pool = (ptank_pool__pos_color_size_rot&)pool_;
@@ -104,7 +103,6 @@ S32 smoke_trail::update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*)
 
     return end - (particle*)mem;
 }
-
 void smoke_trail::emit(F32& emit_remaining, const xVec3 position, const xVec3& velocity, F32 dt, smoke_config* cfg)
 {
     if (need_setup) {
@@ -157,7 +155,6 @@ void smoke_trail::emit(F32& emit_remaining, const xVec3 position, const xVec3& v
             dt -= 1.0f / emit_rate;
             p++;
         }
-
         emit -= count;
     }
 }

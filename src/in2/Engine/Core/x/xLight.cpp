@@ -113,7 +113,6 @@ void xLightInit(xBase* b, xLightAsset* tasset)
     if (!iLightCreate(&light->light, itype)) {
         return;
     }
-
     sLight[sLightTotal++] = (xLight*)b;
 
     light->lightEffect = NULL;
@@ -166,7 +165,6 @@ xLight* xLightCreateTempInternal(bool useLightCard)
         if (sTempLights[i].flags & f_XLIGHT_USED) {
             continue;
         }
-
         sTempLights[i].flags = f_XLIGHT_USED;
 
         sTempLightAssets[i].lightFlags = 0xF;
@@ -186,7 +184,6 @@ xLight* xLightCreateTempInternal(bool useLightCard)
             sTempLights[i].lightCard = sTempLightCards[i];
         else
             sTempLights[i].lightCard = NULL;
-
         return &sTempLights[i];
     }
 
@@ -258,7 +255,6 @@ void xLightReset(xLight* xl)
     if (xl->tasset->lightFlags & 0x10) {
         xl->flags |= f_XLIGHT_ON;
     }
-
     xl->lightCardScale = xl->tasset->lightCardScale;
 
     xLightSetEffect(xl, xl->tasset->lightEffectID);
@@ -280,7 +276,6 @@ void xLightEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase* to
     case eEventToggle:
         xLightToggle(xl, toParam[0]);
         break;
-
     case eEventReset:
     case eEventSceneEnter:
         xLightReset(xl);
@@ -331,7 +326,6 @@ static void xLightUpdateLightCard(xLight* xl)
     if (!xl->lightCard) {
         return;
     }
-
     xVec3 pos;
     iLightGetPos(&xl->light, pos);
     xl->lightCard->Mat->pos = *(RwV3d*)&pos;
@@ -412,7 +406,6 @@ void xLightUpdateAll(F32 dt)
                     xl->lightEffect->UpdateEffect(*xl, dt / xl->lightEffectSpeed);
                 }
             }
-
             if (xl->transTimeLeft) {
                 xl->transTimeLeft -= dt;
                 if (xl->transTimeLeft <= 0.0f) {
@@ -509,7 +502,6 @@ public:
         if (!(coll.flags & k_HIT_IT)) {
             return true;
         }
-
         xModelInstance* model = ent.model;
         while (model) {
             if (model->lights[k_MAX_MODEL_LIGHTS - 1]) {
@@ -518,12 +510,10 @@ public:
                     if (model->lights[i] == light) {
                         return true;
                     }
-
                     if (model->lightsDistance[i] > model->lightsDistance[furthestLight]) {
                         furthestLight = i;
                     }
                 }
-
                 if (model->lightsDistance[furthestLight] > coll.dist) {
                     model->lightsDistance[furthestLight] = coll.dist;
                     model->lights[furthestLight] = light;
@@ -574,7 +564,6 @@ void xLightPrepLocal()
                 xGridCheckBound(colls_oso_grid, tempBound, tempBound.qcd, static_callback);
                 xGridCheckBound(grabbable_grid, tempBound, tempBound.qcd, static_callback);
             }
-
             if (xlight->tasset->lightFlags & 0x1) {
                 xGridCheckBound(npcs_grid, tempBound, tempBound.qcd, static_callback);
             }
@@ -609,7 +598,6 @@ void xLightAddLocal(xModelInstance* minst)
 
     iLight* ilights[k_MAX_MODEL_LIGHTS];
     S32 i;
-
     for (i = 0; xlights[i] && i < k_MAX_MODEL_LIGHTS; i++)
         ilights[i] = &xlights[i]->light;
 
@@ -619,14 +607,12 @@ void xLightAddLocal(xModelInstance* minst)
 void xLightRemoveLocal(xModelInstance* minst)
 {
     xLight** xlights = minst->lights;
-
     if (!xlights[0]) {
         return;
     }
 
     iLight* ilights[k_MAX_MODEL_LIGHTS];
     S32 i;
-
     for (i = 0; xlights[i] && i < k_MAX_MODEL_LIGHTS; i++)
         ilights[i] = &xlights[i]->light;
 
@@ -721,7 +707,6 @@ void xLightSetLightCardScale(xLight* xl, F32 scale)
 {
     xl->lightCardScale = scale;
 }
-
 void xLightFlash(const xVec3& pos, const xFColor& color, F32 radius, F32 upTime, F32 maxTime, F32 downTime)
 {
     lightFlash* flash = NULL;
@@ -740,7 +725,6 @@ void xLightFlash(const xVec3& pos, const xFColor& color, F32 radius, F32 upTime,
     if (!flash->light) {
         return;
     }
-
     flash->downTime = downTime;
     flash->lifetime = downTime + (upTime + maxTime);
 

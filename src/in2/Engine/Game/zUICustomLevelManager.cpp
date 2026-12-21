@@ -46,10 +46,8 @@ U32 zUIIncrediblesGetCurrentSceneNumber()
 {
     if (globals.sceneCur->sceneID == IDTAG('M','N','U','S'))
         return 1;
-
     for (S32 i = 1; i < numScenes; i++) {
-        U32 sceneID = IDTAG(
-            scenes[i].levelCode[0], scenes[i].levelCode[1], scenes[i].levelCode[2], scenes[i].levelCode[3]);
+        U32 sceneID = IDTAG(scenes[i].levelCode[0], scenes[i].levelCode[1], scenes[i].levelCode[2], scenes[i].levelCode[3]);
         if (sceneID == globals.sceneCur->sceneID)
             return i;
     }

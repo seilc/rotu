@@ -109,7 +109,6 @@ void xCamGroup::reset()
     if (primary) {
         stop(*primary);
     }
-
     primary = NULL;
     flags = 0;
     fov = fov_default;
@@ -133,7 +132,6 @@ void xCamGroup::update(xScene& scene, F32 dt)
 
         mat = primary->mat;
         coll_mat = primary->coll_mat;
-
         F32 len;
         xVec3NormalizeXZMacro(&coll_atXZ, &coll_mat.at, &len);
         coll_atXZ.y = 0.0f;
@@ -191,7 +189,6 @@ void xCamGroup::set_primary(xCam* toCamera, bool force_restart)
         stop(*primary);
         mat = primary->mat;
         coll_mat = primary->coll_mat;
-
         F32 len;
         xVec3NormalizeXZMacro(&coll_atXZ, &coll_mat.at, &len);
         coll_atXZ.y = 0.0f;
@@ -200,7 +197,6 @@ void xCamGroup::set_primary(xCam* toCamera, bool force_restart)
     if (!toCamera) {
         return;
     }
-
     primary = toCamera;
     primary->group = this;
     primary->mat = mat;
@@ -237,23 +233,19 @@ xCam* xCamGroup::get_blend(xCamTransition* transition, xCam& to)
         blend->attach(*primary, to);
 
         to.group = this;
-
         if (transition) {
             blend->bias = xCamBias::GetBiasObject(transition, blend->timeBias);
         } else {
             blend->timeBias.Init(blend_time);
             blend->bias = &blend->timeBias;
         }
-
         blend->transition = transition;
         return blend;
     }
-
 no_blend:
     if (transition) {
         transition->Completed(false);
     }
-
     return &to;
 }
 
@@ -365,40 +357,33 @@ void xCamTimeBias::Init(F32 blendTime)
 {
     this->blendTime = blendTime;
 }
-
 void xCamTimeBias::Start()
 {
     time = 0.0f;
     bias = 0.0f;
 }
-
 void xCamTimeBias::Update(F32 dt)
 {
     time += dt;
     CalcBias();
 }
-
 void xCamTimeBias::Reverse()
 {
     time = blendTime - time;
     CalcBias();
 }
-
 F32 xCamTimeBias::GetBias()
 {
     return bias;
 }
-
 bool xCamTimeBias::IsActive()
 {
     return time < blendTime;
 }
-
 bool xCamTimeBias::DidComplete()
 {
     return time >= blendTime;
 }
-
 void xCamTimeBias::CalcBias()
 {
     F32 t = time / blendTime; if (t > 1.0f) t = 1.0f;
@@ -410,7 +395,6 @@ xCamBias* xCamBias::GetBiasObject(xCamTransition* transition, xCamTimeBias& time
     if (transition->BlendBias()) {
         return transition->BlendBias();
     }
-
     timeBias.Init(transition->BlendTime());
     return &timeBias;
 }
@@ -446,14 +430,12 @@ void xCamBlend::start()
         src->fov = fov;
         src->start();
     }
-
     if (!dst->started()) {
         dst->mat = mat;
         dst->coll_mat = coll_mat;
         dst->fov = fov;
         dst->start();
     }
-
     cfg_common.priority = MAX(src->cfg_common.priority, dst->cfg_common.priority);
 
     coord_type = coord_table[src->coord_type][dst->coord_type];
@@ -489,7 +471,6 @@ void xCamBlend::stop()
         transition->Completed(bias->DidComplete());
         transition = NULL;
     }
-
     xCam::stop();
 }
 

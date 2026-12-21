@@ -38,11 +38,9 @@ void xGroupSetup(xGroup* g)
 {
     if (g->flg_group & 0x1)
         return;
-
     U32 count = xGroupGetCount(g);
     for (U32 i = 0; i < count; i++) {
         U32 itemID = xGroupGetItem(g, i);
-
         g->item[i] = zSceneFindObject(itemID);
         if (g->item[i]) {
             g->flg_group |= XGRP_FLG_HASWIDGET;

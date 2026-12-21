@@ -463,7 +463,6 @@ s32 ROMFont::DrawString(S32 x, S32 y, char* string)
 {
     s32 xLetter = x;
     s32 width;
-
     while (*string) {
         memset(textureBuffer, 0, sizeof(textureBuffer));
         string = OSGetFontTexel(string, textureBuffer, 0, 6, &width);
@@ -480,7 +479,6 @@ s32 ROMFont::GetWidth(char* string)
 {
     s32 cx = 0;
     s32 width;
-
     while (*string) {
         string = OSGetFontTexel(string, textureBuffer, 0, 6, &width);
         width = width * mRomFontScale;
@@ -495,7 +493,6 @@ void ROMFont::DrawTextBox(S32 x, S32 y, S32 width, S32 height, char* string)
     char tempChars[256];
     s32 currentX, currentY, widthOfSpace;
     S32 wordWidth;
-
     if (!string) {
         return;
     }

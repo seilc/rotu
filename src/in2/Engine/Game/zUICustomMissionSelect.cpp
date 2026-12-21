@@ -34,14 +34,12 @@ void zUICustomMissionSelect::Exit()
 {
     zUICustom::Exit();
 }
-
 // UNUSED (reconstruction)
 const char* nameTextFormat = "WORLD UIF %02d";
 // UNUSED (reconstruction)
 const char* descTextFormat = "MISSION UIF %02d";
 const char* bubbleTextFormat = "WARP_BUBBLE UII %02d";
 const char* glowTextFormat = "WARP_BUBBLE GLOW UII %02d";
-
 void zUICustomMissionSelect::Setup()
 {
     zUICustom::Setup();
@@ -173,7 +171,6 @@ xBase* zUICustomMissionSelect::GetColorMotionScene(U32 idx)
 {
     return GetColorMotion(zUIIncrediblesAllGoalsCompleted(idx), zUIIncrediblesIsSceneUnlocked(idx));
 }
-
 void zUICustomMissionSelect::GetArenasLevelCompletion(S32 i, bool& scene1Comp, bool& scene2Comp, bool& scene3Comp,
                                                       bool& scene1Unlock, bool& scene2Unlock, bool& scene3Unlock)
 {
@@ -185,7 +182,6 @@ void zUICustomMissionSelect::GetArenasLevelCompletion(S32 i, bool& scene1Comp, b
     scene2Unlock = zUIIncrediblesIsSceneUnlocked(j + 1);
     scene3Unlock = zUIIncrediblesIsSceneUnlocked(j + 2);
 }
-
 void zUICustomMissionSelect::SetLevelBubblesExtraState(S32 i, bool& allComplete, bool& allUnlocked,
                                                        bool setExtraBubbles)
 {

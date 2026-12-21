@@ -59,7 +59,6 @@ static RpCollisionTriangle* shadowRayCB(RpIntersection*, RpWorldSector*, RpColli
     xVec3* norm;
     F32* testdist;
     xShadowSimpleCache* cache = (xShadowSimpleCache*)data;
-
     if (sModelMat) {
         testdist = &cache->shadowHeight;
         xMat3x3RMulVec(&xformnorm, (xMat3x3*)sModelMat, (xVec3*)&tri->normal);
@@ -76,7 +75,6 @@ static RpCollisionTriangle* shadowRayCB(RpIntersection*, RpWorldSector*, RpColli
     }
 
     *testdist = dist;
-
     cache->poly.vert[0] = *(xVec3*)tri->vertices[0];
     cache->poly.vert[1] = *(xVec3*)tri->vertices[1];
     cache->poly.vert[2] = *(xVec3*)tri->vertices[2];
@@ -95,7 +93,6 @@ struct ShadowSimpleCBParam
     xShadowSimpleCache* cache;
     RpIntersection* isx;
 };
-
 static S32 shadowRayEntCB(xEnt* ent, void* cbdata)
 {
     if (!(ent->baseFlags & k_XBASE_RECEIVES_SHADOWS)) {
@@ -107,9 +104,7 @@ static S32 shadowRayEntCB(xEnt* ent, void* cbdata)
     if (cbparam->cache->collSkipsItem == ent) {
         return TRUE;
     }
-
     xModelInstance* m = ent->model;
-
     if (iModelNumBones(m->Data) > 1) {
         return TRUE;
     }
@@ -117,12 +112,9 @@ static S32 shadowRayEntCB(xEnt* ent, void* cbdata)
     if (xModelIsPreinstanced(ent->model)) {
         return TRUE;
     }
-
     F32 oldHeight = cbparam->cache->shadowHeight;
-
     RwFrame* frame = RpAtomicGetFrame(m->Data);
     RwFrameTransform(frame, m->Mat, rwCOMBINEREPLACE);
-
     sModelMat = m->Mat;
     RpAtomicForAllIntersections(m->Data, cbparam->isx, shadowRayModelCB, cbparam->cache);
     sModelMat = NULL;
@@ -168,10 +160,8 @@ static void xShadowSimple_SceneCollide(xShadowSimpleCache* cache, const xVec3* p
 
         xQCData qcd;
         xQuickCullForLine(&qcd, (xLine3*)&isx.t.line);
-
         cbparam.cache = cache;
         cbparam.isx = &isx;
-
         xGridCheckPosition(&colls_grid, (xVec3*)&isx.t.line.start, &qcd, shadowRayEntCB, &cbparam);
         xGridCheckPosition(&colls_oso_grid, (xVec3*)&isx.t.line.start, &qcd, shadowRayEntCB, &cbparam);
     }
@@ -198,7 +188,6 @@ static void xShadowSimple_CalcCorners(xShadowSimpleCache* cache, const xMat4x3* 
         xVec3 tempnorm;
         xMat3x3RMulVec(&tempnorm, (xMat3x3*)cache->castOnEnt->model->Mat, &cache->poly.norm);
         xVec3Normalize(&tempnorm, &tempnorm);
-
         if (xabs(tempnorm.y) <= EPSILON) {
             cache->dydx = -tempnorm.x;
             cache->dydz = -tempnorm.z;
@@ -282,7 +271,6 @@ void xShadowSimple_Init()
         RwIm3DVertexSetV(&sShadVert[i * 6 + 4], 1.0f);
         RwIm3DVertexSetU(&sShadVert[i * 6 + 5], 1.0f);
         RwIm3DVertexSetV(&sShadVert[i * 6 + 5], 1.0f);
-
         RwIm3DVertexSetNormal(&sShadVert[i * 6 + 0], 0.0f, 1.0f, 0.0f);
         RwIm3DVertexSetNormal(&sShadVert[i * 6 + 1], 0.0f, 1.0f, 0.0f);
         RwIm3DVertexSetNormal(&sShadVert[i * 6 + 2], 0.0f, 1.0f, 0.0f);
@@ -301,7 +289,6 @@ void xShadowSimple_Reset()
 void xShadowSimple_CacheInit(xShadowSimpleCache* cache, xEnt* ent, U8 alpha)
 {
     memset(cache, 0, sizeof(xShadowSimpleCache));
-
     cache->envHeight = HUGE;
     cache->shadowHeight = HUGE;
     cache->flags = 0x1;
@@ -338,7 +325,6 @@ void xShadowSimple_CacheInit(xShadowSimpleCache* cache, xEnt* ent, U8 alpha)
             if (raster)
                 break;
         }
-
         if (raster)
             break;
     }
@@ -346,17 +332,14 @@ void xShadowSimple_CacheInit(xShadowSimpleCache* cache, xEnt* ent, U8 alpha)
     if (!raster || raster == (RwRaster*)0xDEADBEEF) {
         raster = sShadRaster;
     }
-
     cache->ptr_raster = raster;
     cache->flags |= (U16)flags;
-
     ent->model->shadowID = (U32)raster;
 }
 
 void xShadowSimple_CacheInit(xShadowSimpleCache* cache, U8 alpha)
 {
     memset(cache, 0, sizeof(xShadowSimpleCache));
-
     cache->envHeight = HUGE;
     cache->shadowHeight = HUGE;
     cache->flags = 0x1;
@@ -382,14 +365,12 @@ void xShadowSimple_Render()
             xShadowSimpleCache* cache = sCollQueue[qnum].cache;
 
             xShadowSimple_SceneCollide(cache, &sCollQueue[qnum].modelMatrix->pos, sCollQueue[qnum].height);
-
             cache->pos = sCollQueue[qnum].modelMatrix->pos;
             cache->at = sCollQueue[qnum].modelMatrix->at;
-
-            xShadowSimple_CalcCorners(cache, sCollQueue[qnum].modelMatrix, sCollQueue[qnum].radius, sCollQueue[qnum].ecc);
+            xShadowSimple_CalcCorners(cache, sCollQueue[qnum].modelMatrix, sCollQueue[qnum].radius,
+                                      sCollQueue[qnum].ecc);
             xShadowSimple_AddVerts(cache);
         }
-
         sCollQueue[qnum].cache = NULL;
     }
 
@@ -413,7 +394,8 @@ void xShadowSimple_Render()
         xIMRenderLegacy(sShadVert + i, j - i, NULL, rwPRIMTYPETRILIST);
     }
 
-    xRenderStateBlendAndZModesSet(xrsv.SrcBlend, xrsv.DestBlend, (xrsv.Flags & rxRENDERSTATEFLAG_ZWRITEENABLE) ? TRUE : FALSE, TRUE);
+    xRenderStateBlendAndZModesSet(xrsv.SrcBlend, xrsv.DestBlend,
+                                  (xrsv.Flags & rxRENDERSTATEFLAG_ZWRITEENABLE) ? TRUE : FALSE, TRUE);
     RwRenderStateSet(rwRENDERSTATESHADEMODE, (void*)xrsv.ShadeMode);
 
     sShadVertCount = 0;
@@ -423,18 +405,14 @@ inline void XSSC_Add_NudgeItAndFudgeIt(xShadowSimpleCache* cache, const xMat4x3*
 {
     xVec3* vert;
     xVec3 xformvert[3];
-
     if (cache->castOnEnt) {
         xVec3 xformnorm;
         xEnt* castOnEnt = cache->castOnEnt;
-
         xMat4x3ToWorld(&xformvert[0], (xMat4x3*)castOnEnt->model->Mat, &cache->poly.vert[0]);
         xMat4x3ToWorld(&xformvert[1], (xMat4x3*)castOnEnt->model->Mat, &cache->poly.vert[1]);
         xMat4x3ToWorld(&xformvert[2], (xMat4x3*)castOnEnt->model->Mat, &cache->poly.vert[2]);
-
         xMat3x3RMulVec(&xformnorm, (xMat4x3*)castOnEnt->model->Mat, &cache->poly.norm);
         xVec3Normalize(&xformnorm, &xformnorm);
-
         // BUG: Should be xabs(xformnorm.y) > EPSILON
         if (xabs(xformnorm.y > EPSILON)) {
             cache->dydx = -xformnorm.x / xformnorm.y;
@@ -444,7 +422,6 @@ inline void XSSC_Add_NudgeItAndFudgeIt(xShadowSimpleCache* cache, const xMat4x3*
             cache->dydx = -xformnorm.x / poo;
             cache->dydz = -xformnorm.z / poo;
         }
-
         vert = &xformvert[0];
     } else {
         vert = &cache->poly.vert[0];
@@ -527,9 +504,7 @@ void xShadowSimple_Add_Expert(xShadowSimpleCache* cache, const xMat4x3* mat_owne
     if (radius > 10.0f) {
         return;
     }
-
     cache->alpha = alpha;
-
     if (radius >= 0.0f) {
         cache->radiusOptional = radius;
     }

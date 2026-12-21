@@ -21,9 +21,7 @@ inline F32 xCamPathBias::RawBias() { return mBias; }
 void xCamTransition::Init(const xCamTransitionAsset& asset)
 {
     asset.Validate();
-
     xBaseInit(this, &asset);
-
     mAsset = &asset;
     mType = asset.mType;
     eventFunc = zCamTransition_EventCB;
@@ -55,7 +53,6 @@ void xCamTransition::Init(xBase& data, xDynAsset& asset, size_t)
 void xCamTransition::AddTriggerTransition(zEntTrigger& theVolume)
 {
     xCamTransition* trans = new (eMemStaticType_0, eMemMgrTag_Camera) xCamTransition();
-
     if (trans) {
         trans->Init(theVolume);
         theVolume.camTransition = trans;
@@ -90,7 +87,6 @@ void xCamTransition::GetParams(xCamTransitionParams& params)
 void xCamTransition::Start()
 {
     xBase* destCamera = NULL;
-
     switch (mType) {
     case 0:
         destCamera = zSceneFindObject(mAsset->mDestCameraID);
@@ -105,10 +101,8 @@ void xCamTransition::Start()
         if (!mTransitionVolume->PointIntersects(zCamTransitionTarget())) {
             return;
         }
-
         bool forward = (((xCamPathBias*)mCamBlendBias)->GetInitialRawBias() < 0.5f);
         ((xCamPathBias*)mCamBlendBias)->SetDirection(forward);
-
         destCamera = forward ? cameraB : cameraA;
 
         if (globals.cam->primary && destCamera->id == globals.cam->primary->owner)
@@ -142,7 +136,6 @@ void xCamTransition::Start()
 void xCamTransition::Completed(bool sendCompletionEvents)
 {
     mActive = false;
-
     if (sendCompletionEvents)
         switch (mType) {
         case 0:
@@ -154,7 +147,6 @@ void xCamTransition::Completed(bool sendCompletionEvents)
             break;
         }
         }
-
 }
 
 void zCamTransition_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32)
@@ -176,20 +168,16 @@ xCamPathBias::xCamPathBias(zEntTrigger* triggerEnt)
     mTrigger = triggerEnt;
     mIsActive = false;
     mIsBiDirectional = true;
-
     mBias.SetTension(15.0f);
-
     ResetCurve();
 }
 
 void xCamPathBias::ResetCurve()
 {
     mCurve = (const xNurbs*)xSTFindAsset(mTrigger->Asset().camTransition.curveID);
-
     if (!mCurve) {
         return;
     }
-
     mCurve->evaluate(0.0f, mCurveEnd0);
     mCurve->evaluate(1.0f, mCurveEnd1);
 
@@ -215,7 +203,6 @@ void xCamPathBias::ResetCurve()
 
     mGuessSpanU = 1.0f / curveLength;
 }
-
 void xCamPathBias::Start()
 {
     mReversed = 0;
@@ -269,7 +256,6 @@ bool xCamPathBias::DidComplete()
 {
     if (!mIsActive && mBias.Goal() > 0.0f && mBias.Goal() < 1.0f) {
     }
-
     return !mIsActive;
 }
 
@@ -302,7 +288,6 @@ F32 xCamPathBias::CurveIntersectPlane(const xVec3& planePoint, F32& u, F32 guess
         mCurve->evaluate(hiU, hiPt);
         distLo = plane.Dist(loPt);
         distHi = plane.Dist(hiPt);
-
         if (xsamesign(distLo, distHi) && distLo != 0.0f && distHi != 0.0f) {
             loPt = mCurveEnd0;
             hiPt = mCurveEnd1;
@@ -313,14 +298,11 @@ F32 xCamPathBias::CurveIntersectPlane(const xVec3& planePoint, F32& u, F32 guess
 
     xVec3 segmentV;
     segmentV.Sub(hiPt, loPt);
-
     F32 segmentLen2 = segmentV.length2();
     while (segmentLen2 > xsqr(0.25f)) {
         guess = 0.5f * (loU + hiU);
-
         xVec3 guessPt;
         mCurve->evaluate(guess, guessPt);
-
         F32 guessDist = plane.Dist(guessPt);
         if (guessDist < 0.0f) {
             loU = guess;
@@ -333,7 +315,6 @@ F32 xCamPathBias::CurveIntersectPlane(const xVec3& planePoint, F32& u, F32 guess
             u = guess;
             return u;
         }
-
         segmentV.Sub(hiPt, loPt);
         segmentLen2 = segmentV.length2();
     }

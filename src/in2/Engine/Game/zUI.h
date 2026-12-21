@@ -128,7 +128,6 @@ public:
         }
         DoExit();
     }
-
     void Signal(xBase* from, U32 event);
     void Signal(U32 event)
     {

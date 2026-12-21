@@ -63,7 +63,6 @@ static void par_sprite_update(xParSys& sys, xParGroup& group)
 {
     if (!using_ptank_render(*sys.tasset))
         return;
-
     U32 pivot = sys.tasset->parFlags;
     xVec3 offset_right, offset_up;
     if (pivot & 0x8) {
@@ -95,7 +94,6 @@ static void par_sprite_update(xParSys& sys, xParGroup& group)
         pool.order_index = sys.tasset->priority;
         pool.order_group = 'HOBO';
     }
-
     S32 min_alpha;
     if (sys.tasset->parFlags & 0x100) {
         pool.rs.flags |= ptank_pool::FLAG_BRIGHT;
@@ -110,7 +108,6 @@ static void par_sprite_update(xParSys& sys, xParGroup& group)
             pool.next();
             if (!pool.valid())
                 break;
-
             xVec3& loc = *pool.pos;
             loc = p->m_pos;
             loc.AddScale(offset_up, p->m_size);
@@ -140,7 +137,6 @@ static void render_par_sprite(void* data, xParGroup* ps)
 {
     if (using_ptank_render(*((zParSys*)data)->tasset))
         return;
-
     iParMgrRenderParSys_Sprite(data, ps);
 }
 
@@ -310,11 +306,9 @@ void xParSysUpdate(xBase* to, xScene*, F32 dt)
         }
 
         xParGroupAnimate(g, dt);
-
         if (g->m_num_of_particles > 0 && s->tasset->renderFunc == eParSysRenderFuncSprite) {
             par_sprite_update(*s, *g);
         }
-
         g = g->m_next;
     }
 }
@@ -324,7 +318,6 @@ static void xParGroupUpdateR(xParSys* s, xParGroup* g, F32 dt)
     if (s->parent) {
         xParGroupUpdateR(s->parent, g, dt);
     }
-
     if (s->group->m_active) {
         for (U32 i = 0; i < s->cmdCount; i++) {
             xParCmd* cmd = &s->cmd[i];

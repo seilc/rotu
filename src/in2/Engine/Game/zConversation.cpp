@@ -188,7 +188,6 @@ void zConversationManager::Update(F32 dt)
     if (soundHandle == XSNDMGR_INVALID_SND_HANDLE) {
         return;
     }
-
     switch (state) {
     case eConversationNone:
         break;

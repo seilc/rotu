@@ -119,7 +119,6 @@ struct cbVentHitsBoulder
             xMat3x3RMulVec(&force, &mat, &force);
             xVec3AddTo(&boulder->force, &force);
         }
-
         return true;
     }
 };
@@ -189,7 +188,6 @@ void zVent::update(F32 dt)
     if (asset->boulderInfluence > 0.0f) {
         xBound bnd;
         xBoundFromOBB(bnd, *(xVec3*)&asset->lowerLeftX, asset->upperRight, &mat);
-
         xBox box;
         box.upper = asset->upperRight;
         box.lower.x = asset->lowerLeftX;

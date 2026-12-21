@@ -256,7 +256,6 @@ void zSmokeEmitSphere(S32 system_id, const zSmokeSphereVolume& volume, S32 amoun
         if (!have) {
             break;
         }
-
         smoke_particle* p = (smoke_particle*)mem, *endp = p + have;
         for (; p != endp; p++) {
             p->size = size_min + size_rand_scale * xrand_RandomInt32();
@@ -304,7 +303,6 @@ void zSmokeEmitter::load(const asset_type& a)
     reset();
 
     flags = asset->flags;
-
     xMat3x3 dir_mat;
     xMat3x3Euler(&dir_mat, &asset->vel_dir);
     vel_dir = dir_mat.at;
@@ -328,7 +326,6 @@ void zSmokeEmitter::debug_reset()
     reset();
 
     flags = asset->flags;
-
     xMat3x3 dir_mat;
     xMat3x3Euler(&dir_mat, &asset->vel_dir);
     vel_dir = dir_mat.at;
@@ -368,7 +365,6 @@ void zSmokeEmitter::update(F32 dt)
         if (!have) {
             break;
         }
-
         smoke_particle* p = (smoke_particle*)mem, *endp = p + have;
         for (; p != endp; p++) {
             p->size = asset->size_min + xurand() * (asset->size_max - asset->size_min);

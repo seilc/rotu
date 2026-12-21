@@ -94,7 +94,6 @@ void zCamSpline::CalcPitchGoal(const xVec3& fromPos)
     xVec3 target;
     GetPlayersProjectedMidpoint(target, fromPos);
     target.y = (F32)mMountY + mTargetyOffset;
-
     xVec3 toTarget;
     toTarget.Sub(target, fromPos);
     F32 distanceToTarget = toTarget.length();
@@ -203,7 +202,6 @@ void zCamSpline::update(xScene&, F32 dt)
         spatial.coord.cart.y += mYOffset;
         coll_spatial.coord.cart.y += mYOffset.Goal();
     }
-
     coord_to_world(mat.pos, spatial.coord.cart);
     coord_to_world(coll_mat.pos, coll_spatial.coord.cart);
 }

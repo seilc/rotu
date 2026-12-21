@@ -39,7 +39,6 @@ protected:
 public:
     zFXShockwave* next;
 };
-
 void zFXShockwave::FreeModel()
 {
     if (model != NULL) {
@@ -83,12 +82,10 @@ bool zFXShockwave::Update(F32 dt)
         Reset();
         return false;
     }
-
     if (model == NULL) {
         Reset();
         return false;
     }
-
     model->Scale.Scale(config->maxScale, scale * (time / config->maxTime));
     model->Alpha = 1.0f - time / config->maxTime;
 
@@ -125,7 +122,6 @@ zFXShockwave* ListPop(zFXShockwave*& list)
     if (list == NULL) {
         return NULL;
     }
-
     zFXShockwave* element = list;
     list = list->next;
     return element;

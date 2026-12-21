@@ -194,7 +194,6 @@ bool zUICustomArtworkManager::HandleEvent(xBase* from, U32 toEvent, const F32*, 
             delayScroll = true;
             break;
         }
-
         timeBeforeScroll = ARTWORK_SCROLL_TIMER;
 
         if (displayIndex > 0) {
@@ -215,7 +214,6 @@ bool zUICustomArtworkManager::HandleEvent(xBase* from, U32 toEvent, const F32*, 
             delayScroll = true;
             break;
         }
-
         timeBeforeScroll = ARTWORK_SCROLL_TIMER;
 
         if (displayIndex + numItems < TOTAL_BONUS) {

@@ -135,17 +135,14 @@ bool zRubble::CalculateSimulationParameters(const xVec3* source, const xVec3* ta
     if (cosLaunchAngle * cosLaunchAngle <= EPSILON) {
         return false;
     }
-
     if (gravity <= EPSILON) {
         return false;
     }
-
     if (launchAngleCheck <= EPSILON) {
         return false;
     }
 
-    F32 initVelocity =
-        xsqrt(gravity * simDistance0 * simDistance0 / (launchAngleCheck * (2.0f * cosLaunchAngle * cosLaunchAngle)));
+    F32 initVelocity = xsqrt(gravity * simDistance0 * simDistance0 / (launchAngleCheck * (2.0f * cosLaunchAngle * cosLaunchAngle)));
     initVelY = initVelocity * sinLaunchAngle;
     initVelXZ *= initVelocity * cosLaunchAngle;
 
@@ -153,7 +150,6 @@ bool zRubble::CalculateSimulationParameters(const xVec3* source, const xVec3* ta
     if (hMax < 0.0f) {
         return false;
     }
-
     inFlightTime = initVelY / gravity + xsqrt(2.0f * hMax / gravity);
 
     F32 V0x = initVelocity * cosLaunchAngle;
@@ -178,7 +174,6 @@ bool zRubble::CalculateSimulationParameters(const xVec3* source, const xVec3* ta
         if (c < 0.0f) {
             return false;
         }
-
         bounceCoef = c / (1.0f + c);
         if (bounceCoef >= 0.8f) {
             return false;
@@ -227,15 +222,13 @@ bool zRubble::CalculateSimulationParameters(const xVec3* source, const xVec3* ta
     currentBounceNum = 0;
     return true;
 }
-
 bool zRubble::TestSimulationParameters(const xVec3* source, const xVec3* target, F32 minLaunchAngle,
                                        F32 maxLaunchAngle, F32 gravity, F32 rotations, F32 minTotalBouncesDistRatio,
                                        F32 maxTotalBouncesDistRatio)
 {
     bound.sph.r = 1.0f;
 
-    bool valid =
-        CalculateSimulationParameters(source, target, minLaunchAngle, gravity, rotations, minTotalBouncesDistRatio);
+    bool valid = CalculateSimulationParameters(source, target, minLaunchAngle, gravity, rotations, minTotalBouncesDistRatio);
     if (!valid) {
         return false;
     }
@@ -353,7 +346,6 @@ bool zRubble::DestructibleInit(xDestructibleAsset* d_asset)
     if (destructible) {
         DeallocateDestructible();
     }
-
     destructible = &destructData.destructible;
     destructible->asset = d_asset;
     xDestructibleAssetState* d_states = (xDestructibleAssetState*)&d_asset->states;
@@ -363,17 +355,14 @@ bool zRubble::DestructibleInit(xDestructibleAsset* d_asset)
     bool modelAllocFailed = false;
     U32 i = 0;
     for (i = 0; i < d_asset->nstates; i++) {
-        xDestructibleAssetAttachedAnimList* ds_state_anim_list =
-            (xDestructibleAssetAttachedAnimList*)&d_states->animlist;
+        xDestructibleAssetAttachedAnimList* ds_state_anim_list = (xDestructibleAssetAttachedAnimList*)&d_states->animlist;
         destructible->dstates[i].animList = NULL;
-
         U32 modelID = d_states->modelID;
         RpAtomic* imodel = (RpAtomic*)xSTFindAsset(modelID);
         if (!imodel) {
             modelID = xStrHashCat(modelID, ".dff");
             imodel = (RpAtomic*)xSTFindAsset(modelID);
         }
-
         destructible->dstates[i].model = xEntLoadModel(NULL, imodel);
         if (!destructible->dstates[i].model) {
             modelAllocFailed = true;
@@ -383,7 +372,6 @@ bool zRubble::DestructibleInit(xDestructibleAsset* d_asset)
 
         xDestructibleAssetNextState(d_states, ds_state_anim_list);
     }
-
     if (modelAllocFailed) {
         DeallocateDestructible();
         return false;
@@ -572,7 +560,6 @@ void zRubble::ReleaseCircle()
     if (!circle) {
         return;
     }
-
     if (circle->mesh) {
         circle->mesh->RemoveCircle(circle);
     }
@@ -761,7 +748,6 @@ void zRubbleGeneratorSceneSetup(zScene* scene)
     numActiveRubble = 0;
 
     landDustConfig = zFX::light_dust::default_config;
-
     landDustConfig.emit_rate = 300.0f;
     landDustConfig.min_life = 0.5f;
     landDustConfig.size_delta = 0.5f;
@@ -981,8 +967,7 @@ void zRubbleGenerator::Spawn(const zRubbleMarker& from)
         return;
     }
 
-    U32 modelIndex =
-        xrand_RandomChoice(modelUsedMask, modelUsedSetBits, asset->modelCount, (xRandomChoiceRule)asset->repeatType);
+    U32 modelIndex = xrand_RandomChoice(modelUsedMask, modelUsedSetBits, asset->modelCount, (xRandomChoiceRule)asset->repeatType);
 
     const ModelData& data = models[modelIndex];
 
@@ -1103,12 +1088,10 @@ bool zRubbleGenerator::CheckSpawnStatus(RpAtomic* file, U32 which) const
     if (hit) {
         return false;
     }
-
     xGridCheckBound(colls_oso_grid, bound, bound.qcd, cb);
     if (hit) {
         return false;
     }
-
     xGridCheckBound(npcs_grid, bound, bound.qcd, cb);
     if (hit) {
         return false;

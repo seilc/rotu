@@ -15,7 +15,6 @@ namespace xhud {
 void model_widget::load(xBase& data, xDynAsset& asset, size_t asset_size)
 {
     init_base(data, asset, sizeof(widget_chunk));
-
     widget_chunk& wc = (widget_chunk&)data;
     new (&wc.w) model_widget((model_asset&)asset);
 }
@@ -55,9 +54,7 @@ bool model_widget::is(U32 id) const
 void model_widget::update(F32 dt)
 {
     updater(dt);
-
     if (!visible() || rc.a <= 0.5f/255.0f) return;
-
     xModelUpdate(model, dt);
     xModelEval(model);
 }
@@ -77,7 +74,6 @@ void model_widget::render()
     if (xfeq0(rc.a)) {
         return;
     }
-
     model->Scale.x = x_scale;
     model->Scale.y = y_scale;
     model->Scale.z = 1.0f;

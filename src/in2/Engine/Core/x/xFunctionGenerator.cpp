@@ -17,9 +17,7 @@ void FunctionGeneratorEventWrapper(xBase* from, xBase* to, U32 toEvent, const F3
 xFunctionGenerator::xFunctionGenerator(const xFunctionGeneratorAsset* asset)
 {
     this->asset = asset;
-
     xBaseInit(this, asset);
-
     eventFunc = FunctionGeneratorEventWrapper;
     link = (xLinkAsset*)((U8*)asset + sizeof(xFunctionGeneratorAsset));
     started = false;
@@ -33,7 +31,6 @@ void xFunctionGenerator::Update(F32 dt)
     }
 
     currentTime += dt;
-
     if (!override) {
         if (asset->middleEnabled) {
             if (currentTime < asset->middleTime) {
@@ -69,7 +66,6 @@ void xFunctionGenerator::Update(F32 dt)
 
         if (!currentState) {
             F32 currentOffWidth = currentCycleWidth - currentPulseWidth;
-
             if (currentTime - lastDownTime > currentOffWidth) {
                 currentState = true;
                 firedAny = true;

@@ -32,7 +32,6 @@ void zUICustomVolume::Setup()
     if (numItems == 0) {
         return;
     }
-
     bars = (zUIImage**)zUIAllocStaticMemory(numItems * sizeof(zUIImage*));
 
     S32 itemIterator = 0;
@@ -53,7 +52,6 @@ void zUICustomVolume::RefreshBars()
     if (bars == NULL) {
         return;
     }
-
     S32 volume = GetVolume() * 11.0f + 0.25f;
 
     for (S32 i = 0; i < numItems; i++) {
@@ -66,7 +64,6 @@ void zUICustomVolume::HideBars()
     if (bars == NULL) {
         return;
     }
-
     for (S32 i = 0; i < numItems; i++) {
         bars[i]->HandleEvent(NULL, eEventInvisible);
     }
@@ -106,7 +103,6 @@ bool zUICustomVolume::HandleEvent(xBase*, U32 toEvent, const F32*, xBase*, U32)
         break;
     }
     }
-
     return true;
 }
 

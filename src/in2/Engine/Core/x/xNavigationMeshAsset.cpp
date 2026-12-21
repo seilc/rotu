@@ -43,7 +43,6 @@ void xNavigationMeshAsset::RegisterEntity(U32 id)
     if (entity->frame == 0) {
         return;
     }
-
     xCylinder cylinder;
     xBoundGetCylinder(cylinder, entity->bound);
 
@@ -180,10 +179,8 @@ zMeshCircle* xNavigationMeshAsset::GetFreeCircle()
         zMeshCircle* circle = sFreeCirclePool;
 
         sFreeCirclePool = sFreeCirclePool->masterListNext;
-
         circle->masterListNext = NULL;
         circle->radius = 0.0f;
-
         return circle;
     }
 

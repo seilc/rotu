@@ -120,10 +120,8 @@ F32 zReticle_RotateSwirl(F32 angle, F32 dt)
     if (result < -M_PI) {
         result += 2.0f * M_PI;
     }
-
     return result;
 }
-
 static void UpdateReticle(zReticle* ret, F32 dt)
 {
     if (ret->flags & k_ZRETICLE_FADING_IN) {
@@ -178,7 +176,6 @@ void zReticle_RenderSwirl(xMat4x3* mat, F32 angle, xColor color1, xColor color2)
         RwIm3DVertexSetU(&vert[currVert], sSwirlMaxU);
         RwIm3DVertexSetV(&vert[currVert], sSwirlMinV);
         currVert++;
-
         x = aspect * icos(ang);
         y = isin(ang);
 
@@ -188,7 +185,6 @@ void zReticle_RenderSwirl(xMat4x3* mat, F32 angle, xColor color1, xColor color2)
         RwIm3DVertexSetU(&vert[currVert], sSwirlMinU);
         RwIm3DVertexSetV(&vert[currVert], sSwirlMinV);
         currVert++;
-
         x = aspect * icos(ang);
         y = isin(ang);
 
@@ -198,7 +194,6 @@ void zReticle_RenderSwirl(xMat4x3* mat, F32 angle, xColor color1, xColor color2)
         RwIm3DVertexSetU(&vert[currVert], sSwirlMinU);
         RwIm3DVertexSetV(&vert[currVert], sSwirlMaxV);
         currVert++;
-
         x = aspect * icos(ang);
         y = isin(ang);
 
@@ -207,7 +202,6 @@ void zReticle_RenderSwirl(xMat4x3* mat, F32 angle, xColor color1, xColor color2)
         RwIm3DVertexSetU(&vert[currVert], sSwirlMaxU);
         RwIm3DVertexSetV(&vert[currVert], sSwirlMaxV);
         currVert++;
-
         U16* indx = gRenderArr.m_index;
 
         indx[currIndx + 0] = 0;
@@ -245,7 +239,6 @@ void zReticle_RenderLetter(xMat4x3* mat, xColor color)
     RwIm3DVertexSetU(&vert[currVert], sLetterMinU);
     RwIm3DVertexSetV(&vert[currVert], sLetterMinV);
     currVert++;
-
     x = aspect * icos(ang);
     y = isin(ang);
 
@@ -255,7 +248,6 @@ void zReticle_RenderLetter(xMat4x3* mat, xColor color)
     RwIm3DVertexSetU(&vert[currVert], sLetterMinU);
     RwIm3DVertexSetV(&vert[currVert], sLetterMaxV);
     currVert++;
-
     x = aspect * icos(ang);
     y = isin(ang);
 
@@ -265,7 +257,6 @@ void zReticle_RenderLetter(xMat4x3* mat, xColor color)
     RwIm3DVertexSetU(&vert[currVert], sLetterMaxU);
     RwIm3DVertexSetV(&vert[currVert], sLetterMaxV);
     currVert++;
-
     x = aspect * icos(ang);
     y = isin(ang);
 
@@ -274,7 +265,6 @@ void zReticle_RenderLetter(xMat4x3* mat, xColor color)
     RwIm3DVertexSetU(&vert[currVert], sLetterMaxU);
     RwIm3DVertexSetV(&vert[currVert], sLetterMinV);
     currVert++;
-
     U16* indx = gRenderArr.m_index;
     S32 currIndx = 0;
 
@@ -290,7 +280,6 @@ void zReticle_RenderLetter(xMat4x3* mat, xColor color)
 static void RenderReticle(zReticle* ret)
 {
     xMat4x3* cam = &globals.cam->mat;
-
     xVec3 disp;
     xVec3Sub(&disp, &cam->pos, &ret->pos);
 
@@ -311,7 +300,6 @@ static void RenderReticle(zReticle* ret)
     if (atDist < 0.0f) {
         return;
     }
-
     dist = xVec3Length(&disp);
     if (dist < EPSILON) {
         xVec3Inv(&disp, &cam->at);
@@ -491,7 +479,6 @@ F32 zIcon_GetNewAlpha(F32 currAlpha, F32 dt, const xVec3& pos, bool active, F32 
     } else if (alphaDiff < maxDown) {
         alphaDiff = maxDown;
     }
-
     currAlpha += alphaDiff;
     if (currAlpha < 0.0f) {
         currAlpha = 0.0f;
@@ -499,7 +486,6 @@ F32 zIcon_GetNewAlpha(F32 currAlpha, F32 dt, const xVec3& pos, bool active, F32 
     else if (currAlpha > 1.0f) {
         currAlpha = 1.0f;
     }
-
     return currAlpha;
 }
 

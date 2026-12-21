@@ -71,7 +71,6 @@ zCamPreset* zCamPreset::find_preset(bool scene_prepare)
         if (has_checkpoint && !preset->at_checkpoint()) {
             continue;
         }
-
         F32 dist2 = preset->distance2(to);
         if (dist2 < best_dist2) {
             best_dist2 = dist2; best_preset = preset;
@@ -112,7 +111,6 @@ bool zCamPreset::get_checkpoint(xVec3& loc, F32& yaw) const
         loc = pointer->loc;
         return true;
     }
-
     return false;
 }
 

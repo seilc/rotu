@@ -49,7 +49,6 @@ S32 zParticleSystemWaterfall::update_particles(U8* mem, S32 count, ptank_pool& a
         if (p->height > p->height_max) {
             p->height = p->height_max;
         }
-
         F32 yupper = p->loc.y + 0.5f * p->height;
         if (yupper < p->ymin) {
             *p = *--end;
@@ -64,7 +63,6 @@ S32 zParticleSystemWaterfall::update_particles(U8* mem, S32 count, ptank_pool& a
         v.y = p->loc.y;
         v.z = p->loc.z;
         v.w = p->height;
-
         xIF_SPHERE_VISIBLE((RwV3d&)v, v.w) {
             FPTANK_NEXT(pos_color_size);
 
@@ -75,7 +73,6 @@ S32 zParticleSystemWaterfall::update_particles(U8* mem, S32 count, ptank_pool& a
 
         p++;
     }
-
     FPTANK_END(pos_color_size);
     return p - (particle_instance*)mem;
 }
@@ -84,14 +81,12 @@ void zParticleGeneratorWaterfall::update(F32 dt)
 {
     if (!locator.active())
         return;
-
     locator.update(dt);
 
     emitted += xParticleBatchRequest(batch_id, asset->rate * dt);
     S32 emit = emitted;
     if (emit <= 0)
         return;
-
     emitted -= emit;
 
     const zParticleSystemWaterfall::asset_data& a = *(zParticleSystemWaterfall::asset_data*)(asset + 1);
@@ -128,7 +123,6 @@ void zParticleGeneratorWaterfall::update(F32 dt)
         S32 have = xParticleBatchEmit(batch_id, emit, &mem);
         if (!have)
             break;
-
         zParticleSystemWaterfall::particle_instance* p = (zParticleSystemWaterfall::particle_instance*)mem, *endp = p + have;
 
         locator.make_locations(p, sizeof(zParticleSystemWaterfall::particle_instance), have, 0);
@@ -221,7 +215,6 @@ bool zParticleGeneratorWaterfall::cullUpdate()
     if (xVec3DistFast(&center, &xglobals->cam->mat.pos) > asset->emitDistance) {
         return true;
     }
-
     return false;
 }
 
@@ -271,7 +264,6 @@ S32 zParticleSystemWaterfallMist::update_particles(U8* mem, S32 count, ptank_poo
 
     while (p != end) {
         p->age += dt;
-
         F32 t = p->age * p->age_rate;
         if (t >= 1.0f) {
             *p = *--end;
@@ -321,14 +313,12 @@ void zParticleGeneratorWaterfallMist::update(F32 dt)
 {
     if (!locator.active())
         return;
-
     locator.update(dt);
 
     emitted += xParticleBatchRequest(batch_id, asset->rate * dt);
     S32 emit = emitted;
     if (emit <= 0)
         return;
-
     emitted -= emit;
 
     const zParticleSystemWaterfallMist::asset_data& a = *(zParticleSystemWaterfallMist::asset_data*)(asset + 1);
@@ -358,7 +348,6 @@ void zParticleGeneratorWaterfallMist::update(F32 dt)
         S32 have = xParticleBatchEmit(batch_id, emit, &mem);
         if (!have)
             break;
-
         zParticleSystemWaterfallMist::particle_instance* p = (zParticleSystemWaterfallMist::particle_instance*)mem, *endp = p + have;
 
         locator.make_locations(p, sizeof(zParticleSystemWaterfallMist::particle_instance), have, offsetof(zParticleSystemWaterfallMist::particle_instance, x));
@@ -384,14 +373,12 @@ void zParticleGeneratorWaterfallMist::update(F32 dt)
             if (rval & 0x8000) {
                 p->rot_vel = -p->rot_vel;
             }
-
             F32 vel = vel_min + vel_delta * xrand_RandomInt32();
             F32 vel_pitch = vel_pitch_delta * xrand_RandomInt32();
             F32 dx = p->x - cx, dz = p->z - cz;
             F32 dist2 = xsqr(dx) + xsqr(dz);
             F32 idist = dist2 <= xsqr(0.01f) ? 0.0f : xinvsqrt(dist2);
             F32 sp = vel * isin(vel_pitch), cp = vel * icos(vel_pitch);
-
             p->dx = cp * dx * idist;
             p->dy = sp;
             p->dz = cp * dz * idist;
@@ -456,7 +443,6 @@ bool zParticleGeneratorWaterfallMist::cullUpdate()
     if (xVec3DistFast(&center, &xglobals->cam->mat.pos) > asset->emitDistance) {
         return true;
     }
-
     return false;
 }
 
@@ -490,7 +476,6 @@ S32 zParticleSystemWaterfallSplash::update_particles(U8* mem, S32 count, ptank_p
 
     while (p != end) {
         p->age += dt;
-
         F32 t = p->age * p->age_rate;
         if (t >= 1.0f) {
             *p = *--end;
@@ -512,7 +497,6 @@ S32 zParticleSystemWaterfallSplash::update_particles(U8* mem, S32 count, ptank_p
         v.y = y;
         v.z = p->z + p->dz * age;
         v.w = w;
-
         xIF_SPHERE_VISIBLE((RwV3d&)v, v.w) {
             pool.next();
             if (!pool.valid()) {
@@ -539,14 +523,12 @@ void zParticleGeneratorWaterfallSplash::update(F32 dt)
 {
     if (!locator.active())
         return;
-
     locator.update(dt);
 
     emitted += xParticleBatchRequest(batch_id, asset->rate * dt);
     S32 emit = emitted;
     if (emit <= 0)
         return;
-
     emitted -= emit;
 
     const zParticleSystemWaterfallSplash::asset_data& a = *(zParticleSystemWaterfallSplash::asset_data*)(asset + 1);
@@ -578,7 +560,6 @@ void zParticleGeneratorWaterfallSplash::update(F32 dt)
         S32 have = xParticleBatchEmit(batch_id, emit, &mem);
         if (!have)
             break;
-
         zParticleSystemWaterfallSplash::particle_instance* p = (zParticleSystemWaterfallSplash::particle_instance*)mem, *endp = p + have;
 
         locator.make_locations(p, sizeof(zParticleSystemWaterfallSplash::particle_instance), have, offsetof(zParticleSystemWaterfallSplash::particle_instance, x));
@@ -609,7 +590,6 @@ void zParticleGeneratorWaterfallSplash::update(F32 dt)
             F32 dist2 = xsqr(dx) + xsqr(dz);
             F32 idist = dist2 <= xsqr(0.01f) ? 0.0f : xinvsqrt(dist2);
             F32 sp = vel * isin(vel_pitch), cp = vel * icos(vel_pitch);
-
             p->dx = cp * dx * idist;
             p->dy = sp;
             p->dz = cp * dz * idist;
@@ -674,6 +654,5 @@ bool zParticleGeneratorWaterfallSplash::cullUpdate()
     if (xVec3DistFast(&center, &xglobals->cam->mat.pos) > asset->emitDistance) {
         return true;
     }
-
     return false;
 }

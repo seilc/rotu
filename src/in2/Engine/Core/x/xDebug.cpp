@@ -23,7 +23,6 @@ void xSBRender(xSB* sb)
     if (!RwCameraGetCurrentCamera()) {
         return;
     }
-
     xtextbox::log_layout_stats(false);
     static xtextbox tb = xtextbox::create(
         xfont::create(2, NSCREENX(12.0f), NSCREENY(12.0f), NSCREENX(2.0f), g_GRAY80),
@@ -115,13 +114,11 @@ bool xDrawTextComputeScreenPt(xVec2& vUnitScreen, const xVec3& vWorldSpace)
     if (!pCam) {
         return false;
     }
-
     RwReal fNearClip = RwCameraGetNearClipPlane(pCam);
     RwReal fFarClip = RwCameraGetFarClipPlane(pCam);
 
     xMtx4x3 mtxView;
     mtxView.m_RwMatrix = *RwCameraGetViewMatrix(pCam);
-
     xVec3 vCameraSpace;
     xVec3 vScreenSpace;
     RwV3dTransformPoints((RwV3d*)&vCameraSpace, (const RwV3d*)&vWorldSpace, 1, &mtxView.m_RwMatrix);
@@ -137,6 +134,5 @@ bool xDrawTextComputeScreenPt(xVec2& vUnitScreen, const xVec3& vWorldSpace)
         vCameraSpace.z < fNearClip || vCameraSpace.z > fFarClip) {
         return false;
     }
-
     return true;
 }

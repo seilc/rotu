@@ -218,7 +218,6 @@ void zForceFieldEffect::unit_sphere_calc_vertices(xVec3* verts, S32 rows, S32 co
             *v++ = col_dir;
         }
     }
-
     v++->assign(0.0f, -1.0f + yoffset, 0.0f);
 }
 
@@ -239,7 +238,6 @@ void zForceFieldEffect::refresh_energy_uv()
     }
 
     xModelWarpSphereMapUVsByNormals(uv_buffer, mesh.verts_size, vertNormals);
-
     // BUG: tests wrap_u twice
     if (energy::wrap_u != 1 || energy::wrap_u != 1) {
         xMat4x3 uvmat = g_I3;
@@ -485,7 +483,6 @@ void zForceFieldEffect::impact_surface(const xVec2& grid_center, const xVec3& di
 void zForceFieldEffect::shade_sphere(xVec3* verts, xColor* colors, const xMat4x3&, const xFColor* shieldColor)
 {
     const xMat4x3& cam_mat = *(xMat4x3*)RwFrameGetMatrix(RwCameraGetFrame(RwCameraGetCurrentCamera()));
-
     xVec3 cam_loc;
     xMat4x3ToLocal(&cam_loc, &ball_mat, &cam_mat.pos);
     F32 Cx = cam_loc.x, Cy = cam_loc.y, Cz = cam_loc.z;
@@ -681,7 +678,6 @@ void zForceFieldEffect::updateColor(F32 dt)
             shieldColorCycle =
                 shieldStrength * xrand_RandomFloatRange(color::min_flicker_time, color::max_flicker_time);
         }
-
         if (shieldColorCycle >= color::transition_time) {
             currentColor = baseShieldColor;
         } else {
@@ -726,7 +722,6 @@ void zForceFieldEffect::Update(F32 dt)
     if (shieldDestroyed) {
         updateDestroyEffects(dt);
     }
-
     animate_heightmap(dt);
 
     energy_spin += energy::spin_speed * dt;
@@ -772,14 +767,12 @@ void zForceFieldEffect::updateDestroyEffects(F32 dt)
 {
     if (electricModel)
         if (!xModelIsPreinstanced(electricModel))
-            zNPCProjectileGrubArc::Emit(
-                arcEmitRemaining, &sNPCProjectileGrubArcShieldBreakConfig, electricModel, NULL, dt, electricSystemID);
+            zNPCProjectileGrubArc::Emit(arcEmitRemaining, &sNPCProjectileGrubArcShieldBreakConfig, electricModel, NULL, dt, electricSystemID);
 }
 
 void zForceFieldEffect::RenderBack()
 {
 }
-
 void zForceFieldEffect::RenderFront()
 {
     if (skipFrame) {

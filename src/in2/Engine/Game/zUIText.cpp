@@ -73,7 +73,6 @@ void zUIText::DoReset()
     clearLayoutCache = false;
     shadowColor = GetAsset()->shadowColor;
 }
-
 void zUIText::setup_textbox(xtextbox& tb, const zUITextAsset* asset) const
 {
     tb.line_space = 0.0f;

@@ -40,7 +40,6 @@ inline S32 NextPow2(S32 in)
 BINK* hBinkCurrMovie;
 static bool sARAMtmp;
 static U32 amt;
-
 static void* BigMovieAlloc(U32 uNumBytes)
 {
     void* addr;
@@ -105,7 +104,6 @@ static BINK* iFMVOpen(const char* fullFile, U32 uBinkFlags)
                 iprintf("BinkOpen failed:  %s\n", BinkGetError());
             }
         }
-
         if (iTRC_CHECK()) {
             numRetries++;
             if (hBinkMovie) {
@@ -243,7 +241,6 @@ MOVIE* iFMVOpen(PKRAssetTOCInfo& rAssetInfo)
             }
         }
     }
-
     return pMovie;
 }
 
@@ -256,7 +253,6 @@ void iFMVClose(MOVIE*& pMovie)
         RwTextureDestroy(pMovie->pBinkTexture);
         pMovie->pBinkTexture = NULL;
     }
-
     BinkClose(pMovie->hBink);
     pMovie->hBink = NULL;
     pMovie = NULL;
@@ -288,14 +284,14 @@ U32 iFMVPlay(const char* filename, U32 buttons, F32 time, U32 uSubtitlesAID, boo
     if (!iFileExists(fullname, 0)) {
         return 1;
     }
-
     xFMVPauseSound(true);
 
     eGameOstrich old = zGameGetOstrich();
     zGameSetOstrich(eGameOstrich_PlayingMovie);
 
     xRegion localRegion = xSTGetLocalizationEnum();
-    U32 ret = iFMVPlay(fullname, buttons, time, uSubtitlesAID, skippable, lockController, displayDemoBlink, localRegion);
+    U32 ret = iFMVPlay(fullname, buttons, time, uSubtitlesAID, skippable, lockController,
+                       displayDemoBlink, localRegion);
 
     zGameSetOstrich(old);
 
@@ -372,7 +368,6 @@ static U32 iFMVPlay(const char* filename, U32 buttons, F32, U32 uSubtitlesAID, b
 
         return 1;
     }
-
     bool bTrackFound = false;
     for (S32 track = 0; track < hBinkMovie->NumTracks; track++) {
         if (uAudioTrack == hBinkMovie->trackIDs[track]) {
@@ -380,7 +375,6 @@ static U32 iFMVPlay(const char* filename, U32 buttons, F32, U32 uSubtitlesAID, b
             break;
         }
     }
-
     if (!bTrackFound) {
         iFMVClose(hBinkMovie);
 
@@ -408,12 +402,10 @@ static U32 iFMVPlay(const char* filename, U32 buttons, F32, U32 uSubtitlesAID, b
         MovieRect.h = (F32)MovieRect.h * iSafeWidth / MovieRect.w;
         MovieRect.w = iSafeWidth;
     }
-
     if (MovieRect.h > iSafeHeight) {
         MovieRect.w = (F32)MovieRect.w * iSafeHeight / MovieRect.h;
         MovieRect.h = iSafeHeight;
     }
-
     MovieRect.h = MovieRect.h * aspect_ratio_mult;
     if (MovieRect.h > iSafeHeight) {
         MovieRect.w = (F32)MovieRect.w * iSafeHeight / MovieRect.h;
@@ -511,7 +503,8 @@ static U32 iFMVPlay(const char* filename, U32 buttons, F32, U32 uSubtitlesAID, b
             S32 oneIfSkip = BinkDoFrame(hBinkMovie);
 
             if (bUseYUVPath) {
-                oneIfSkip = BinkCopyToBuffer(hBinkMovie, xfbDest, iBackBufWidth * 2, hBinkMovie->Height, MovieRect.x, MovieRect.y, BINKCOPYALL | BINKSURFACEYUY2);
+                oneIfSkip = BinkCopyToBuffer(hBinkMovie, xfbDest, iBackBufWidth * 2,
+                                             hBinkMovie->Height, MovieRect.x, MovieRect.y, BINKCOPYALL | BINKSURFACEYUY2);
 
                 S32 offset = (MovieRect.x + iBackBufWidth * MovieRect.y) * 2;
                 void* newDest = (U8*)xfbDest + offset;
@@ -535,7 +528,8 @@ static U32 iFMVPlay(const char* filename, U32 buttons, F32, U32 uSubtitlesAID, b
 
                 U8* pBits = RwRasterLock(pBinkRaster, 0, rwRASTERLOCKWRITE | rwRASTERLOCKRAW);
 
-                oneIfSkip = BinkCopyToBufferRect(hBinkMovie, pBits, RwRasterGetStride(pBinkRaster), iBinkMovieHalfHeight, 0, 0, 0, 0, RwRasterGetWidth(pBinkRaster), iBinkMovieHalfHeight, BINKCOPYALL | BINKSURFACE32);
+                oneIfSkip = BinkCopyToBufferRect(hBinkMovie, pBits, RwRasterGetStride(pBinkRaster),
+                                                 iBinkMovieHalfHeight, 0, 0, 0, 0, RwRasterGetWidth(pBinkRaster), iBinkMovieHalfHeight, BINKCOPYALL | BINKSURFACE32);
 
                 RwRasterUnlock(pBinkRaster);
 
@@ -545,12 +539,12 @@ static U32 iFMVPlay(const char* filename, U32 buttons, F32, U32 uSubtitlesAID, b
 
                     pBits = RwRasterLock(pBinkRaster, 0, rwRASTERLOCKWRITE | rwRASTERLOCKRAW);
 
-                    BinkCopyToBufferRect(hBinkMovie, pBits, RwRasterGetStride(pBinkRaster), iBinkMovieHalfHeight, 0, 0, 0, iBinkMovieHalfHeight, RwRasterGetWidth(pBinkRaster), iBinkMovieHalfHeight, BINKCOPYALL | BINKNOSKIP | BINKSURFACE32);
+                    BinkCopyToBufferRect(hBinkMovie, pBits, RwRasterGetStride(pBinkRaster),
+                                         iBinkMovieHalfHeight, 0, 0, 0, iBinkMovieHalfHeight, RwRasterGetWidth(pBinkRaster), iBinkMovieHalfHeight, BINKCOPYALL | BINKNOSKIP | BINKSURFACE32);
 
                     RwRasterUnlock(pBinkRaster);
                     RwRasterRenderFast(pBinkRaster, MovieRect.x, MovieRect.y + iBinkMovieHalfHeight);
                 }
-
                 RwRasterPopContext();
 
                 pRasterExt->pixels = NULL;
@@ -562,15 +556,12 @@ static U32 iFMVPlay(const char* filename, U32 buttons, F32, U32 uSubtitlesAID, b
                         zGameDemoText(fTime);
                     xglobals->screen->end_render();
                 }
-
                 iCameraShowRaster(xglobals->screen->icam);
             }
-
             if (hBinkMovie->FrameNum != hBinkMovie->Frames) {
                 BinkNextFrame(hBinkMovie);
             }
         }
-
         waiting = BinkWait(hBinkMovie);
     }
 
@@ -598,7 +589,6 @@ static U32 iFMVPlay(const char* filename, U32 buttons, F32, U32 uSubtitlesAID, b
         return 0;
     }
 }
-
 void iFMVResetCallback()
 {
     iTRC_CHECK();

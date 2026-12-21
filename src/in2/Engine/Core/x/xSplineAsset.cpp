@@ -18,13 +18,11 @@ F32 xNurbs::approximate_length(S32 divisions) const
 
     return length;
 }
-
 S32 xNurbs::find_span(F32 u) const
 {
     if (u == knot[controlMaxIndex + 1]) {
         return controlMaxIndex;
     }
-
     S32 low = degree;
     S32 high = controlMaxIndex + 1;
     S32 mid = (low + high) / 2;
@@ -44,7 +42,6 @@ S32 xNurbs::find_span(F32 u) const
 
     return mid;
 }
-
 void xNurbs::find_basis_functions(F32 u, S32 i, F32* N) const
 {
     N[0] = 1.0f;
@@ -62,7 +59,6 @@ void xNurbs::find_basis_functions(F32 u, S32 i, F32* N) const
         N[j] = saved;
     }
 }
-
 void xNurbs::find_derivative_basis_functions(F32 u, S32 i, S32 order, F32 ders[5][5]) const
 {
     // My brain hurts.
@@ -134,12 +130,10 @@ void xNurbs::find_derivative_basis_functions(F32 u, S32 i, S32 order, F32 ders[5
         r *= degree - k;
     }
 }
-
 F32 xNurbs::start() const
 {
     return knot[degree];
 }
-
 F32 xNurbs::end() const
 {
     return knot[controlMaxIndex + 1];
@@ -228,7 +222,6 @@ xVec3 xNurbs::project_point(const xVec3& point, F32* u, F32* distance, F32 guess
             curve_point.y - point.y,
             curve_point.z - point.z
         };
-
         xVec3 curve_tangent;
         evaluate(guess, 1, curve_tangent);
 

@@ -24,7 +24,6 @@ inline void xSoundFXSetSendsDone(xSoundFXAsset* pSoundFX, bool bIsSet)
     else
         pSoundFX->uFlags &= ~0x1;
 }
-
 inline void xSoundFXSetSoundFXPlaying(xSoundFXAsset* pSoundFX, bool bIsSet)
 {
     if (bIsSet)
@@ -32,7 +31,6 @@ inline void xSoundFXSetSoundFXPlaying(xSoundFXAsset* pSoundFX, bool bIsSet)
     else
         pSoundFX->uFlags &= ~0x2;
 }
-
 inline void xSoundFXSetHandleSet(xSoundFXAsset* pSoundFX, bool bIsSet)
 {
     if (bIsSet)
@@ -45,7 +43,6 @@ inline bool xSoundFXIsAttached(xSoundFXAsset* pSoundFX)
 {
     return pSoundFX->uFlags & 0x4;
 }
-
 inline bool xSoundFXIsHandleSet(xSoundFXAsset* pSoundFX)
 {
     return pSoundFX->uFlags & 0x8;

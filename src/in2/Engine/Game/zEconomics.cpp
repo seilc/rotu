@@ -54,10 +54,8 @@ void zEconomics::ParseINI(xIniFile* ini)
 
     for (S32 level = 0; level < MAX_LEVELS; level++) {
         const char* levelName = GetLevelName(level);
-
         for (S32 npc = 1; npc < eNPCTypeCount; npc++) {
             const char* NPCName = GetNPCName(npc);
-
             sprintf(normal, "%s.%s.Normal", NPCName, levelName);
             sprintf(below, "%s.%s.Below", NPCName, levelName);
             sprintf(above, "%s.%s.Above", NPCName, levelName);
@@ -115,7 +113,6 @@ S32 zEconomics::GetUpgradesEarned(S32 expPoints)
     for (S32 i = 0; i < MAX_UPGRADES; i++) {
         if (upgrades[i] == 0 || points + upgrades[i] > expPoints)
             break;
-
         points += upgrades[i];
         earnedUpgrades++;
     }

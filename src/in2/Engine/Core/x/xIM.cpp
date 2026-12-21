@@ -16,10 +16,8 @@ void xIMLock(xIMLockContext& context, xIMFormat format, S32 vertCount)
 
     context.pos = (xVec3*)data_buffer;
     data_buffer += pos_qwords*16;
-
     context.uv = (xVec2*)data_buffer;
     data_buffer += uv_qwords*16;
-
     context.color = (xColor*)data_buffer;
     data_buffer += color_qwords*16;
 
@@ -65,9 +63,7 @@ void xIM2DRenderQuad(F32 x1, F32 y1, F32 x2, F32 y2, F32 uMax, F32 vMax, U32 alp
 {
     RwReal z = RwIm2DGetNearScreenZ();
     RwReal recipCamZ = 1.0f / RwCameraGetNearClipPlane(RwCameraGetCurrentCamera());
-
     static RwIm2DVertex vx[4];
-
     RwIm2DVertexSetScreenX(&vx[0], x1);
     RwIm2DVertexSetScreenY(&vx[0], y1);
     RwIm2DVertexSetScreenZ(&vx[0], z);

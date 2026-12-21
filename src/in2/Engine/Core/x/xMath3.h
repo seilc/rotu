@@ -252,7 +252,6 @@ inline void xBoxFromCircle(xBox& box, const xVec3& center, const xVec3& dir, F32
     xVec3Add(&box.upper, &center, &offset);
     xVec3Sub(&box.lower, &center, &offset);
 }
-
 // GUESSED NAME
 #define xBoxCenter(o, b)                        \
 do {                                            \
@@ -290,7 +289,6 @@ do {                                                                            
     }                                                                                                                                               \
     xVec3AddMacro(&(ln).p2, &(ln).p1, &(ln).p2);                                                                                                    \
 } while (0)
-
 inline void xBoxFromLine(xBox& box, const xLine3& line)
 {
     box.upper.x = MAX(line.p1.x, line.p2.x);
@@ -304,9 +302,7 @@ inline void xBoxFromLine(xBox& box, const xLine3& line)
 inline void xBoxFromRay(xBox& box, const xRay3& ray)
 {
     xLine3 line;
-
     xLine3FromRay(line, &ray);
-
     xBoxFromLine(box, line);
 }
 
@@ -314,7 +310,6 @@ inline void xBoxFromCapsule(xBox& box, const xVec3& s, const xVec3& e, F32 r)
 {
     xVec3& l = box.lower;
     xVec3& u = box.upper;
-
     if (s.x < e.x) { l.x = s.x; u.x = e.x; }
     else { l.x = e.x; u.x = s.x; }
     if (s.y < e.y) { l.y = s.y; u.y = e.y; }
@@ -324,7 +319,6 @@ inline void xBoxFromCapsule(xBox& box, const xVec3& s, const xVec3& e, F32 r)
     l -= r;
     u += r;
 }
-
 inline void xBoxFromCapsule(xBox& box, const xCapsule& capsule)
 {
     xBoxFromCapsule(box, capsule.start, capsule.end, capsule.r);
@@ -377,7 +371,6 @@ inline F32 xMat3x3LookVec4(xMat3x3& mat, const xVec3& at, const xVec3& hint_righ
 {
     return xMat3x3LookVec4(mat, at.x, at.y, at.z, hint_right);
 }
-
 inline F32 xMat3x3LookAt4(xMat3x3& mat, const xVec3& from, const xVec3& to, const xVec3& hint_right)
 {
     return xMat3x3LookVec4(mat, to.x - from.x, to.y - from.y, to.z - from.z, hint_right);

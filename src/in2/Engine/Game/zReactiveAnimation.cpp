@@ -109,12 +109,10 @@ xAnimState* add_anim_state(xAnimTable* table, U32 id, const char* name, xAnimSta
 {
     if (!id)
         return NULL;
-
     id = xStrHashCat(id, ".anm");
     void* anim_data = xSTFindAsset(id);
     if (!anim_data)
         return NULL;
-
     xAnimFile* afile = xAnimFileNew(anim_data, "");
 
     U32 end;
@@ -177,7 +175,6 @@ void load_genres()
 
     if (genres_size <= 0)
         return;
-
     genres = new (eMemStaticType_0, eMemMgrTag_ReactiveAnim) zReactiveGenre[genres_size];
 
     zReactiveGenre* genre = genres;
@@ -201,7 +198,6 @@ zReactiveGenre* find_genre(zEntSimpleObj& ent)
         if (model == genre->model_static)
             return genre;
     }
-
     return NULL;
 }
 
@@ -209,7 +205,6 @@ inline zReactiveGenre* get_genre(zEntSimpleObj& ent)
 {
     return ent.reactGenre;
 }
-
 void setup_entity(zEntSimpleObj& ent, zReactiveGenre* genre)
 {
     ent.atbl = genre->table;
@@ -245,7 +240,6 @@ void setup_entities()
     activities_size = total;
     if (activities_size <= 0)
         return;
-
     if (activities_size > MAX_ACTIVITIES)
         activities_size = MAX_ACTIVITIES;
     activities = new (eMemStaticType_0, eMemMgrTag_ReactiveAnim) zReactiveAnimationData[activities_size];
@@ -295,7 +289,6 @@ bool activate_entity(zEntSimpleObj& ent, zReactiveGenre& genre)
     model->modelID = 0;
     if (!model)
         return false;
-
     xAnimPlay* play = xAnimPoolAlloc(&globals.sceneCur->mempool, &ent, ent.atbl, model);
     if (!play) {
         xModelInstanceFree(model, true);
@@ -342,7 +335,6 @@ void set_burnt_model(zEntSimpleObj& ent)
     zReactiveGenre& genre = *get_genre(ent);
     if (!check_flammable(genre))
         return;
-
     swap_model(ent, genre.model_burnt);
     ent.model->RedMultiplier = ent.model->GreenMultiplier = ent.model->BlueMultiplier = tweak::fire::burnt_color;
     ent.model->Flags |= (U16)ModelInstance_ExternalColor;
@@ -419,13 +411,11 @@ struct check_bound
     {
         if (hit == end_hit)
             return false;
-
         zEntSimpleObj& simp = (zEntSimpleObj&)ent;
         if (ent.baseType == eBaseTypeStatic && (simp.sflags & 0x200) && xBoundHitsBound(bound, ent.bound)) {
             *hit = &simp;
             hit++;
         }
-
         return true;
     }
 };
@@ -469,7 +459,6 @@ void play_anim(zEntSimpleObj& ent, xAnimState* state, F32 speed, bool force_rest
     xAnimPlay* play = model->Anim;
     if (!play)
         return;
-
     xAnimSingle* single = play->Single;
     if (single->State == state)
         return;
@@ -477,11 +466,9 @@ void play_anim(zEntSimpleObj& ent, xAnimState* state, F32 speed, bool force_rest
     xAnimState* from = single->State;
     if (from == state && !force_restart)
         return;
-
     xAnimTransition* tran = xAnimTempTransitionAlloc();
     if (!tran)
         return;
-
     tran->Dest = state;
     tran->Callback = NULL;
     tran->SrcTime = 0.0f;
@@ -530,7 +517,6 @@ void apply_fire_damage(zEntSimpleObj& ent, F32)
     fire_spawn.heat = tweak::fire::heat;
     fire_spawn.heat_absorb = 0.0f;
     fire_spawn.props = &fire_props;
-
     F32 emit_radius = ent.model->Scale.x == 0.0f ? genre.burn_emit_scale : ent.model->Scale.x * genre.burn_emit_scale;
     zFire::emit_sphere(fire_spawn, *xEntGetCenter(&ent), emit_radius);
 }
@@ -540,7 +526,6 @@ void animate_hit(zEntSimpleObj& ent)
     zReactiveGenre& genre = *get_genre(ent);
     if (!genre.anim_hit)
         return;
-
     if (!activate_if_possible(ent, genre))
         return;
 
@@ -583,7 +568,6 @@ void zReactiveReset()
         zReactiveGenre* genre = get_genre(ent);
         if (!genre)
             continue;
-
         setup_entity(ent, genre);
         set_static_model(ent, *genre);
     }
@@ -658,7 +642,6 @@ bool zReactiveMoveThrough(zEntSimpleObj& ent, F32 speed)
             xSndMgrStop(react.sound_idle_handle);
         xSndMgrPlay(genre.sound_move_through, xSnd_UNIQUE, NULL);
     }
-
     return true;
 }
 
@@ -684,7 +667,6 @@ void zReactiveDeactivate(zEntSimpleObj& ent, bool immediate)
 {
     if (!ent.reactiveAnimationData)
         return;
-
     zReactiveGenre& genre = *ent.reactGenre;
     zReactiveAnimationData& react = *ent.reactiveAnimationData;
     xAnimState* state = ent.model->Anim->Single->State;
@@ -725,7 +707,6 @@ S32 zReactiveCountExtraModels(zEntSimpleObj** ents, U32 size)
         zEntSimpleObj& ent = **it;
         if (!zReactiveIsReactive(ent))
             continue;
-
         zReactiveGenre& genre = *get_genre(ent);
         if (genre.model_burnt)
             total++;

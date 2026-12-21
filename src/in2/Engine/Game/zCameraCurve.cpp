@@ -22,7 +22,6 @@ void zCameraCurve::Follower::Init(const zCameraCurve& curveInfo, const xVec3& pl
     Reset();
     UpdatePosition(playerPos);
 }
-
 void zCameraCurve::Follower::Reset()
 {
     mInfo.mCurveU[eCamCurve_Player] = HUGE;
@@ -38,7 +37,6 @@ F32 zCameraCurve::Follower::InterpVal(F32 frac, F32 start, F32 end, F32 defaultV
         return start;
     return frac * (end - start) + start;
 }
-
 void zCameraCurve::Follower::UpdatePosition(F32 playerU)
 {
     mInfo.mCurveU[eCamCurve_Player] = playerU;
@@ -58,7 +56,6 @@ void zCameraCurve::Follower::UpdatePosition(F32 playerU)
     mInfo.mNearWallScale = InterpVal(mInfo.mBeadIndexFrac, b0->mNearWallAdjust, b1->mNearWallAdjust, 1.0f);
     mInfo.mFarWallScale = InterpVal(mInfo.mBeadIndexFrac, b0->mFarWallAdjust, b1->mFarWallAdjust, 1.0f);
 }
-
 void zCameraCurve::Follower::UpdatePosition(const xVec3& playerPos)
 {
     F32 newPlayerU;
@@ -104,7 +101,6 @@ F32 zCameraCurve::Follower::CameraUFromPlayerU(F32 playerU, S32& outBeadIndex, F
 static zCamPool<zCamTargetSpline> sCamCurvePOIPool;
 static zCamPool<zCamSpline> sCamCurveRailPool;
 xCam* zCameraCurve::sLastAddedCam;
-
 void zCameraCurve_Init(void* base, void* asset)
 {
     ((zCameraCurve*)base)->Init((zCameraCurveAsset*)asset);
@@ -117,7 +113,6 @@ void zCameraCurve::Init(zCameraCurveAsset* asset)
     if (linkCount)
         link = asset->Links();
     eventFunc = zCameraCurve_EventCB;
-
     mAsset = asset;
     InitOneCurve(eCamCurve_Player);
     InitOneCurve(eCamCurve_Camera);
@@ -166,7 +161,6 @@ S32 zCameraCurve::FindBeadPlayerU(F32 playerU) const
     playerU = CLAMP(playerU, 0.0f, 1.0f);
 
     const zCameraCurveBead* search = mAsset->Beads();
-
     S32 lo = 0;
     S32 hi = mAsset->mNumBeads - 1;
     S32 test = 0;
@@ -188,7 +182,6 @@ S32 zCameraCurve::FindBeadPlayerU(F32 playerU) const
 void zCameraCurve::Start(xCam&)
 {
 }
-
 void zCameraCurve::Stop(xCam&)
 {
     mCamera = NULL;

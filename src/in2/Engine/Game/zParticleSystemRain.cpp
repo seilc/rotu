@@ -51,14 +51,12 @@ S32 zParticleSystemRain::update_particles(U8* mem, S32 count, ptank_pool& apool,
     if (g.killParticles) {
         return 0;
     }
-
     asset_data& a = *(asset_data*)(g.asset + 1);
     F32 gravity = a.gravity;
     F32 height = g.locator.get_height();
     F32 fadeDist = gravity * FADE_TIME;
     F32 dropLength = a.dropLength;
     F32 dropWidth = a.dropWidth;
-
     const xMat4x3& camMat = xglobals->cam->mat;
     const xVec3& camPos = camMat.pos;
 
@@ -97,16 +95,13 @@ S32 zParticleSystemRain::update_particles(U8* mem, S32 count, ptank_pool& apool,
                     alpha = distTraveled / fadeDist;
                 else if (distTraveled > height - fadeDist)
                     alpha = (height - distTraveled) / fadeDist;
-
                 *pool_color = g_WHITE;
                 pool_color->a = 255.0f * alpha;
             }
         }
-
         p->loc.y -= gravity * dt;
         p++;
     }
-
     FPTANK_END(color_mat);
     return p - (particle_instance*)mem;
 }
@@ -125,7 +120,6 @@ void zParticleGeneratorRain::update(F32 dt)
     } else {
         emitted += xParticleBatchRequest(batch_id, dt * (asset->rate * locator.get_area() * 0.01f));
     }
-
     S32 emit = emitted;
     if (emit <= 0)
         return;
@@ -185,7 +179,6 @@ void zParticleGeneratorRain::reset()
     if (flags & FLAG_RUNNING) {
         pause();
     }
-
     zParticleGenerator::reset();
     emitted = 0.0f;
     locator.restart();
@@ -235,6 +228,5 @@ bool zParticleGeneratorRain::cullUpdate()
     } else {
         return false;
     }
-
     return true;
 }

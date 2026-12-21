@@ -62,7 +62,6 @@ static void DrawPlane(const xVec3& normal, const xMat4x3& viewMat, F32 offset, F
 {
     xVec3 forward;
     xVec3Cross(forward, viewMat.up, normal);
-
     xVec3 c1, c2;
     c2.AddScale(viewMat.pos, normal, offset);
     c1.AddCombine(c2, viewMat.up, 0.5f * height, forward, width);
@@ -248,7 +247,6 @@ bool zPlayerConstrainer::OOBExtent::CalcDepen(F32& sideMargin, const xMat4x3& ca
         }
         return false;
     }
-
     sideMargin = 0.0f;
     return true;
 }
@@ -257,7 +255,6 @@ U32 zPlayerConstrainer::PlayersOOB(OOBExtent& extent, const xCam& cam, const xVe
 {
     U32 flags = 0;
     extent.init();
-
     for (S32 i = 0; i < CURPLAYERS.size(); i++)
         if (CURPLAYERS[i]->GetCameraFocus()) {
             OOBExtent localExtent;
@@ -268,7 +265,6 @@ U32 zPlayerConstrainer::PlayersOOB(OOBExtent& extent, const xCam& cam, const xVe
                     extent.depen = localExtent.depen;
                     extent.magDepen = localExtent.magDepen;
                 }
-
                 if (flags & (flag_OOBNearWall | flag_OOBFarWall))
                     extent.nearFarDist = localExtent.nearFarDist;
                 if (flags & (flag_OOBLeftPlane | flag_OOBRightPlane))
@@ -281,7 +277,6 @@ U32 zPlayerConstrainer::PlayersOOB(OOBExtent& extent, const xCam& cam, const xVe
             if (localExtent.rightXMargin < extent.rightXMargin)
                 extent.rightXMargin = localExtent.rightXMargin;
         }
-
     return flags;
 }
 

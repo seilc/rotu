@@ -122,12 +122,10 @@ static void zSurfaceInitDefaultSurface()
 {
     memset(&sDefaultSurfaceAsset, 0, sizeof(sDefaultSurfaceAsset));
     memset(&sDefaultSurfaceProps, 0, sizeof(sDefaultSurfaceProps));
-
     sDefaultSurface.friction = 1.0f;
     sDefaultSurface.state = 0;
     sDefaultSurface.moprops = &sDefaultSurfaceProps;
     sDefaultSurfaceProps.asset = &sDefaultSurfaceAsset;
-
     sDefaultSurfaceAsset.game_damage_type = 0;
     sDefaultSurfaceAsset.game_sticky = 0;
     sDefaultSurfaceAsset.game_damage_flags = 0;
@@ -198,7 +196,6 @@ xSurface* zSurfaceGetSurface(U32 oid, void* optr, xModelInstance* mptr)
     } else {
         surf = zSurfaceGetSurface(oid);
     }
-
     if (surf) {
         return surf;
     }
@@ -252,7 +249,6 @@ bool zSurfaceOutOfBounds(const xSurface& s)
         zSurfAssetIN* a = ((zSurfaceProps*)s.moprops)->asset;
         return (a->phys_flags & k_ZSURFASSETBASE_OOB) != 0;
     }
-
     return false;
 }
 
@@ -273,7 +269,6 @@ S32 zSurfaceGetDamageType(const xSurface* surf)
         zSurfAssetIN* sass = ((zSurfaceProps*)surf->moprops)->asset;
         return sass->game_damage_type;
     }
-
     return 0;
 }
 
@@ -283,7 +278,6 @@ U32 zSurfaceGetStandOn(const xSurface* surf)
         zSurfAssetIN* sass = ((zSurfaceProps*)surf->moprops)->asset;
         return !(sass->phys_flags & k_ZSURFASSETBASE_NOSTAND);
     }
-
     return 1;
 }
 
@@ -324,12 +318,10 @@ inline void CacheTextureRefs(zSurfacePropTexAnim* texanim)
         U32 aid_item = xGroupGetItem(grp, i);
         if (!aid_item)
             continue;
-
         void* memptr = xSTFindAsset(aid_item);
         if (!memptr) {
             continue;
         }
-
         RwTexture* txtr = (RwTexture*)memptr;
         texanim->txtr_animList[i] = txtr;
     }
@@ -346,7 +338,6 @@ void zSurfaceSetup(xSurface* s)
             if (!pp->texanim[i].group) {
                 continue;
             }
-
             pp->texanim[i].group_ptr = zSceneFindObject(pp->texanim[i].group);
 
             if (!pp->texanim[i].group_ptr) {
@@ -556,7 +547,6 @@ inline void zSurfaceUpdateTextureAnim(F32 dt, xSurface*, zSurfaceProps* moprops)
             } else {
                 sfx.trans.x = sfx.min.x;
             }
-
             if (sfx.minmax_spd.y != 0.0f) {
                 sfx.minmax_timer[1] += dt;
 
@@ -590,7 +580,6 @@ inline void zSurfaceUpdateTextureAnim(F32 dt, xSurface*, zSurfaceProps* moprops)
         if (!g) {
             continue;
         }
-
         U32 max = xGroupGetCount(g);
         if (max < 1) {
             continue;

@@ -44,7 +44,6 @@ void zFX::light_dust::setup()
     default_config.start_velocity.assign(0.0f, 0.0f, 0.0f);
     default_config.velocity_dir_scale.assign(1.0f, 1.0f, 1.0f);
 }
-
 void zFX::light_dust::scene_setup()
 {
     RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("fx_bot_dust"));
@@ -199,7 +198,6 @@ void zFX::light_dust::emit_line(const xVec3& startPos, const xVec3& endPos, cons
             time_passed += 1.0f / cfg->emit_rate;
             p++;
         }
-
         emit -= count;
     }
 }
@@ -253,13 +251,11 @@ S32 zFX::light_dust::update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*
             } else {
                 pool.uv->y = 0.0f;
             }
-
             if (p->texture_index % 2 == 1) {
                 pool.uv->x = 0.5f;
             } else {
                 pool.uv->x = 0.0f;
             }
-
             pool.uv[1].assign(pool.uv->x + 0.5f, pool.uv->y + 0.5f);
 
             pool.SetRot(p->rot);

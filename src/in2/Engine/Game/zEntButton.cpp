@@ -25,7 +25,6 @@ void zEntButton_Init(void* ent, void* asset)
 {
     zEntButton_Init((zEntButton*)ent, (xEntAsset*)asset);
 }
-
 void zEntButton_Init(zEntButton* ent, xEntAsset* asset)
 {
     zEntInit(ent, asset, 'BUTN');
@@ -85,13 +84,11 @@ void zEntButton_Move(zEntButton* ent, xScene* s, F32 dt, xEntFrame* frame)
         if (ent->driveInfo == NULL) {
             xEntFrame* dframe = ent->driver->frame;
             xVec3 dpos;
-
             xVec3Sub(&dpos, &dframe->mat.pos, &dframe->oldmat.pos);
             xVec3Add(&ent->motion.mech.original_position, &ent->motion.mech.original_position, &dpos);
             xVec3Add(&ent->motion.mech.destination_position, &ent->motion.mech.destination_position, &dpos);
         }
     }
-
     xEntMotionMove(&ent->motion, s, dt, frame);
 }
 
@@ -176,7 +173,6 @@ void zEntButton_Update(zEntButton* ent, xScene* sc, F32 dt)
             if (!xEntMotionIsStopped(&ent->motion))
                 ent->state = 3;
             break;
-
         case k_XENTMECHSTATE_SLIDE_BACK:
             ent->state = 4;
             break;
@@ -195,18 +191,14 @@ void zEntButton_Update(zEntButton* ent, xScene* sc, F32 dt)
         case 1:
             xEntMotionRun(&ent->motion);
             break;
-
         case 2:
             break;
-
         case 3:
             xEntMotionStop(&ent->motion);
             break;
-
         case 4:
             xEntMotionRun(&ent->motion);
             break;
-
         case 0:
             if (ent->motion.mech.state == k_XENTMECHSTATE_SLIDE_FORTH)
                 xEntMotionStop(&ent->motion);
@@ -301,7 +293,6 @@ void zEntButton_Hold(zEntButton* ent, U32 mask)
             switch (ent->bound.type) {
             case k_XBOUNDTYPE_SPHERE:
                 break;
-
             case k_XBOUNDTYPE_BOX:
                 break;
 
@@ -355,7 +346,6 @@ void zEntButtonEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase
     case eEventCameraCollideOn:
         zCollGeom_CamEnable(s);
         break;
-
     case eEventCameraCollideOff:
         zCollGeom_CamDisable(s);
         break;

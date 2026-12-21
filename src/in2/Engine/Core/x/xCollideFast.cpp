@@ -31,7 +31,6 @@ U32 xRayHitsBoxFast(const xRay3* r, const xBox* b)
 {
     xIsect isx;
     iBoxIsectRay(b, r, &isx);
-
     return (isx.penned <= 0.0f || isx.contained <= 0.0f);
 }
 

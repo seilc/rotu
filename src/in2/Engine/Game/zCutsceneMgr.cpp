@@ -91,7 +91,6 @@ void zCutsceneMgrInit(xBase* b, xCutsceneMgrAsset* tasset)
 
     zCutsceneMgr* t = (zCutsceneMgr*)b;
     t->eventFunc = zCutsceneMgrEventCB;
-
     t->tasset = tasset;
     t->csn = NULL;
     t->sendDoneForDisabledCutscene = false;
@@ -112,7 +111,6 @@ void zCutsceneMgrReset(zCutsceneMgr* t)
     if (t->csn) {
         xCutscene_Destroy(t->csn);
     }
-
     t->csn = NULL;
 
     ents_hidden = false;
@@ -148,7 +146,6 @@ static void zCutsceneMgrPlayStart(zCutsceneMgr* t)
     U32 mphIndex;
     RpClump* clump;
     RpAtomic* nextModel;
-
     gCutsceneSkipOK = TRUE;
 
     xScrFxStopFade();
@@ -169,7 +166,6 @@ static void zCutsceneMgrPlayStart(zCutsceneMgr* t)
             if (hackid == t->csn->Data[j].AssetID) {
                 if ((cutsceneHackTable[i].flags & k_ZCUTSCENEHACK_ATOMICS) && cutsceneHackTable[i].numAtomics && t->csn->Data[j].DataPtr && !hacked) {
                     cutsceneHackTable[i].dataPtr = t->csn->Data[j].DataPtr;
-
                     counter = 0;
                     tmpModel = (RpAtomic*)t->csn->Data[j].DataPtr;
                     while (tmpModel) {
@@ -188,7 +184,6 @@ static void zCutsceneMgrPlayStart(zCutsceneMgr* t)
                         }
 
                         clump = RpAtomicGetClump(tmpModel);
-
                         nextModel = tmpModel;
                         RpClumpForAllAtomics(clump, NextAtomicCallback, &nextModel);
                         tmpModel = nextModel;
@@ -205,7 +200,8 @@ static void zCutsceneMgrPlayStart(zCutsceneMgr* t)
                     }
 
                     if (cutsceneHackTable[i].renderCB) {
-                        RpAtomicSetRenderCallBack((RpAtomic*)t->csn->Data[j].DataPtr, cutsceneHackTable[i].renderCB);
+                        RpAtomicSetRenderCallBack((RpAtomic*)t->csn->Data[j].DataPtr,
+                                                  cutsceneHackTable[i].renderCB);
                     }
 
                     if (cutsceneHackTable[i].numPipes) {
@@ -230,7 +226,6 @@ void zCutsceneMgrEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBa
                 break;
             }
     }
-
     if (disableCutscene) {
         if (toEvent == eEventPreload) {
             globals.DisabledCutsceneDoneMgr = t;
@@ -293,7 +288,6 @@ void zCutsceneMgrFinishLoad(xBase* to)
     if (thisShouldAlwaysBeFalseItsJustToFoolTheStupidCompiler) {
         zCutsceneMgrFinishLoad(to);
     }
-
     for (;;) {
         iFileAsyncService();
         xSndMgrUpdate(0.0f);
@@ -329,7 +323,6 @@ void zCutsceneMgrFinishExit(xBase* to)
             }
             return;
         }
-
         iVSync();
     }
 }
@@ -424,7 +417,6 @@ void zCutsceneMgrUpdate(xBase* to, xScene* sc, F32 dt)
 
                 globals.screen->set_fov(t->oldfov);
             }
-
             if (t->pausedMusic) {
                 zMusicUnpause();
             }
@@ -470,7 +462,6 @@ static void check_hide_entities()
 {
     bool hide = globals.cmgr != NULL;
     if (hide == ents_hidden) return;
-
     ents_hidden = hide;
 
     zScene& scene = *globals.sceneCur;

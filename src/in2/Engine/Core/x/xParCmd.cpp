@@ -387,7 +387,6 @@ void xParCmdRotateAround_Update(xParCmd* c, xParGroup* ps, F32 dt)
         xVec3 at;
         xVec3Sub(&at, &cmd->pos, &p->m_pos);
         at.y = 0.0f;
-
         xMat3x3 lookmat;
         F32 radius = xMat3x3LookVec(&lookmat, &at);
 
@@ -405,7 +404,6 @@ void xParCmdRotateAround_Update(xParCmd* c, xParGroup* ps, F32 dt)
         offset.x = 0.0f;
         offset.y = 0.0f;
         offset.z = radius;
-
         xMat3x3RMulVec(&out_offset, &rotmat, &offset);
 
         p->m_pos.x = out_offset.x + cmd->pos.x;
@@ -547,7 +545,6 @@ void xParCmdCollideFallSticky_Update(xParCmd* c, xParGroup* ps, F32)
 {
     xParCmdCollideFallSticky& cmd = *(xParCmdCollideFallSticky*)c->tasset;
     F32 xzdamp = 1.0f - cmd.sticky;
-
     for (xPar* p = ps->m_root; p; p = p->m_next) {
         F32& loc = p->m_pos.y;
         F32& vel = p->m_vel.y;

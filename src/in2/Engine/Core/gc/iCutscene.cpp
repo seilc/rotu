@@ -18,12 +18,10 @@ void iCSSoundSetup(xCutscene* csn)
     U32 numData = csn->Play->NumData;
 
     xRegion eMyRegion = xSTGetLocalizationEnum();
-
     csn->SndAssetID[0] = csn->Info->AudioTracks[eMyRegion].uLeftSoundId;
     csn->SndAssetID[1] = csn->Info->AudioTracks[eMyRegion].uRightSoundId;
     csn->useDefaultTrack = false;
     csn->useDefaultTrackID = 0;
-
     if (csn->SndAssetID[0] == 0 && csn->SndAssetID[1] == 0) {
         for (S32 i = 0; i < eRegionCount; i++)
             if (csn->Info->AudioTracks[i].uLeftSoundId != 0) {
@@ -56,7 +54,6 @@ void iCSSoundSetup(xCutscene* csn)
     if (csn->SndAssetID[1] != 0xFFFFFFFF) {
         csn->SndNumChannel++;
     }
-
     if (!bLeftFound) {
         csn->SndAssetID[0] = uDefaultLeftTrack;
         csn->SndAssetID[1] = 0;
@@ -119,7 +116,6 @@ void* iCSSoundGetData(U32 assetID, U32* len)
         retdata = (U8*)retdata + 16;
         *len -= 16;
     }
-
     csn->SndChannelReq[channel]++;
     return retdata;
 }
@@ -128,11 +124,9 @@ static void iCSAsyncReadCB(xFile* txf)
 {
     S32 bytes, key;
     IFILE_READSECTOR_STATUS cdstat;
-
     if (!txf) {
         return;
     }
-
     key = txf->ps.akey;
     cdstat = iFileReadAsyncStatus(key, &bytes);
     if (cdstat == IFILE_RDSTAT_DONE) {
@@ -153,7 +147,6 @@ U32 iCSFileOpen(xCutscene* csn)
     if (!xSTGetAssetInfo(csn->Info->AssetID, &ainfo)) {
         return FALSE;
     }
-
     filename = xST_xAssetID_HIPFullPath(csn->Info->AssetID);
     if (iFileOpen(filename, IFILE_READ, &csn->File) == 0) {
         S32 uOffsetBytes = ainfo.sector * iFileGetSectorSize(XFILE_DRIVE_CDVD);
@@ -163,7 +156,6 @@ U32 iCSFileOpen(xCutscene* csn)
     } else {
         return FALSE;
     }
-
     return TRUE;
 }
 
@@ -172,7 +164,6 @@ void iCSFileAsyncRead(xCutscene* csn, void* dest, U32 size)
     read_sizzze = size;
 
     csn->Waiting = TRUE;
-
     iFileReadAsync(&csn->File, dest, size, iCSAsyncReadCB);
 }
 
@@ -181,7 +172,6 @@ void iCSFileAsyncSkip(xCutscene* csn, U32 size)
     csn->Waiting = TRUE;
     iFileSeek(&csn->File, size, 1);
 }
-
 void iCSFileClose(xCutscene* csn)
 {
     iFileReadStop();
@@ -199,7 +189,6 @@ S32 iCSLoadStep(xCutscene* csn)
         while (csn->DataLoading < (S32)csn->Info->NumData) {
             U32 tmpSize;
             void* foundModel;
-
             if (csn->Data[csn->DataLoading].DataType == 6) {
                 foundModel = NULL;
             } else {
@@ -218,8 +207,10 @@ S32 iCSLoadStep(xCutscene* csn)
 
                 if (csn->GotData) {
                     if (csn->Data[csn->DataLoading].DataType == 6) {
-                        csn->Data[csn->DataLoading].DataPtr = RwMalloc(csn->Data[csn->DataLoading].ChunkSize, rwMEMHINTDUR_NADURATION);
-                        memcpy(csn->Data[csn->DataLoading].DataPtr, csn->AlignBuf, csn->Data[csn->DataLoading].ChunkSize);
+                        csn->Data[csn->DataLoading].DataPtr = RwMalloc(
+                            csn->Data[csn->DataLoading].ChunkSize, rwMEMHINTDUR_NADURATION);
+                        memcpy(csn->Data[csn->DataLoading].DataPtr, csn->AlignBuf,
+                               csn->Data[csn->DataLoading].ChunkSize);
                     } else {
                         csn->Data[csn->DataLoading].DataPtr = iModelFileNew(csn->AlignBuf, csn->Data[csn->DataLoading].ChunkSize);
                     }
@@ -265,8 +256,10 @@ S32 iCSLoadStep(xCutscene* csn)
                     csn->SndChannelReq[0] = 0;
                     csn->SndChannelReq[1] = 0;
 
-                    csn->SndHandle[0] = xSndMgrPlay(leftSoundGroup, xSnd_CUTSCENE | xSnd_PANLEFT, NULL);
-                    csn->SndHandle[1] = xSndMgrPlay(rightSoundGroup, xSnd_CUTSCENE | xSnd_PANRIGHT, NULL);
+                    csn->SndHandle[0] = xSndMgrPlay(leftSoundGroup, xSnd_CUTSCENE | xSnd_PANLEFT,
+                                                    NULL);
+                    csn->SndHandle[1] = xSndMgrPlay(rightSoundGroup, xSnd_CUTSCENE | xSnd_PANRIGHT,
+                                                    NULL);
                 } else {
                     xSndGroup* pLeftGroup = xSndMgr_AllocGroup(1);
                     pLeftGroup->header.eSoundCategory = xSndCat_CUTSCENE;

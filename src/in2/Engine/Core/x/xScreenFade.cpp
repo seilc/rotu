@@ -20,23 +20,19 @@ void xScreenFade::load(asset_type& a)
 {
     memset(this, 0, sizeof(xScreenFade));
     xBaseInit(this, &a);
-
     baseType = eBaseTypeScreenFade;
     asset = &a;
     eventFunc = cb_dispatch;
-
     if (linkCount) link = (xLinkAsset*)(&a + 1);
 
     state = eScreenFadeStateOff;
     src = g_CLEAR;
-
     if (asset->fadeDownTime < 0.0f)
         asset->fadeDownTime = 2.0f;
     if (asset->fadeUpTime < 0.0f)
         asset->fadeUpTime = 2.0f;
     if (asset->waitTime < 0.0f)
         asset->waitTime = 2.0f;
-
     owner = NULL;
 }
 
@@ -47,7 +43,6 @@ U8 xScreenFade::InterpCol(F32 t, U8 s, U8 d)
     F32 val = (F32)(d-s);
     val *= t;
     val += (F32)s;
-
     uval = (U8)val;
     return uval;
 }
@@ -99,7 +94,6 @@ void xScreenFade::update(F32 seconds)
             zEntEvent(this, this, eEventFadeUpDone);
 
             ScreenFade::GlobalData::cnt_fadesInProgress--;
-
             if (ScreenFade::GlobalData::cnt_fadesInProgress < 0)
                 ScreenFade::GlobalData::cnt_fadesInProgress = 0;
         } else {

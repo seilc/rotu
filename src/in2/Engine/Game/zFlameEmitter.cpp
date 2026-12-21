@@ -271,7 +271,6 @@ void zFlameEmitter::create_flames(S32 flags)
             xMat4x3ToLocal(&driverOffset, &props.driver->frame->mat, &mat.pos);
         }
     }
-
     const xVec3& center = asset->loc;
     xVec3 dx = { mat.right.x * width, mat.right.y * width, mat.right.z * width };
     xVec3 dz = { mat.at.x * width, mat.at.y * width, mat.at.z * width };
@@ -297,7 +296,6 @@ void zFlameEmitter::create_flames(S32 flags)
         }
         corner += dx;
     }
-
 done:
     flames_size = flame - flames;
     start_flames_sound();

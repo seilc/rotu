@@ -132,7 +132,6 @@ void zLightningWidget::EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase
             zLightningKill(lightningWidget.l);
             lightningWidget.l = NULL;
         }
-
         lightningWidget.l = lightningStart(lightningWidget.asset);
         if (lightningWidget.l)
             lightningWidget.l->widget = &lightningWidget;
@@ -265,7 +264,6 @@ void zLightningInit()
             j = i - 1;
             prevEnd = sLFuncEnd[j];
         }
-
         xFuncPiece_EndPoints(&sLFuncX[i], prevEnd, sLFuncEnd[i], sLFuncVal[j].x, sLFuncVal[i].x);
         xFuncPiece_EndPoints(&sLFuncY[i], prevEnd, sLFuncEnd[i], sLFuncVal[j].y, sLFuncVal[i].y);
         xFuncPiece_EndPoints(&sLFuncZ[i], prevEnd, sLFuncEnd[i], sLFuncVal[j].z, sLFuncVal[i].z);
@@ -492,7 +490,6 @@ void zLightningUpdate(F32 dt)
     if (sLFuncUVOffset > 1.0f) {
         sLFuncUVOffset -= 1.0f;
     }
-
     sLFuncJerkTime += sLFuncJerkFreq * dt;
     if (sLFuncJerkTime > 1.0f) {
         S32 picker = 9.0f * xurand();
@@ -611,7 +608,6 @@ static void zLightningFunc_Render(zLightning* l)
             percent = 1.0f;
             isFinishLoop = true;
         }
-
         xVec3SMul(&currPos, &l->func.endPoint[0], 1.0f - percent);
         currPos.AddScale(l->func.endPoint[1], percent);
 
@@ -678,7 +674,6 @@ static void zLightningFunc_Render(zLightning* l)
         RwIm3DVertexSetNormal(&verts0[numVerts + 1], drawPos.x, drawPos.y, drawPos.z);
 
         u = 1 - u;
-
         numVerts += 2;
         if (sNumStrips == 1) {
             xVec3Copy(&lastPos, &currPos);
@@ -823,7 +818,6 @@ void zLightningModifyEndpoints(zLightning* l, const xVec3* start, const xVec3* e
     } else {
         xVec3Init(&l->func.direction, 0.0f, 0.0f, 0.0f);
     }
-
     l->func.scale = l->func.length * scalePerLength;
     if (l->func.scale < sLFuncMinScale) {
         l->func.scale = sLFuncMinScale;
@@ -831,12 +825,10 @@ void zLightningModifyEndpoints(zLightning* l, const xVec3* start, const xVec3* e
     if (l->func.scale > sLFuncMaxScale) {
         l->func.scale = sLFuncMaxScale;
     }
-
     l->func.paramSpan[0] = l->func.length * sLFuncSpanPerLength;
     if (l->func.paramSpan[0] < sLFuncMinSpan) {
         l->func.paramSpan[0] = sLFuncMinSpan;
     }
-
     l->func.paramSpan[1] = l->func.paramSpan[0];
 }
 
@@ -898,7 +890,6 @@ bool zLightningCollisionCB(xEnt& ent)
     dir.z = -dir.z;
     dir.normalize();
     dir *= collisionInfo.knockBackSpeed;
-
     zCombatDamage(&ent, zCombatDamageInfo(NULL, collisionInfo.damage, zHS_MELEE_MID, zHT_GENERAL, dir, xVec3::m_Null, xVec3::m_Null));
 
     if ((U8)xrand_RandomInt32() < 0x80) {

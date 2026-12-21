@@ -103,7 +103,6 @@ namespace {
             const system_bucket& b2 = *(const system_bucket*)e2;
             return (*this)(*(const system_bucket*)e1, *(const system_bucket*)e2); // FAKEMATCH: cast
         }
-
         S32 operator()(const system_bucket& b1, const system_bucket& b2) const
         {
             if (b1.texture != b2.texture) {
@@ -233,7 +232,6 @@ namespace {
         } else {
             s0 = second; s1 = first; ps0 = &first->next;
         }
-
         block_info *b = second->next, **pb = &second->next;
         for (; b; pb = &b->next, b = b->next) {
             if (b->used < s0->used) {
@@ -362,14 +360,19 @@ void xParticleBatchPreRender()
 {
     F32 dt = xglobals->update_dt;
 
-    pre_render_buckets<ptank_pool__color_mat>(buckets[PGT_COLOR_MAT], buckets[PGT_COLOR_MAT] + buckets_size[PGT_COLOR_MAT], dt);
-    pre_render_buckets<ptank_pool__color_mat_uv2>(buckets[PGT_COLOR_MAT_UV2], buckets[PGT_COLOR_MAT_UV2] + buckets_size[PGT_COLOR_MAT_UV2], dt);
-    pre_render_buckets<ptank_pool__pos_color_size>(buckets[PGT_POS_COLOR_SIZE], buckets[PGT_POS_COLOR_SIZE] + buckets_size[PGT_POS_COLOR_SIZE], dt);
-    pre_render_buckets<ptank_pool__pos_color_size_uv2>(buckets[PGT_POS_COLOR_SIZE_UV2], buckets[PGT_POS_COLOR_SIZE_UV2] + buckets_size[PGT_POS_COLOR_SIZE_UV2], dt);
-    pre_render_buckets<ptank_pool__pos_color_size_rot>(buckets[PGT_POS_COLOR_SIZE_ROT], buckets[PGT_POS_COLOR_SIZE_ROT] + buckets_size[PGT_POS_COLOR_SIZE_ROT], dt);
-    pre_render_buckets<ptank_pool__pos_color_size_rot_uv2>(buckets[PGT_POS_COLOR_SIZE_ROT_UV2], buckets[PGT_POS_COLOR_SIZE_ROT_UV2] + buckets_size[PGT_POS_COLOR_SIZE_ROT_UV2], dt);
+    pre_render_buckets<ptank_pool__color_mat>(buckets[PGT_COLOR_MAT],
+                                              buckets[PGT_COLOR_MAT] + buckets_size[PGT_COLOR_MAT], dt);
+    pre_render_buckets<ptank_pool__color_mat_uv2>(buckets[PGT_COLOR_MAT_UV2],
+                                                  buckets[PGT_COLOR_MAT_UV2] + buckets_size[PGT_COLOR_MAT_UV2], dt);
+    pre_render_buckets<ptank_pool__pos_color_size>(buckets[PGT_POS_COLOR_SIZE],
+                                                   buckets[PGT_POS_COLOR_SIZE] + buckets_size[PGT_POS_COLOR_SIZE], dt);
+    pre_render_buckets<ptank_pool__pos_color_size_uv2>(buckets[PGT_POS_COLOR_SIZE_UV2],
+                                                       buckets[PGT_POS_COLOR_SIZE_UV2] + buckets_size[PGT_POS_COLOR_SIZE_UV2], dt);
+    pre_render_buckets<ptank_pool__pos_color_size_rot>(buckets[PGT_POS_COLOR_SIZE_ROT],
+                                                       buckets[PGT_POS_COLOR_SIZE_ROT] + buckets_size[PGT_POS_COLOR_SIZE_ROT], dt);
+    pre_render_buckets<ptank_pool__pos_color_size_rot_uv2>(buckets[PGT_POS_COLOR_SIZE_ROT_UV2],
+                                                           buckets[PGT_POS_COLOR_SIZE_ROT_UV2] + buckets_size[PGT_POS_COLOR_SIZE_ROT_UV2], dt);
 }
-
 S32 xParticleBatchAddSystem(const xParticleBatchSystem& system)
 {
     S32 system_id = systems_size;
@@ -418,7 +421,6 @@ F32 xParticleBatchRequest(S32 system_id, F32 amount, S32 max_blocks)
     if (amount < 1.0f || newBlockUsage <= 0.75f) {
         return throttledAmount;
     }
-
     F32 free_percent = free_block_count / (F32)MAX_BLOCKS;
     if (free_block_count == 0 || free_percent >= SCALE_FREE_PERCENT) {
         return throttledAmount;
@@ -441,7 +443,6 @@ S32 xParticleBatchEmit(S32 system_id, S32 amount, U8** mem)
     if (amount >= remain) {
         isys.best_block = 0; amount = remain;
     }
-
     block->used += amount;
     isys.units_used += amount;
     return amount;
@@ -498,7 +499,6 @@ namespace {
     }
 
 }
-
 S32 xParticleBatchGroup::create_system(const xParticleBatchSystem& system)
 {
     const U8* end_elements = elements + elements_size;

@@ -23,7 +23,6 @@ void zNPCCustomAV::Init(xBase& data, xDynAsset& dynasset, size_t asset_size)
     xBaseInit(&data, &dynasset);
 
     zNPCCustomAV* newAV = (zNPCCustomAV*)&data;
-
     newAV->asset = (zNPCCustomAVAsset*)&dynasset;
     newAV->eventFunc = NULL;
 
@@ -110,7 +109,6 @@ void zNPCCustomAV::Update(zNPC::zNPCCommon* npc, F32 dt)
             if (soundGroupHandle) {
                 soundHandle = xSndMgrPlay(soundGroupHandle, 0, NULL);
             }
-
             soundState = eCUSTOMAVSTATE_Playing;
             zEntEvent(this, eEventCustomAVSoundStarted);
         }

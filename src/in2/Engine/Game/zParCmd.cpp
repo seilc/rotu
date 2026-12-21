@@ -60,7 +60,6 @@ void zParCmdFindClipVolumes()
         if (!vol) {
             break;
         }
-
         sClipVolume[sClipVolumeTotal] = vol;
     }
 }
@@ -82,7 +81,6 @@ void xParCmdKillDistance_Update(xParCmd* c, xParGroup* ps, F32)
             if (xVec3Length2(&d) > cmd->dSqr) {
                 p->m_lifetime = -1.0f;
             }
-
             p = p->m_next;
         }
     } else {
@@ -92,7 +90,6 @@ void xParCmdKillDistance_Update(xParCmd* c, xParGroup* ps, F32)
             if (xVec3Length2(&d) < cmd->dSqr) {
                 p->m_lifetime = -1.0f;
             }
-
             p = p->m_next;
         }
     }
@@ -267,7 +264,6 @@ void xParCmdCustom_Grass_Update(xParCmd*, xParGroup* ps, F32 dt)
                 p->m_size = 1.0f;
             }
         }
-
         p = p->m_next;
     }
 }

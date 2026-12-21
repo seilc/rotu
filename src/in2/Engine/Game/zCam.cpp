@@ -32,18 +32,15 @@ public:
         mBlending = false;
         mFirstTime = true;
     }
-
     void SetBlendTime(F32 time, bool lazy)
     {
         mBlendTime = time;
         mLazy = lazy;
     }
-
     F32 BlendTime()
     {
         return mBlendTime;
     }
-
     bool IsBlending() { return mBlending; }
 
     void blend(F32& o, F32 a, F32 b, F32 s)
@@ -81,7 +78,6 @@ const xVec3& zTargetBlender::Update(F32 dt)
         mNumTargets = mNumTargetsIn;
         mFirstTime = false;
     }
-
     if (!mBlending && BlendTime() > 0.0f) {
         if (mNumTargetsIn != mNumTargets) {
             mNumTargets = mNumTargetsIn;
@@ -101,10 +97,8 @@ const xVec3& zTargetBlender::Update(F32 dt)
             mLastPos = mPositionIn;
             mTime = 0.0f;
         }
-
         if (!mLazy || !xVec3Eq(mPositionIn, mLastPos, 0.01f)) {
             F32 t;
-
             mLastPos = mPositionIn;
             mTime += dt;
 
@@ -114,15 +108,12 @@ const xVec3& zTargetBlender::Update(F32 dt)
                 mBlending = false;
                 t = 1.0f;
             }
-
             F32 s = t;
-
             blend(mResult.x, mStartPos.x, mPositionIn.x, s);
             blend(mResult.y, mStartPos.y, mPositionIn.y, s);
             blend(mResult.z, mStartPos.z, mPositionIn.z, s);
         }
     }
-
     return *this;
 }
 
@@ -194,7 +185,6 @@ void zCamReset(bool refreshCameraTarget)
     blendedFloorMount.SetBlendTime(1.0f, false);
     firstFrame = true;
     zCamSetYTracking(false);
-
     if (refreshCameraTarget) {
         zCamUpdateBlendedTargets(0.0f);
         lastCameraLookAt = globals.cameraLookAt;
@@ -210,14 +200,11 @@ void zCamSetCamera(U32 cameraID, bool forceRestart)
         zCamUpdateBlendedTargets(0.0f);
         lastCameraLookAt = globals.cameraLookAt;
     }
-
     if (cameraID) {
         zEntEvent(cameraID, eEventSwitch, forceRestart ? 1.0f : 0.0f);
-
         if (globals.cam->primary) {
             globals.cam->mat = globals.cam->primary->mat;
             globals.cam->coll_mat = globals.cam->primary->coll_mat;
-
             F32 len;
             xVec3NormalizeXZMacro(&globals.cam->coll_atXZ, &globals.cam->coll_mat.at, &len);
             globals.cam->coll_atXZ.y = 0.0f;
@@ -296,7 +283,6 @@ static F32 GetTargetFloorHeight(S32 whichTarget)
             }
         }
     }
-
     return mountY;
 }
 
@@ -312,18 +298,15 @@ static void zCamCollideTriggersCamera()
     xVec3 dummyDir;
 
     camSphere.center = globals.cam->mat.pos;
-
     camSphere.r = 0.1f;
 
     dummyDir.assign(0.0f, 0.0f, 0.0f);
-
     zEntTrigger** it = (zEntTrigger**)s.trigs;
     zEntTrigger** end = it + s.numTrigs;
     for (; it != end; ++it) {
         zEntTrigger& trig = **it;
         if (!xBaseIsEnabled(&trig))
             continue;
-
         const xTriggerAsset& asset = zEntTriggerAsset(trig);
 
         if (asset.flags & (eSpecialVolumesMask | eDirectionalTrigger)) {
@@ -345,7 +328,6 @@ static void zCamCollideTriggersCamera()
         if (!want_enter && !want_exit) {
             continue;
         }
-
         bool inside = zEntTriggerHitsSphere(trig, camSphere, dummyDir);
         if (inside)
             trig.entered |= 0x4;
@@ -403,7 +385,8 @@ static void zCamCollideTriggersCamTarget(xScene* sc)
             xSphere sphere;
             sphere.center = tasset->p[0];
             sphere.r = tasset->p[1].x;
-            collide = xRayHitsTrigger(start_pos, end_pos, frame_dir, frame_dist, sphere, end_inside);
+            collide = xRayHitsTrigger(start_pos, end_pos, frame_dir, frame_dist, sphere,
+                                      end_inside);
             break;
         }
 
@@ -455,12 +438,10 @@ static void zCamUpdateBlendedTargets(F32 dt)
     } else {
         theSingleFocusTarget = 0;
     }
-
     if (hasFocus) {
         if (theSingleFocusTarget >= 0) {
             xVec3 floorMount = { 0.0f, GetTargetFloorHeight(theSingleFocusTarget), 0.0f };
             blendedFloorMount.SetGoal(floorMount, theSingleFocusTarget + 1);
-
             xVec3 pos = CURPLAYERS[theSingleFocusTarget]->frame->mat.pos;
             pos.y = floorMount.y;
             blendedMidPoint.SetGoal(pos, theSingleFocusTarget + 1);

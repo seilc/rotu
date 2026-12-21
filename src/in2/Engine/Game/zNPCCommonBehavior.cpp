@@ -150,7 +150,6 @@ xEnt* zNPCCommonMoveToTransient::GetMoveToEnt()
     } else {
         entDest = (xEnt*)transientData->contextDataPtr[2];
     }
-
     return entDest;
 }
 
@@ -196,7 +195,6 @@ bool zNPCCommonMoveToTransient::HasReachedTarget()
 pointer_asset* zNPCCommonMoveToTransient::HasPointer()
 {
     xEnt* entDest = GetMoveToEnt();
-
     if (((pointer_asset*)entDest)->valid() && entDest->baseType == eBaseTypeUnknown) {
         pointer_asset* pointerAsset = (pointer_asset*)entDest;
         if (pointerAsset->valid()) {
@@ -344,7 +342,6 @@ bool zNPCCommonInterestingIdle::UpdateFacedDirection(F32 dt)
 zNPCInterestPointer* zNPCCommonInterestingIdle::PickInterestPointer()
 {
     xGroup* ipGroup = owner->GetInterestPointerGroup();
-
     if (ipGroup) {
         if (ipGroup->baseType == eBaseTypeGroup) {
             S32 idx;
@@ -384,7 +381,6 @@ void zNPCCommonPlayCustomTransient::updateBehavior(F32 dt)
 
     if (customAV->TurnToTarget()) {
         xVec3 turnToPos = *xEntGetPos((xEnt*)CURPLAYERS[0]);
-
         if (customAV->UsePlayerTarget()) {
             xVec3* priorityTargetPos = owner->perception.GetPriorityTargetPos();
             if (priorityTargetPos)

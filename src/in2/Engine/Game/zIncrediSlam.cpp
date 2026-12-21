@@ -138,11 +138,9 @@ void zIncrediSlam::Update(F32 dt)
         isFinished = true;
 
         UpdateParticles(dt);
-
         if (!isCulled) {
             UpdatePTankPool();
         }
-
         UpdateWaves(dt);
 
         if (isFinished) {
@@ -179,7 +177,6 @@ void zIncrediSlam::Init()
     ec.owner = IDTAG('S','L','A','M');
     ec.flags = xDecal::emit_context::FLAG_ANIM_COLOR;
     ec.priority = 0;
-
     ec.max_dist = 0.2f;
     ec.blend_mode = xDecal::BLEND_MODE_AVERAGE;
     ec.uv[0].assign(0.0f, 0.0f);
@@ -188,7 +185,6 @@ void zIncrediSlam::Init()
 
     sound = xSndMgrGetSoundGroup(xStrHash("IncredislamGroup"));
 }
-
 void zIncrediSlam::AddTweaks(const char* prefix, config* slam)
 {
 }
@@ -218,7 +214,6 @@ void zIncrediSlam::UpdatePTankPool()
                 pool.size->assign(particle.w, particle.h);
             }
         }
-
         p++;
     }
 
@@ -278,7 +273,6 @@ void zIncrediSlam::UpdateParticles(F32 dt)
                 if (particle.life <= fadeTime) {
                     particle.col.a = particle.alpha * (particle.life / fadeTime);
                 }
-
                 particle.life -= dt;
             }
         }
@@ -313,7 +307,6 @@ void zIncrediSlam::Start(const xMat4x3& _startMat, F32 _hitRadius, S16 _hitPoint
     if (scaleOfEffect < 0.001f) {
         scaleOfEffect = 0.001f;
     }
-
     nextWave = cfg->num_waves;
     waveTimer = 0.0f;
     cfg->center.pos = startMat.pos;
@@ -322,7 +315,6 @@ void zIncrediSlam::Start(const xMat4x3& _startMat, F32 _hitRadius, S16 _hitPoint
     if (drawDecal) {
         static xTWEAKABLE F32 cast_dist = 0.5f;
         static xTWEAKABLE F32 upbias = 0.25f;
-
         xRay3 ray;
         ray.origin = cfg->center.pos;
         ray.origin.y += upbias;
@@ -418,7 +410,6 @@ void zIncrediSlam::UpdateWaves(F32 dt)
                     xMat3x3RMulVec(&vel, &startMat, &vel);
                 }
             }
-
             wave[nextWave].enabled = true;
             wave[nextWave].life = cfg->waveParams.life;
             wave[nextWave].particleGenTime = 0.0f;
@@ -464,7 +455,6 @@ void zIncrediSlam::UpdateWaves(F32 dt)
                 vel.x = cfg->waveParams.velMul.x * (xurand() - 0.5f) + cfg->waveParams.velAdd.x;
                 vel.y = cfg->waveParams.velMul.y * (xurand() - 0.5f) + cfg->waveParams.velAdd.y;
                 vel.z = cfg->waveParams.velMul.z * (xurand() - 0.5f) + cfg->waveParams.velAdd.z;
-
                 F32 deltaSize;
                 if (cfg->waveParams.plife != 0.0f)
                     deltaSize = (cfg->waveParams.endSize - cfg->waveParams.startSize) / cfg->waveParams.plife;
@@ -499,7 +489,6 @@ void zIncrediSlam::UpdateWaves(F32 dt)
 
             cfg->center.genTime += cfg->center.genTimeInit;
         }
-
         cfg->center.time -= dt;
     }
 }
@@ -535,7 +524,6 @@ void zIncrediSlam::RenderWave()
                 if (t >= 1.0f) {
                     t = 0.0f;
                 }
-
                 F32 s = 0.0f;
 
                 for (S32 p = 0; p < INCREDISLAM_LAYER_POINTS; p++) {
@@ -583,7 +571,6 @@ inline zIncrediSlamMgr* zIncrediSlamMgr::Get()
     if (incrediSlamMgr == NULL) {
         incrediSlamMgr = new (eMemStaticType_0, eMemMgrTag_IncrediSlam) zIncrediSlamMgr;
     }
-
     return incrediSlamMgr;
 }
 
@@ -631,7 +618,6 @@ zIncrediSlam* zIncrediSlamMgr::GetMem(size_t size)
             prev = mem;
             prev->next = ++mem;
         }
-
         mem->prev = prev;
         mem->next = NULL;
     }
@@ -646,13 +632,11 @@ zIncrediSlam* zIncrediSlamMgr::GetMem(size_t size)
     if (freeList->next) {
         freeList->next->prev = NULL;
     }
-
     freeList = freeList->next;
 
     if (usedList) {
         usedList->prev = mem;
     }
-
     mem->prev = NULL;
     mem->next = usedList;
     usedList = mem;
@@ -678,7 +662,6 @@ void zIncrediSlamMgr::Update(F32 dt)
 void zIncrediSlamMgr::_Update(F32 dt)
 {
     zIncrediSlam* incrediSlam = usedList;
-
     while (incrediSlam) {
         incrediSlam->Update(dt);
         incrediSlam = incrediSlam->next;
@@ -707,7 +690,6 @@ bool zIncrediSlamMgr::StartSlam(const xMat4x3& startMat, F32 hitRadius, S16 hitP
     if (incrediSlamMgr) {
         return incrediSlamMgr->_StartSlam(startMat, hitRadius, hitPoints, cfg, owner, drawDecal, hitSource);
     }
-
     return false;
 }
 
@@ -720,9 +702,7 @@ bool zIncrediSlamMgr::_StartSlam(const xMat4x3& startMat, F32 hitRadius, S16 hit
             incrediSlam->Start(startMat, hitRadius, hitPoints, cfg, owner, drawDecal, hitSource);
             return true;
         }
-
         incrediSlam = incrediSlam->next;
     }
-
     return false;
 }

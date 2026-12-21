@@ -79,7 +79,6 @@ U32 xMemoryManager::GetBlockSize(void* pointer) const
 {
     if (pointer == &zeroMemoryAddress)
         return 0;
-
     return DoGetBlockSize(pointer) - debugDataSize;
 }
 
@@ -108,7 +107,6 @@ void* xMemoryManager::DoReallocate(void* pointer, U32 size, U32 options)
 
     xMemoryCopyUpA32(newBlock, pointer, copySize);
     DoFree(pointer);
-
     return newBlock;
 }
 
@@ -124,15 +122,12 @@ void* xMemoryManager::SetupDebugBlock(void* memory, U32 size, const char* file, 
     header->next = activeList;
     header->prev = NULL;
     header->manager = this;
-
     if (activeList)
         activeList->prev = header;
-
     activeList = header;
 
     for (S32 i = 0; i < header->NUM_MAGIC; i++)
         header->magic[i] = header->MAGIC;
-
     for (S32 i = 0; i < trailer->NUM_MAGIC; i++)
         trailer->magic[i] = trailer->MAGIC;
 
@@ -154,7 +149,6 @@ void* xMemoryManager::RemoveDebugBlock(void* memory, U32* size)
         header->prev->next = header->next;
     else
         activeList = header->next;
-
     if (header->next)
         header->next->prev = header->prev;
 

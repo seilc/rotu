@@ -127,8 +127,7 @@ void zRenderState(SDRenderState next)
         iCameraSetFog(false);
         break;
     case eRenderStateFill:
-        customBits = k_ZRENDERSTATE_FOG | k_ZRENDERSTATE_VERTEXALPHA | k_ZRENDERSTATE_SRCBLEND |
-                     k_ZRENDERSTATE_DESTBLEND | k_ZRENDERSTATE_SHADEMODE | k_ZRENDERSTATE_ZWRITE | k_ZRENDERSTATE_ZTEST;
+        customBits = k_ZRENDERSTATE_FOG | k_ZRENDERSTATE_VERTEXALPHA | k_ZRENDERSTATE_SRCBLEND | k_ZRENDERSTATE_DESTBLEND | k_ZRENDERSTATE_SHADEMODE | k_ZRENDERSTATE_ZWRITE | k_ZRENDERSTATE_ZTEST;
         iCameraSetFog(false);
         xRenderStateBlendAndZModesSet(rwBLENDONE, rwBLENDZERO, FALSE, FALSE);
         RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void*)FALSE);
@@ -162,14 +161,12 @@ void zRenderState(SDRenderState next)
         xRenderStateBlendAndZModesSet(rwBLENDONE, rwBLENDZERO, FALSE, FALSE);
         break;
     case eRenderStateLaserBeam:
-        customBits = k_ZRENDERSTATE_TEXTUREADDRESS | k_ZRENDERSTATE_FOG | k_ZRENDERSTATE_SRCBLEND |
-                     k_ZRENDERSTATE_DESTBLEND;
+        customBits = k_ZRENDERSTATE_TEXTUREADDRESS | k_ZRENDERSTATE_FOG | k_ZRENDERSTATE_SRCBLEND | k_ZRENDERSTATE_DESTBLEND;
         xRenderStateBlendModesSet(rwBLENDONE, rwBLENDONE);
         iCameraSetFog(false);
         break;
     case eRenderStateSpotlight:
-        customBits = k_ZRENDERSTATE_TEXTUREADDRESS | k_ZRENDERSTATE_FOG | k_ZRENDERSTATE_SRCBLEND |
-                     k_ZRENDERSTATE_DESTBLEND | k_ZRENDERSTATE_ZWRITE;
+        customBits = k_ZRENDERSTATE_TEXTUREADDRESS | k_ZRENDERSTATE_FOG | k_ZRENDERSTATE_SRCBLEND | k_ZRENDERSTATE_DESTBLEND | k_ZRENDERSTATE_ZWRITE;
         xRenderStateBlendAndZModesSet(rwBLENDONE, rwBLENDONE, FALSE, TRUE);
         RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void*)rwTEXTUREADDRESSCLAMP);
         iCameraSetFog(false);
@@ -185,8 +182,7 @@ void zRenderState(SDRenderState next)
         iCameraSetFog(false);
         break;
     case eRenderStateScanLaser:
-        customBits = k_ZRENDERSTATE_FOG | k_ZRENDERSTATE_CULLMODE | k_ZRENDERSTATE_SRCBLEND | k_ZRENDERSTATE_DESTBLEND |
-                     k_ZRENDERSTATE_ZWRITE;
+        customBits = k_ZRENDERSTATE_FOG | k_ZRENDERSTATE_CULLMODE | k_ZRENDERSTATE_SRCBLEND | k_ZRENDERSTATE_DESTBLEND | k_ZRENDERSTATE_ZWRITE;
         xRenderStateBlendAndZModesSet(rwBLENDONE, rwBLENDONE, FALSE, TRUE);
         RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLBACK);
         iCameraSetFog(false);
@@ -197,8 +193,7 @@ void zRenderState(SDRenderState next)
         iCameraSetFog(false);
         break;
     case eRenderStateBlurAlpha:
-        customBits = k_ZRENDERSTATE_TEXTUREADDRESS | k_ZRENDERSTATE_FOG | k_ZRENDERSTATE_SRCBLEND |
-                     k_ZRENDERSTATE_DESTBLEND;
+        customBits = k_ZRENDERSTATE_TEXTUREADDRESS | k_ZRENDERSTATE_FOG | k_ZRENDERSTATE_SRCBLEND | k_ZRENDERSTATE_DESTBLEND;
         xRenderStateBlendModesSet(rwBLENDONE, rwBLENDZERO);
         RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void*)rwTEXTUREADDRESSCLAMP);
         iCameraSetFog(false);
@@ -213,8 +208,7 @@ void zRenderState(SDRenderState next)
         xRenderStateZModesSet(FALSE, TRUE);
         break;
     case eRenderStateForceField:
-        customBits = k_ZRENDERSTATE_TEXTUREADDRESS | k_ZRENDERSTATE_FOG | k_ZRENDERSTATE_CULLMODE |
-                     k_ZRENDERSTATE_ZWRITE | k_ZRENDERSTATE_ZTEST;
+        customBits = k_ZRENDERSTATE_TEXTUREADDRESS | k_ZRENDERSTATE_FOG | k_ZRENDERSTATE_CULLMODE | k_ZRENDERSTATE_ZWRITE | k_ZRENDERSTATE_ZTEST;
         RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void*)FALSE);
         RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void*)rwTEXTUREADDRESSCLAMP);
         break;
@@ -304,12 +298,10 @@ void zRenderState(SDRenderState next)
 
         if ((diffBits & k_ZRENDERSTATE_SRCBLEND) || (diffBits & k_ZRENDERSTATE_DESTBLEND)) {
             if (diffBits & k_ZRENDERSTATE_ZWRITE) {
-                xRenderStateBlendAndZModesSet(
-                    rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, TRUE, (customBits & k_ZRENDERSTATE_ZTEST) ? FALSE : TRUE);
+                xRenderStateBlendAndZModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, TRUE, (customBits & k_ZRENDERSTATE_ZTEST) ? FALSE : TRUE);
             }
             else if (diffBits & k_ZRENDERSTATE_ZTEST) {
-                xRenderStateBlendAndZModesSet(
-                    rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, (customBits & k_ZRENDERSTATE_ZWRITE) ? FALSE : TRUE, TRUE);
+                xRenderStateBlendAndZModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, (customBits & k_ZRENDERSTATE_ZWRITE) ? FALSE : TRUE, TRUE);
             } else {
                 xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
             }

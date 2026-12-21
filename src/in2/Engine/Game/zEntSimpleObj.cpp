@@ -83,9 +83,7 @@ static S32 CmpSimpleMgr(const void* a, const void* b)
 {
     const zSimpleMgr* simpA = (const zSimpleMgr*)a;
     const zSimpleMgr* simpB = (const zSimpleMgr*)b;
-
     if (simpA->lodAtomic[0] > simpB->lodAtomic[0]) return 1;
-
     if (simpA->lodAtomic[0] < simpB->lodAtomic[0]) return -1;
 
     xLightKitBlendInfo blendInfoA, blendInfoB;
@@ -170,7 +168,6 @@ void zEntSimpleObj_MgrInit(zEntSimpleObj** entList, U32 entCount)
                 RwMatrix* fastMatList = (RwMatrix*)xMEMALLOC(boneCount * frameCount * sizeof(RwMatrix), 16);
 
                 S32 i;
-
                 for (i = 0, t = 0.0f; i < frameCount; fastMatList += boneCount, t += dt, ++i) {
                     iAnimEval(ent->anim, t, 0, t0, q0);
                     iModelAnimMatrices(ent->model->Data, q0, t0, fastMatList);
@@ -226,7 +223,6 @@ void zEntSimpleObj_MgrInit(zEntSimpleObj** entList, U32 entCount)
                     distscale = 1.0f;
                 }
             }
-
             smgr->lodDist0 = lod->lodDist[0] ? lod->lodDist[0] * distscale : HUGE;
             smgr->noRenderDist = lod->noRenderDist ? lod->noRenderDist * distscale : HUGE;
 
@@ -264,7 +260,6 @@ void zEntSimpleObj_MgrInit(zEntSimpleObj** entList, U32 entCount)
         } else {
             smgr->fadeDist = HUGE;
         }
-
         smgr->lodAtomic[0] = (*smgr->lodBucket[0])->OriginalData;
         smgr->lodAtomic[1] = smgr->lodBucket[1] ? (*smgr->lodBucket[1])->OriginalData : NULL;
         smgr->model = entList[i]->model;
@@ -348,7 +343,6 @@ void zEntSimpleObj_MgrUpdateRender(RpWorld*, F32 dt)
                     iCameraSetFog(true);
                 }
             }
-
             if (xorFlags & eCULL_MASK) {
                 if ((currPipeFlags & eCULL_MASK) == ePIPECULL_FRONTONLY) {
                     RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLBACK);
@@ -385,7 +379,6 @@ void zEntSimpleObj_MgrUpdateRender(RpWorld*, F32 dt)
     if (currPipeFlags & eFOGDISABLE) {
         iCameraSetFog(true);
     }
-
     if ((currPipeFlags & eCULL_MASK) > ePIPECULL_DOUBLESIDED) {
         RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLNONE);
     }
@@ -399,7 +392,6 @@ void zEntSimpleObj_MgrCustomUpdate(zScene* s, F32 dt)
         sSimpleCustomList[i]->update(sSimpleCustomList[i], s, dt);
     }
 }
-
 void zEntSimpleObj_MgrCustomRender()
 {
     for (U32 i = 0; i < sSimpleCustomCount; i++) {
@@ -440,7 +432,6 @@ void zEntSimpleObj_Init(zEntSimpleObj* ent, xEntAsset* asset, bool physparams, b
     } else {
         sasset = (xSimpleObjAsset*)(asset + 1);
     }
-
     ent->sasset = sasset;
     ent->sflags = 0;
     ent->smgr = NULL;
@@ -475,7 +466,6 @@ void zEntSimpleObj_Init(zEntSimpleObj* ent, xEntAsset* asset, bool physparams, b
     } else {
         ent->link = NULL;
     }
-
     ent->eventFunc = zEntSimpleObjEventCB;
 
     U32 tmpsize;
@@ -568,7 +558,6 @@ void zEntSimpleObj_Update(zEntSimpleObj* ent, xScene* sc, F32 dt)
             if (ent->animTime >= duration) {
                 ent->animTime -= duration;
             }
-
             xQuat* q0 = (xQuat*)g_iAnim_workBuffer;
             xVec3* t0 = (xVec3*)(q0 + IANIM_MAX_BONES + 1);
             iAnimEval(ent->anim, ent->animTime, 0, t0, q0);
@@ -692,14 +681,12 @@ void zEntSimpleObj_Reset(zEntSimpleObj* ent, xScene*)
     if (ent->sasset->flags & 0x10) {
         ent->sflags |= 0x100;
     }
-
     CollisionReset(ent);
 
     ent->move = NULL;
     ent->update = (xEntUpdateCallback)zEntSimpleObj_Update;
     ent->eventFunc = zEntSimpleObjEventCB;
     ent->render = zEntSimpleObj_Render;
-
     if (!zReactiveIsReactive(*ent)) {
         ent->animTime = 0.0f;
     }
@@ -733,7 +720,6 @@ void zEntSimpleObjEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toPara
     if (s->destructible && from != to) {
         zDestructibleAsset_EventCB(to, from, s->destructible, toEvent, toParam, toParamWidget, toParamWidgetID);
     }
-
     switch (toEvent) {
     case eEventVisible:
     case eEventFastVisible:
@@ -792,7 +778,6 @@ void zEntSimpleObjEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toPara
     case eEventCameraCollideOn:
         zCollGeom_CamEnable(s);
         break;
-
     case eEventCameraCollideOff:
         zCollGeom_CamDisable(s);
         break;
@@ -808,7 +793,6 @@ void zEntSimpleObjEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toPara
             s->bupdate(s, (xVec3*)&s->model->Mat->pos);
         }
         break;
-
     case eEventAnimPlay:
     case eEventAnimPlayLoop:
     case eEventAnimStop:
@@ -827,7 +811,6 @@ void zEntSimpleObjEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toPara
     case eEventSetGoo:
         zGooAdd(s, toParam[0], toParam[1]);
         break;
-
     case eEventGooSetWarb:
         zFXGooEventSetWarb(s, toParam);
         break;
@@ -863,7 +846,6 @@ void zEntSimpleObjEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toPara
         if (!s->model) {
             break;
         }
-
         s->opacity.startAlpha = s->model->Alpha;
         s->opacity.endAlpha = toParam[0];
         s->opacity.deltaOpacity = (toParam[0] - s->model->Alpha) / toParam[1];
@@ -933,7 +915,6 @@ void zEntSimpleObjEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toPara
     case eEventHit:
     case eEventConnectToChild:
         break;
-
     default:
         break;
     }

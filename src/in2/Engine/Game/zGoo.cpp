@@ -40,7 +40,6 @@ S32 zGooAdd(xEnt* obj, F32 depth, S32 freezeGroup)
             return 1;
         }
     }
-
     if (zgoo_nused >= zgoo_ngps) {
         return 0;
     }

@@ -60,7 +60,6 @@ void zPlayerActionManager::SetCurrentAction(zPlayerAction* newCurrentAction)
     if (currentAction) {
         currentAction->End();
     }
-
     currentAction = newCurrentAction;
     currentAction->Begin();
 }
@@ -93,7 +92,6 @@ void zPlayerActionManager::Setup()
         actionList[i]->Setup();
     }
 }
-
 void zPlayerActionManager::Reset()
 {
     if (currentAction) {
@@ -105,7 +103,6 @@ void zPlayerActionManager::Reset()
         actionList[i]->Reset();
     }
 }
-
 void zPlayerActionManager::BeginUpdate(F32 dt)
 {
     for (U32 i = 0; i < listSize; i++) {
@@ -114,12 +111,10 @@ void zPlayerActionManager::BeginUpdate(F32 dt)
 
     currentAction->BeginUpdate(dt);
 }
-
 void zPlayerActionManager::Update(F32 dt)
 {
     currentAction->Update(dt);
 }
-
 void zPlayerActionManager::EndUpdate(F32 dt)
 {
     currentAction->EndUpdate(dt);
@@ -141,14 +136,12 @@ bool zPlayerActionManager::CollisionResponse(const xVec3& currentDir, const Sphe
 {
     return currentAction->CollisionResponse(currentDir, sceneCollide, responseDpos);
 }
-
 void zPlayerActionManager::AddStates(xAnimTable* table)
 {
     for (U32 i = 0; i < listSize; i++) {
         actionList[i]->AddStates(table);
     }
 }
-
 void zPlayerActionManager::AddTransitions(xAnimTable* table)
 {
     for (U32 i = 0; i < listSize; i++) {

@@ -36,7 +36,6 @@ static void xParGroupRegisterInit()
     for (S32 i = 0; i < REG_TABLE_MAX; i++) {
         sParGroupRegTable[i] = NULL;
     }
-
     sParGroupRegTableInit = TRUE;
     sParGroupRegTableCount = 0;
 }
@@ -119,7 +118,6 @@ void xParGroupAnimate(xParGroup* ps, F32 dt)
     F32 age = dt;
 
     i = ps->m_root;
-
     if (ps->m_flags & 0x4) {
         age = 0.0f;
     }
@@ -129,7 +127,6 @@ void xParGroupAnimate(xParGroup* ps, F32 dt)
 
     while (i) {
         F32 col;
-
         i->m_lifetime -= age;
         if (i->m_lifetime < 0.0f) {
             tmp = i;
@@ -177,13 +174,11 @@ void xParGroupAddParP(xParGroup* ps, xPar* p)
     if (ps->m_root) {
         if (sSortID != 0) {
             xPar* test, *prev;
-
             p->m_dist2Camera = sSortDistance;
             p->m_sortID = sSortID;
 
             test = ps->m_root;
             prev = NULL;
-
             while (test && sSortID != test->m_sortID && sSortDistance < test->m_dist2Camera) {
                 prev = test;
                 test = test->m_next;
@@ -191,7 +186,6 @@ void xParGroupAddParP(xParGroup* ps, xPar* p)
 
             p->m_prev = prev;
             p->m_next = test;
-
             if (test)
                 test->m_prev = p;
 
@@ -227,7 +221,6 @@ xPar* xParGroupAddPar(xParGroup* ps)
                         sParGroupRegTable[i]->m_priority < myPriority &&
                         sParGroupRegTable[i]->m_root) {
                     xParGroupKillPar(sParGroupRegTable[i], sParGroupRegTable[i]->m_root);
-
                     p = xParAlloc();
                     break;
                 }
@@ -243,7 +236,6 @@ xPar* xParGroupAddPar(xParGroup* ps)
             p = NULL;
         }
     }
-
     if (p) {
         xParInit(p);
         xParGroupAddParP(ps, p);
@@ -285,7 +277,6 @@ void xParGroupAddParToDeadList(xParGroup* ps, xPar* p)
     if (ps->m_dead) {
         ps->m_dead->m_prev = p;
     }
-
     p->m_next = ps->m_dead;
     p->m_prev = NULL;
 

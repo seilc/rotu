@@ -59,7 +59,6 @@ void xParEmitterInit(void* b, void* tasset)
 {
     xParEmitterInit((xBase*)b, (xParEmitterAsset*)tasset);
 }
-
 void xParEmitterInit(xBase* b, xParEmitterAsset* pea)
 {
     xParEmitterPropsAsset* prop;
@@ -336,7 +335,6 @@ xPar* xParEmitterEmitSetTexIdxs(xPar* p, const xParSys* ps)
     if (!tex) {
         return NULL;
     }
-
     switch (tex->birthMode) {
     case 1:
         p->m_texIdx[0] = (xrand_RandomInt32() >> 17) % tex->cols;
@@ -361,7 +359,6 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
     if (!pe->parSys) {
         return NULL;
     }
-
     xPar* last_p = NULL;
 
     xParEmitterAsset* pea = pe->tasset;
@@ -459,7 +456,6 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
                             marker = TRUE;
                         }
                     }
-
                     attachGroupIndex++;
                     emitAgain = attachGroupIndex < attachGroupTotal ? TRUE : FALSE;
                 }
@@ -533,7 +529,6 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
 
                 p->m_lifetime = life;
                 p->totalLifespan = life;
-
                 p->m_size = size_birth;
                 if (size_death == size_birth)
                     p->m_sizeVel = 0.0f;

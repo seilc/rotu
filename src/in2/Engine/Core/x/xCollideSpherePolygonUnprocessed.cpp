@@ -187,7 +187,8 @@ bool xSweptSphereToTriangleDoubleSidedUnprocessed(const xSweptSphere& sphere, co
         }
 
         if (vertical_d0 <= sphere.radius) {
-            return TriangleTestSphereOnPlaneUnprocessed(surface, pt0, pt1, pt2, sphere, results, vertical_d0);
+            return TriangleTestSphereOnPlaneUnprocessed(surface, pt0, pt1, pt2, sphere, results,
+                                                        vertical_d0);
         }
 
         F32 percent = (vertical_d0 - sphere.radius) / (vertical_d0 - vertical_de);
@@ -216,7 +217,8 @@ bool xSweptSphereToTriangleDoubleSidedUnprocessed(const xSweptSphere& sphere, co
         }
 
         if (vertical_d0 >= -sphere.radius) {
-            return TriangleTestSphereOnPlaneUnprocessed(surface, pt0, pt1, pt2, sphere, results, vertical_d0);
+            return TriangleTestSphereOnPlaneUnprocessed(surface, pt0, pt1, pt2, sphere, results,
+                                                        vertical_d0);
         }
 
         F32 percent = (-sphere.radius - vertical_d0) / (vertical_de - vertical_d0);

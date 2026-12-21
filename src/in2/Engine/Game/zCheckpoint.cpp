@@ -110,7 +110,6 @@ void zCheckpoint::Reset()
             loc = pointerFrozone->loc;
             yaw = pointerFrozone->yaw;
         }
-
         CURPLAYERS[i]->LoadCheckPointB(loc, DEG2RAD(yaw));
         CURPLAYERS[i]->BoundUpdate(&xEntGetFrame(CURPLAYERS[i])->pos);
     }

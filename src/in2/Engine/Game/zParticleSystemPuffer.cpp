@@ -92,7 +92,6 @@ S32 zParticleSystemPuffer::update_particles(U8* mem, S32 count, ptank_pool& apoo
 
         p++;
     }
-
     FPTANK_END(pos_color_size_rot_uv2);
     return p - (particle_instance*)mem;
 }
@@ -101,7 +100,6 @@ void zParticleGeneratorPuffer::update(F32 dt)
 {
     if (!locator.active())
         return;
-
     locator.update(dt);
 
     const zParticleSystemPuffer::asset_data& a = *(zParticleSystemPuffer::asset_data*)(asset + 1);
@@ -122,7 +120,6 @@ void zParticleGeneratorPuffer::update(F32 dt)
     if (isParticlesOn) {
         emitted += xParticleBatchRequest(batch_id, asset->rate * dt);
         S32 emit = emitted;
-
         if (emit > 0) {
             emitted -= emit;
 
@@ -164,7 +161,6 @@ void zParticleGeneratorPuffer::update(F32 dt)
                 shrapAsset->initCB(shrapAsset, tempModel, NULL, &initVel, NULL);
             }
         }
-
         zEntEvent(this, eEventEmitted);
     }
 }

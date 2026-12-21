@@ -88,7 +88,6 @@ struct zCamWidget : xCam
         if (end_time <= 0.0f) {
             return;
         }
-
         time += dt;
 
         refresh_end_mat();
@@ -117,7 +116,6 @@ struct zCamWidget : xCam
         this->asset = asset;
         this->target_ent = target_ent;
         end_time = time > 0.0f ? time : asset->trans_time;
-
         this->time = 0.0f;
         last_s = 0.0f;
         refresh_end_mat();
@@ -142,7 +140,6 @@ struct zCamWidget : xCam
 
             xMat3x3LookVec(&end_mat, &at);
         }
-
         end_mat.pos = asset->pos;
         xQuatFromMat(&end_dir, &end_mat);
     }
@@ -153,7 +150,6 @@ struct zCamWidget : xCam
             finish_transition();
             return;
         }
-
         start_fov = fov;
         start_loc = spatial.coord.cart;
         start_dir = spatial.orient.quat;
@@ -179,7 +175,6 @@ void activate_camera(const xCamAsset& a, xEnt* ent)
         zCamAdd(*widget_cam, true);
         activated = true;
     }
-
     widget_cam->transition(&a, 0.0f, ent);
     debug_update();
 }
@@ -270,7 +265,6 @@ void zStaticCameraAsset_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBas
 {
     const zStaticCameraObject& cam = *(zStaticCameraObject*)to;
     const zStaticCameraAsset& asset = *cam.asset;
-
     switch (toEvent) {
     case eEventStaticCameraStart:
         static_cam_asset.pos.assign(asset.x, asset.y, asset.z);
@@ -367,7 +361,6 @@ void zCamBinaryPOI::Init(const xCamBinaryAsset& asset)
 void zCamBinaryPOI::Init(xBase& data, xDynAsset& asset, size_t)
 {
     ((zCamBinaryPOI&)data).Init((const xCamBinaryAsset&)asset);
-
     if (POICamPool.NumCameras() <= 0) {
         POICamPool.AddCamera("");
         POICamPool.AddCamera("");
@@ -398,17 +391,14 @@ bool zCamBinaryPOI::Activate(const xCamTransitionParams* transitionParams, bool 
         globals.cam->transition_to(*cam, transitionParams, forceRestart, false);
         return true;
     }
-
     return false;
 }
-
 void zCamBinaryPOI::EventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, U32)
 {
     switch (toEvent) {
     case eEventSwitch:
         ((zCamBinaryPOI*)to)->Activate(NULL, toParam && toParam[0] != 0.0f);
         break;
-
     default:
         break;
     }

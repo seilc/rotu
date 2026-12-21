@@ -161,7 +161,6 @@ inline void xSndSetListenerData(xSndListener listenerType, const xMat4x3* pMat, 
         gSnd.listenerVel[listenerType] = velocity;
     }
 }
-
 inline void xSndSelectListenerMode(xSndListener listenerMode)
 {
     gSnd.listenerMode = listenerMode;

@@ -43,7 +43,6 @@ void zFX::punch_stars::setup()
 }
 
 S32 zFX::punch_stars::system_id = -1;
-
 void zFX::punch_stars::scene_setup()
 {
     RwTexture* texture = (RwTexture*)xSTFindAsset(HASH_PunchStars);
@@ -60,7 +59,6 @@ void zFX::punch_stars::scene_setup()
 
     system_id = xPARTICLEBATCHADDSYSTEM_NAMED(batch_system);
 }
-
 void zFX::punch_stars::emit(const xVec3& position, const xVec3&, F32& emit_remaining, const xVec3& velocity, F32 dt,
                             config* cfg)
 {
@@ -108,7 +106,6 @@ void zFX::punch_stars::emit(const xVec3& position, const xVec3&, F32& emit_remai
         emit -= count;
     }
 }
-
 S32 zFX::punch_stars::update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*)
 {
     ptank_pool__pos_color_size_rot_uv2& pool = (ptank_pool__pos_color_size_rot_uv2&)pool_;
@@ -154,13 +151,11 @@ S32 zFX::punch_stars::update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void
             } else {
                 pool.uv->y = 0.0f;
             }
-
             if (p->texture_index % 2 == 1) {
                 pool.uv->x = 0.5f;
             } else {
                 pool.uv->x = 0.0f;
             }
-
             pool.uv[1].assign(pool.uv->x + 0.5f, pool.uv->y + 0.5f);
 
             pool.SetRot(p->rot);

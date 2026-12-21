@@ -15,7 +15,6 @@ void xLightEffectFlicker::Init(xBase& data, xDynAsset& asset, size_t asset_size)
     new (flickerEffect) xLightEffectFlicker();
 
     xBaseInit(&data, &asset);
-
     flickerEffect->tasset = (xLightEffectFlickerAsset*)&asset;
 }
 
@@ -25,7 +24,6 @@ void xLightEffectFlicker::StartEffect(xLight& light, bool resetEffect)
         xLightGetColor(&light, light.flickerData.initialColor);
         light.flickerData.time = 0.0f;
     }
-
     light.lightEffectRunning = true;
 }
 
@@ -59,7 +57,6 @@ void xLightEffectFlicker::UpdateEffect(xLight& light, F32 dt)
         }
 
         F32 blendtime = MIN(tasset->blendTime, flickerData.time);
-
         xLightSetColor(&light, newColor, blendtime);
     }
 }
@@ -70,7 +67,6 @@ void xLightEffectStrobe::Init(xBase& data, xDynAsset& asset, size_t asset_size)
     new (strobeEffect) xLightEffectStrobe();
 
     xBaseInit(&data, &asset);
-
     strobeEffect->tasset = (xLightEffectStrobeAsset*)&asset;
     strobeEffect->tasset->minColor.a = 1.0f;
 }
@@ -82,7 +78,6 @@ void xLightEffectStrobe::StartEffect(xLight& light, bool resetEffect)
         light.strobeData.time = 0.0f;
         light.strobeData.stage = 1;
     }
-
     light.lightEffectRunning = true;
 }
 

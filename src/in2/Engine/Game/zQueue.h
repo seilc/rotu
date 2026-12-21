@@ -20,7 +20,6 @@ public:
         if (size <= 0) {
             return NULL;
         }
-
         return &data[next_offset(offs)];
     }
 
@@ -72,7 +71,6 @@ public:
         if (size <= 0) {
             return;
         }
-
         elem = data[first];
         first = next_offset(1);
         size--;

@@ -159,7 +159,6 @@ struct motive
     {
         return fp_update(w, *this, dt);
     }
-
     void finish(widget& w)
     {
         bool finish = true;
@@ -198,7 +197,6 @@ public:
         TOP,
         BOTTOM
     };
-
     struct
     {
         bool visible;
@@ -216,14 +214,10 @@ public:
         ACT_HIDE,
         MAX_ACT
     } activity;
-
     static block_allocator motive_allocator;
-
     widget(const asset& a);
-
     // UNUSED (reconstruction)
     ~widget() {}
-
     static void init_base(xBase& data, const xBaseAsset& asset, size_t chunk_size);
     static void scene_enter();
     static void disable_all(bool destroy_widgets);
@@ -231,7 +225,6 @@ public:
     static void update_all(F32 dt);
     static void render_all();
     static void cb_dispatch(xBase* from, xBase* to, U32 event, const F32* argf, xBase* argw, U32 argwi);
-
     void enable();
     void disable();
     void set_timer(F32 value);
@@ -263,17 +256,14 @@ private:
     motive_node* _motive_temp;
     motive_node** _motive_temp_tail;
 };
-
 void init();
 void destroy();
 void update(F32 dt);
 void render();
-
 xModelInstance* load_model(U32 id);
 void render_model(xModelInstance& m, const render_context& rc);
 bool linear_motive_update(widget& w, motive& m, F32 dt);
 bool accelerate_motive_update(widget&, motive& m, F32 dt);
-
 inline F32 widget::get_timer() const { return flag.timer; }
 inline void widget::set_timer(F32 value) { flag.timer = value; }
 inline void widget::enable() { flag.enabled = true; }

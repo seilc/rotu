@@ -34,7 +34,6 @@ void xParMgrUpdate(F32 elapsedTime)
 
     if (sFrameCount > 10)
         sFrameCount = 1;
-
     while (sFrameCount >= 1) {
         sFrameCount--;
     }

@@ -96,7 +96,6 @@ void zAnimCustomAdd(U32 id, xAnimFile* data, bool hasPhysics)
     if (!data) {
         return;
     }
-
     if (hasPhysics) {
         data->FileFlags |= AnimFile_PhysicsX | AnimFile_PhysicsZ;
         xAnimCalcPhysicsData(data, data);
@@ -106,7 +105,6 @@ void zAnimCustomAdd(U32 id, xAnimFile* data, bool hasPhysics)
     entry->id = id;
     entry->data = data;
     entry->next = NULL;
-
     if (sAnimCustomEndOfList) {
         sAnimCustomEndOfList->next = entry;
         sAnimCustomEndOfList = entry;
@@ -114,7 +112,6 @@ void zAnimCustomAdd(U32 id, xAnimFile* data, bool hasPhysics)
         sAnimCustomList = entry;
         sAnimCustomEndOfList = entry;
     }
-
     sAnimCustomCount++;
 }
 
@@ -163,7 +160,6 @@ void zAnimCustomPlay(U32 id, xModelInstance* model, U32 outStateID, bool loopAni
                 state.Flags |= AnimState_EndLoop;
             else
                 state.Flags |= outStateID ? AnimState_EndTransition : AnimState_EndStop;
-
             state.UserFlags = 0;
             state.Speed = speed;
             state.Data = file->data;
@@ -205,14 +201,12 @@ void zAnimCustomPlay(U32 id, xModelInstance* model, U32 outStateID, bool loopAni
             } else {
                 state.Default = &sDummyList;
             }
-
             xAnimTransition* transition = xAnimTempTransitionAlloc();
             transition->BlendRecip = inBlend == 0.0f ? 0.0f : 1.0f / inBlend;
             transition->Dest = &state;
             xAnimPlayStartTransition(model->Anim, transition);
             return;
         }
-
         file = file->next;
     }
 }

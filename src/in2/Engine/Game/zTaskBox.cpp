@@ -40,17 +40,14 @@ public:
         this->task = &task;
         answer = ztalkbox::ANSWER_CONTINUE;
     }
-
     virtual void on_start()
     {
         task->on_talk_start();
     }
-
     virtual void on_stop()
     {
         task->on_talk_stop(answer);
     }
-
     virtual void on_answer(ztalkbox::answer_enum answer)
     {
         this->answer = answer;
@@ -100,7 +97,6 @@ void ztaskbox::start_talk(zNPC::zNPCBase* npc)
         current->start_talk(NULL);
         return;
     }
-
     if (!flag.enabled || state == STATE_INVALID) return;
     if (shared.active && shared.active != this)
         shared.active->stop_talk();
@@ -211,7 +207,6 @@ void ztaskbox::set_state(state_enum state)
 {
     this->state = state;
     current = this;
-
     switch (state) {
     case STATE_BEGIN:
         if (!exists(state))
@@ -247,7 +242,6 @@ void ztaskbox::on_talk_start()
 void ztaskbox::on_talk_stop(ztalkbox::answer_enum)
 {
     flag.running = 0;
-
     switch (state) {
     case STATE_DESCRIPTION:
         set_state(STATE_REMINDER);

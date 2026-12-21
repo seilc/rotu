@@ -155,7 +155,6 @@ bool zNPCMove::physics_move(F32 dt)
     xVec3 target_dpos = owner->frame->dpos;
     F32 target_length = target_dpos.length();
     owner->navigation_behavior->collide(dt);
-
     bool succeeded = true;
     const xVec3& actual_dpos = owner->frame->dpos;
     F32 actual_length = actual_dpos.length();
@@ -184,7 +183,6 @@ bool zNPCMove::is_stuck() const
     if (owner->navigation_behavior == NULL) {
         return false;
     }
-
     return owner->navigation_behavior->IsStuck();
 }
 
@@ -193,7 +191,6 @@ bool zNPCMove::have_arrived() const
     if (owner->navigation_behavior == NULL) {
         return false;
     }
-
     return owner->navigation_behavior->have_arrived();
 }
 
@@ -205,7 +202,6 @@ bool zNPCMove::PickRandomPos(const xVec3& centerPos, F32 minRadius, F32 maxRadiu
 void zNPCMove::step_move(const xVec3& direction, F32 distance, F32 dt)
 {
     F32 move_dist = MIN(dt * MIN(move_speed, acceleration * dt + speed), distance);
-
     xVec3 pos;
     pos.AddScale(owner->frame->mat.pos, direction, 0.404f + move_dist);
     move_to(pos, dt, false, false, true, xsqr(0.4f));

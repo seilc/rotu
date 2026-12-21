@@ -185,7 +185,6 @@ bool zUICustomMapScroller::HandleEvent(xBase*, U32 toEvent, const F32*, xBase*, 
         SignalEffect();
         return true;
     }
-
     return true;
 }
 
@@ -209,7 +208,6 @@ void zUICustomMapScroller::PreUpdate(F32 dt)
             if (currentSpeed > MAP_SCROLLER_MAX_SPEED)
                 currentSpeed = MAP_SCROLLER_MAX_SPEED;
         }
-
         F32 maxMove = currentSpeed * dt;
         if (distance < maxMove) {
             currentX = destX;

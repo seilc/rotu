@@ -29,7 +29,6 @@ void zZipLineSetup(zZipLine* zipline, zScene*)
         U32 id = zipline->asset->boundEntityID;
         zipline->asset->boundEntity = (xEnt*)zSceneFindObject(id);
     }
-
     U32 id = zipline->asset->startSplineID;
     zipline->asset->spline = (xNurbs*)xSTFindAsset(id);
 }

@@ -86,11 +86,9 @@ void zFX::glint::emit(const xVec3& position, F32& emit_remaining, F32 dt, config
             time_passed += 1.0f / cfg->emit_rate;
             p++;
         }
-
         emit -= count;
     }
 }
-
 S32 zFX::glint::update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*)
 {
     ptank_pool__pos_color_size_rot_uv2& pool = (ptank_pool__pos_color_size_rot_uv2&)pool_;

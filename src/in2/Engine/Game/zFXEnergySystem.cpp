@@ -18,7 +18,6 @@ void energy_system::scene_setup()
 {
     need_setup = true;
 }
-
 void energy_system::setup(xTWEAKABLE config* new_config, bool additive)
 {
     static config default_config;
@@ -103,13 +102,11 @@ void energy_system::setup(xTWEAKABLE config* new_config, bool additive)
     enabled = false;
     kill = false;
 }
-
 void energy_system::emit(const xVec3& pos, const xMat3x3& mat, F32 dt, xVec3* new_target)
 {
     if (!enabled) {
         return;
     }
-
     xVec3Copy(&position, &pos);
     xVec3Copy(&normal, &mat.at);
 
@@ -121,7 +118,6 @@ void energy_system::emit(const xVec3& pos, const xMat3x3& mat, F32 dt, xVec3* ne
     emit_points(mat, dt);
     emit_streaks(mat, dt);
 }
-
 void energy_system::emit_points(const xMat3x3& mat, F32 dt)
 {
     F32 time_passed = (1.0f - emit_remaining_points) / use_config->points.point_emit_rate;
@@ -167,19 +163,17 @@ void energy_system::emit_points(const xMat3x3& mat, F32 dt)
             time_passed += 1.0f / use_config->points.point_emit_rate;
             p++;
         }
-
         emit -= count;
     }
 }
-
 void energy_system::emit_streaks(const xMat3x3& mat, F32 dt)
 {
     if (use_config->streaks.streak_emit_rate == 0.0f) {
         return;
     }
-
     F32 time_passed = (1.0f - emit_remaining_streaks) / use_config->streaks.streak_emit_rate;
-    emit_remaining_streaks += xParticleBatchRequest(streak_system_id, use_config->streaks.streak_emit_rate * dt);
+    emit_remaining_streaks += xParticleBatchRequest(streak_system_id,
+                                                    use_config->streaks.streak_emit_rate * dt);
 
     S32 emit = emit_remaining_streaks;
     emit_remaining_streaks -= emit;
@@ -210,11 +204,9 @@ void energy_system::emit_streaks(const xMat3x3& mat, F32 dt)
             time_passed += 1.0f / use_config->streaks.streak_emit_rate;
             p++;
         }
-
         emit -= count;
     }
 }
-
 S32 energy_system::point_update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*)
 {
     ptank_pool__pos_color_size& pool = (ptank_pool__pos_color_size&)pool_;
@@ -250,7 +242,6 @@ S32 energy_system::point_update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, v
             p->a = system->master_alpha;
             goto render;
         }
-
         p->a += use_config->alpha_delta * dt;
         if (p->rot_multiplier > 0.0f)
             p->rot_multiplier = MAX(0.0f, p->rot_multiplier - use_config->points.rot_slow * dt);
@@ -284,7 +275,6 @@ S32 energy_system::point_update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, v
                 system->master_size += use_config->master_size_grow;
                 continue;
             }
-
             xVec3ScaleC(particle_to_position, multiplier / length);
 
             xVec3Add(p->position, system_target, rotation);
@@ -305,7 +295,6 @@ S32 energy_system::point_update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, v
 
             if (p->speed == -1.0f) {
                 F32 u = p->master_lifetime / use_config->master_lifetime;
-
                 // BUG: blends to color_r in all three channels
                 F32 r = use_config->color_r * u + use_config->master_color_r * (1.0f - u);
                 F32 g = use_config->color_r * u + use_config->master_color_g * (1.0f - u);
@@ -338,7 +327,6 @@ static void world_to_screen(xVec3& screen_loc, const xVec3& loc)
     F32 iz = 1.0f / view_loc.z;
     screen_loc.assign(view_loc.x * iz, view_loc.y * iz, 1.0f);
 }
-
 S32 energy_system::streak_update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*)
 {
     ptank_pool__pos_color_size_rot& pool = (ptank_pool__pos_color_size_rot&)pool_;
@@ -395,13 +383,11 @@ S32 energy_system::streak_update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, 
             pool.color->g = use_config->color_g;
             pool.color->b = use_config->color_b;
         }
-
         p++;
     }
 
     return end - (particle*)mem;
 }
-
 void energy_system::start()
 {
     emit_remaining_points = 0.0f;
@@ -420,15 +406,12 @@ void energy_system::start()
         p->master_lifetime = use_config->master_lifetime;
         p->system = this;
     }
-
     enabled = true;
 }
-
 void energy_system::end()
 {
     enabled = false;
 }
-
 void energy_system::hide()
 {
     end();

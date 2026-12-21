@@ -160,7 +160,6 @@ void iRenderPushQuadStreak(xPar* p, xParCmdTex* tex)
     if (indexCount + gRenderBuffer.m_indexCount > IRENDER_NUM_INDEX) {
         iRenderFlush();
     }
-
     if (vertexCount + gRenderBuffer.m_vertexCount > IRENDER_NUM_VERTEX) {
         iRenderFlush();
     }
@@ -262,7 +261,6 @@ static void iRenderPushFlat(xPar* p, xParCmdTex* tex)
     if (indexCount + gRenderBuffer.m_indexCount > IRENDER_NUM_INDEX) {
         iRenderFlush();
     }
-
     if (vertexCount + gRenderBuffer.m_vertexCount > IRENDER_NUM_VERTEX) {
         iRenderFlush();
     }
@@ -276,7 +274,6 @@ static void iRenderPushFlat(xPar* p, xParCmdTex* tex)
     if (p->m_rotdeg[0]) {
         yaw = 2.0f * M_PI * (p->m_rotdeg[0] / 255.0f);
     }
-
     xMat3x3Euler(&groundmat, yaw, 0.0f, 0.0f);
 
     xVec3 zdir, xdir, centre;
@@ -374,7 +371,6 @@ void iRenderTrianglesImmediate(S32, S32, void* vertices, S32 vertexCount, U16* i
         } else {
             RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
         }
-
         RwIm3DEnd();
     }
 }

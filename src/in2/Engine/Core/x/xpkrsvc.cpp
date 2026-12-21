@@ -191,7 +191,8 @@ static st_PACKER_READ_DATA* PKR_ReadInit(void* userdata, const char* pkgfile, U3
 
     PKR_alloc_chkidx();
 
-    tocbuf_aligned = (char*)PKR_getmem('PTOC', 0x8000, 'PTOC', 64, eMemMgrTag_Packer, TRUE, &tocbuf_RAW);
+    tocbuf_aligned = (char*)PKR_getmem('PTOC', 0x8000, 'PTOC', 64, eMemMgrTag_Packer, TRUE,
+                                       &tocbuf_RAW);
 
     for (i = 0; i < PKR_MAX_INSTANCES; i++) {
         if (!(g_loadlock & (1 << i))) {
@@ -229,7 +230,6 @@ static st_PACKER_READ_DATA* PKR_ReadInit(void* userdata, const char* pkgfile, U3
             g_hiprf->setBypass(pr->pkg, TRUE, TRUE);
         } else {
             PKR_ReadDone(pr);
-
             pr = NULL;
             *cltver = -1;
         }
@@ -276,7 +276,6 @@ static void PKR_ReadDone(st_PACKER_READ_DATA* pr)
         if (!laynode->laymem) {
             continue;
         }
-
         PKR_LayerMemRelease(pr, laynode);
         laynode->laymem = NULL;
     }
@@ -324,7 +323,6 @@ static S32 PKR_SetActive(st_PACKER_READ_DATA* pr, en_LAYER_TYPE layer)
         if (layer > PKR_LTYPE_DEFAULT && laynode->laytyp != layer) {
             continue;
         }
-
         for (j = 0; j < laynode->assref.cnt; j++) {
             assnode = (st_PACKER_ATOC_NODE*)laynode->assref.list[j];
 
@@ -345,7 +343,8 @@ static S32 PKR_SetActive(st_PACKER_READ_DATA* pr, en_LAYER_TYPE layer)
 
             if (!assnode->typeref->assetLoaded) continue;
 
-            rc = assnode->typeref->assetLoaded(pr->userdata, assnode->aid, assnode->memloc, assnode->d_size);
+            rc = assnode->typeref->assetLoaded(pr->userdata, assnode->aid, assnode->memloc,
+                                               assnode->d_size);
             if (!rc) {
                 result = FALSE;
             } else {
@@ -496,7 +495,8 @@ static char* PKR_LayerMemReserve(st_PACKER_READ_DATA* pr, st_PACKER_LTOC_NODE* l
     case PKR_LDDEST_SKIP:
         break;
     case PKR_LDDEST_KEEPSTATIC:
-        mem = (char*)PKR_getmem('LYR\0', layer->laysize, 0x8000 + layer->laytyp, 64, PKR_lookupMemtag(layer->laytyp));
+        mem = (char*)PKR_getmem('LYR\0', layer->laysize, 0x8000 + layer->laytyp, 64,
+                                PKR_lookupMemtag(layer->laytyp));
         break;
     case PKR_LDDEST_KEEPMALLOC:
         mem = (char*)PKR_getmem('LYR\0', layer->laysize, 0x8000 + layer->laytyp, 64, PKR_lookupMemtag(layer->laytyp), TRUE,
@@ -504,7 +504,8 @@ static char* PKR_LayerMemReserve(st_PACKER_READ_DATA* pr, st_PACKER_LTOC_NODE* l
         break;
     case PKR_LDDEST_RWHANDOFF:
         PKR_push_memmark();
-        mem = (char*)PKR_getmem('LYR\0', layer->laysize, 0x8000 + layer->laytyp, 64, PKR_lookupMemtag(layer->laytyp));
+        mem = (char*)PKR_getmem('LYR\0', layer->laysize, 0x8000 + layer->laytyp, 64,
+                                PKR_lookupMemtag(layer->laytyp));
         break;
     }
 
@@ -514,7 +515,6 @@ static char* PKR_LayerMemReserve(st_PACKER_READ_DATA* pr, st_PACKER_LTOC_NODE* l
 static void PKR_LayerMemRelease(st_PACKER_READ_DATA*, st_PACKER_LTOC_NODE* layer)
 {
     en_PKR_LAYER_LOAD_DEST loaddest = PKR_layerLoadDest(layer->laytyp);
-
     switch (loaddest) {
     case PKR_LDDEST_SKIP:
         break;
@@ -622,7 +622,6 @@ static S32 PKR_findNextLayerToLoad(st_PACKER_READ_DATA** work_on_pkg, st_PACKER_
         for (i = 0; i < tmppr->laytoc.cnt; i++) {
             tmplay = (st_PACKER_LTOC_NODE*)tmppr->laytoc.list[i];
             if (tmplay->flg_ldstat & PKR_LDLAY_ISDONE) continue;
-
             *next_layer = tmplay;
             *work_on_pkg = tmppr;
             break;
@@ -639,7 +638,6 @@ static S32 PKR_findNextLayerToLoad(st_PACKER_READ_DATA** work_on_pkg, st_PACKER_
             for (i = 0; i < tmppr->laytoc.cnt; i++) {
                 tmplay = (st_PACKER_LTOC_NODE*)tmppr->laytoc.list[i];
                 if (tmplay->flg_ldstat & PKR_LDLAY_ISDONE) continue;
-
                 *next_layer = tmplay;
                 *work_on_pkg = tmppr;
                 break;
@@ -801,7 +799,6 @@ static U32 PKR_GetAssetSize(st_PACKER_READ_DATA* pr, U32 aid)
         if (assnode->x_size > 0) return assnode->x_size;
         return assnode->d_size;
     }
-
     return 0;
 }
 
@@ -829,7 +826,6 @@ static void* PKR_AssetByType(st_PACKER_READ_DATA* pr, U32 type, S32 idx, U32* si
     S32 typidx = 0;
     st_XORDEREDARRAY* typlist = NULL;
     st_PACKER_ATOC_NODE* assnode = NULL;
-
     if (size) *size = 0;
 
     if (idx < 0) idx = 0;
@@ -845,7 +841,6 @@ static void* PKR_AssetByType(st_PACKER_READ_DATA* pr, U32 type, S32 idx, U32* si
     if (size) *size = assnode->d_size;
 
     memloc = assnode->memloc;
-
     return memloc;
 }
 
@@ -929,7 +924,6 @@ static S32 PKR_GetAssetInfoByType(st_PACKER_READ_DATA* pr, U32 type, S32 idx, PK
     st_PACKER_ATOC_NODE* assnode = NULL;
     S32 typidx = 0;
     st_XORDEREDARRAY* typlist = NULL;
-
     memset(tocinfo, 0, sizeof(PKRAssetTOCInfo));
 
     if (idx < 0) idx = 0;
@@ -987,7 +981,6 @@ static S32 PKR_FRIEND_assetIsGameDup(U32 aid, const st_PACKER_READ_DATA* skippr,
         if (!(g_loadlock & (1 << i))) {
             continue;
         }
-
         tmp_pr = &g_readdatainst[i];
         if (tmp_pr == skippr) {
             continue;
@@ -1679,7 +1672,6 @@ static S32 PKR_typeHdlr_idx(st_PACKER_READ_DATA* pr, U32 type)
             da_idx = cnt;
             break;
         }
-
         cnt++;
         atype++;
     }
@@ -1720,7 +1712,8 @@ void* PKR_getmem(U32 id, S32 amount, U32 aid, S32 align, U32 memtag, S32 isTemp,
         xOutInfo("PACKER", "PKR: MID:%s AID:0x%08X grab at 0x%08X size %8d (paired #%3d)\n", xUtil_idtag2string(id), aid,
                  memptr, amount, g_memalloc_pair);
     } else {
-        xOutWarn("PACKER", "PKR: Allocation for %s size %d failed\n", xUtil_idtag2string(id), amount);
+        xOutWarn("PACKER", "PKR: Allocation for %s size %d failed\n", xUtil_idtag2string(id),
+                 amount);
     }
 
     return memptr;
@@ -1731,7 +1724,6 @@ void PKR_relmem(U32 id, S32 blksize, void* memptr, U32 aid, S32 isTemp)
     g_memalloc_pair--;
     g_memalloc_runfree += blksize;
     if (g_memalloc_runfree < 0) g_memalloc_runfree = blksize;
-
     xOutInfo("PACKER", "PKR: MID:%s AID:0x%08X free at 0x%08X size %8d (paired #%3d)\n", xUtil_idtag2string(id), aid,
              memptr, blksize, g_memalloc_pair);
 
@@ -1748,7 +1740,6 @@ void PKR_relmem(U32 id, S32 blksize, void* memptr, U32 aid, S32 isTemp)
 static S32 PKR_push_memmark()
 {
     S32 curlvl = 0;
-
     curlvl = xMemPushBase();
     return curlvl;
 }
@@ -1756,7 +1747,6 @@ static S32 PKR_push_memmark()
 static S32 PKR_pop_memmark()
 {
     S32 curlvl = 0;
-
     curlvl = xMemGetBase() - 1;
     curlvl = xMemPopBase(curlvl);
     return curlvl;

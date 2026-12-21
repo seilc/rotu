@@ -209,7 +209,6 @@ bool zSparkEmitter::EmitSparks(const zSparkEmitterAsset& emitData, const xVec3& 
     F32* lenVelList = (F32*)xMEMPUSHTEMP(num_particles * sizeof(F32));
 
     F32 cosangle = icos(emitData.dir_vary);
-
     xMat3x3 dirMat;
     xMat3x3LookVec(&dirMat, &dir);
 
@@ -279,7 +278,6 @@ void zSparkEmitter::Reset()
     F32 cpitch = icos(a->pitch);
     emit_dir.assign(cpitch * isin(a->yaw), isin(a->pitch), cpitch * icos(a->yaw));
 }
-
 void zSparkEmitter::Event(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget,
                           U32 toParamWidgetID)
 {

@@ -27,7 +27,6 @@ void zScriptInit(xBase* b, xScriptAsset* tasset)
     } else {
         t->link = NULL;
     }
-
     zScriptReset(t);
 }
 
@@ -138,7 +137,6 @@ static bool zScriptExecuteEvents(zScript* t, F32 start, F32 end)
                                 paramWidget = (xBase*)xSTFindAsset(t->current->paramWidget);
                             }
                         }
-
                         if (b != t) {
                             zEntEvent(t, b, t->current->paramEvent, t->current->param, paramWidget, t->current->paramWidget);
                         } else {
@@ -149,7 +147,6 @@ static bool zScriptExecuteEvents(zScript* t, F32 start, F32 end)
                         }
                     }
                 }
-
                 if (t->state == 0) {
                     return true;
                 }

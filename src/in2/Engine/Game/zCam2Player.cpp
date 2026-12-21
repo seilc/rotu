@@ -41,7 +41,6 @@ void zCam2Player::get_rest_default(rest_config& cfg) const
     cfg.pitch_offset = 0.0f;
     cfg.yaw_offset = 0.0f;
 }
-
 void zCam2Player::set_secondary_target(const xVec3& targetPos, F32 radius, F32 marginAngle)
 {
     mHaveSecondary = true;
@@ -50,7 +49,6 @@ void zCam2Player::set_secondary_target(const xVec3& targetPos, F32 radius, F32 m
     mSecondary.radius = radius;
     mSecondary.marginAngle = marginAngle;
 }
-
 void zCam2Player::set_secondary_target(const xEnt& ent, F32 radius, F32 marginAngle)
 {
     mHaveSecondary = true;
@@ -67,7 +65,6 @@ void zCam2Player::snap_springs()
     mTargetPos.SnapGoal();
     mBasis.snap_springs();
 }
-
 void zCam2Player::reset_springs()
 {
     mMountY.SetTension(tweak::spring::mountY);
@@ -86,7 +83,6 @@ void zCam2Player::update_springs(F32 dt)
 void zCam2Player::reset_basis()
 {
     F32 yaw = 0.0f;
-
     if (mHaveSecondary) {
         xVec3* center = &mSecondary.position;
 
@@ -97,7 +93,6 @@ void zCam2Player::reset_basis()
     } else {
         yaw = xClampAngle0_2PI(xatan2(mat.at.x, mat.at.z));
     }
-
     mBasis.theta.SnapTo(yaw_to_theta_goal(yaw));
     mBasis.yaw.SnapTo(yaw);
     mBasis.thetaRestore.SnapTo(mBasis.theta.Goal());
@@ -128,7 +123,6 @@ void zCam2Player::inherit_basis()
         mBasis.sync_polar_goals();
         mBasis.yaw = xatan2(coll_mat.at.x, coll_mat.at.z);
     }
-
     mBasis.snap_springs();
 }
 
@@ -154,7 +148,6 @@ void zCam2Player::clamp_secondary(F32)
     if (arc < 0.0f) {
         arc = 0.0f;
     }
-
     F32 dist2;
     F32 dx__ = center->x - mBasis.origin.Goal().x; F32 dz__ = center->z - mBasis.origin.Goal().z;
     dist2 = xsqr(dx__) + xsqr(dz__);
@@ -172,14 +165,12 @@ void zCam2Player::clamp_secondary(F32)
             F32 startYaw = theta_to_yaw_goal(mBasis.theta.Goal());
             F32 deltaYaw = xClampAngle0_2PI(M_PI + (startYaw - yawFromOrigin)) - M_PI;
             F32 endYaw = startYaw;
-
             if (deltaYaw > deltaMax) {
                 endYaw = startYaw - (deltaYaw - deltaMax);
             }
             else if (deltaYaw < -deltaMax) {
                 endYaw = startYaw - (deltaYaw + deltaMax);
             }
-
             theta = yaw_to_theta_goal(endYaw);
             mBasis.yaw = endYaw;
         }
@@ -215,7 +206,6 @@ static inline zPlayer* GetPlayer(S32 player)
     if (CURPLAYERS[player]->GetCameraFocus()) {
         return CURPLAYERS[player];
     }
-
     return CURPLAYERS[1 - player];
 }
 
@@ -267,7 +257,6 @@ S32 zCam2Player::yaw_past_limit(F32& pastLimit, F32 guardBandYaw)
                     adjustedDYawP0 -= player0Arc;
                     adjustedDYawP1 += player1Arc;
                 }
-
                 pastLimit = 0.5f * (adjustedDYawP0 + adjustedDYawP1);
                 return 2;
             }
@@ -288,7 +277,6 @@ S32 zCam2Player::yaw_past_limit(F32& pastLimit, F32 guardBandYaw)
         pastLimit = dYawPastLimit;
         return 1;
     }
-
     pastLimit = 0.0f;
     return 0;
 }
@@ -333,7 +321,6 @@ static inline F32 MinPlanarPlayerDistanceXZ(const xVec3& camPos, const xVec3& at
 void zCam2Player::clamp_players_nearwall()
 {
     F32 camGoalYaw = mBasis.yaw.Goal();
-
     xVec3 camPos;
     calc_goal_position(camPos, mBasis);
 
@@ -387,7 +374,6 @@ void zCam2Player::clamp_players(F32)
         return;
     if (zCamIsChangingFocus())
         return;
-
     clamp_players_nearwall();
     clamp_players_yawoffset();
 }
@@ -406,7 +392,6 @@ void zCam2Player::update_pivot(F32)
     if (!mLOSBar.collide_pivot()) {
         return;
     }
-
     mBasis.location = mLOSBar.stern_loc;
     mBasis.sync_polar_goals();
     post_collide_adjust_yaw();
@@ -419,7 +404,6 @@ void zCam2Player::update_compress(F32)
     if (!mLOSBar.collide_compress()) {
         return;
     }
-
     mBasis.location = mLOSBar.stern_loc;
     mBasis.sync_polar_goals();
     post_collide_adjust_yaw();
@@ -462,7 +446,6 @@ void zCam2Player::apply_basis()
 void zCam2Player::create()
 {
     xCam::create();
-
     flags |= 0x80;
     coord_type = XCAM_COORD_CART;
     orient_type = XCAM_ORIENT_QUAT;
@@ -489,7 +472,6 @@ void zCam2Player::reset()
 void zCam2Player::start()
 {
     xCam::start();
-
     rest_config cfg;
     get_rest_default(cfg);
     set_rest(cfg, true, 0.0f);
@@ -574,7 +556,6 @@ void zCam2Player::update(xScene&, F32 dt)
             for (S32 i = 0; i < 8 && rangeLen2 > xsqr(0.5f); i++) {
                 mBasis = mLastBasis;
                 F32 test = 0.5f * (lo + hi);
-
                 xVec3 newOrigin;
                 newOrigin.AddScale(start.origin.Goal(), diffOrigin, test);
                 mBasis.origin.SetGoal(newOrigin);
@@ -589,11 +570,9 @@ void zCam2Player::update(xScene&, F32 dt)
                     lo = test;
                     loLoc = mBasis.location;
                 }
-
                 range.Sub(hiLoc, loLoc);
                 rangeLen2 = range.length2();
             }
-
             mBasis = last_good;
         }
 

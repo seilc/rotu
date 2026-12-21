@@ -32,7 +32,6 @@ void xEntMotionInit(xEntMotion* motion, xEnt* owner, xEntMotionAsset* asset)
         motion->er.wet = asset->er.ext_wait_tm;
         motion->er.rt = asset->er.ret_tm;
         motion->er.wrt = asset->er.ret_wait_tm;
-
         if (motion->er.p <= 0.0f) {
             motion->er.p = 1.0f;
         }
@@ -86,7 +85,6 @@ void xEntMotionInit(xEntMotion* motion, xEnt* owner, xEntMotionAsset* asset)
     }
     else if (motion->type == k_XENTMOTIONTYPE_NONE) {
     }
-
     motion->owner = owner;
     motion->target = NULL;
 }
@@ -133,7 +131,6 @@ void xEntMotionReset(xEntMotion* motion, xScene* sc)
     motion->ent_motion_flags = motion->asset->ent_motion_flags;
     motion->t = 0.0f;
     motion->mech.current_scale = 1.0f;
-
     if (motion->type == k_XENTMOTIONTYPE_ER) {
         motion->er.state = 0;
         xVec3Copy(&motion->er.a, &motion->asset->er.ret_pos);
@@ -311,7 +308,6 @@ static void xEntERMove(xEntMotion* motion, xScene*, F32 dt, xEntFrame* frame)
     if (dt * 10 >= motion->er.p) {
     } else {
     }
-
     F32 newt = motion->t - motion->er.p;
     if (newt > 0.0f) {
         motion->t = newt;
@@ -378,7 +374,6 @@ static void xEntMPGetNext(xEntMotion* motion, xMovePoint* prev, xScene*)
 {
     xEntMPData* mp = &motion->mp;
     xVec3 tempdir;
-
     mp->spl = NULL;
     mp->curdist = 0.0f;
 
@@ -387,7 +382,6 @@ static void xEntMPGetNext(xEntMotion* motion, xMovePoint* prev, xScene*)
         xEntMotionStop(motion);
         return;
     }
-
     if (!mp->dest) {
         xEntMotionStop(motion);
         return;
@@ -397,7 +391,6 @@ static void xEntMPGetNext(xEntMotion* motion, xMovePoint* prev, xScene*)
         xQuatFromMat(&mp->aquat, (xMat3x3*)motion->owner->model->Mat);
 
         xVec3Inv(&tempdir, &tempdir);
-
         xMat3x3 mat;
         xMat3x3LookVec(&mat, &tempdir);
         xQuatFromMat(&mp->bquat, &mat);
@@ -436,7 +429,6 @@ static void xEntMPMove(xEntMotion* motion, xScene* sc, F32 dt, xEntFrame* frame)
         motion->tmr -= dt;
         return;
     }
-
     xEntSpeedDataUpdate(&mp->speed_data, dt);
 
     frame->mode = k_XENT_SET_DPOS;
@@ -562,7 +554,8 @@ static void xEntSplineMove(xEntMotion* motion, xScene*, F32 dt, xEntFrame* frame
 
     xEntSpeedDataUpdate(&motion->spl.speed_data, dt);
 
-    bool still_on_spline = spline_data->spline->advance_u(spline_data->u, dt * spline_data->speed_data.speed, true, spline_data->u);
+    bool still_on_spline = spline_data->spline->advance_u(spline_data->u,
+                                                          dt * spline_data->speed_data.speed, true, spline_data->u);
 
     if (!still_on_spline) {
         if (motion->asset->ent_motion_flags & k_XENTMOTION_LOOP) {
@@ -790,7 +783,6 @@ static U32 xEntScale(xEntMotion* motion, xScene*, F32 dt, xEntFrame* frame)
     if (!motion->owner->model) {
         return FALSE;
     }
-
     xEntMechData* mech = &motion->mech;
     xModelInstance* model = motion->owner->model;
     xEntMotionMechData* mkasst = &motion->asset->mech;
@@ -923,7 +915,6 @@ static U32 xEntSldMove(xEntMotion* motion, xScene*, F32 dt, xEntFrame* frame)
             }
             break;
         }
-
         xVec3SMul(frame->setDpos(), mech->direction, speed * dt);
         last = FALSE;
     }

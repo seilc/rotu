@@ -249,7 +249,6 @@ void xLine3LineMinDist(const xVec3* p1, const xVec3* p2, const xVec3* q1, const 
     t = fS;
     u = fT;
 }
-
 // GUESSED NAME
 #define xDIST2(ax, ay, az, bx, by, bz, outlen)                                                    \
 do {                                                                                              \
@@ -258,9 +257,7 @@ do {                                                                            
     F32 dz__ = (az) - (bz);                                                                       \
     (outlen) = dx__ * dx__ + dy__ * dy__ + dz__ * dz__;                                           \
 } while (0)
-
-void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const xVec3* V1, const xVec3* V2, F32& t,
-                      F32& u, F32& v)
+void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const xVec3* V1, const xVec3* V2, F32& t, F32& u, F32& v)
 {
     F32 kDiffx, kDiffy, kDiffz, pDirx, pDiry, pDirz, edge0x, edge0y, edge0z, edge1x, edge1y, edge1z;
 
@@ -316,10 +313,8 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                         fS = 0.0f;
 
                         xLine3LineMinDist(p1, p2, V0, V1, fR0, fS0);
-                        tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0,
-                            tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
-                        tp2x = V0->x * (1.0f - fS0) + V1->x * fS0, tp2y = V0->y * (1.0f - fS0) + V1->y * fS0,
-                            tp2z = V0->z * (1.0f - fS0) + V1->z * fS0;
+                        tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0, tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
+                        tp2x = V0->x * (1.0f - fS0) + V1->x * fS0, tp2y = V0->y * (1.0f - fS0) + V1->y * fS0, tp2z = V0->z * (1.0f - fS0) + V1->z * fS0;
                         xDIST2(tp1x, tp1y, tp1z, tp2x, tp2y, tp2z, fSqrDist0);
                         fT0 = 0.0f;
                         if (fSqrDist0 < fSqrDist) {
@@ -330,8 +325,7 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                         }
 
                         xTri3VecMinDist(V0, V1, V2, p1, fS0, fT0);
-                        tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0,
-                            tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
+                        tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0, tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
                         tp2x = V2->x - V0->x, tp2y = V2->y - V0->y, tp2z = V2->z - V0->z;
                         tp1x += tp2x * fT0, tp1y += tp2y * fT0, tp1z += tp2z * fT0;
                         xDIST2(p1->x, p1->y, p1->z, tp1x, tp1y, tp1z, fSqrDist0);
@@ -352,8 +346,7 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                         fS = 0.0f;
 
                         xTri3VecMinDist(V0, V1, V2, p1, fS0, fT0);
-                        tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0,
-                            tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
+                        tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0, tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
                         tp2x = V2->x - V0->x, tp2y = V2->y - V0->y, tp2z = V2->z - V0->z;
                         tp1x += tp2x * fT0, tp1y += tp2y * fT0, tp1z += tp2z * fT0;
                         xDIST2(p1->x, p1->y, p1->z, tp1x, tp1y, tp1z, fSqrDist0);
@@ -376,8 +369,7 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     fT = 0.0f;
 
                     xTri3VecMinDist(V0, V1, V2, p1, fS0, fT0);
-                    tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0,
-                        tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
+                    tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0, tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
                     tp2x = V2->x - V0->x, tp2y = V2->y - V0->y, tp2z = V2->z - V0->z;
                     tp1x += tp2x * fT0, tp1y += tp2y * fT0, tp1z += tp2z * fT0;
                     xDIST2(p1->x, p1->y, p1->z, tp1x, tp1y, tp1z, fSqrDist0);
@@ -390,8 +382,7 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     }
                 } else {
                     xTri3VecMinDist(V0, V1, V2, p1, fS, fT);
-                    tp1x = V0->x * (1.0f - fS) + V1->x * fS, tp1y = V0->y * (1.0f - fS) + V1->y * fS,
-                        tp1z = V0->z * (1.0f - fS) + V1->z * fS;
+                    tp1x = V0->x * (1.0f - fS) + V1->x * fS, tp1y = V0->y * (1.0f - fS) + V1->y * fS, tp1z = V0->z * (1.0f - fS) + V1->z * fS;
                     tp2x = V2->x - V0->x, tp2y = V2->y - V0->y, tp2z = V2->z - V0->z;
                     tp1x += tp2x * fT, tp1y += tp2y * fT, tp1z += tp2z * fT;
                     xDIST2(p1->x, p1->y, p1->z, tp1x, tp1y, tp1z, fSqrDist);
@@ -408,10 +399,8 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     fS = 0.0f;
 
                     xLine3LineMinDist(p1, p2, V1, V2, fR0, fT0);
-                    tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0,
-                        tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
-                    tp2x = V1->x * (1.0f - fT0) + V2->x * fT0, tp2y = V1->y * (1.0f - fT0) + V2->y * fT0,
-                        tp2z = V1->z * (1.0f - fT0) + V2->z * fT0;
+                    tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0, tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
+                    tp2x = V1->x * (1.0f - fT0) + V2->x * fT0, tp2y = V1->y * (1.0f - fT0) + V2->y * fT0, tp2z = V1->z * (1.0f - fT0) + V2->z * fT0;
                     xDIST2(tp1x, tp1y, tp1z, tp2x, tp2y, tp2z, fSqrDist0);
                     fS0 = 1.0f - fT0;
                     if (fSqrDist0 < fSqrDist) {
@@ -422,8 +411,7 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     }
 
                     xTri3VecMinDist(V0, V1, V2, p1, fS0, fT0);
-                    tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0,
-                        tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
+                    tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0, tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
                     tp2x = V2->x - V0->x, tp2y = V2->y - V0->y, tp2z = V2->z - V0->z;
                     tp1x += tp2x * fT0, tp1y += tp2y * fT0, tp1z += tp2z * fT0;
                     xDIST2(p1->x, p1->y, p1->z, tp1x, tp1y, tp1z, fSqrDist0);
@@ -445,10 +433,8 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     fT = 0.0f;
 
                     xLine3LineMinDist(p1, p2, V1, V2, fR0, fT0);
-                    tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0,
-                        tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
-                    tp2x = V1->x * (1.0f - fT0) + V2->x * fT0, tp2y = V1->y * (1.0f - fT0) + V2->y * fT0,
-                        tp2z = V1->z * (1.0f - fT0) + V2->z * fT0;
+                    tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0, tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
+                    tp2x = V1->x * (1.0f - fT0) + V2->x * fT0, tp2y = V1->y * (1.0f - fT0) + V2->y * fT0, tp2z = V1->z * (1.0f - fT0) + V2->z * fT0;
                     xDIST2(tp1x, tp1y, tp1z, tp2x, tp2y, tp2z, fSqrDist0);
                     fS0 = 1.0f - fT0;
                     if (fSqrDist0 < fSqrDist) {
@@ -459,8 +445,7 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     }
 
                     xTri3VecMinDist(V0, V1, V2, p1, fS0, fT0);
-                    tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0,
-                        tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
+                    tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0, tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
                     tp2x = V2->x - V0->x, tp2y = V2->y - V0->y, tp2z = V2->z - V0->z;
                     tp1x += tp2x * fT0, tp1y += tp2y * fT0, tp1z += tp2z * fT0;
                     xDIST2(p1->x, p1->y, p1->z, tp1x, tp1y, tp1z, fSqrDist0);
@@ -481,8 +466,7 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     fS = 1.0f - fT;
 
                     xTri3VecMinDist(V0, V1, V2, p1, fS0, fT0);
-                    tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0,
-                        tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
+                    tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0, tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
                     tp2x = V2->x - V0->x, tp2y = V2->y - V0->y, tp2z = V2->z - V0->z;
                     tp1x += tp2x * fT0, tp1y += tp2y * fT0, tp1z += tp2z * fT0;
                     xDIST2(p1->x, p1->y, p1->z, tp1x, tp1y, tp1z, fSqrDist0);
@@ -501,18 +485,15 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                 if (fS < 0.0f) {
                     if (fT < 0.0f) {
                         xLine3LineMinDist(p1, p2, V0, V2, fR, fT);
-                        tp1x = p1->x * (1.0f - fR) + p2->x * fR, tp1y = p1->y * (1.0f - fR) + p2->y * fR,
-                            tp1z = p1->z * (1.0f - fR) + p2->z * fR;
+                        tp1x = p1->x * (1.0f - fR) + p2->x * fR, tp1y = p1->y * (1.0f - fR) + p2->y * fR, tp1z = p1->z * (1.0f - fR) + p2->z * fR;
                         tp2x = V0->x * (1.0f - fT) + V2->x * fT, tp2y = V0->y * (1.0f - fT) + V2->y * fT,
                             tp2z = V0->z * (1.0f - fT) + V2->z * fT;
                         xDIST2(tp1x, tp1y, tp1z, tp2x, tp2y, tp2z, fSqrDist);
                         fS = 0.0f;
 
                         xLine3LineMinDist(p1, p2, V0, V1, fR0, fS0);
-                        tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0,
-                            tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
-                        tp2x = V0->x * (1.0f - fS0) + V1->x * fS0, tp2y = V0->y * (1.0f - fS0) + V1->y * fS0,
-                            tp2z = V0->z * (1.0f - fS0) + V1->z * fS0;
+                        tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0, tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
+                        tp2x = V0->x * (1.0f - fS0) + V1->x * fS0, tp2y = V0->y * (1.0f - fS0) + V1->y * fS0, tp2z = V0->z * (1.0f - fS0) + V1->z * fS0;
                         xDIST2(tp1x, tp1y, tp1z, tp2x, tp2y, tp2z, fSqrDist0);
                         fT0 = 0.0f;
                         if (fSqrDist0 < fSqrDist) {
@@ -523,20 +504,16 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                         }
                     } else {
                         xLine3LineMinDist(p1, p2, V0, V2, fR, fT);
-                        tp1x = p1->x * (1.0f - fR) + p2->x * fR, tp1y = p1->y * (1.0f - fR) + p2->y * fR,
-                            tp1z = p1->z * (1.0f - fR) + p2->z * fR;
-                        tp2x = V0->x * (1.0f - fT) + V2->x * fT, tp2y = V0->y * (1.0f - fT) + V2->y * fT,
-                            tp2z = V0->z * (1.0f - fT) + V2->z * fT;
+                        tp1x = p1->x * (1.0f - fR) + p2->x * fR, tp1y = p1->y * (1.0f - fR) + p2->y * fR, tp1z = p1->z * (1.0f - fR) + p2->z * fR;
+                        tp2x = V0->x * (1.0f - fT) + V2->x * fT, tp2y = V0->y * (1.0f - fT) + V2->y * fT, tp2z = V0->z * (1.0f - fT) + V2->z * fT;
                         xDIST2(tp1x, tp1y, tp1z, tp2x, tp2y, tp2z, fSqrDist);
                         fS = 0.0f;
                     }
                 }
                 else if (fT < 0.0f) {
                     xLine3LineMinDist(p1, p2, V0, V1, fR, fS);
-                    tp1x = p1->x * (1.0f - fR) + p2->x * fR, tp1y = p1->y * (1.0f - fR) + p2->y * fR,
-                        tp1z = p1->z * (1.0f - fR) + p2->z * fR;
-                    tp2x = V0->x * (1.0f - fS) + V1->x * fS, tp2y = V0->y * (1.0f - fS) + V1->y * fS,
-                        tp2z = V0->z * (1.0f - fS) + V1->z * fS;
+                    tp1x = p1->x * (1.0f - fR) + p2->x * fR, tp1y = p1->y * (1.0f - fR) + p2->y * fR, tp1z = p1->z * (1.0f - fR) + p2->z * fR;
+                    tp2x = V0->x * (1.0f - fS) + V1->x * fS, tp2y = V0->y * (1.0f - fS) + V1->y * fS, tp2z = V0->z * (1.0f - fS) + V1->z * fS;
                     xDIST2(tp1x, tp1y, tp1z, tp2x, tp2y, tp2z, fSqrDist);
                     fT = 0.0f;
                 } else {
@@ -553,10 +530,8 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     fS = 0.0f;
 
                     xLine3LineMinDist(p1, p2, V1, V2, fR0, fT0);
-                    tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0,
-                        tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
-                    tp2x = V1->x * (1.0f - fT0) + V2->x * fT0, tp2y = V1->y * (1.0f - fT0) + V2->y * fT0,
-                        tp2z = V1->z * (1.0f - fT0) + V2->z * fT0;
+                    tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0, tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
+                    tp2x = V1->x * (1.0f - fT0) + V2->x * fT0, tp2y = V1->y * (1.0f - fT0) + V2->y * fT0, tp2z = V1->z * (1.0f - fT0) + V2->z * fT0;
                     xDIST2(tp1x, tp1y, tp1z, tp2x, tp2y, tp2z, fSqrDist0);
                     fS0 = 1.0f - fT0;
                     if (fSqrDist0 < fSqrDist) {
@@ -576,10 +551,8 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     fT = 0.0f;
 
                     xLine3LineMinDist(p1, p2, V1, V2, fR0, fT0);
-                    tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0,
-                        tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
-                    tp2x = V1->x * (1.0f - fT0) + V2->x * fT0, tp2y = V1->y * (1.0f - fT0) + V2->y * fT0,
-                        tp2z = V1->z * (1.0f - fT0) + V2->z * fT0;
+                    tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0, tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
+                    tp2x = V1->x * (1.0f - fT0) + V2->x * fT0, tp2y = V1->y * (1.0f - fT0) + V2->y * fT0, tp2z = V1->z * (1.0f - fT0) + V2->z * fT0;
                     xDIST2(tp1x, tp1y, tp1z, tp2x, tp2y, tp2z, fSqrDist0);
                     fS0 = 1.0f - fT0;
                     if (fSqrDist0 < fSqrDist) {
@@ -590,10 +563,8 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     }
                 } else {
                     xLine3LineMinDist(p1, p2, V1, V2, fR, fT);
-                    tp1x = p1->x * (1.0f - fR) + p2->x * fR, tp1y = p1->y * (1.0f - fR) + p2->y * fR,
-                        tp1z = p1->z * (1.0f - fR) + p2->z * fR;
-                    tp2x = V1->x * (1.0f - fT) + V2->x * fT, tp2y = V1->y * (1.0f - fT) + V2->y * fT,
-                        tp2z = V1->z * (1.0f - fT) + V2->z * fT;
+                    tp1x = p1->x * (1.0f - fR) + p2->x * fR, tp1y = p1->y * (1.0f - fR) + p2->y * fR, tp1z = p1->z * (1.0f - fR) + p2->z * fR;
+                    tp2x = V1->x * (1.0f - fT) + V2->x * fT, tp2y = V1->y * (1.0f - fT) + V2->y * fT, tp2z = V1->z * (1.0f - fT) + V2->z * fT;
                     xDIST2(tp1x, tp1y, tp1z, tp2x, tp2y, tp2z, fSqrDist);
                     fS = 1.0f - fT;
                 }
@@ -611,10 +582,8 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                         fS = 0.0f;
 
                         xLine3LineMinDist(p1, p2, V0, V1, fR0, fS0);
-                        tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0,
-                            tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
-                        tp2x = V0->x * (1.0f - fS0) + V1->x * fS0, tp2y = V0->y * (1.0f - fS0) + V1->y * fS0,
-                            tp2z = V0->z * (1.0f - fS0) + V1->z * fS0;
+                        tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0, tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
+                        tp2x = V0->x * (1.0f - fS0) + V1->x * fS0, tp2y = V0->y * (1.0f - fS0) + V1->y * fS0, tp2z = V0->z * (1.0f - fS0) + V1->z * fS0;
                         xDIST2(tp1x, tp1y, tp1z, tp2x, tp2y, tp2z, fSqrDist0);
                         fT0 = 0.0f;
                         if (fSqrDist0 < fSqrDist) {
@@ -625,8 +594,7 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                         }
 
                         xTri3VecMinDist(V0, V1, V2, p2, fS0, fT0);
-                        tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0,
-                            tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
+                        tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0, tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
                         tp2x = V2->x - V0->x, tp2y = V2->y - V0->y, tp2z = V2->z - V0->z;
                         tp1x += tp2x * fT0, tp1y += tp2y * fT0, tp1z += tp2z * fT0;
                         xDIST2(p2->x, p2->y, p2->z, tp1x, tp1y, tp1z, fSqrDist0);
@@ -647,8 +615,7 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                         fS = 0.0f;
 
                         xTri3VecMinDist(V0, V1, V2, p2, fS0, fT0);
-                        tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0,
-                            tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
+                        tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0, tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
                         tp2x = V2->x - V0->x, tp2y = V2->y - V0->y, tp2z = V2->z - V0->z;
                         tp1x += tp2x * fT0, tp1y += tp2y * fT0, tp1z += tp2z * fT0;
                         xDIST2(p2->x, p2->y, p2->z, tp1x, tp1y, tp1z, fSqrDist0);
@@ -671,8 +638,7 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     fT = 0.0f;
 
                     xTri3VecMinDist(V0, V1, V2, p2, fS0, fT0);
-                    tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0,
-                        tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
+                    tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0, tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
                     tp2x = V2->x - V0->x, tp2y = V2->y - V0->y, tp2z = V2->z - V0->z;
                     tp1x += tp2x * fT0, tp1y += tp2y * fT0, tp1z += tp2z * fT0;
                     xDIST2(p2->x, p2->y, p2->z, tp1x, tp1y, tp1z, fSqrDist0);
@@ -685,8 +651,7 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     }
                 } else {
                     xTri3VecMinDist(V0, V1, V2, p2, fS, fT);
-                    tp1x = V0->x * (1.0f - fS) + V1->x * fS, tp1y = V0->y * (1.0f - fS) + V1->y * fS,
-                        tp1z = V0->z * (1.0f - fS) + V1->z * fS;
+                    tp1x = V0->x * (1.0f - fS) + V1->x * fS, tp1y = V0->y * (1.0f - fS) + V1->y * fS, tp1z = V0->z * (1.0f - fS) + V1->z * fS;
                     tp2x = V2->x - V0->x, tp2y = V2->y - V0->y, tp2z = V2->z - V0->z;
                     tp1x += tp2x * fT, tp1y += tp2y * fT, tp1z += tp2z * fT;
                     xDIST2(p2->x, p2->y, p2->z, tp1x, tp1y, tp1z, fSqrDist);
@@ -703,10 +668,8 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     fS = 0.0f;
 
                     xLine3LineMinDist(p1, p2, V1, V2, fR0, fT0);
-                    tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0,
-                        tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
-                    tp2x = V1->x * (1.0f - fT0) + V2->x * fT0, tp2y = V1->y * (1.0f - fT0) + V2->y * fT0,
-                        tp2z = V1->z * (1.0f - fT0) + V2->z * fT0;
+                    tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0, tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
+                    tp2x = V1->x * (1.0f - fT0) + V2->x * fT0, tp2y = V1->y * (1.0f - fT0) + V2->y * fT0, tp2z = V1->z * (1.0f - fT0) + V2->z * fT0;
                     xDIST2(tp1x, tp1y, tp1z, tp2x, tp2y, tp2z, fSqrDist0);
                     fS0 = 1.0f - fT0;
                     if (fSqrDist0 < fSqrDist) {
@@ -717,8 +680,7 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     }
 
                     xTri3VecMinDist(V0, V1, V2, p2, fS0, fT0);
-                    tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0,
-                        tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
+                    tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0, tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
                     tp2x = V2->x - V0->x, tp2y = V2->y - V0->y, tp2z = V2->z - V0->z;
                     tp1x += tp2x * fT0, tp1y += tp2y * fT0, tp1z += tp2z * fT0;
                     xDIST2(p2->x, p2->y, p2->z, tp1x, tp1y, tp1z, fSqrDist0);
@@ -740,10 +702,8 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     fT = 0.0f;
 
                     xLine3LineMinDist(p1, p2, V1, V2, fR0, fT0);
-                    tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0,
-                        tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
-                    tp2x = V1->x * (1.0f - fT0) + V2->x * fT0, tp2y = V1->y * (1.0f - fT0) + V2->y * fT0,
-                        tp2z = V1->z * (1.0f - fT0) + V2->z * fT0;
+                    tp1x = p1->x * (1.0f - fR0) + p2->x * fR0, tp1y = p1->y * (1.0f - fR0) + p2->y * fR0, tp1z = p1->z * (1.0f - fR0) + p2->z * fR0;
+                    tp2x = V1->x * (1.0f - fT0) + V2->x * fT0, tp2y = V1->y * (1.0f - fT0) + V2->y * fT0, tp2z = V1->z * (1.0f - fT0) + V2->z * fT0;
                     xDIST2(tp1x, tp1y, tp1z, tp2x, tp2y, tp2z, fSqrDist0);
                     fS0 = 1.0f - fT0;
                     if (fSqrDist0 < fSqrDist) {
@@ -754,8 +714,7 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     }
 
                     xTri3VecMinDist(V0, V1, V2, p2, fS0, fT0);
-                    tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0,
-                        tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
+                    tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0, tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
                     tp2x = V2->x - V0->x, tp2y = V2->y - V0->y, tp2z = V2->z - V0->z;
                     tp1x += tp2x * fT0, tp1y += tp2y * fT0, tp1z += tp2z * fT0;
                     xDIST2(p2->x, p2->y, p2->z, tp1x, tp1y, tp1z, fSqrDist0);
@@ -776,8 +735,7 @@ void xLine3TriMinDist(const xVec3* p1, const xVec3* p2, const xVec3* V0, const x
                     fS = 1.0f - fT;
 
                     xTri3VecMinDist(V0, V1, V2, p2, fS0, fT0);
-                    tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0,
-                        tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
+                    tp1x = V0->x * (1.0f - fS0) + V1->x * fS0, tp1y = V0->y * (1.0f - fS0) + V1->y * fS0, tp1z = V0->z * (1.0f - fS0) + V1->z * fS0;
                     tp2x = V2->x - V0->x, tp2y = V2->y - V0->y, tp2z = V2->z - V0->z;
                     tp1x += tp2x * fT0, tp1y += tp2y * fT0, tp1z += tp2z * fT0;
                     xDIST2(p2->x, p2->y, p2->z, tp1x, tp1y, tp1z, fSqrDist0);
@@ -1015,7 +973,6 @@ void xBoxInitBoundOBB(xBox* o, const xBox* b, const xMat4x3* m)
         zmax += xabs(m->at.z * (b->upper.z - boxcent.z));
 
     xMat4x3ToWorld(&boxcent, m, &boxcent);
-
     o->lower.x = boxcent.x - xmax;
     o->lower.y = boxcent.y - ymax;
     o->lower.z = boxcent.z - zmax;
@@ -1033,7 +990,6 @@ void xBoxInitBoundCapsule(xBox* b, const xCapsule* c)
         b->lower.x = c->end.x - c->r;
         b->upper.x = c->start.x + c->r;
     }
-
     if (c->start.y < c->end.y) {
         b->lower.y = c->start.y - c->r;
         b->upper.y = c->end.y + c->r;
@@ -1041,7 +997,6 @@ void xBoxInitBoundCapsule(xBox* b, const xCapsule* c)
         b->lower.y = c->end.y - c->r;
         b->upper.y = c->start.y + c->r;
     }
-
     if (c->start.z < c->end.z) {
         b->lower.z = c->start.z - c->r;
         b->upper.z = c->end.z + c->r;
@@ -1070,21 +1025,18 @@ void xMat3x3Init(xMat3x3* m, const xVec3* _right, const xVec3* _up, const xVec3*
     xVec3Copy(&m->at, _at);
     m->flags = 0;
 }
-
 void xMat3x3Normalize(xMat3x3* o, const xMat3x3* m)
 {
     xVec3Normalize(&o->right, &m->right);
     xVec3Normalize(&o->up, &m->up);
     xVec3Normalize(&o->at, &m->at);
 }
-
 void xMat3x3GetScale(const xMat3x3* m, xVec3* s)
 {
     s->x = xVec3Length(&m->right);
     s->y = xVec3Length(&m->up);
     s->z = xVec3Length(&m->at);
 }
-
 void xMat3x3GetEuler(const xMat3x3* m, xVec3* a)
 {
     F32 pitch = -xasin(m->at.y);
@@ -1142,7 +1094,6 @@ void xMat4x3MoveWorldAt(xMat4x3* m, F32 mag)
 {
     m->pos.z += mag;
 }
-
 F32 xMat3x3LookVec(xMat3x3* m, const xVec3* at)
 {
     F32 vec_len = xVec3Normalize(&m->at, at);
@@ -1161,7 +1112,6 @@ F32 xMat3x3LookVec(xMat3x3* m, const xVec3* at)
         m->at.z = 0.0f;
         return vec_len;
     }
-
     if (xabs(1.0f - m->at.y) < EPSILON) {
         m->right.x = -1.0f;
         m->right.y = 0.0f;
@@ -1202,7 +1152,6 @@ F32 xMat3x3LookVec(xMat3x3* m, const xVec3* at)
 
     return vec_len;
 }
-
 void xMat3x3LookVec2(xMat3x3* m, const xVec3* at)
 {
     xMat3x3LookVec(m, at);
@@ -1212,49 +1161,41 @@ void xMat3x3LookVec2(xMat3x3* m, const xVec3* at)
     } else if (xabs(m->right.x - 1.0f) < EPSILON) {
         m->right.x = 1.0f;
     }
-
     if (xabs(m->right.y) < EPSILON) {
         m->right.y = 0.0f;
     } else if (xabs(m->right.y - 1.0f) < EPSILON) {
         m->right.y = 1.0f;
     }
-
     if (xabs(m->right.z) < EPSILON) {
         m->right.z = 0.0f;
     } else if (xabs(m->right.z - 1.0f) < EPSILON) {
         m->right.z = 1.0f;
     }
-
     if (xabs(m->up.x) < EPSILON) {
         m->up.x = 0.0f;
     } else if (xabs(m->up.x - 1.0f) < EPSILON) {
         m->up.x = 1.0f;
     }
-
     if (xabs(m->up.y) < EPSILON) {
         m->up.y = 0.0f;
     } else if (xabs(m->up.y - 1.0f) < EPSILON) {
         m->up.y = 1.0f;
     }
-
     if (xabs(m->up.z) < EPSILON) {
         m->up.z = 0.0f;
     } else if (xabs(m->up.z - 1.0f) < EPSILON) {
         m->up.z = 1.0f;
     }
-
     if (xabs(m->at.x) < EPSILON) {
         m->at.x = 0.0f;
     } else if (xabs(m->at.x - 1.0f) < EPSILON) {
         m->at.x = 1.0f;
     }
-
     if (xabs(m->at.y) < EPSILON) {
         m->at.y = 0.0f;
     } else if (xabs(m->at.y - 1.0f) < EPSILON) {
         m->at.y = 1.0f;
     }
-
     if (xabs(m->at.z) < EPSILON) {
         m->at.z = 0.0f;
     } else if (xabs(m->at.z - 1.0f) < EPSILON) {
@@ -1309,12 +1250,10 @@ F32 xMat3x3LookVec5(xMat3x3& mat, F32 at_x, F32 at_y, F32 at_z, const xVec3& hin
 
     return mag;
 }
-
 void xMat3x3Euler(xMat3x3* m, const xVec3* ypr)
 {
     xMat3x3Euler(m, ypr->x, ypr->y, ypr->z);
 }
-
 void xMat3x3Euler(xMat3x3* m, F32 yaw, F32 pitch, F32 roll)
 {
     F32 sy = isin(yaw);
@@ -1323,7 +1262,6 @@ void xMat3x3Euler(xMat3x3* m, F32 yaw, F32 pitch, F32 roll)
     F32 cp = icos(pitch);
     F32 sr = isin(roll);
     F32 cr = icos(roll);
-
     m->right.x = cy * cr + sy * sp * sr;
     m->right.y = cp * sr;
     m->right.z = -sy * cr + cy * sp * sr;
@@ -1335,18 +1273,15 @@ void xMat3x3Euler(xMat3x3* m, F32 yaw, F32 pitch, F32 roll)
     m->at.z = cy * cp;
     m->flags = 0;
 }
-
 void xMat3x3RotC(xMat3x3* m, F32 _x, F32 _y, F32 _z, F32 t)
 {
     if (t == 0.0f) {
         xMat3x3Identity(m);
         return;
     }
-
     F32 a = icos(t);
     F32 b = isin(t);
     F32 c = 1.0f - a;
-
     m->right.x = c * _x * _x + a;
     m->right.y = b * _z + c * _x * _y;
     m->right.z = -b * _y + c * _z * _x;
@@ -1358,7 +1293,6 @@ void xMat3x3RotC(xMat3x3* m, F32 _x, F32 _y, F32 _z, F32 t)
     m->at.z = c * _z * _z + a;
     m->flags = 0;
 }
-
 void xMat3x3RotX(xMat3x3* m, F32 t)
 {
     F32 a = icos(t);
@@ -1368,7 +1302,6 @@ void xMat3x3RotX(xMat3x3* m, F32 t)
     xVec3Init(&m->at, 0.0f, -b, a);
     m->flags = 0;
 }
-
 void xMat3x3RotY(xMat3x3* m, F32 t)
 {
     F32 a = icos(t);
@@ -1378,7 +1311,6 @@ void xMat3x3RotY(xMat3x3* m, F32 t)
     xVec3Init(&m->at, b, 0.0f, a);
     m->flags = 0;
 }
-
 void xMat3x3RotZ(xMat3x3* m, F32 t)
 {
     F32 a = icos(t);
@@ -1388,7 +1320,6 @@ void xMat3x3RotZ(xMat3x3* m, F32 t)
     xVec3Copy(&m->at, &g_Z3);
     m->flags = 0;
 }
-
 void xMat3x3ScaleC(xMat3x3* m, F32 x, F32 y, F32 z)
 {
     xVec3Init(&m->right, x, 0.0f, 0.0f);
@@ -1401,16 +1332,13 @@ void xMat3x3LMulRotY(xMat3x3* o, const xMat3x3* m, F32 t)
 {
     F32 a = icos(t);
     F32 b = isin(t);
-
     if (o == m) {
         F32 temp = a * o->right.x - b * o->at.x;
         o->at.x = a * o->at.x + b * o->right.x;
         o->right.x = temp;
-
         temp = a * o->right.y - b * o->at.y;
         o->at.y = a * o->at.y + b * o->right.y;
         o->right.y = temp;
-
         temp = a * o->right.z - b * o->at.z;
         o->at.z = a * o->at.z + b * o->right.z;
         o->right.z = temp;
@@ -1425,21 +1353,17 @@ void xMat3x3LMulRotY(xMat3x3* o, const xMat3x3* m, F32 t)
         o->flags = 0;
     }
 }
-
 void xMat3x3RMulRotY(xMat3x3* o, const xMat3x3* m, F32 t)
 {
     F32 a = icos(t);
     F32 b = isin(t);
-
     if (o == m) {
         F32 temp = a * o->right.x + b * o->right.z;
         o->right.z = a * o->right.z - b * o->right.x;
         o->right.x = temp;
-
         temp = a * o->up.x + b * o->up.z;
         o->up.z = a * o->up.z - b * o->up.x;
         o->up.x = temp;
-
         temp = a * o->at.x + b * o->at.z;
         o->at.z = a * o->at.z - b * o->at.x;
         o->at.x = temp;
@@ -1484,19 +1408,16 @@ void xMat3x3Transpose(xMat3x3* o, const xMat3x3* m)
         o->flags = 0;
     }
 }
-
 void xMat3x3Mul(xMat3x3* o, const xMat3x3* a, const xMat3x3* b)
 {
     xMat3x3 temp;
     xMat3x3* tp;
     U32 usetemp = (o == a || o == b);
-
     if (usetemp) {
         tp = &temp;
     } else {
         tp = o;
     }
-
     tp->right.x = a->right.x * b->right.x + a->right.y * b->up.x + a->right.z * b->at.x;
     tp->right.y = a->right.x * b->right.y + a->right.y * b->up.y + a->right.z * b->at.y;
     tp->right.z = a->right.x * b->right.z + a->right.y * b->up.z + a->right.z * b->at.z;
@@ -1512,7 +1433,6 @@ void xMat3x3Mul(xMat3x3* o, const xMat3x3* a, const xMat3x3* b)
         xMat3x3Copy(o, tp);
     }
 }
-
 void xMat3x3LMulVec(xVec3* o, const xMat3x3* m, const xVec3* v)
 {
     F32 x = v3dot(m->right., v->);
@@ -1520,7 +1440,6 @@ void xMat3x3LMulVec(xVec3* o, const xMat3x3* m, const xVec3* v)
     F32 z = v3dot(m->at., v->);
     o->x = x, o->y = y, o->z = z;
 }
-
 void xMat3x3Tolocal(xVec3* o, const xMat3x3* m, const xVec3* v)
 {
     F32 sx2 = v3dot(m->right., m->right.);
@@ -1537,10 +1456,8 @@ void xMat3x3Tolocal(xVec3* o, const xMat3x3* m, const xVec3* v)
 void xMat4x3Rot(xMat4x3* m, const xVec3* a, F32 t, const xVec3* p)
 {
     xMat4x3 temp;
-
     xMat3x3RotC(m, a->x, a->y, a->z, t);
     xVec3Copy(&m->pos, p);
-
     xMat3x3Identity(&temp);
     xVec3Inv(&temp.pos, p);
     xMat4x3Mul(m, &temp, m);
@@ -1552,7 +1469,6 @@ void xMat4x3RotY(xMat4x3* m, F32 t, const xVec3* p)
 
     xMat3x3RotY(m, t);
     xVec3Copy(&m->pos, p);
-
     xMat3x3Identity(&temp);
     xVec3Inv(&temp.pos, p);
     xMat4x3Mul(m, &temp, m);
@@ -1604,7 +1520,6 @@ void xQuatFromMat(xQuat* q, const xMat3x3* m)
             xQuatCopy(q, &g_IQ);
             return;
         }
-
         qvp[i] = 0.5f * root;
         root = 0.5f / root;
         q->s = root * (mp[k * 4 + j] - mp[j * 4 + k]);
@@ -1628,7 +1543,6 @@ void xQuatFromAxisAngle(xQuat* q, const xVec3* a, F32 t)
         xVec3SMul(&q->v, a, st_2);
     }
 }
-
 void xQuatToMat(const xQuat* q, xMat3x3* m)
 {
     F32 tx = 2.0f * q->v.x;
@@ -1643,7 +1557,6 @@ void xQuatToMat(const xQuat* q, xMat3x3* m)
     F32 tyy = ty * q->v.y;
     F32 tyz = tz * q->v.y;
     F32 tzz = tz * q->v.z;
-
     m->right.x = 1.0f - tyy - tzz;
     m->right.y = txy - tsz;
     m->right.z = txz + tsy;
@@ -1659,21 +1572,18 @@ void xQuatToMat(const xQuat* q, xMat3x3* m)
 F32 xQuatNormalize(xQuat* o, const xQuat* q)
 {
     F32 one_len, len, len2 = xQuatLength2(q);
-
     if (len2 == 1.0f) {
         if (o != q) {
             xQuatCopy(o, q);
         }
         return 1.0f;
     }
-
     if (len2 == 0.0f) {
         if (o != q) {
             xQuatCopy(o, &g_IQ);
         }
         return 0.0f;
     }
-
     len = xsqrt(len2);
     one_len = 1.0f / len;
     xQuatSMul(o, q, one_len);
@@ -1754,7 +1664,6 @@ void xVec3RotateOnAxis(xVec3& o, const xVec3& v, const xVec3& axis, F32 theta)
     xVec3 temp;
     F32 cosTheta = icos(theta);
     xVec3SMul(temp, v, cosTheta);
-
     xVec3 axisCrossV;
     xVec3Cross(axisCrossV, axis, v);
     temp.AddScale(axisCrossV, isin(theta));
@@ -1764,12 +1673,10 @@ void xVec3RotateOnAxis(xVec3& o, const xVec3& v, const xVec3& axis, F32 theta)
 bool xVec3Eq(const xVec3& a, const xVec3& b, F32 tol)
 {
     const F32 *fa = (const F32*)&a, *fb = (const F32*)&b;
-
     for (S32 i = 0; i < 3; i++) {
         if (!xeq(fa[i], fb[i], tol))
             return false;
     }
-
     return true;
 }
 

@@ -10,7 +10,6 @@ void zConditionalInit(void* b, void* asset)
 {
     zConditionalInit((xBase*)b, (zCondAsset*)asset);
 }
-
 void zConditionalInit(xBase* b, zCondAsset* asset)
 {
     zConditional* c = (zConditional*)b;
@@ -93,7 +92,6 @@ U32 zConditional_Evaluate(zConditional* c)
     }
 
     temp = c->varEntry->varCB(context);
-
     switch (c->asset->op) {
     case k_ZCONDASSET_OP_EQ:
         if (temp == c->asset->constNum)

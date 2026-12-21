@@ -103,7 +103,6 @@ namespace
         sphere_emitters_max = DEFAULT_SPHERE_EMITTERS_MAX;
         frag_asset_max = DEFAULT_FRAG_ASSET_MAX;
     }
-
     module_type::module_type(S32 sphere_emitters_max, S32 frag_asset_max, bool tweak_alloc)
         : sphere_emitters_max(sphere_emitters_max), frag_asset_max(frag_asset_max)
     {
@@ -119,11 +118,9 @@ namespace
     {
         sphere_emitters_used = 0;
         memset(frag_asset_buffer, 0, frag_asset_max * sizeof(shared_frag_asset));
-
         shared_frag_asset* proj = frag_asset_buffer, *end_proj = proj + frag_asset_max - 1;
         for (; proj != end_proj; proj++)
             proj->next = proj + 1;
-
         proj->next = NULL;
         frag_asset_head = frag_asset_buffer;
     }
@@ -230,7 +227,6 @@ void zShrapnelEmitterSphere::activate(const config_type& cfg)
         return;
     if (!module->frag_asset_head)
         return;
-
     act = alloc_activity();
     act->owner = this;
     act->cfg = &cfg;
@@ -270,7 +266,6 @@ void zShrapnelEmitterSphere::set_config(const config_type& cfg)
     act->scale_range = (1.0f / 4294967296.0f) * (cfg.scale_max - cfg.scale_min);
     act->zmin = isin(cfg.pitch_min);
     act->zmax = isin(cfg.pitch_max);
-
     act->flag.modulate_color = cfg.intensity_min < 1.0f || cfg.intensity_max < 1.0f || cfg.color.r < 1.0f ||
                                cfg.color.g < 1.0f || cfg.color.b < 1.0f;
 
@@ -307,7 +302,6 @@ void zShrapnelEmitterSphere::spawn(const xMat4x3& mat, S32 amount)
     if (amount <= 0) {
         return;
     }
-
     act->mat = mat;
 
     xVec3* dir_buffer = (xVec3*)xMEMPUSHTEMP(amount * sizeof(xVec3));

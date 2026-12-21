@@ -147,7 +147,8 @@ static bool zMeshCollisionSweptCircleToMeshRecurse(zSweptCircle& sweptCircle, xN
             S32 neighborSubMesh = subMeshIndex;
             mesh->CheckSubMeshExits(neighborSubMesh, neighborTriangle);
 
-            zMeshCollisionSweptCircleToMeshRecurse(sweptCircle, mesh, neighborSubMesh, neighborTriangle);
+            zMeshCollisionSweptCircleToMeshRecurse(sweptCircle, mesh, neighborSubMesh,
+                                                   neighborTriangle);
 
             if (sweptCircle.curDist <= EPSILON) {
                 gRecursiveCallCount--;
@@ -202,7 +203,8 @@ static bool zMeshCollisionSweptCircleToMeshRecurse(zSweptCircle& sweptCircle, xN
                     zMeshCollisionSweptCircleToPoint(sweptCircle, *vertices[v0], v0ToStart, edgeNorm);
                 } else {
                     v1ToStart.Sub(sweptCircle.start, *vertices[v1]);
-                    zMeshCollisionSweptCircleToPoint(sweptCircle, *vertices[v1], v1ToStart, edgeNorm);
+                    zMeshCollisionSweptCircleToPoint(sweptCircle, *vertices[v1], v1ToStart,
+                                                     edgeNorm);
                 }
 
                 if (sweptCircle.curDist <= 0.0f) {
@@ -239,7 +241,6 @@ static bool zMeshCollisionSweptCircleToMeshRecurse(zSweptCircle& sweptCircle, xN
             return sweptCircle.hitSomething;
         }
     }
-
     gRecursiveCallCount--;
     return sweptCircle.hitSomething;
 }
@@ -289,7 +290,8 @@ bool zMeshCollisionSweptCircleToCircles(zSweptCircle& sweptCircle, zMeshCircle* 
             sweptCircle.hitEdge = 0;
             sweptCircle.curDist = 0.0f;
 
-            sweptCircle.contactPoint.AddScale(sweptCircle.start, startToCenter, sweptCircle.radius / combinedRadius);
+            sweptCircle.contactPoint.AddScale(sweptCircle.start, startToCenter,
+                                              sweptCircle.radius / combinedRadius);
 
             return true;
         }
@@ -304,7 +306,8 @@ bool zMeshCollisionSweptCircleToCircles(zSweptCircle& sweptCircle, zMeshCircle* 
         xVec2 end;
         end.AddScale(sweptCircle.start, sweptCircle.dir, sweptCircle.curDist);
 
-        sweptCircle.contactPoint.Lerp(end, circle->GetCenter2(), sweptCircle.radius / combinedRadius);
+        sweptCircle.contactPoint.Lerp(end, circle->GetCenter2(),
+                                      sweptCircle.radius / combinedRadius);
 
         sweptCircle.hitCircle = circle;
         sweptCircle.hitEdge = 0;
@@ -333,7 +336,8 @@ static bool zMeshCollisionCheckNaiveResponseWorks(S32 stuckCollisions, CircleCol
 static void zMeshCollisionComputeResponse(S32 stuckCollisions, CircleCollisionResults* sceneCollide, S32 depth, xVec2&, xVec2& remainingDpos)
 {
     xVec2 naiveResponse;
-    naiveResponse.AddScale(remainingDpos, sceneCollide[depth].normal, -remainingDpos.dot(sceneCollide[depth].normal));
+    naiveResponse.AddScale(remainingDpos, sceneCollide[depth].normal,
+                           -remainingDpos.dot(sceneCollide[depth].normal));
 
     if (stuckCollisions == 1) {
         remainingDpos = naiveResponse;
@@ -428,7 +432,8 @@ bool zMeshCollisionSweptCircleEnemies(zMeshPosition& meshPosition, F32 radius, c
             stuckCollisions++;
         }
 
-        zMeshCollisionComputeResponse(stuckCollisions, sceneCollide, depth, currentDir, remainingDpos);
+        zMeshCollisionComputeResponse(stuckCollisions, sceneCollide, depth, currentDir,
+                                      remainingDpos);
 
         currentDir = remainingDpos;
         currentDist = currentDir.SafeNormalize();
@@ -534,7 +539,8 @@ static bool zMeshCollisionFindMeshPenetrationRecurse(const xVec3& center, F32 ra
         F32 distAlongEdge = v0ToCenter.dot(edgeDir);
 
         if (distAlongEdge >= -0.005f && distAlongEdge <= edgeLength + 0.005f) {
-            zMeshCollisionFillRecord(subMeshIndex, tri.vertex(v0), tri.vertex(v1), edgeNorm, radius - distAwayEdge, allCollisions[collisionCount]);
+            zMeshCollisionFillRecord(subMeshIndex, tri.vertex(v0), tri.vertex(v1), edgeNorm,
+                                     radius - distAwayEdge, allCollisions[collisionCount]);
 
             collisionCount++;
 
@@ -553,7 +559,8 @@ static bool zMeshCollisionFindMeshPenetrationRecurse(const xVec3& center, F32 ra
 
                 v0ToCenter.Scale(1.0f / dist);
 
-                zMeshCollisionFillRecord(subMeshIndex, tri.vertex(v0), tri.vertex(v1), v0ToCenter, radius - dist, allCollisions[collisionCount]);
+                zMeshCollisionFillRecord(subMeshIndex, tri.vertex(v0), tri.vertex(v1), v0ToCenter,
+                                         radius - dist, allCollisions[collisionCount]);
 
                 collisionCount++;
 
@@ -570,7 +577,8 @@ static bool zMeshCollisionFindMeshPenetrationRecurse(const xVec3& center, F32 ra
 
                 v1ToCenter.Scale(1.0f / dist);
 
-                zMeshCollisionFillRecord(subMeshIndex, tri.vertex(v0), tri.vertex(v1), v1ToCenter, radius - dist, allCollisions[collisionCount]);
+                zMeshCollisionFillRecord(subMeshIndex, tri.vertex(v0), tri.vertex(v1), v1ToCenter,
+                                         radius - dist, allCollisions[collisionCount]);
 
                 collisionCount++;
 
@@ -675,7 +683,8 @@ bool zMeshCollisionDepenetrateEnemies(zMeshPosition& meshPosition, F32 radius, z
     while (collisionCount < MAX_PENETRATIONS) {
         if (zMeshCollisionFindCirclePenetration(meshPosition.GetPoint(), radius, nearbyCircles, allCollisions, collisionCount, filterBaseType) || zMeshCollisionFindMeshPenetration(meshPosition, radius, allCollisions, collisionCount)) {
             xVec2 depenetration;
-            depenetration.Scale(allCollisions[collisionCount - 1].depenDir, allCollisions[collisionCount - 1].depenDist);
+            depenetration.Scale(allCollisions[collisionCount - 1].depenDir,
+                                allCollisions[collisionCount - 1].depenDist);
 
             zMeshCollisionSweptCircleEnemies(meshPosition, radius, depenetration, nearbyCircles);
         } else {

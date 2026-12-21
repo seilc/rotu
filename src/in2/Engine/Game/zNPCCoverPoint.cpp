@@ -26,7 +26,6 @@ static void sNPCCoverPointFindNPC(zNPCCoverPoint* coverPoint, xGroup* coverPoint
 
     for (npcIter = 0; npcIter < npcGroup->asset->itemCount; npcIter++) {
         inst = (zNPC::zNPCInstance*)npcGroup->item[npcIter];
-
         if (!inst->ShouldHaveData() || !inst->get_flags().activated) {
             continue;
         }
@@ -60,7 +59,6 @@ static void sNPCCoverPointFindNPC(zNPCCoverPoint* coverPoint, xGroup* coverPoint
                 bestFlag = false;
             }
         }
-
         if (bestFlag) {
             bestNPC = npcIter;
             bestDist2 = npcDist2;
@@ -127,7 +125,6 @@ void zNPCCoverPoint::Init(xBase& data, xDynAsset& dynasset, size_t asset_size)
     xBaseInit(&data, &dynasset);
 
     zNPCCoverPoint* newCP = (zNPCCoverPoint*)&data;
-
     newCP->coverPointAsset = (zNPCCoverPointAsset*)&dynasset;
     newCP->eventFunc = NULL;
 
@@ -136,14 +133,12 @@ void zNPCCoverPoint::Init(xBase& data, xDynAsset& dynasset, size_t asset_size)
     } else {
         newCP->coverObject = NULL;
     }
-
     newCP->seizedBy = NULL;
 
     xMat3x3 eulerMat;
     xMat3x3Euler(
         &eulerMat, DEG2RAD(newCP->coverPointAsset->directionYaw),
         DEG2RAD(newCP->coverPointAsset->directionPitch), DEG2RAD(newCP->coverPointAsset->directionRoll));
-
     newCP->playerCrossPlane.Init(eulerMat.at, newCP->coverPointAsset->location);
 }
 

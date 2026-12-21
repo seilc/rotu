@@ -28,7 +28,6 @@ xLightKit* xLightKit_Prepare(void* data)
             RwReal s = MAX3(currlight->color.red, currlight->color.green, currlight->color.blue);
             s = MAX(s, EPSILON);
             s = 1.0f / s;
-
             currlight->color.red *= s;
             currlight->color.green *= s;
             currlight->color.blue *= s;
@@ -55,10 +54,8 @@ xLightKit* xLightKit_Prepare(void* data)
 
         if (currlight->type >= 2) {
             RwFrame* frame = RwFrameCreate();
-
             RwMatrix tmpmat;
             memset(&tmpmat, 0, sizeof(tmpmat));
-
             tmpmat.right.x = -currlight->matrix[0];
             tmpmat.right.y = -currlight->matrix[1];
             tmpmat.right.z = -currlight->matrix[2];
@@ -71,11 +68,9 @@ xLightKit* xLightKit_Prepare(void* data)
             tmpmat.pos.x = currlight->matrix[12];
             tmpmat.pos.y = currlight->matrix[13];
             tmpmat.pos.z = currlight->matrix[14];
-
             RwV3dNormalize(&tmpmat.right, &tmpmat.right);
             RwV3dNormalize(&tmpmat.up, &tmpmat.up);
             RwV3dNormalize(&tmpmat.at, &tmpmat.at);
-
             RwFrameTransform(frame, &tmpmat, rwCOMBINEREPLACE);
             RpLightSetFrame(currlight->platLight, frame);
         }
@@ -110,13 +105,11 @@ S32 xLightKit_Compare(xLightKitBlendInfo& lkitInfo1, xLightKitBlendInfo& lkitInf
     if (lkitInfo1.lightKit > lkitInfo2.lightKit) {
         return -1;
     }
-
     if (lkitInfo1.lightKitBlend < lkitInfo2.lightKitBlend)
         return 1;
     if (lkitInfo1.lightKitBlend > lkitInfo2.lightKitBlend) {
         return -1;
     }
-
     if (lkitInfo1.blendPercentage < lkitInfo2.blendPercentage)
         return 1;
     if (lkitInfo1.blendPercentage > lkitInfo2.blendPercentage) {
@@ -128,7 +121,8 @@ S32 xLightKit_Compare(xLightKitBlendInfo& lkitInfo1, xLightKitBlendInfo& lkitInf
 void xLightKit_Enable(const xModelInstance& model, RpWorld* world)
 {
     if (model.LightKitBlend) {
-        xLightKit_Enable(model.LightKit, world, model.LightKitBlend, model.BlendTimeRemaining / model.BlendDuration);
+        xLightKit_Enable(model.LightKit, world, model.LightKitBlend,
+                         model.BlendTimeRemaining / model.BlendDuration);
     } else {
         xLightKit_Enable(model.LightKit, world);
     }
@@ -169,7 +163,6 @@ void xLightKit_Enable(xLightKit* lkit, RpWorld* world, xLightKit* lkit_blend, Rw
                                     blendPercentage * lkit_blend->lightList[i].color.blue;
                 RpLightSetColor(lkit->lightList[i].platLight, &blendedColor);
             }
-
             lkit->blended = TRUE;
 
             gLastLightKit.lightKitBlend = lkit_blend;
@@ -201,18 +194,14 @@ void xLightKit_Destroy(xLightKit* lkit)
     for (i = 0; i < lkit->lightCount; i++) {
         if (currLight->platLight) {
             _rwFrameSyncDirty();
-
             RwFrame* tframe = RpLightGetFrame(currLight->platLight);
             if (tframe) {
                 RpLightSetFrame(currLight->platLight, NULL);
                 RwFrameDestroy(tframe);
             }
-
             RpLightDestroy(currLight->platLight);
             currLight->platLight = NULL;
         }
-
         currLight++;
     }
-
 }
