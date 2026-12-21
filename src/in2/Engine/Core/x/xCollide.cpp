@@ -145,16 +145,17 @@ U32 xSphereHitsBox(const xSphere* a, const xBox* b, xCollis* coll)
     return TRUE;
 }
 
-// UNUSED (code from Scooby PS2)
+// UNUSED (code from Incredibles GC, Scooby GC, Scooby PS2)
 U32 xSphereHitsOBB(const xSphere* a, const xBox* b, const xMat4x3* m, xCollis* coll)
 {
     xSphere mxa;
     F32 mscale = xVec3Length(&m->right);
     xMat3x3 mnormal;
     xMat3x3Normalize(&mnormal, m);
-    xMat4x3ToLocal(&mxa.center, m, &m->pos, &a->center);
+    xMat4x3ToLocal(&mxa.center, m, &a->center);
     mxa.r = a->r / mscale;
-    if (!xSphereHitsBox(&mxa, b, coll)) {
+    xSphereHitsBox(&mxa, b, coll);
+    if (!(coll->flags & k_HIT_IT)) {
         return FALSE;
     }
 
