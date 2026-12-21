@@ -210,7 +210,6 @@ public:
     void Setup(U32 textureID);
     void CastDecal(xMat4x3* Mat, F32 intensity, F32 size, bool castOnJSP, bool castOnEnts);
     void Reset();
-    void Render(xMat4x3* Mat, F32 intensity, F32 size); // UNUSED
     void RenderOnJSPOrEnts(xMat4x3* Mat, F32 intensity, F32 size);
 
 protected:

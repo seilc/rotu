@@ -40,6 +40,8 @@
 #include "iModel.h"
 #include "iRender.h"
 
+#include "decomp.h"
+
 #include <rpmatfx.h>
 #include <rpskin.h>
 #include <stdlib.h>
@@ -2743,41 +2745,10 @@ void xDecalSimple::Reset()
     numFrameSkipCount = MAX_FRAMES_TO_SKIP;
 }
 
-// UNUSED: needed to match (speculative code)
-void xDecalSimple::Render(xMat4x3* Mat, F32 intensity, F32 size)
-{
-    static xTWEAKABLE S32 num_frameSkipCount = 10;
-
-    if (count < 0) {
-        count = num_frameSkipCount;
-
-        xRay3 ray;
-        ray.origin = Mat->pos;
-        ray.dir.assign(0.0f, -1.0f, 0.0f);
-        ray.min_t = 0.0f;
-        ray.max_t = 4.0f;
-        ray.flags = XRAY3_USE_MAX;
-
-        xCollis coll;
-        xRayHitsScene(globals.sceneCur, &ray, &coll);
-
-        renderDecal = true;
-        forceRenderOnBoth = false;
-        renderOnJSP = true;
-        if (coll.flags & k_HIT_IT) {
-            xEnt* ep = (xEnt*)coll.optr;
-            if (ep && zGooIs(ep)) {
-                forceRenderOnBoth = true;
-            }
-        }
-    } else {
-        count--;
-    }
-
-    if (renderDecal) {
-        CastDecal(Mat, intensity, size, renderOnJSP || forceRenderOnBoth, !renderOnJSP || forceRenderOnBoth);
-    }
-}
+DECOMP_FORCEFLOAT(-1.0f)
+DECOMP_FORCEBLOCK((xEnt* ep) {
+    zGooIs(ep);
+})
 
 void xDecalSimple::RenderOnJSPOrEnts(xMat4x3* Mat, F32 intensity, F32 size)
 {
