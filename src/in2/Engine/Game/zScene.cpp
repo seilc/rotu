@@ -3050,7 +3050,7 @@ void zSceneRenderPreFX()
 
     zReactiveRender();
 
-    while (entptr >= entlast) {
+    for (; entptr >= entlast; entptr--) {
         xEnt* ent = *entptr;
 
         if (ent->collType != k_XENT_COLLTYPE_TRIG) {
@@ -3061,7 +3061,6 @@ void zSceneRenderPreFX()
                 ent->render(ent);
             }
         }
-        entptr--;
     }
 
     zNPCMgr_sceneRender();
