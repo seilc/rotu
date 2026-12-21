@@ -148,12 +148,10 @@ bool zUICustomJoinScreenManager::HandleEvent(xBase* from, U32 toEvent, const F32
         ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
         if (zUIGetActivePlayersAtInitiatedPause() == 2) {
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
-                zSystemEventCB, eEventUISysMessageWaitResponse, eEventSys_Nope, toParams, from, NULL, 0,
-                xTextFindString(xStrHash("UI TXT JOIN DROP MSG")));
+                zSystemEventCB, eEventUISysMessageWaitResponse, eEventSys_Nope, toParams, from, NULL, 0, xTextFindString(xStrHash("UI TXT JOIN DROP MSG")));
         } else {
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
-                zSystemEventCB, eEventUISysMessageWaitResponse, eEventSys_Nope, toParams, from, NULL, 0,
-                xTextFindString(xStrHash("UI TXT JOIN GAME MSG")));
+                zSystemEventCB, eEventUISysMessageWaitResponse, eEventSys_Nope, toParams, from, NULL, 0, xTextFindString(xStrHash("UI TXT JOIN GAME MSG")));
         }
         ((zUI*)from)->Signal(ui, eEventUIFocusOff_Unselect);
         break;

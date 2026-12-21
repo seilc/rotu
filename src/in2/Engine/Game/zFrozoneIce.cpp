@@ -226,9 +226,8 @@ void load_assets()
 {
     frodata->spike_raster = load_raster(tweak::spike::texture);
     frodata->spike_raster_cap = load_raster(tweak::spike::cap_texture);
-    frodata->decay_system_id = create_particle_system(frodata->decay_system_id, tweak::decay::texture,
-                                                      rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, sizeof(decay_particle),
-                                                      update_decay_particles);
+    frodata->decay_system_id = create_particle_system(frodata->decay_system_id,
+                                                      tweak::decay::texture, rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, sizeof(decay_particle), update_decay_particles);
 }
 
 frobridge_spike* alloc_spike()

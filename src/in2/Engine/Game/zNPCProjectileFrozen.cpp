@@ -86,8 +86,8 @@ namespace
 
         ((zMrIncrediblePlayer*)CURPLAYERS.GetMrI())->SetFrozenThrowDamage(TRUE);
         zHitTarget hitTarget = (zHitTarget)zCombatGetHitTarget(thrown, hit);
-        sphere_damage(CURPLAYERS.GetMrI(), *point, blastRadius, THROWN_DAMAGE * damageMultiplier, 1.0f, 0.0f, zHS_THROW,
-                      hitTarget);
+        sphere_damage(CURPLAYERS.GetMrI(), *point, blastRadius, THROWN_DAMAGE * damageMultiplier,
+                      1.0f, 0.0f, zHS_THROW, hitTarget);
         ((zMrIncrediblePlayer*)CURPLAYERS.GetMrI())->SetFrozenThrowDamage(FALSE);
         return 1;
     }
@@ -209,8 +209,8 @@ namespace
             assets[i].boulderAsset.fSphereRadius = 1.0f;
             assets[i].boulderAsset.uBoneIndex = 0;
             if (!zThrowableSystemModelAddedBeforeSort(assets[i].outerModelID)) {
-                zThrowableSystemRegister(assets[i].outerModelID, HASH_Small, 50.0f, 100.0f, 3.0f, 0.5f, 8.0f * M_PI,
-                                         CollideCB, NULL, DestroyCB, NULL, assets[i].shrapnel, NULL, 0, NULL, NULL);
+                zThrowableSystemRegister(assets[i].outerModelID, HASH_Small, 50.0f, 100.0f, 3.0f,
+                                         0.5f, 8.0f * M_PI, CollideCB, NULL, DestroyCB, NULL, assets[i].shrapnel, NULL, 0, NULL, NULL);
             }
         }
     }

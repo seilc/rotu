@@ -43,11 +43,8 @@ xIniFile* xIniParse(char* buf, S32 len)
     sectionAlloc = copen;
     valueAlloc = ccr;
 
-    ini = (xIniFile*)RwMalloc(sizeof(xIniFile)
-                            + valueAlloc * sizeof(xIniValue)
-                            + sectionAlloc * sizeof(xIniSection)
-                            + (len - lastCRLF),
-                              rwMEMHINTDUR_NADURATION);
+    ini = (xIniFile*)RwMalloc(
+        sizeof(xIniFile) + valueAlloc * sizeof(xIniValue) + sectionAlloc * sizeof(xIniSection) + (len - lastCRLF), rwMEMHINTDUR_NADURATION);
 
     ini->NumValues = 0;
     ini->NumSections = 0;

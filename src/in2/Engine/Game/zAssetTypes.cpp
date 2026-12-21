@@ -569,8 +569,8 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
     }
 
     for (i = 0; table && i < zaTbl->NumStates; i++) {
-        astate = xAnimTableAddFileID(table, fList[zaState[i].FileIndex], zaState[i].StateID, zaState[i].SubStateID,
-                                     zaState[i].SubStateCount);
+        astate = xAnimTableAddFileID(table, fList[zaState[i].FileIndex], zaState[i].StateID,
+                                     zaState[i].SubStateID, zaState[i].SubStateCount);
         if (!astate) {
             continue;
         }
@@ -643,10 +643,8 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
 
         if (state)
             for (j = 0; j < zaState[i].EffectCount; j++) {
-                xAnimEffect* effect = xAnimStateNewEffect(state, zaEffect->Flags, zaEffect->Probability,
-                                                          zaEffect->StartTime, zaEffect->EndTime,
-                                                          effectFuncList[zaEffect->EffectType],
-                                                          zaEffect->UserDataSize);
+                xAnimEffect* effect = xAnimStateNewEffect(state, zaEffect->Flags,
+                                                          zaEffect->Probability, zaEffect->StartTime, zaEffect->EndTime, effectFuncList[zaEffect->EffectType], zaEffect->UserDataSize);
                 memcpy(effect + 1, zaEffect + 1, zaEffect->UserDataSize);
                 zaEffect = (xAnimAssetEffect*)((U8*)zaEffect + zaEffect->UserDataSize + sizeof(xAnimAssetEffect));
             }

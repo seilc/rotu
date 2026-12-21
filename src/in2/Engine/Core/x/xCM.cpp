@@ -299,13 +299,7 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                     basic_rect<F32> bounds = { nx, ny, preset->box[1].box.x, preset->box[1].box.y };
                     xCMScaleBounds(bounds);
                     xtextbox tb = xtextbox::create(
-                        xfont::create(
-                            preset->box[1].font,
-                            destWidth * NSCREENX(preset->box[1].char_size.x),
-                            destHeight * NSCREENY(preset->box[1].char_size.y),
-                            0.0f,
-                            color),
-                        bounds);
+                        xfont::create(preset->box[1].font, destWidth * NSCREENX(preset->box[1].char_size.x), destHeight * NSCREENY(preset->box[1].char_size.y), 0.0f, color), bounds);
                     tb.font.shadowColor.a = color.a;
                     tb.set_text(hp->text2);
                     tb.render();
@@ -328,13 +322,7 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                     basic_rect<F32> bounds = { nx, ny, preset->box[0].box.x, preset->box[0].box.y };
                     xCMScaleBounds(bounds);
                     xtextbox tb = xtextbox::create(
-                        xfont::create(
-                            preset->box[0].font,
-                            destWidth * NSCREENX(preset->box[0].char_size.x),
-                            destHeight * NSCREENY(preset->box[0].char_size.y),
-                            0.0f,
-                            color),
-                        bounds);
+                        xfont::create(preset->box[0].font, destWidth * NSCREENX(preset->box[0].char_size.x), destHeight * NSCREENY(preset->box[0].char_size.y), 0.0f, color), bounds);
                     tb.font.shadowColor.a = color.a;
                     tb.set_text(hp->text1);
                     tb.render();
@@ -369,14 +357,7 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                         basic_rect<F32> bounds = { nx, ny, preset->box[0].box.x, preset->box[0].box.y };
                         xCMScaleBounds(bounds);
                         xtextbox tb = xtextbox::create(
-                            xfont::create(
-                                preset->box[0].font,
-                                destWidth * NSCREENX(preset->box[0].char_size.x),
-                                destHeight * NSCREENY(preset->box[0].char_size.y),
-                                0.0f,
-                                colorL),
-                            bounds,
-                            alignL);
+                            xfont::create(preset->box[0].font, destWidth * NSCREENX(preset->box[0].char_size.x), destHeight * NSCREENY(preset->box[0].char_size.y), 0.0f, colorL), bounds, alignL);
                         tb.font.shadowColor.a = colorL.a;
                         tb.set_text(hp->text1);
                         tb.render();
@@ -387,14 +368,7 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                         basic_rect<F32> bounds = { nx, ny, preset->box[1].box.x, preset->box[1].box.y };
                         xCMScaleBounds(bounds);
                         xtextbox tb = xtextbox::create(
-                            xfont::create(
-                                preset->box[0].font,
-                                destWidth * NSCREENX(preset->box[1].char_size.x),
-                                destHeight * NSCREENY(preset->box[1].char_size.y),
-                                0.0f,
-                                colorR),
-                            bounds,
-                            alignR);
+                            xfont::create(preset->box[0].font, destWidth * NSCREENX(preset->box[1].char_size.x), destHeight * NSCREENY(preset->box[1].char_size.y), 0.0f, colorR), bounds, alignR);
                         tb.font.shadowColor.a = colorR.a;
                         tb.set_text(hp->text2);
                         tb.render();

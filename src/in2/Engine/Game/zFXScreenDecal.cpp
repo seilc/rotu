@@ -29,9 +29,7 @@ public:
         }
         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, config->raster);
         xIM2DRenderQuad(config->screenSpace.x * FB_XRES, config->screenSpace.y * FB_YRES,
-                        (config->screenSpace.x + config->screenSpace.w) * FB_XRES,
-                        (config->screenSpace.y + config->screenSpace.h) * FB_YRES,
-                        1.0f, 1.0f, alpha);
+                        (config->screenSpace.x + config->screenSpace.w) * FB_XRES, (config->screenSpace.y + config->screenSpace.h) * FB_YRES, 1.0f, 1.0f, alpha);
     }
 };
 

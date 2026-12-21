@@ -62,13 +62,11 @@ zCheatStatus Cheat_Smartbomb()
             globals.sceneCur->sceneID != IDTAG('N','J','0','3') &&
             globals.sceneCur->sceneID != IDTAG('N','I','0','3') &&
             globals.sceneCur->sceneID != IDTAG('H','S','0','1')) {
-            sphere_damage(
-                CURPLAYERS[0], CURPLAYERS[0]->frame->mat.pos, 25.0f, 0, 1000, 5.0f, 1.0f, zHS_EXPLOSION,
-                zHT_GENERAL);
+            sphere_damage(CURPLAYERS[0], CURPLAYERS[0]->frame->mat.pos, 25.0f, 0, 1000, 5.0f, 1.0f,
+                          zHS_EXPLOSION, zHT_GENERAL);
         } else {
-            sphere_damage(
-                CURPLAYERS[0], CURPLAYERS[0]->frame->mat.pos, 25.0f, 0, 1, 5.0f, 1.0f, zHS_EXPLOSION,
-                zHT_GENERAL);
+            sphere_damage(CURPLAYERS[0], CURPLAYERS[0]->frame->mat.pos, 25.0f, 0, 1, 5.0f, 1.0f,
+                          zHS_EXPLOSION, zHT_GENERAL);
         }
         return zCheatStatus_Ok;
     }
@@ -137,8 +135,7 @@ zCheatStatus Cheat_KonamiCode()
     if (!Violet() && !Dash()) {
         if (CURPLAYERS[0]->GetCombat()->currentHitPoints > 0) {
             CURPLAYERS[0]->GetCombat()->currentHitPoints = MIN(
-                CURPLAYERS[0]->GetCombat()->currentHitPoints + 30,
-                CURPLAYERS[0]->GetCombat()->maximumHitPoints);
+                CURPLAYERS[0]->GetCombat()->currentHitPoints + 30, CURPLAYERS[0]->GetCombat()->maximumHitPoints);
         }
         return zCheatStatus_Ok;
     }
