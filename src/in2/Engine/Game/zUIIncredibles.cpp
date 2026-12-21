@@ -270,7 +270,6 @@ bool zUIIncrediblesAllGoalsCompleted(U32 i)
 
 bool zUIIncrediblesAllGoalsCompleted()
 {
-
     for (S32 i = 1; i < FINAL_SCENES_COUNT; i++) {
         if (!zUIIncrediblesAllGoalsCompleted(i))
             return false;

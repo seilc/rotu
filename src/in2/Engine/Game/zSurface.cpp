@@ -344,7 +344,6 @@ void zSurfaceSetup(xSurface* s)
                 continue;
             }
 
-
             CacheTextureRefs(&pp->texanim[i]);
         }
 
@@ -360,14 +359,12 @@ void zSurfaceUpdate(xBase* to, xScene* sc, F32 dt)
     xSurface* t = (xSurface*)to;
     zSurfaceProps* moprops = (zSurfaceProps*)t->moprops;
 
-
     zSurfaceUpdateTextureAnim(dt, t, moprops);
 }
 
 static void zSurfaceEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32)
 {
     xSurface* t = (xSurface*)to;
-
 
     switch (toEvent) {
     case eEventOn:
