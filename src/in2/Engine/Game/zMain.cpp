@@ -1209,7 +1209,7 @@ static void zMainLoadFontHIP()
     zSceneLoadPackFile(IDTAG('F','O','N','T'), XST_OPTS_HIP, false);
 }
 
-// UNUSED: needed to match (code from Rat GC)
+// UNUSED (code from Rat GC)
 const char* zStealthDebugGetAssertionInfo()
 {
     const char* sceneStr = globals.sceneCur ? (const char*)&globals.sceneCur->sceneID : NULL;
@@ -1234,7 +1234,7 @@ const char* zStealthDebugGetAssertionInfo()
     return buffer;
 }
 
-// UNUSED: needed to match (code from Rat GC)
+// UNUSED (code from Rat GC)
 const char* zStealthDebugGetAssertionHeader()
 {
     return "BUILD\tCONFIG\tSCENE\tPOS\tPLAYER";

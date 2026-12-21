@@ -83,7 +83,7 @@ void xCam::create()
     debug_init();
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 bool xCam::blendingTo() const
 {
     return blending() && blender->dst == this;
@@ -659,7 +659,7 @@ void xCamBlend::blend_orient(F32 s)
     }
 }
 
-// UNUSED: needed to match (code from Rat GC)
+// UNUSED (code from Rat GC)
 void xCamDebug::create()
 {
     xCam::create();
@@ -667,7 +667,7 @@ void xCamDebug::create()
     orient_type = XCAM_ORIENT_EULER;
 }
 
-// UNUSED: needed to match (code from Rat GC)
+// UNUSED (code from Rat GC)
 void xCamDebug::start()
 {
     xCam::start();
@@ -678,7 +678,7 @@ void xCamDebug::start()
     spatial.orient.euler.roll = 0.0f;
 }
 
-// UNUSED: needed to match (code from Rat GC)
+// UNUSED (code from Rat GC)
 void xCamDebug::update(xScene&, F32 dt)
 {
     F32 turn_mult = 1.0f + (cfg.slow_turn - 1.0f) * slow_input;

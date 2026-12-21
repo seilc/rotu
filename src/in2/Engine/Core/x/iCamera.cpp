@@ -180,7 +180,7 @@ void iCameraSetFOV(RwCamera* cam, F32 fov)
     RwCameraSetViewWindow(cam, &vw);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 F32 iCameraGetFOV(RwCamera* cam)
 {
     const RwV2d* vw = RwCameraGetViewWindow(cam);

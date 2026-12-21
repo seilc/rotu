@@ -886,7 +886,7 @@ inline bool is_wait_jot(const xtextbox::jot& j)
     return j.tag && j.tag->parse_tag == parse_tag_wait;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 inline bool is_wait_jot(S32 index)
 {
     return is_wait_jot(shared.lt.get_jot(index));

@@ -576,7 +576,7 @@ void iBoxBoundVec(xBox* o, const xBox* b, const xVec3* v)
     xVec3Init(&o->upper, MAX(v->x, b->upper.x), MAX(v->y, b->upper.y), MAX(v->z, b->upper.z));
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void iBoxBoundSphere(xBox* o, const xBox* b, const xSphere* s)
 {
     xVec3AddC(&o->lower, &s->center, -s->r, -s->r, -s->r);
@@ -584,7 +584,7 @@ void iBoxBoundSphere(xBox* o, const xBox* b, const xSphere* s)
     iBoxBoundBox(o, b, o);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void iBoxBoundBox(xBox* o, const xBox* a, const xBox* b)
 {
     xVec3Init(&o->lower, MIN(a->lower.x, b->lower.x), MIN(a->lower.y, b->lower.y), MIN(a->lower.z, b->lower.z));

@@ -119,14 +119,14 @@ void move::reset()
     speed = 0.0f;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void take_damage::create_anim_table(xAnimTable* table)
 {
     xAnimTableNewState(table, "TD_T_Hit01", AnimState_CopyOnWrite | AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, zCombatHitChooser);
     xAnimTableNewState(table, "TD_T_HitMelee01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void take_damage::enter_state(const zNPCCommonBehavior*)
 {
     setAnimState("TD_T_Hit01", 0.3f, NULL);

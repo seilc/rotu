@@ -4,7 +4,7 @@
 #include "xCollide.h"
 #include "xQuickCull.h"
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xBoundMakeSphere(xBound& b, const xVec3& center, F32 radius)
 {
     b.type = k_XBOUNDTYPE_SPHERE;

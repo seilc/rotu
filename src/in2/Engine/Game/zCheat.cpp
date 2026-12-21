@@ -54,7 +54,7 @@ bool IncrediBall()
     return false;
 }
 
-// UNUSED: needed to match (code from Incredibles GC)
+// UNUSED (code from Incredibles GC)
 zCheatStatus Cheat_Smartbomb()
 {
     if (MrI() || MrsI()) {
@@ -75,7 +75,7 @@ zCheatStatus Cheat_Smartbomb()
     return zCheatStatus_Bad;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 bool Dash()
 {
     return false;
@@ -125,13 +125,13 @@ zCheatStatus Cheat_LevelLocksmithLL()
     return zCheatStatus_Ok;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 bool Violet()
 {
     return false;
 }
 
-// UNUSED: needed to match (code from Incredibles GC)
+// UNUSED (code from Incredibles GC)
 zCheatStatus Cheat_KonamiCode()
 {
     if (!Violet() && !Dash()) {
@@ -145,7 +145,7 @@ zCheatStatus Cheat_KonamiCode()
     return zCheatStatus_Bad;
 }
 
-// UNUSED: needed to match (code from Incredibles GC)
+// UNUSED (code from Incredibles GC)
 zCheatStatus Cheat_SlowMo()
 {
     if (globals.timeMultiplierTarget == 0.5f) {

@@ -17,7 +17,7 @@
 #include "xSpacePartitionTree.h"
 #include "zGrid.h"
 
-// UNUSED: needed to match (code from Rat GC, Incredibles GC)
+// UNUSED (code from Rat GC, Incredibles GC)
 void xCamSupportPath::prune(S32 start, S32 size)
 {
     S32 old_used = used;
@@ -46,7 +46,7 @@ void xCamSupportPath::prune(S32 start, S32 size)
     }
 }
 
-// UNUSED: needed to match (code from Rat GC, Incredibles GC)
+// UNUSED (code from Rat GC, Incredibles GC)
 F32 xCamSupportPath::traverse(xVec3& rloc, F32 velmag, F32 dt)
 {
     if (dist < 0.0f) {
@@ -113,7 +113,7 @@ F32 xCamSupportPath::traverse(xVec3& rloc, F32 velmag, F32 dt)
     return velmag;
 }
 
-// UNUSED: needed to match (code from Rat GC, Incredibles GC)
+// UNUSED (code from Rat GC, Incredibles GC)
 void xCamSupportPath::refresh_dist()
 {
     dist = 0.0f;
@@ -127,7 +127,7 @@ void xCamSupportPath::refresh_dist()
     }
 }
 
-// UNUSED: needed to match (code from Rat GC, Incredibles GC)
+// UNUSED (code from Rat GC, Incredibles GC)
 S32 xCamSupportPath::polar_subdivide(path_node* vert, S32 vert_size, const xCamCoordPolar& start, const xCamCoordPolar& end, F32 thresh)
 {
     path_node head, tail;
@@ -197,7 +197,7 @@ S32 xCamSupportPath::polar_subdivide(path_node* vert, S32 vert_size, const xCamC
     }
 }
 
-// UNUSED: needed to match (code from Rat GC, Incredibles GC)
+// UNUSED (code from Rat GC, Incredibles GC)
 void xCamSupportPath::compute_weights(F32* w, S32 n, F32 s)
 {
     F32 start_efrac = 1.0f;
@@ -245,7 +245,7 @@ struct ent_cache_entry
 ent_cache_entry ent_cache[MAX_ENT_CACHE_SIZE];
 S32 ent_cache_size;
 
-// UNUSED: needed to match (code from Rat GC, Incredibles GC)
+// UNUSED (code from Rat GC, Incredibles GC)
 struct cache_entity_callback
 {
     ent_cache_entry* cache;

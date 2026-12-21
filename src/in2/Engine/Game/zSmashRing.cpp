@@ -424,7 +424,7 @@ void zSmashRingRender()
         module->render();
 }
 
-// UNUSED: needed to match (code from Rat GC)
+// UNUSED (code from Rat GC)
 void zSmashRingEmitter::load_default_config(config_type& cfg)
 {
     cfg.texture = HASH_fx_streak1;

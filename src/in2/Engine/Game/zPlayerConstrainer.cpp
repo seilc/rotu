@@ -57,7 +57,7 @@ static inline void FrustrumSideNormals(xVec3& nLeft, xVec3& nRight, const xMat4x
     xVec3Inv(nLeft);
 }
 
-// UNUSED: needed to match (code from Rat GC)
+// UNUSED (code from Rat GC)
 static void DrawPlane(const xVec3& normal, const xMat4x3& viewMat, F32 offset, F32 width, F32 height)
 {
     xVec3 forward;

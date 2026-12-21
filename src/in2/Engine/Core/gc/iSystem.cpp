@@ -82,7 +82,7 @@ void iVSync()
 
 S32 spew_warnings;
 
-// UNUSED: needed to match (code from Rat GC)
+// UNUSED (code from Rat GC)
 static void myvcb(GXWarningLevel level, u32 id, const char* msg)
 {
     if (spew_warnings) {
@@ -564,7 +564,7 @@ U32 iSystemARAMSizeForFMOD()
     return ARAMBytesForFMOD;
 }
 
-// UNUSED: needed to match (code from Rat GC)
+// UNUSED (code from Rat GC)
 static void NewRwDebugHandler(RwDebugType type, const RwChar* string)
 {
     if (strstr(string, "bacamera.c")) {

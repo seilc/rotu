@@ -840,7 +840,7 @@ void zLightningModifyEndpoints(zLightning* l, const xVec3* start, const xVec3* e
     l->func.paramSpan[1] = l->func.paramSpan[0];
 }
 
-// UNUSED: needed to match (code from Rat GC, Incredibles GC, TSSM GC)
+// UNUSED (code from Rat GC, Incredibles GC, TSSM GC)
 void zLightningCollision(zLightning* l, xVec3& start, xVec3& end)
 {
     if (l->collisionEnabled) {
@@ -869,7 +869,7 @@ void zLightningCollision(zLightning* l, xVec3& start, xVec3& end)
     }
 }
 
-// UNUSED: needed to match (code from Rat GC, Incredibles GC)
+// UNUSED (code from Rat GC, Incredibles GC)
 void zLightningCollide(const xBound& bound)
 {
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
@@ -888,7 +888,7 @@ void zLightningCollide(const xBound& bound)
     }
 }
 
-// UNUSED: needed to match (code from Rat GC, Incredibles GC)
+// UNUSED (code from Rat GC, Incredibles GC)
 bool zLightningCollisionCB(xEnt& ent)
 {
     xVec3 dir = collisionInfo.hitDir;

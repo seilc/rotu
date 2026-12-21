@@ -174,7 +174,7 @@ void zNPCProjectileMetalSheet::FlyAway(const xVec3& dir)
     }
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zNPCProjectileMetalSheet::GetCurrentDirection(xVec3& dir)
 {
     dir.Sub(prevPosition, prevPrevPosition);
