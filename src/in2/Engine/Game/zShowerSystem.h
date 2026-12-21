@@ -5,6 +5,7 @@
 #include "xShadowSimple.h"
 #include "containers.h"
 #include "xFX.h"
+#include "xDebug.h"
 
 struct xEnt;
 struct xVec3;
@@ -26,7 +27,7 @@ public:
     struct ConfigType
     {
         zFXShockwaveConfig* shockwaveConfig;
-        const xCameraFXShakeParams* cameraShakeParams;
+        xTWEAKABLE xCameraFXShakeParams* cameraShakeParams;
         U32 modelID;
         U32 shrapnelID;
         F32 shrapnelSpeedY;
@@ -71,7 +72,7 @@ public:
         F32 stormDamageRadius;
     };
 
-    void Setup(xEnt* moveOwner, const ConfigType* cfg);
+    void Setup(xEnt* moveOwner, xTWEAKABLE ConfigType* cfg);
     void Reset();
     void Start(const xVec3& pos, zShowerCBInterface* collideCB);
     void ResetSpawnTimer();
@@ -80,7 +81,7 @@ public:
     void Exit();
 
 protected:
-    const ConfigType* config;
+    xTWEAKABLE ConfigType* config;
     pool_list<zShowerParticle> particleList;
     xVec3 center;
     F32 effectTimer;

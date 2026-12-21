@@ -110,7 +110,7 @@ public:
     zFlameThrower* next;
 
 private:
-    const zFlameThrowerCfg& cfg;
+    xTWEAKABLE zFlameThrowerCfg& cfg;
     FTParticle* particles;
     U8 particleMem[FLAMETHROWER_MAX_PARTICLES * sizeof(FTParticle) + 15];
     S32 counter;

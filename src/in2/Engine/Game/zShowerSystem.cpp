@@ -154,7 +154,7 @@ void zShowerParticle::Start(const xVec3& pos, F32 fallSpeed)
     ribbon->set_config(&RIBBON_CONFIG);
 }
 
-void zShowerSystem::Setup(xEnt* moveOwner, const ConfigType* cfg)
+void zShowerSystem::Setup(xEnt* moveOwner, xTWEAKABLE ConfigType* cfg)
 {
     owner = moveOwner;
     config = cfg;
