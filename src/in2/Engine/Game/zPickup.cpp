@@ -646,7 +646,8 @@ bool zPickup::GenerateExtra(U32 typeHash, eType etype, const xVec3& loc, U32 poi
             if (etype == eHealth) {
                 toPlayer->GiveHealth(tableEntry->healthGain * pointsMultiplier, true);
             } else {
-                ((zCommonPlayer*)toPlayer)->GiveExperiencePoints(tableEntry->powerGain * pointsMultiplier);
+                ((zCommonPlayer*)toPlayer)->GiveExperiencePoints(
+                    tableEntry->powerGain * pointsMultiplier);
             }
             continue;
         }
