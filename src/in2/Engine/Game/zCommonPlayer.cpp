@@ -1207,14 +1207,14 @@ void zCommonPlayer::HandleMovement(xScene* s, F32 dt, xEntFrame* frame)
     if (!Get_defeated()) {
         zHitSource source = zHS_SURFACE;
         if (GetFloorEntity() && zGooIs(GetFloorEntity())) {
-            Damage(
-                zCombatDamageInfo(NULL, GetMaximumHitPoints(), source, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 14));
+            Damage(zCombatDamageInfo(NULL, GetMaximumHitPoints(), source, zHT_GENERAL,
+                                     xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 14));
             zSplashEmit(splashType, frame->mat.pos);
 
             currentHitType = eHitType_FallInGoo;
         } else if (surfaceDamage > 0) {
-            Damage(
-                zCombatDamageInfo(NULL, surfaceDamage, surfaceSource, zHT_GENERAL, surfaceKnockback, xVec3::m_Null, xVec3::m_Null));
+            Damage(zCombatDamageInfo(NULL, surfaceDamage, surfaceSource, zHT_GENERAL,
+                                     surfaceKnockback, xVec3::m_Null, xVec3::m_Null));
         }
 
         if (!Get_onMesh() && Get_floor_collision() && !IsCheating() && GetCurrentHitPoints() > 0) {
