@@ -18,22 +18,15 @@ See https://decomp.dev/api for an API overview.
 [Discord Badge]: https://img.shields.io/discord/829152115322257436?color=%237289DA&logo=discord&logoColor=%23FFFFFF
 [discord]: https://discord.gg/dVbGFdYU6A
 
-A decompilation of *The Incredibles: Rise of the Underminer* for the GameCube. All of Heavy Iron's code is decompiled,
-the engine included, and each version matches its original executable.
+A decompilation of *The Incredibles: Rise of the Underminer* for the GameCube. All of Heavy Iron's code is decompiled, the engine included, and each version matches its original executable.
 
-The game runs on [EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' (unofficially named)
-game engine for the PlayStation 2, GameCube, and Xbox. Most of the engine code comes from the
-[Ratatouille prototype](https://github.com/seilc/rat) decompilation, since both games share the engine. The game can
-also be built from [evilengine](https://github.com/seilc/evilengine), which merges the decompilations of the EvilEngine
-games into one source tree.
+The game runs on [EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' (unofficially named) game engine for the PlayStation 2, GameCube, and Xbox. Most of the engine code comes from the [Ratatouille prototype](https://github.com/seilc/rat) decompilation, since both games share the engine. The game can also be built from [evilengine](https://github.com/seilc/evilengine), which merges the decompilations of the EvilEngine games into one source tree.
 
 ![Progress treemap][treemap]
 
 This repository does **not** contain any game assets or assembly whatsoever. An existing copy of the game is required.
 
-This project was set up with the help of an LLM. New code is decompiled with its help, then reviewed and checked against
-the original binaries. Most of the code that comes from Ratatouille was decompiled there by hand, before October 21,
-2026. Names, types, and the layout of the source may still be guesses where the binaries don't show them.
+This project was set up with the help of an LLM. New code is decompiled with its help, then reviewed and checked against the original binaries. Most of the code that comes from Ratatouille was decompiled there by hand, before October 21, 2026. Names, types, and the layout of the source may still be guesses where the binaries don't show them.
 
 ## Versions
 
@@ -89,8 +82,7 @@ sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
   git clone https://github.com/seilc/rotu.git
   ```
 
-- Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/<VERSION>`, such as `orig/US`,
-  with the version from the table above.
+- Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/<VERSION>`, such as `orig/US`, with the version from the table above.
   - To save space, the only necessary file is `sys/main.dol`. Any others can be deleted.
 - Configure:
 
@@ -110,22 +102,17 @@ sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
 
 ## Running
 
-To run a build, copy its executable over `sys/main.dol` in a full extracted copy of the disc, then open that file in
-Dolphin.
+To run a build, copy its executable over `sys/main.dol` in a full extracted copy of the disc, then open that file in Dolphin.
 
 ## Code style
 
-The code is formatted by hand, not with clang-format. Most of it comes from the Ratatouille decompilation and keeps
-its layout, so some of it looks inconsistent on purpose.
+The code is formatted by hand, not with clang-format. Most of it comes from the Ratatouille decompilation and keeps its layout, so some of it looks inconsistent on purpose.
 
-Please don't run an auto-formatter over the C/C++ source. New code uses 4-space indents, puts function braces on their
-own line, and keeps control-statement braces on the same line.
+Please don't run an auto-formatter over the C/C++ source. New code uses 4-space indents, puts function braces on their own line, and keeps control-statement braces on the same line.
 
 ## Source markers
 
-Each disc ships an ELF with the game's symbols, which names every function the game links. A function missing from it
-was deadstripped. The source gives such a function a body only where the body changes the built game, like a string
-kept in its original place.
+Each disc ships an ELF with the game's symbols, which names every function the game links. A function missing from it was deadstripped. The source gives such a function a body only where the body changes the built game, like a string kept in its original place.
 
 Comments in the source mark what the original binaries don't fully show:
 
@@ -148,7 +135,6 @@ Select an object from the left sidebar to begin diffing. Changes to the project 
 ## Credits
 
 **[@encounter](https://github.com/encounter)** -
-Creating [decomp-toolkit](https://github.com/encounter/decomp-toolkit),
-[dtk-template](https://github.com/encounter/dtk-template), and [objdiff](https://github.com/encounter/objdiff).
+Creating [decomp-toolkit](https://github.com/encounter/decomp-toolkit), [dtk-template](https://github.com/encounter/dtk-template), and [objdiff](https://github.com/encounter/objdiff).
 
 Code from the [Ratatouille prototype](https://github.com/seilc/rat) decompilation is credited in that repository.
