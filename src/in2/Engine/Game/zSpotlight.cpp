@@ -335,7 +335,7 @@ namespace
     inline void debug_init() {}
 } // namespace
 
-const F32 zSpotlight::warnTime = 3.0f;
+const F32 zSpotlight::warnTime = 3.0f; // UNUSED (reconstruction)
 
 class zSpotlight::light_volume_type : public xLightVolume
 {

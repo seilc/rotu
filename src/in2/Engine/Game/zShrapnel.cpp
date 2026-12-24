@@ -533,8 +533,8 @@ void zShrapnel_DefaultInit(zShrapnelAsset* shrap, xModelInstance* parent, xVec3*
 }
 
 static zFragProjectileAsset sCinProj;
-static zShrapnelFragCallback sCinCB;
-static zFrag* sCinFrag;
+static zShrapnelFragCallback sCinCB; // UNUSED (code from Incredibles GC, Incredibles PS2, TSSM GC, TSSM PS2, BFBB GC, BFBB PS2)
+static zFrag* sCinFrag; // UNUSED (code from Incredibles GC, Incredibles PS2, TSSM GC, TSSM PS2, BFBB GC, BFBB PS2)
 static RpAtomic* sCinModel;
 
 inline void zShrapnel_GameInit_Cinematic()
