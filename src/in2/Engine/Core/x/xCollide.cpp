@@ -836,8 +836,6 @@ S32 xCapsuleIsectsEnvClosestToLine(const xCapsule* c, const xEnv* env, xCollis* 
     return FALSE;
 }
 
-S32 xcollide_docam;
-
 DECOMP_FORCEBLOCK((xQCData* qcd, xRay3* ray) {
     xQuickCullForRay(qcd, ray);
 })
