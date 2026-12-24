@@ -94,7 +94,7 @@ void zFlameEmitter::show()
 void zFlameEmitter::spawn()
 {
     if (!(flags & FLAG_ON)) {
-        create_flames(0x20);
+        create_flames(k_ZFIRE_SPAWN_BLAST);
         flags |= FLAG_ON;
     }
 }
@@ -254,20 +254,20 @@ void zFlameEmitter::create_flames(S32 flags)
     if (flames_size <= 0)
         return;
 
-    zFire::spawn_data sd = { flags | 0x10c, { 0.0f, 0.0f, 0.0f }, mat.up, radius, 0.0f, 0.0f, 0.0f, &props };
-    sd.flags |= 0x80;
+    zFire::spawn_data sd = { k_ZFIRE_PERSISTENT | k_ZFIRE_INFINITE_FUEL | k_ZFIRE_CHECK_DESTRUCTIBLES | flags, { 0.0f, 0.0f, 0.0f }, mat.up, radius, 0.0f, 0.0f, 0.0f, &props };
+    sd.flags |= k_ZFIRE_NO_WARP;
 
     if (asset->flags & asset_type::FLAG_GROUND)
-        sd.flags |= 0x1;
+        sd.flags |= k_ZFIRE_GROUND;
     if (~asset->flags & asset_type::FLAG_DRAW_GROUND)
-        sd.flags |= 0x800;
+        sd.flags |= k_ZFIRE_NO_DRAW_GROUND;
     if (~asset->flags & asset_type::FLAG_DRAW_SHORT)
-        sd.flags |= 0x1000;
+        sd.flags |= k_ZFIRE_NO_DRAW_SHORT;
 
     if (asset->driverID) {
         props.driver = (xEnt*)zSceneFindObject(asset->driverID);
         if (props.driver) {
-            sd.flags |= 0x10;
+            sd.flags |= k_ZFIRE_DRIVEN;
             xMat4x3ToLocal(&driverOffset, &props.driver->frame->mat, &mat.pos);
         }
     }
