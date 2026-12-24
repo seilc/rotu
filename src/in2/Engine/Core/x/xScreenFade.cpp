@@ -151,9 +151,9 @@ void xScreenFade::cb_dispatch(xBase* from, xBase* to, U32 event, const F32*, xBa
     xScreenFade& e = (xScreenFade&)*to;
 
     switch (event) {
+    case eEventSceneEnd:
     case eEventReset:
     case eEventDebugReset:
-    case eEventSceneEnd:
         e.reset();
         break;
     case eEventStartFade:
