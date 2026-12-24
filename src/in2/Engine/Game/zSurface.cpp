@@ -449,6 +449,7 @@ static void zSurfaceEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, 
         }
         break;
     }
+    return;
 }
 
 xSurface& zSurfaceGetDefault()

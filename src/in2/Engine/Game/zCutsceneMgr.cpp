@@ -264,6 +264,7 @@ void zCutsceneMgrEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBa
         zCutsceneMgrReset(t);
         break;
     }
+    return;
 }
 
 bool thisShouldAlwaysBeFalseItsJustToFoolTheStupidCompiler;

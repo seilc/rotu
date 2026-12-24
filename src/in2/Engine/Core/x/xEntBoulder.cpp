@@ -666,6 +666,7 @@ void xEntBoulderEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam,
         xModelSetLightKit(s->model, (xLightKit*)toParamWidget, toParam[0]);
         break;
     }
+    return;
 }
 
 static void RecurseChild(xBase* child, xEntBoulder** boulList, S32& currBoul);

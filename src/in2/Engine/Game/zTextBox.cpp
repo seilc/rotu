@@ -221,6 +221,7 @@ void cb_dispatch(xBase*, xBase* to, U32 event, const F32* argf, xBase*, U32)
     default:
         break;
     }
+    return;
 }
 
 } // namespace

@@ -74,4 +74,5 @@ void zPortalEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, 
         CURPLAYERS[playerNum]->Portaling(((zPortal*)to)->passet->sceneID);
         break;
     }
+    return;
 }
