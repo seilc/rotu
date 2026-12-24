@@ -3,6 +3,8 @@
 
 #include "xHud.h"
 
+xAnimTable* xHUDCreateAnimTable(); // UNUSED
+
 namespace xhud {
 
 struct model_asset;

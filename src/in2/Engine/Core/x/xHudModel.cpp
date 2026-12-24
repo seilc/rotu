@@ -3,12 +3,16 @@
 
 #include "xHudAsset.h"
 
-#include "decomp.h"
+// UNUSED (code from TSSM GC)
+xAnimTable* xHUDCreateAnimTable()
+{
+    xAnimTable* table = xAnimTableNew("xHUD");
+    F32 anspd = 1.0f;
 
-DECOMP_FORCEACTIVE(
-    "xHUD",
-    "Idle01"
-)
+    xAnimTableNewState(table, "Idle01", AnimState_EndLoop, 1, anspd, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter);
+
+    return table;
+}
 
 namespace xhud {
 
