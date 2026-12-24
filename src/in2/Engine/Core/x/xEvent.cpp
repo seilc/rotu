@@ -53,46 +53,54 @@ void zEntEvent(xBase* from, U32 fromEvent, xBase* to, U32 toEvent, const F32* to
             xBaseEnable(to);
     }
 
-    if (to->eventFunc && (xBaseIsEnabled(to) || forceEvent == FE_YES || toEvent == eEventDebugReset)) {
-        to->eventFunc(from, to, toEvent, toParam, toParamWidget, toParamWidgetID);
-        if (to->baseFlags & k_XBASE_IS_ENTITY) {
-            if (toEvent == eEventCollisionOn || toEvent == eEventCollision_Visible_On) {
-                ((xEnt*)to)->collisionEventReceived = 1;
-            }
-            else if (toEvent == eEventCollisionOff || toEvent == eEventCollision_Visible_Off) {
-                ((xEnt*)to)->collisionEventReceived = 2;
+    if (to->eventFunc) {
+        if (xBaseIsEnabled(to) || forceEvent == FE_YES || toEvent == eEventDebugReset) {
+            to->eventFunc(from, to, toEvent, toParam, toParamWidget, toParamWidgetID);
+            if (to->baseFlags & k_XBASE_IS_ENTITY) {
+                if (toEvent == eEventCollisionOn || toEvent == eEventCollision_Visible_On) {
+                    ((xEnt*)to)->collisionEventReceived = 1;
+                }
+                else if (toEvent == eEventCollisionOff || toEvent == eEventCollision_Visible_Off) {
+                    ((xEnt*)to)->collisionEventReceived = 2;
+                }
             }
         }
     }
 
-    if (xBaseIsEnabled(to) && to->linkCount) {
-        const xLinkAsset* idx = to->link;
-        for (S32 i = 0; i < to->linkCount; i++, idx++) {
-            xBase* sendTo;
+    if (xBaseIsEnabled(to)) {
+        if (to->linkCount > 0) {
+            const xLinkAsset* idx = to->link;
+            for (S32 i = 0; i < to->linkCount; i++, idx++) {
+                xBase* sendTo;
 
-            if (toEvent != idx->srcEvent)
-                continue;
-            if (idx->chkAssetID && (!from || idx->chkAssetID != from->id))
-                continue;
-
-            if (idx->dstAssetID == xStrHash("THIS_PLYR")) {
-                sendTo = zSceneFindObject(gThisPlayer);
-            } else {
-                sendTo = zSceneFindObject(idx->dstAssetID);
-            }
-            if (!sendTo)
-                continue;
-            xBase* b = NULL;
-            if (idx->paramWidgetAssetID) {
-                if (idx->paramWidgetAssetID == xStrHash("THIS_CAM_TARGET")) {
-                    b = zSceneFindObject(gThisCameraTarget);
-                } else {
-                    b = zSceneFindObject(idx->paramWidgetAssetID);
-                    if (!b)
-                        b = (xBase*)xSTFindAsset(idx->paramWidgetAssetID);
+                if (toEvent != idx->srcEvent)
+                    continue;
+                if (idx->chkAssetID) {
+                    if (!from)
+                        continue;
+                    if (idx->chkAssetID != from->id)
+                        continue;
                 }
+
+                if (idx->dstAssetID == xStrHash("THIS_PLYR")) {
+                    sendTo = zSceneFindObject(gThisPlayer);
+                } else {
+                    sendTo = zSceneFindObject(idx->dstAssetID);
+                }
+                if (!sendTo)
+                    continue;
+                xBase* b = NULL;
+                if (idx->paramWidgetAssetID) {
+                    if (idx->paramWidgetAssetID == xStrHash("THIS_CAM_TARGET")) {
+                        b = zSceneFindObject(gThisCameraTarget);
+                    } else {
+                        b = zSceneFindObject(idx->paramWidgetAssetID);
+                        if (!b)
+                            b = (xBase*)xSTFindAsset(idx->paramWidgetAssetID);
+                    }
+                }
+                zEntEvent(to, toEvent, sendTo, idx->dstEvent, idx->param, b, idx->paramWidgetAssetID);
             }
-            zEntEvent(to, toEvent, sendTo, idx->dstEvent, idx->param, b, idx->paramWidgetAssetID);
         }
     }
 }
