@@ -56,7 +56,7 @@ U32 hackTable[] = {
 void zUIText::DoInit()
 {
     zUI::DoInit();
-    if (linkCount)
+    if (linkCount > 0)
         link = (const xLinkAsset*)(GetAsset() + 1);
 
     shadowColor = GetAsset()->shadowColor;

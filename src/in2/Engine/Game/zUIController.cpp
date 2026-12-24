@@ -6,7 +6,7 @@
 void zUIController::DoInit()
 {
     zUI::DoInit();
-    if (linkCount)
+    if (linkCount > 0)
         link = (const xLinkAsset*)(GetAsset() + 1);
 }
 
