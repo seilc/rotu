@@ -1149,7 +1149,7 @@ void zMainMemCardSpaceQuery()
 
 static void zMainMemCardQueryPost(S32 bytesNeeded, S32 availOnDisk, S32 neededFiles, S32 showMsg)
 {
-    RwCamera* cam;
+    RwCamera* cam = NULL;
     RwRGBA bg = { 0, 0, 0, 0 };
     cam = iCameraCreate(FB_XRES, FB_YRES);
     RwCameraClear(cam, &bg, rwCAMERACLEARIMAGE | rwCAMERACLEARZ);
@@ -1164,7 +1164,7 @@ static void zMainMemCardQueryPost(S32 bytesNeeded, S32 availOnDisk, S32 neededFi
 
 void zMainMemCardRenderText(const char* text, bool enabled)
 {
-    RwCamera* cam;
+    RwCamera* cam = NULL;
     RwRGBA bg = { 0, 0, 0, 0 };
     cam = iCameraCreate(FB_XRES, FB_YRES);
     RwCameraClear(cam, &bg, rwCAMERACLEARIMAGE | rwCAMERACLEARZ);

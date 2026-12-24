@@ -272,7 +272,10 @@ bool zPickup::CanBeUsed(zPlayer* player) const
     if (tableEntry->powerGain) {
         return true;
     }
-    return tableEntry->saveFlag;
+    if (tableEntry->saveFlag) {
+        return true;
+    }
+    return false;
 }
 
 bool zPickup::CanGalleryPickupBeUsed(zPlayer* player) const

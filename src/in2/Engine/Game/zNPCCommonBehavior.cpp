@@ -246,7 +246,9 @@ bool zNPCCommonMoveToTransient::isTransientComplete()
 
 bool zNPCCommonIdleToInterestingIdleTest(xEnt* owner, behavior*, behavior*)
 {
-    return ((zNPCCommon*)owner)->GetInterestPointerGroup();
+    if (((zNPCCommon*)owner)->GetInterestPointerGroup())
+        return true;
+    return false;
 }
 
 void zNPCCommonInterestingIdle::enterBehavior(const zNPCCommonBehavior*)

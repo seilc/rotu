@@ -426,7 +426,7 @@ S32 zMenuGetCorruptFile(char (*fileName)[64])
 S32 zMenuCardCheckStartup(S32* bytesNeeded, S32* availOnDisk, S32* neededFiles)
 {
     st_XSAVEGAME_DATA* ldinst = xSGInit(XSG_MODE_SAVE);
-    S32 tgtcnt, tgtmax, rc, tgtslot, cardWithSpace = FALSE;
+    S32 tgtcnt, tgtmax, rc = FALSE, tgtslot;
 
     tgtcnt = xSGTgtCount(ldinst, &tgtmax);
 
@@ -441,26 +441,25 @@ S32 zMenuCardCheckStartup(S32* bytesNeeded, S32* availOnDisk, S32* neededFiles)
             *availOnDisk = -1;
             *neededFiles = -1;
             card = xSGTgtPhysSlotIdx(ldinst, 0);
-            cardWithSpace = TRUE;
+            rc = TRUE;
         } else if (rc < 0) {
             *bytesNeeded = -5;
             *availOnDisk = -5;
             *neededFiles = -5;
             card = xSGTgtPhysSlotIdx(ldinst, 0);
-            cardWithSpace = TRUE;
+            rc = TRUE;
         } else {
-            corruptFileCount = xSGCheckForCorruptFiles(ldinst, corruptFiles);
-            if (corruptFileCount) {
+            if (corruptFileCount = xSGCheckForCorruptFiles(ldinst, corruptFiles)) {
                 *bytesNeeded = -4;
                 *availOnDisk = -4;
                 *neededFiles = -4;
                 card = xSGTgtPhysSlotIdx(ldinst, 0);
-                cardWithSpace = TRUE;
+                rc = TRUE;
             } else {
-                cardWithSpace = xSGTgtHaveRoomStartup(ldinst, 0, 0xCC00, -1, bytesNeeded, availOnDisk, neededFiles);
-                if (!cardWithSpace) {
+                rc = xSGTgtHaveRoomStartup(ldinst, 0, 0xCC00, -1, bytesNeeded, availOnDisk, neededFiles);
+                if (!rc) {
                     card = xSGTgtPhysSlotIdx(ldinst, 0);
-                    cardWithSpace = FALSE;
+                    rc = FALSE;
                 }
             }
         }
@@ -470,7 +469,7 @@ S32 zMenuCardCheckStartup(S32* bytesNeeded, S32* availOnDisk, S32* neededFiles)
         if (tgtslot == 1) {
             card = iSGCheckForWrongDevice();
             if (card >= 0) {
-                cardWithSpace = TRUE;
+                rc = TRUE;
                 *bytesNeeded = -2;
                 *availOnDisk = -2;
                 *neededFiles = -2;
@@ -485,31 +484,30 @@ S32 zMenuCardCheckStartup(S32* bytesNeeded, S32* availOnDisk, S32* neededFiles)
             *availOnDisk = -1;
             *neededFiles = -1;
             card = xSGTgtPhysSlotIdx(ldinst, 0);
-            cardWithSpace = TRUE;
+            rc = TRUE;
         } else if (rc < 0) {
             *bytesNeeded = -5;
             *availOnDisk = -5;
             *neededFiles = -5;
             card = xSGTgtPhysSlotIdx(ldinst, 0);
-            cardWithSpace = TRUE;
+            rc = TRUE;
         } else {
-            corruptFileCount = xSGCheckForCorruptFiles(ldinst, corruptFiles);
-            if (corruptFileCount) {
+            if (corruptFileCount = xSGCheckForCorruptFiles(ldinst, corruptFiles)) {
                 *bytesNeeded = -4;
                 *availOnDisk = -4;
                 *neededFiles = -4;
                 card = xSGTgtPhysSlotIdx(ldinst, 0);
-                cardWithSpace = TRUE;
+                rc = TRUE;
             } else {
-                cardWithSpace = xSGTgtHaveRoomStartup(ldinst, 1, 0xCC00, -1, bytesNeeded, availOnDisk, neededFiles);
-                if (!cardWithSpace) {
+                rc = xSGTgtHaveRoomStartup(ldinst, 1, 0xCC00, -1, bytesNeeded, availOnDisk, neededFiles);
+                if (!rc) {
                     card = xSGTgtPhysSlotIdx(ldinst, 0);
                 }
             }
         }
         break;
     case 0:
-        cardWithSpace = TRUE;
+        rc = TRUE;
         card = iSGCheckForWrongDevice();
         if (card >= 0) {
             *bytesNeeded = -2;
@@ -524,7 +522,7 @@ S32 zMenuCardCheckStartup(S32* bytesNeeded, S32* availOnDisk, S32* neededFiles)
     }
 
     xSGDone(ldinst);
-    return cardWithSpace ? FALSE : TRUE;
+    return rc ? FALSE : TRUE;
 }
 
 U32 zMenuGetBadCard()

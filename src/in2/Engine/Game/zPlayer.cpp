@@ -2875,7 +2875,11 @@ void zPlayer::EnemyKilledComboUpdate(F32 dt)
 bool zPlayer::RoundRobinIsValid()
 {
     S32 attackTotal = NPCAttackerGetTotal(ezNPCAT_Melee);
-    return attackTotal > 1;
+    if (attackTotal > 1) {
+        return true;
+    }
+
+    return false;
 }
 
 bool zPlayer::RoundRobinIsNPC(zNPC::zNPCCommon* isNPC)
