@@ -37,6 +37,7 @@
 #define HASH_bush_clump_ft                      0x55BA8A21 // xStrHash("bush_clump_ft")
 #define HASH_bush_clump_new_ft                  0xE3FC3B74 // xStrHash("bush_clump_new_ft")
 #define HASH_bush_clump_NJ                      0x55BA8E2F // xStrHash("bush_clump_NJ")
+#define HASH_button_ps2_triangle                0x0A588A3D // xStrHash("button_ps2_triangle")
 #define HASH_CA_T_CarryThrow01                  0xA941FA98 // xStrHash("CA_T_CarryThrow01")
 #define HASH_card_edgeburnb_ld                  0xCA8A6CAC // xStrHash("card_edgeburnb_ld")
 #define HASH_CarryPickup01                      0x982B2E4C // xStrHash("CarryPickup01")
