@@ -3,16 +3,14 @@
 
 static S32 OrdTest_infotype(const void* vkey, void* vitem); // UNUSED
 
-// UNUSED (code from Incredibles GC, TSSM GC, BFBB GC)
+// UNUSED (code from Incredibles GC, Incredibles PS2, TSSM GC, BFBB GC)
 xFactoryInst* xFactory::CreateItem(S32 typeID, void* userdata, RyzMemGrow* callerzgrow)
 {
     S32 idx;
     xFactoryInst* item;
-    XGOFTypeInfo pattern = {};
+    XGOFTypeInfo pattern = { typeID };
     XGOFTypeInfo* darec = NULL;
     RyzMemGrow* grow = callerzgrow;
-
-    pattern.tid = typeID;
 
     idx = XOrdLookup(&infolist, &pattern, OrdTest_infotype);
     if (idx >= 0) {
@@ -28,14 +26,13 @@ xFactoryInst* xFactory::CreateItem(S32 typeID, void* userdata, RyzMemGrow* calle
     }
 
     item = darec->creator(darec->tid, grow, userdata);
+
     if (!item) {
         return item;
     }
-
     item->itemType = darec->tid;
     item->prevprod = NULL;
     item->nextprod = NULL;
-
     if (products) {
         item->nextprod = products;
         products->prevprod = item;
@@ -47,20 +44,16 @@ xFactoryInst* xFactory::CreateItem(S32 typeID, void* userdata, RyzMemGrow* calle
     return item;
 }
 
-// UNUSED (code from Incredibles GC, TSSM GC, BFBB GC)
+// UNUSED (code from Incredibles GC, Incredibles PS2, TSSM GC, BFBB GC)
 static S32 OrdTest_infotype(const void* vkey, void* vitem)
 {
     S32 rc = 0;
     XGOFTypeInfo* key = (XGOFTypeInfo*)vkey;
     XGOFTypeInfo* item = (XGOFTypeInfo*)vitem;
 
-    if (key->tid < item->tid) {
-        rc = -1;
-    } else if (key->tid > item->tid) {
-        rc = 1;
-    } else {
-        rc = 0;
-    }
+    if (key->tid < item->tid) rc = -1;
+    else if (key->tid > item->tid) rc = 1;
+    else rc = 0;
 
     return rc;
 }
