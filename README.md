@@ -1,12 +1,14 @@
 # The Incredibles: Rise of the Underminer
 
-[![Build Status]][actions] [![US Progress]][treemap] [![EU Progress]][treemap] [![JP Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
+[![Build Status]][actions] [![US Progress]][treemap] [![EU Progress]][treemap] [![JP Progress]][treemap] [![RenderWare Progress]][treemap] [![Dolphin Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
 
 [Build Status]: https://github.com/seilc/rotu/actions/workflows/build.yml/badge.svg
 [actions]: https://github.com/seilc/rotu/actions/workflows/build.yml
 [US Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frotu%2FUS.json
 [EU Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frotu%2FEU.json
 [JP Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frotu%2FJP.json
+[RenderWare Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frotu%2FRenderWare.json
+[Dolphin Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frotu%2FDolphin.json
 [treemap]: https://seilc.github.io/rotu/treemap.png
 <!--
 decomp.dev progress badges (hidden until the project is registered on decomp.dev)
