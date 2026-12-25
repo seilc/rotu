@@ -114,7 +114,7 @@ Please don't run an auto-formatter over the C/C++ source. New code uses 4-space 
 
 ## Source markers
 
-Each disc ships an ELF with the game's symbols, which names every function the game links. A function missing from it was deadstripped. The source gives such a function a body only where the body changes the built game, like a string kept in its original place.
+Each disc ships an ELF with the game's symbols, which names every function the game links. A function missing from it was deadstripped. The game's source gives such a function a body only where the body changes the built game, like a string kept in its original place. The RenderWare and Dolphin files in `src/rwsdk` and `src/dolphin` keep the code of most of their deadstripped functions, with no marker.
 
 Comments in the source mark what the original binaries don't fully show:
 
