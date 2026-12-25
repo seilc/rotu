@@ -5050,7 +5050,7 @@ rwsdk/plugin/skin2/gcn/skinmatfxgcn.c:
 rwsdk/plugin/skin2/gcn/skingcnm.c:
 	.text       start:0x8025A8C0 end:0x8025AAA8
 
-rwsdk/plugin/userdata/release/rpusrdat.c:
+rwsdk/plugin/userdata/rpusrdat.c:
 	.text       start:0x8025AAA8 end:0x8025BCF8
 	.sbss       start:0x803EF7F0 end:0x803EF830
 
