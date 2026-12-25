@@ -76,6 +76,16 @@ enum RpGameCubeTexMtxFlag
 };
 typedef enum RpGameCubeTexMtxFlag RpGameCubeTexMtxFlag;
 
+enum RpMatFXGameCubePipeline
+{
+    rpNAMATFXGAMECUBEPIPELINE = 0,
+    rpMATFXGAMECUBEATOMICPIPELINE = 1,
+    rpMATFXGAMECUBEWORLDSECTORPIPELINE = 2,
+    rpMATFXGAMECUBEPIPELINEMAX,
+    rpMATFXGAMECUBEPIPELINEFORCEENUMSIZEINT = RWFORCEENUMSIZEINT,
+};
+typedef enum RpMatFXGameCubePipeline RpMatFXGameCubePipeline;
+
 enum RpMatFXMaterialFlags
 {
     rpMATFXEFFECTNULL,
@@ -554,6 +564,7 @@ RwChar* RpMTEffectGetName(RpMTEffect* effect);
 RpMTEffect* RpMTEffectSetName(RpMTEffect* effect, RwChar* name);
 RpAtomic* RpMatFXAtomicEnableEffects(RpAtomic* atomic);
 RwTexture* RpMatFXMaterialGetDualTexture(const RpMaterial* material);
+RxPipeline* RpMatFXGetGameCubePipeline(RpMatFXGameCubePipeline gamecubePipeline);
 RpMatFXMaterialFlags RpMatFXMaterialGetEffects(const RpMaterial* material);
 RwReal RpMatFXMaterialGetEnvMapCoefficient(const RpMaterial* material);
 RpMaterial* RpMatFXMaterialSetBumpMapCoefficient(RpMaterial* material, RwReal coef);
